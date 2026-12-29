@@ -17,12 +17,13 @@ The app needs no private values yet. When it does, copy `.env.example` to `.env.
 
 ## Commands
 
-| Command             | What it does                                |
-| ------------------- | ------------------------------------------- |
-| `npm run dev`       | Starts the app and reloads it as you change |
-| `npm run build`     | Builds the app as it runs online            |
-| `npm run start`     | Runs that build on the computer             |
-| `npm run typecheck` | Checks the TypeScript types                 |
+| Command          | What it does                                |
+| ---------------- | ------------------------------------------- |
+| `npm run dev`    | Starts the app and reloads it as you change |
+| `npm run check`  | Runs the same 6 checks as GitHub            |
+| `npm run format` | Fixes the format of every file              |
+| `npm run build`  | Builds the app as it runs online            |
+| `npm run start`  | Runs that build on the computer             |
 
 ## Read more
 
