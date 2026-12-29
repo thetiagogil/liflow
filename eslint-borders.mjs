@@ -5,10 +5,10 @@ import path from "node:path";
  * A part that is not listed here may import everything.
  */
 const mayImport = {
-  modules: ["modules", "platform", "shared", "messages"],
-  features: ["features", "modules", "platform", "shared", "messages"],
-  platform: ["platform", "shared", "messages"],
-  shared: ["shared", "messages"],
+  modules: ["modules", "platform", "shared"],
+  features: ["features", "modules", "platform", "shared"],
+  platform: ["platform", "shared"],
+  shared: ["shared"],
 };
 
 /** Splits a path inside `src` into its part, and its module if it has one. */

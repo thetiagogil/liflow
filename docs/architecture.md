@@ -6,8 +6,8 @@ Liflow has a **common space** (Home, calendar, goals, menus, settings) and **mod
 
 - A module never imports another module.
 - The common space reads modules. A module never imports the common space.
-- Everything may import `src/shared` and the texts in `src/messages`. `src/shared` imports only the texts.
-- `src/platform` imports only `src/shared` and the texts.
+- Everything may import `src/shared`. `src/shared` imports none of the others.
+- `src/platform` imports only `src/shared`.
 - Nothing imports `src/app`.
 
 The lint check enforces this. The rule is in `eslint-borders.mjs`.
@@ -26,8 +26,7 @@ A folder is created only when it has something in it.
 | The common space, or something for the whole app | `src/features/<feature>`        |
 | A connection to an outside service               | `src/platform`                  |
 | A button, field or window                        | `src/shared/components`         |
-| Language and time zone                           | `src/shared/i18n`               |
-| App texts                                        | `src/messages`                  |
+| App texts, language and time zone                | `src/shared/i18n`               |
 | Tables and database rules                        | `supabase/migrations`           |
 | Browser tests                                    | `e2e`                           |
 | Why something was decided                        | `docs/decisions`                |

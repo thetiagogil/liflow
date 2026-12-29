@@ -13,7 +13,7 @@ npm run dev
 
 Open http://localhost:3000.
 
-The app needs no private values yet. When it does, copy `.env.example` to `.env.local` and fill it in. Git ignores `.env.local`.
+The app needs no private values yet. [Data](docs/data.md#private-values) lists the files for them. Git ignores them all.
 
 ## Commands
 

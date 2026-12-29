@@ -21,10 +21,14 @@ Everything is on Supabase. There is no database on the phone.
 
 ## Private values
 
-| File            | Used by                             | In git |
-| --------------- | ----------------------------------- | ------ |
-| `.env.local`    | The app                             | no     |
-| `.env.database` | Database commands in the terminal   | no     |
-| `.env.example`  | People, to see the names. No values | yes    |
+Git ignores every file that starts with `.env`.
+
+| File                | What it holds                                                              |
+| ------------------- | -------------------------------------------------------------------------- |
+| `.env.local`        | The app's values for a local database. It doesn't exist yet                |
+| `.env.local.hosted` | The same values for the online Supabase. Next.js doesn't read it by itself |
+| `.env.database`     | `SUPABASE_DB_PASSWORD`, only for database commands in the terminal         |
+
+The app's values are `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 
 A name that starts with `NEXT_PUBLIC_` ends up in the page, so it never holds a secret.
