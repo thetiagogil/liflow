@@ -5,4 +5,10 @@
 3. **Commits.** One line: `type(scope): message`, such as `feat(finance): add accounts`. Issue numbers go in a `Refs: #1` line below.
 4. **Pull request.** Same style of title, one or two sentences on what changed, the issue, and how to try it. The owner reviews and merges.
 
+## Checks
+
+GitHub runs 6 checks on every pull request, one after the other: format, lint, types, unused code, unit tests and the build. Run them on the computer with `npm run check` before pushing. The lint check also stops imports that `docs/architecture.md` does not allow.
+
+## Tests
+
 Every bug fix adds a test that failed before the fix. Money rules are tested first.

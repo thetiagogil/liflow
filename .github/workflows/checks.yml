@@ -1,0 +1,36 @@
+name: Checks
+
+on: pull_request
+
+permissions:
+  contents: read
+
+# A newer push cancels the older run.
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Format
+        run: npm run format:check
+      - name: Lint
+        run: npm run lint
+      - name: Types
+        run: npm run typecheck
+      - name: Unused code
+        run: npm run unused
+      - name: Unit tests
+        run: npm run test
+      - name: Build
+        run: npm run build
