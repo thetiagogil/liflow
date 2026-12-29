@@ -1,0 +1,32 @@
+# Liflow
+
+One app for your life, made of modules. Finance comes first.
+
+## Start it
+
+You need [Node.js](https://nodejs.org) 22.12 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000.
+
+The app needs no private values yet. When it does, copy `.env.example` to `.env.local` and fill it in. Git ignores `.env.local`.
+
+## Commands
+
+| Command             | What it does                                |
+| ------------------- | ------------------------------------------- |
+| `npm run dev`       | Starts the app and reloads it as you change |
+| `npm run build`     | Builds the app as it runs online            |
+| `npm run start`     | Runs that build on the computer             |
+| `npm run typecheck` | Checks the TypeScript types                 |
+
+## Read more
+
+- [Architecture](docs/architecture.md): where each piece of code goes
+- [Data](docs/data.md): tables, money rules and private values
+- [Design](docs/design.md): the look and the pages
+- [Workflow](docs/workflow.md): how a change gets made
