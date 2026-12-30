@@ -38,18 +38,29 @@ export function EntryForm({
   const [account, setAccount] = useState(
     entry?.accountId ?? firstAccountId ?? "",
   );
+  const [toAccount, setToAccount] = useState(entry?.toAccountId ?? "");
   const [day, setDay] = useState(entry?.day ?? today());
   const [note, setNote] = useState(entry?.note ?? "");
   const { problem, isPending, submit } = useSave(saveEntry, onSaved);
 
   // What is hidden or archived shows only where it was already chosen.
   const openAccounts = accounts.filter(
-    ({ id, isArchived }) => !isArchived || id === entry?.accountId,
+    ({ id, isArchived }) =>
+      !isArchived || id === entry?.accountId || id === entry?.toAccountId,
   );
   const openCategories = categories.filter(
     (one) =>
       one.kind === kind && (!one.isHidden || one.id === entry?.categoryId),
   );
+
+  const accountOptions = openAccounts.map(({ id, name }) => ({
+    value: id,
+    label: name,
+  }));
+  const isTransfer = kind === "transfer";
+  const targets = accountOptions.filter(({ value }) => value !== account);
+  // The other account can't be the one the money leaves.
+  const target = targets.find(({ value }) => value === toAccount) ?? targets[0];
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">
@@ -63,37 +74,50 @@ export function EntryForm({
       <ChoiceField
         label={t("kind")}
         name="kind"
-        options={entryKinds.map((value) => ({
-          value,
-          label: t(`kinds.${value}`),
-        }))}
+        options={entryKinds
+          .filter((value) => value !== "transfer" || accountOptions.length > 1)
+          .map((value) => ({
+            value,
+            label: t(`kinds.${value}`),
+          }))}
         value={kind}
         onValueChange={(next) => {
           setKind(next);
           setCategory("");
         }}
       />
-      <SelectField
-        label={t("category")}
-        name="category"
-        options={[
-          { value: "", label: t("noCategory") },
-          ...openCategories.map(({ id, name }) => ({ value: id, label: name })),
-        ]}
-        value={category}
-        onValueChange={setCategory}
-      />
+      {!isTransfer && (
+        <SelectField
+          label={t("category")}
+          name="category"
+          options={[
+            { value: "", label: t("noCategory") },
+            ...openCategories.map(({ id, name }) => ({
+              value: id,
+              label: name,
+            })),
+          ]}
+          value={category}
+          onValueChange={setCategory}
+        />
+      )}
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-5">
         <SelectField
-          label={t("account")}
+          label={isTransfer ? t("from") : t("account")}
           name="account"
-          options={openAccounts.map(({ id, name }) => ({
-            value: id,
-            label: name,
-          }))}
+          options={accountOptions}
           value={account}
           onValueChange={setAccount}
         />
+        {isTransfer && target && (
+          <SelectField
+            label={t("to")}
+            name="toAccount"
+            options={targets}
+            value={target.value}
+            onValueChange={setToAccount}
+          />
+        )}
         <TextField
           label={t("day")}
           name="day"

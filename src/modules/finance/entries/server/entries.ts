@@ -2,7 +2,7 @@ import { createClient } from "@/platform/supabase/server";
 import type { Entry, EntryKind } from "../domain/entry";
 
 const columns =
-  "id, kind, cents, happened_on, account_id, category_id, note, accounts(name), categories(name)";
+  "id, kind, cents, happened_on, account_id, to_account_id, category_id, note, account:accounts!entries_account_fkey(name), to_account:accounts!entries_to_account_fkey(name), categories(name)";
 
 /** The newest entries first. With a day, only the ones of that day. */
 export async function readEntries({
@@ -57,7 +57,9 @@ function toEntry(row: {
   account_id: string;
   category_id: string | null;
   note: string;
-  accounts: { name: string };
+  account: { name: string };
+  to_account_id: string | null;
+  to_account: { name: string } | null;
   categories: { name: string } | null;
 }): Entry {
   return {
@@ -66,7 +68,9 @@ function toEntry(row: {
     cents: row.cents,
     day: row.happened_on,
     accountId: row.account_id,
-    accountName: row.accounts.name,
+    accountName: row.account.name,
+    toAccountId: row.to_account_id,
+    toAccountName: row.to_account?.name ?? null,
     categoryId: row.category_id,
     categoryName: row.categories?.name ?? null,
     note: row.note,

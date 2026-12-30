@@ -10,13 +10,13 @@ Everything is on Supabase. There is no database on the phone.
 - The same file says who may read and change the table. Every table shows a row only to its owner, with a test where a second user tries to get in.
 - Changes are built and tested on the local database first, with made-up data. Then the same files go to the online project.
 
-| Table        | One row is                                                                                           |
-| ------------ | ---------------------------------------------------------------------------------------------------- |
-| `profiles`   | How the app is set up for a person                                                                   |
-| `accounts`   | A place a person keeps money in, with what it had at the start. It is archived, never deleted        |
-| `categories` | What money was spent on or where it came from. Everyone starts with ten. It is hidden, never deleted |
-| `entries`    | Money that came in or went out: kind, cents, day, account, category and note                         |
-| `quiet_days` | A day the person said they spent nothing                                                             |
+| Table        | One row is                                                                                                                  |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `profiles`   | How the app is set up for a person                                                                                          |
+| `accounts`   | A place a person keeps money in, with what it had at the start. It is archived, never deleted                               |
+| `categories` | What money was spent on or where it came from. Everyone starts with ten. It is hidden, never deleted                        |
+| `entries`    | Money that came in, went out or moved between two accounts: kind, cents, day, account, the other account, category and note |
+| `quiet_days` | A day the person said they spent nothing                                                                                    |
 
 Two views add up the entries, so no total is ever stored: `account_balances` (what each account has now) and `monthly_totals` (each month, by kind and category).
 

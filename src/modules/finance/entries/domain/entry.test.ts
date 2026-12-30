@@ -9,6 +9,8 @@ function entry(day: string, kind: Entry["kind"], cents: number): Entry {
     day,
     accountId: "1",
     accountName: "Carteira",
+    toAccountId: null,
+    toAccountName: null,
     categoryId: null,
     categoryName: null,
     note: "",
@@ -19,6 +21,7 @@ const entries = [
   entry("2026-12-30", "expense", 980),
   entry("2026-12-30", "income", 1000),
   entry("2026-12-28", "expense", 500),
+  entry("2026-12-28", "transfer", 9000),
 ];
 
 test("each day adds up what came in and what went out", () => {

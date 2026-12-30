@@ -87,7 +87,8 @@
       "kind": "Tipo",
       "kinds": {
         "expense": "Despesa",
-        "income": "Receita"
+        "income": "Receita",
+        "transfer": "Transferência"
       },
       "category": "Categoria",
       "noCategory": "Sem categoria",
@@ -98,8 +99,12 @@
       "problems": {
         "amount": "Escreve um valor acima de zero, como 18,60.",
         "day": "Escolhe uma data.",
-        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
-      }
+        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco.",
+        "sameAccount": "Escolhe duas contas diferentes."
+      },
+      "from": "De",
+      "to": "Para",
+      "fromTo": "{from} para {to}"
     },
     "categories": {
       "title": "Categorias",
