@@ -11,5 +11,40 @@
   },
   "moneyField": {
     "invalid": "Escreve um valor, como 18,60."
+  },
+  "auth": {
+    "login": {
+      "title": "Entra na tua conta",
+      "email": "Email",
+      "password": "Palavra-passe",
+      "submit": "Entrar",
+      "forgot": "Esqueceste-te?"
+    },
+    "forgotPassword": {
+      "title": "Nova palavra-passe",
+      "intro": "Escreve o teu email. Enviamos-te um link para escolheres outra.",
+      "submit": "Enviar link",
+      "sentTitle": "Vê o teu email",
+      "sent": "Se houver uma conta com este email, o link chega daqui a pouco.",
+      "back": "Voltar a entrar",
+      "email": "Email"
+    },
+    "newPassword": {
+      "title": "Nova palavra-passe",
+      "password": "Palavra-passe",
+      "hint": "Pelo menos {count} caracteres.",
+      "submit": "Guardar e entrar",
+      "askAgain": "Pedir outro link"
+    },
+    "logOut": "Sair",
+    "problems": {
+      "wrongLogin": "O email ou a palavra-passe não estão certos.",
+      "wrongEmail": "Este email não parece estar certo.",
+      "tooManyTries": "Foram muitas tentativas seguidas. Espera um pouco e tenta outra vez.",
+      "shortPassword": "Esta palavra-passe é curta. Usa pelo menos {count} caracteres.",
+      "samePassword": "Esta já é a tua palavra-passe. Escolhe outra.",
+      "oldLink": "Este link já não funciona. Pede outro.",
+      "unavailable": "Não conseguimos ligar-nos agora. Tenta outra vez daqui a pouco."
+    }
   }
 }
