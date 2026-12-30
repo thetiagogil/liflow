@@ -115,7 +115,9 @@
         "day": "Escolhe uma data.",
         "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco.",
         "sameAccount": "Escolhe duas contas diferentes.",
-        "split": "Vê a divisão: as partes não batem certo com o valor."
+        "split": "Vê a divisão: as partes não batem certo com o valor.",
+        "alreadyBought": "Isto já tem uma despesa.",
+        "inList": "Este movimento é de uma lista, por isso tem de ser uma despesa."
       },
       "from": "De",
       "to": "Para",
@@ -241,6 +243,74 @@
       "noAmount": "Falta o valor, como 18,60.",
       "fill": "Preencher",
       "split": "Dividir com {names}"
+    },
+    "lists": {
+      "title": "Listas",
+      "all": "As tuas listas",
+      "giftsOf": "Presentes de {year}",
+      "add": "Nova lista",
+      "addTitle": "Nova lista",
+      "edit": "Editar",
+      "editTitle": "Editar lista",
+      "kind": "Tipo de lista",
+      "kinds": {
+        "general": "Geral",
+        "gifts": "Presentes"
+      },
+      "name": "Nome",
+      "year": "Ano",
+      "day": "Data (opcional)",
+      "save": "Guardar",
+      "delete": "Apagar",
+      "deleteTitle": "Apagar a lista?",
+      "deleteDetail": "Os movimentos ficam. O resto da lista não volta.",
+      "empty": "vazia",
+      "left": "{count, plural, =0 {tudo feito} one {falta 1} other {faltam #}}",
+      "emptyTitle": "Ainda sem listas",
+      "emptyDetail": "Junta o que queres comprar ou fazer, ou os presentes deste ano.",
+      "cost": "Custo",
+      "planned": "Previsto",
+      "real": "Gasto",
+      "items": "Na lista",
+      "noItemsTitle": "A lista está vazia",
+      "noItemsDetail": {
+        "general": "Junta a primeira coisa que queres comprar ou fazer.",
+        "gifts": "Junta o primeiro presente e para quem é."
+      },
+      "addItem": {
+        "general": "Juntar à lista",
+        "gifts": "Juntar presente"
+      },
+      "editItem": "Editar",
+      "itemName": "O quê",
+      "for": "Para quem",
+      "choosePerson": "Escolhe uma pessoa",
+      "plannedCost": "Custo previsto (opcional)",
+      "realCost": "Quanto custou (opcional)",
+      "tick": "{name}, feito",
+      "tickGift": "{name}, comprado",
+      "wasPlanned": "previsto {amount}",
+      "openEntry": "Ver o movimento",
+      "deleteItemTitle": "Apagar da lista?",
+      "deleteItemDetail": "Se já tem um movimento, o movimento fica.",
+      "bought": "Comprado: {name}",
+      "way": "Como registar",
+      "ways": {
+        "new": "Nova despesa",
+        "old": "Já registada",
+        "none": "Só marcar"
+      },
+      "whichEntry": "Qual foi o movimento",
+      "expense": "Despesa",
+      "notAnEntry": "Não cria nenhum movimento.",
+      "problems": {
+        "name": "Escreve um nome, até 60 letras.",
+        "sameYear": "Já tens uma lista de presentes desse ano.",
+        "itemName": "Escreve o que é, até 100 letras.",
+        "amount": "Escreve um valor, como 18,60.",
+        "alreadyBought": "Isto já tem uma despesa.",
+        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
+      }
     }
   },
   "offline": {

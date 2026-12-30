@@ -129,9 +129,9 @@ export function Menus({
 
       <nav
         aria-label={open ? t(open.name) : t("shell.mainMenu")}
-        className="fixed inset-x-0 bottom-0 border-t border-line bg-surface px-3 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] md:hidden"
+        className="sticky bottom-0 border-t border-line bg-surface px-3 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] md:hidden"
       >
-        {/* With large text, it takes two lines. */}
+        {/* With large text, it takes more lines. */}
         <ul className="flex flex-wrap items-center gap-1">
           {open ? pageLinks("bar") : mainLinks("bar")}
           <li className="ml-2 flex">

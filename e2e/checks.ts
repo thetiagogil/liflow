@@ -46,6 +46,18 @@ export async function findBadBoxes(page: Page, smallest: number) {
       [...document.querySelectorAll<HTMLElement>(selector)].filter((element) =>
         element.checkVisibility(),
       );
+    const barName = "nav.sticky";
+    const [bar] = visible(barName);
+    if (bar) {
+      const place = window.scrollY;
+      window.scrollTo(0, root.scrollHeight);
+      const end = document.querySelector("main")!.getBoundingClientRect();
+      if (end.bottom > bar.getBoundingClientRect().top + 1) {
+        bad.push("the bar covers the end of the page");
+      }
+      window.scrollTo(0, place);
+    }
+
     const targets = visible("a, button");
     const boxes = targets.map((element) => element.getBoundingClientRect());
 
@@ -56,11 +68,11 @@ export async function findBadBoxes(page: Page, smallest: number) {
         bad.push(`${name}: ${box.width} x ${box.height}`);
       }
 
-      // The fixed bar of a phone may cover the page, which scrolls under it.
-      const isFixed = Boolean(element.closest(".fixed"));
+      // The page scrolls under the bar of a phone.
+      const isInBar = Boolean(element.closest(barName));
       targets.slice(index + 1).forEach((other, offset) => {
         const to = boxes[index + 1 + offset]!;
-        if (Boolean(other.closest(".fixed")) !== isFixed) return;
+        if (Boolean(other.closest(barName)) !== isInBar) return;
         const apart =
           box.right <= to.left ||
           to.right <= box.left ||
