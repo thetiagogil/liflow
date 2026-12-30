@@ -28,6 +28,11 @@
     "summary": "Resumo",
     "noAccounts": "Ainda sem contas."
   },
+  "offline": {
+    "title": "Estás sem ligação",
+    "detail": "O Liflow precisa de internet. Tenta outra vez quando a tiveres.",
+    "retry": "Tentar outra vez"
+  },
   "dialog": {
     "close": "Fechar"
   },
