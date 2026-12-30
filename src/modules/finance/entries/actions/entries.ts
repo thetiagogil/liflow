@@ -36,13 +36,21 @@ const entryForm = z.object({
       }
     })
     .optional(),
+  listItem: z.uuid().optional(),
   day: z.iso.date(),
   note: z.string().trim().max(200),
 });
 
-type EntryProblem = "amount" | "day" | "sameAccount" | "split" | "unavailable";
+type EntryProblem =
+  | "alreadyBought"
+  | "amount"
+  | "day"
+  | "inList"
+  | "sameAccount"
+  | "split"
+  | "unavailable";
 
-/** Adds an entry with its split, or changes the one with this id. */
+/** Adds an entry, with its split and what it buys, or changes this one. */
 export async function saveEntry(form: FormData): Promise<EntryProblem | null> {
   const values = entryForm.safeParse(Object.fromEntries(form));
   if (!values.success) {
@@ -56,8 +64,7 @@ export async function saveEntry(form: FormData): Promise<EntryProblem | null> {
   if (account && account === toAccount) return "sameAccount";
 
   const supabase = await createClient();
-  const { error } = await supabase.rpc("save_entry", {
-    in_id: id,
+  const entry = {
     in_kind: kind,
     in_cents: amount,
     in_day: day,
@@ -69,7 +76,16 @@ export async function saveEntry(form: FormData): Promise<EntryProblem | null> {
     split_by: values.data.split?.by,
     own_parts: values.data.split?.own,
     shares: values.data.split?.shares,
-  });
+  };
+  const { error } = values.data.listItem
+    ? await supabase.rpc("buy_list_item", {
+        in_item: values.data.listItem,
+        in_entry: entry,
+      })
+    : await supabase.rpc("save_entry", { in_id: id, ...entry });
+  if (error?.code === "PT409") return "alreadyBought";
+  // What something in a list cost can't stop being an expense.
+  if (error?.code === "23503") return "inList";
   if (error) return "unavailable";
 
   revalidatePath("/", "layout");

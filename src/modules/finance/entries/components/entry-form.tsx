@@ -22,13 +22,15 @@ export type EntryFormProps = {
   /** What a new entry already has written. */
   start?: {
     kind: EntryKind;
-    cents: number;
+    cents?: number;
     note?: string;
     categoryId?: string | null;
     personId?: string;
     /** People who share it in equal parts. */
     splitWith?: string[];
   };
+  /** The gift or thing in a list that this expense buys. */
+  listItemId?: string;
   /** Puts the cursor on the save button, when all is already filled in. */
   isReadyToSave?: boolean;
   /** The entry to change. Without it, the form adds one. */
@@ -41,6 +43,7 @@ export function EntryForm({
   firstAccountId = accounts.find(({ isArchived }) => !isArchived)?.id,
   start,
   isReadyToSave = false,
+  listItemId,
   entry,
   onSaved,
 }: EntryFormProps) {
@@ -88,8 +91,8 @@ export function EntryForm({
   const isTransfer = kind === "transfer";
   const isExpense = kind === "expense";
   const isGain = kind === "gain" || kind === "loss";
-  // Gains and paybacks come from elsewhere, so their kind never changes.
-  const isWritten = writtenKinds.some((value) => value === kind);
+  // Gains, paybacks and what is bought come from elsewhere, so their kind never changes.
+  const isWritten = !listItemId && writtenKinds.some((value) => value === kind);
   const isPaidByOther = isExpense && person !== "";
   const targets = accountOptions.filter(({ value }) => value !== account);
   // The other account can't be the one the money leaves.
@@ -98,6 +101,7 @@ export function EntryForm({
   return (
     <form ref={formRef} onSubmit={submit} className="flex flex-col gap-5">
       {entry && <input type="hidden" name="id" value={entry.id} />}
+      {listItemId && <input type="hidden" name="listItem" value={listItemId} />}
       <MoneyField
         label={t("amount")}
         name="amount"

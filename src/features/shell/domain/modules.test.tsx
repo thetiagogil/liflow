@@ -78,6 +78,7 @@ test("finance is the only module, with only the pages that work", () => {
   expect(finance.pages.map(({ href }) => href)).toEqual([
     "/finance",
     "/finance/entries",
+    "/finance/lists",
     "/finance/accounts",
   ]);
 });
@@ -91,7 +92,8 @@ test("no two modules or pages share an address", () => {
 test.each([
   ["/", undefined],
   ["/finance", "/finance"],
-  ["/finance/lists", "/finance"],
+  ["/finance/lists/one", "/finance/lists"],
+  ["/finance/other", "/finance"],
   ["/financeiro", undefined],
   ["/garden", "/garden"],
   ["/garden/plants", "/garden/plants"],

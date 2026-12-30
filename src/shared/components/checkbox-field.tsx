@@ -4,6 +4,8 @@ import { Icon } from "./icon";
 
 type CheckboxFieldProps = {
   label: string;
+  /** Keeps the label only for screen readers, when a row says it already. */
+  hideLabel?: boolean;
   name: string;
   checked: boolean;
   onCheckedChange: (checked: boolean) => void;
@@ -12,12 +14,13 @@ type CheckboxFieldProps = {
 /** Something that is on or off. */
 export function CheckboxField({
   label,
+  hideLabel = false,
   name,
   checked,
   onCheckedChange,
 }: CheckboxFieldProps) {
   return (
-    <label className="relative flex min-h-11 cursor-pointer items-center gap-3 rounded-md has-focus-visible:outline-2 has-focus-visible:outline-accent">
+    <label className="relative flex min-h-11 min-w-11 cursor-pointer items-center gap-3 rounded-md has-focus-visible:outline-2 has-focus-visible:outline-accent">
       <input
         type="checkbox"
         name={name}
@@ -31,7 +34,7 @@ export function CheckboxField({
       >
         {checked && <Icon name="check" />}
       </span>
-      {label}
+      <span className={hideLabel ? "sr-only" : undefined}>{label}</span>
     </label>
   );
 }

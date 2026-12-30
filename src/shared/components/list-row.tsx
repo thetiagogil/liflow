@@ -7,12 +7,14 @@ type ListRowProps = {
   detail?: string;
   /** What stands at the end, such as an amount. */
   value?: string;
-  /** Makes the whole row open a page. */
+  /** Makes the row open a page. */
   href?: string;
-  /** Makes the whole row open a window. */
+  /** Makes the row open a window. */
   onOpen?: () => void;
   /** Shows an empty circle first: this is still to do. */
   mark?: boolean;
+  /** A box to tick, first in the row. */
+  before?: ReactNode;
   /** Buttons at the end. */
   action?: ReactNode;
 };
@@ -25,6 +27,7 @@ export function ListRow({
   href,
   onOpen,
   mark = false,
+  before,
   action,
 }: ListRowProps) {
   const content = (
@@ -47,15 +50,14 @@ export function ListRow({
     </>
   );
   // With large text, the buttons go to a line of their own.
-  const layout = `flex min-h-14 items-center gap-x-4 gap-y-2 py-2 ${action ? "flex-wrap" : ""}`;
+  const layout = `flex min-h-14 min-w-0 flex-1 items-center gap-x-4 gap-y-2 py-2 ${action ? "flex-wrap" : ""}`;
+  const opens = `${layout} transition-colors hover:text-accent`;
 
   return (
-    <li className="border-t border-line first:border-t-0">
+    <li className="flex items-center border-t border-line first:border-t-0">
+      {before}
       {href ? (
-        <Link
-          href={href}
-          className={`${layout} transition-colors hover:text-accent`}
-        >
+        <Link href={href} className={opens}>
           {content}
           <Icon name="forward" />
         </Link>
@@ -63,7 +65,7 @@ export function ListRow({
         <button
           type="button"
           onClick={onOpen}
-          className={`${layout} w-full cursor-pointer text-left transition-colors hover:text-accent`}
+          className={`${opens} cursor-pointer text-left`}
         >
           {content}
           <Icon name="forward" />

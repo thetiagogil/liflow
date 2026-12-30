@@ -182,6 +182,102 @@ export type Database = {
           },
         ];
       };
+      list_items: {
+        Row: {
+          created_at: string;
+          entry_id: string | null;
+          entry_kind: string;
+          id: string;
+          is_done: boolean;
+          list_id: string;
+          name: string;
+          owner_id: string;
+          person_id: string | null;
+          planned_cents: number | null;
+          real_cents: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          entry_id?: string | null;
+          entry_kind?: string;
+          id?: string;
+          is_done?: boolean;
+          list_id: string;
+          name: string;
+          owner_id?: string;
+          person_id?: string | null;
+          planned_cents?: number | null;
+          real_cents?: number | null;
+        };
+        Update: {
+          created_at?: string;
+          entry_id?: string | null;
+          entry_kind?: string;
+          id?: string;
+          is_done?: boolean;
+          list_id?: string;
+          name?: string;
+          owner_id?: string;
+          person_id?: string | null;
+          planned_cents?: number | null;
+          real_cents?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "list_items_entry_fkey";
+            columns: ["owner_id", "entry_id", "entry_kind"];
+            isOneToOne: false;
+            referencedRelation: "entries";
+            referencedColumns: ["owner_id", "id", "kind"];
+          },
+          {
+            foreignKeyName: "list_items_owner_id_list_id_fkey";
+            columns: ["owner_id", "list_id"];
+            isOneToOne: false;
+            referencedRelation: "lists";
+            referencedColumns: ["owner_id", "id"];
+          },
+          {
+            foreignKeyName: "list_items_person_fkey";
+            columns: ["owner_id", "person_id"];
+            isOneToOne: false;
+            referencedRelation: "people";
+            referencedColumns: ["owner_id", "id"];
+          },
+        ];
+      };
+      lists: {
+        Row: {
+          created_at: string;
+          happens_on: string | null;
+          id: string;
+          kind: string;
+          name: string;
+          owner_id: string;
+          year: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          happens_on?: string | null;
+          id?: string;
+          kind: string;
+          name?: string;
+          owner_id?: string;
+          year?: number | null;
+        };
+        Update: {
+          created_at?: string;
+          happens_on?: string | null;
+          id?: string;
+          kind?: string;
+          name?: string;
+          owner_id?: string;
+          year?: number | null;
+        };
+        Relationships: [];
+      };
       people: {
         Row: {
           created_at: string;
@@ -315,6 +411,10 @@ export type Database = {
       };
     };
     Functions: {
+      buy_list_item: {
+        Args: { in_entry: Json; in_item: string };
+        Returns: string;
+      };
       check_balance: {
         Args: {
           entry_note: string;

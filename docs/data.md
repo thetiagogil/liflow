@@ -20,8 +20,10 @@ Everything is on Supabase. There is no database on the phone.
 | `balance_checks` | A day an account was compared with the real one, and what was missing                                                                                           |
 | `people`         | A name someone shares with. They have no login. It is hidden, never deleted                                                                                     |
 | `splits`         | The part of an expense that belongs to another person. What is left is yours                                                                                    |
+| `lists`          | A list of things, with a name, or the gifts of a year                                                                                                           |
+| `list_items`     | One thing in a list: who it is for, the planned cost, and what it cost, which is its expense or an amount written by hand                                       |
 
-Two views add up the entries, so no total is ever stored: `account_balances` (what each account has now) and `monthly_totals` (each month, by kind and category). Two functions search them: `find_entries` gives the rows that match, and `total_entries` their count and sums. The view `person_balances` has what each person owes. An entry is always saved with its split by the function `save_entry`.
+Two views add up the entries, so no total is ever stored: `account_balances` (what each account has now) and `monthly_totals` (each month, by kind and category). Two functions search them: `find_entries` gives the rows that match, and `total_entries` their count and sums. The view `person_balances` has what each person owes. An entry is always saved with its split by the function `save_entry`. What is bought from a list is saved with its expense by `buy_list_item`, so it never counts twice.
 
 ## Money rules
 

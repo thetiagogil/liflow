@@ -30,7 +30,7 @@ export function AppShell({
         personName={personName}
         onLogOut={logOut}
       >
-        <main className="min-w-0 flex-1 px-5 pt-6 pb-28 md:px-10 md:py-10">
+        <main className="min-w-0 flex-1 px-5 pt-6 pb-10 md:px-10 md:py-10">
           {children}
         </main>
       </Menus>

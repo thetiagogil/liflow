@@ -9,6 +9,11 @@ export const finance: AppModule = {
   pages: [
     { name: "finance.summary.title", icon: "summary", href: "/finance" },
     { name: "finance.entries.title", icon: "list", href: "/finance/entries" },
+    {
+      name: "finance.lists.title",
+      icon: "checklist",
+      href: "/finance/lists",
+    },
     { name: "finance.accounts.title", icon: "bank", href: "/finance/accounts" },
   ],
   loadHome,

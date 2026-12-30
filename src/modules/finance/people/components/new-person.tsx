@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { Button } from "@/shared/components/button";
 import { TextField } from "@/shared/components/text-field";
-import { addPerson } from "../../people/actions/people";
+import { addPerson } from "../actions/people";
 
 type NewPersonProps = {
   onAdded: (id: string) => void;
@@ -12,7 +12,7 @@ type NewPersonProps = {
   isFirst: boolean;
 };
 
-/** Adds a name without leaving the form of the expense. */
+/** Adds a name without leaving the form it is in. */
 export function NewPerson({ onAdded, isFirst }: NewPersonProps) {
   const t = useTranslations("finance.people");
   const [isOpen, setIsOpen] = useState(isFirst);
@@ -45,7 +45,7 @@ export function NewPerson({ onAdded, isFirst }: NewPersonProps) {
     <div
       className="flex items-end gap-3"
       onKeyDown={(event) => {
-        // Enter adds the name. It doesn't save the expense.
+        // Enter adds the name. It doesn't save the form.
         if (event.key !== "Enter") return;
         event.preventDefault();
         add();

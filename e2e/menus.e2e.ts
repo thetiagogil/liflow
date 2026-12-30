@@ -8,6 +8,7 @@ const pages = [
   "/finance/entries",
   "/finance/entries/categories",
   "/finance/accounts",
+  "/finance/lists",
   "/finance/people",
 ];
 
@@ -40,6 +41,7 @@ test("finance opens from Início with its own menu and colour", async ({
   await expect(menu.getByRole("link")).toHaveText([
     "Resumo",
     "Movimentos",
+    "Listas",
     "Contas",
   ]);
   await expect(menu.locator("[aria-current=page]")).toHaveText("Resumo");

@@ -14,7 +14,7 @@ import {
   splitMethods,
   type SplitMethod,
 } from "../domain/split";
-import { NewPerson } from "./new-person";
+import { NewPerson } from "../../people/components/new-person";
 
 type SplitFieldsProps = {
   /** The whole expense, or null while it isn't an amount. */

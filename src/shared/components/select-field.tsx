@@ -6,6 +6,8 @@ import { Icon } from "./icon";
 type SelectFieldProps = FieldFrameProps & {
   options: { value: string; label: string }[];
   value: string;
+  /** The empty choice doesn't count. */
+  required?: boolean;
   onValueChange: (value: string) => void;
 };
 
@@ -13,6 +15,7 @@ type SelectFieldProps = FieldFrameProps & {
 export function SelectField({
   options,
   value,
+  required,
   onValueChange,
   ...frame
 }: SelectFieldProps) {
@@ -21,6 +24,7 @@ export function SelectField({
       <FieldBox
         hasSign
         value={value}
+        required={required}
         onValueChange={onValueChange}
         render={
           <select>
