@@ -14,6 +14,13 @@ const longDay = new Intl.DateTimeFormat(defaultLocale, {
   timeZone: "UTC",
 });
 
+const period = new Intl.DateTimeFormat(defaultLocale, {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
 const monthName = new Intl.DateTimeFormat(defaultLocale, {
   month: "long",
   timeZone: "UTC",
@@ -39,6 +46,11 @@ export function showDay(day: string, thisYear = today().slice(0, 4)): string {
   const text = capital(longDay.format(new Date(day)).replace("-feira", ""));
 
   return day.startsWith(thisYear) ? text : `${text} de ${day.slice(0, 4)}`;
+}
+
+/** Two days become "19–22 de janeiro de 2027". */
+export function showPeriod(from: string, to: string): string {
+  return period.formatRange(new Date(from), new Date(to));
 }
 
 /** "2026-12-30" becomes "Dezembro". */

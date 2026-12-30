@@ -141,7 +141,9 @@
       "noneTitle": "Nada encontrado",
       "noneDetail": "Tenta outras palavras ou menos filtros.",
       "paidBy": "{name} pagou",
-      "partOf": "a tua parte de {amount}"
+      "partOf": "a tua parte de {amount}",
+      "trip": "Viagem",
+      "noTrip": "Nenhuma"
     },
     "categories": {
       "title": "Categorias",
@@ -215,7 +217,8 @@
       "settle": "Acertar",
       "settled": "Está tudo acertado.",
       "theyPaid": "{name} pagou-te",
-      "youPaid": "Pagaste a {name}"
+      "youPaid": "Pagaste a {name}",
+      "inTrip": "Quem deve o quê nesta viagem"
     },
     "people": {
       "title": "Pessoas",
@@ -255,7 +258,8 @@
       "kind": "Tipo de lista",
       "kinds": {
         "general": "Geral",
-        "gifts": "Presentes"
+        "gifts": "Presentes",
+        "trip": "Viagem"
       },
       "name": "Nome",
       "year": "Ano",
@@ -267,7 +271,7 @@
       "empty": "vazia",
       "left": "{count, plural, =0 {tudo feito} one {falta 1} other {faltam #}}",
       "emptyTitle": "Ainda sem listas",
-      "emptyDetail": "Junta o que queres comprar ou fazer, ou os presentes deste ano.",
+      "emptyDetail": "Junta o que queres comprar ou fazer, os presentes deste ano ou uma viagem.",
       "cost": "Custo",
       "planned": "Previsto",
       "real": "Gasto",
@@ -309,8 +313,24 @@
         "itemName": "Escreve o que é, até 100 letras.",
         "amount": "Escreve um valor, como 18,60.",
         "alreadyBought": "Isto já tem uma despesa.",
-        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
-      }
+        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco.",
+        "days": "Escolhe os dias. O último não pode ser antes do primeiro."
+      },
+      "firstDay": "Primeiro dia",
+      "lastDay": "Último dia",
+      "budget": "Orçamento (opcional)"
+    },
+    "trips": {
+      "cost": "Custo",
+      "own": "A tua parte",
+      "full": "Total com os outros",
+      "budget": "Orçamento",
+      "left": "Ainda livre",
+      "over": "Acima do orçamento",
+      "entries": "Movimentos da viagem",
+      "add": "Juntar despesa",
+      "emptyTitle": "Ainda sem despesas",
+      "emptyDetail": "Junta uma aqui, ou escolhe a viagem ao adicionar uma despesa."
     }
   },
   "offline": {

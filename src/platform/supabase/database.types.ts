@@ -121,6 +121,8 @@ export type Database = {
           owner_id: string;
           person_id: string | null;
           to_account_id: string | null;
+          trip_id: string | null;
+          trip_kind: string;
         };
         ComputedFields: never;
         Insert: {
@@ -136,6 +138,8 @@ export type Database = {
           owner_id?: string;
           person_id?: string | null;
           to_account_id?: string | null;
+          trip_id?: string | null;
+          trip_kind?: string;
         };
         Update: {
           account_id?: string | null;
@@ -150,6 +154,8 @@ export type Database = {
           owner_id?: string;
           person_id?: string | null;
           to_account_id?: string | null;
+          trip_id?: string | null;
+          trip_kind?: string;
         };
         Relationships: [
           {
@@ -179,6 +185,13 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "accounts";
             referencedColumns: ["owner_id", "id"];
+          },
+          {
+            foreignKeyName: "entries_trip_fkey";
+            columns: ["owner_id", "trip_id", "trip_kind"];
+            isOneToOne: false;
+            referencedRelation: "lists";
+            referencedColumns: ["owner_id", "id", "kind"];
           },
         ];
       };
@@ -249,7 +262,9 @@ export type Database = {
       };
       lists: {
         Row: {
+          budget_cents: number | null;
           created_at: string;
+          ends_on: string | null;
           happens_on: string | null;
           id: string;
           kind: string;
@@ -259,7 +274,9 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          budget_cents?: number | null;
           created_at?: string;
+          ends_on?: string | null;
           happens_on?: string | null;
           id?: string;
           kind: string;
@@ -268,7 +285,9 @@ export type Database = {
           year?: number | null;
         };
         Update: {
+          budget_cents?: number | null;
           created_at?: string;
+          ends_on?: string | null;
           happens_on?: string | null;
           id?: string;
           kind?: string;
@@ -391,6 +410,15 @@ export type Database = {
         ComputedFields: never;
         Relationships: [];
       };
+      debt_moves: {
+        Row: {
+          cents: number | null;
+          person_id: string | null;
+          trip_id: string | null;
+        };
+        ComputedFields: never;
+        Relationships: [];
+      };
       monthly_totals: {
         Row: {
           category_id: string | null;
@@ -405,6 +433,24 @@ export type Database = {
         Row: {
           cents: number;
           person_id: string;
+        };
+        ComputedFields: never;
+        Relationships: [];
+      };
+      trip_balances: {
+        Row: {
+          cents: number | null;
+          person_id: string | null;
+          trip_id: string | null;
+        };
+        ComputedFields: never;
+        Relationships: [];
+      };
+      trip_totals: {
+        Row: {
+          full_cents: number;
+          own_cents: number;
+          trip_id: string;
         };
         ComputedFields: never;
         Relationships: [];
@@ -448,6 +494,8 @@ export type Database = {
           owner_id: string;
           person_id: string | null;
           to_account_id: string | null;
+          trip_id: string | null;
+          trip_kind: string;
         }[];
         SetofOptions: {
           from: "*";
@@ -467,6 +515,7 @@ export type Database = {
           in_note?: string;
           in_person?: string;
           in_to_account?: string;
+          in_trip?: string;
           own_parts?: number;
           shares?: Json;
           split_by?: string;

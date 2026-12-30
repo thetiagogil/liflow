@@ -25,6 +25,9 @@ const entryForm = z.object({
     .union([z.uuid(), z.literal("").transform(() => undefined)])
     .optional(),
   person: z.uuid().optional(),
+  trip: z
+    .union([z.uuid(), z.literal("").transform(() => undefined)])
+    .optional(),
   split: z
     .string()
     .transform((text, context) => {
@@ -73,6 +76,7 @@ export async function saveEntry(form: FormData): Promise<EntryProblem | null> {
     in_to_account: toAccount,
     in_category: category,
     in_person: values.data.person,
+    in_trip: values.data.trip,
     split_by: values.data.split?.by,
     own_parts: values.data.split?.own,
     shares: values.data.split?.shares,

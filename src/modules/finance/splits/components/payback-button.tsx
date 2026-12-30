@@ -8,10 +8,15 @@ import { EntryForm } from "../../entries/components/entry-form";
 import type { EntryChoices } from "../../entries/domain/choices";
 import type { Person } from "../../people/domain/person";
 
-type PaybackButtonProps = { person: Person; choices: EntryChoices };
+type PaybackButtonProps = {
+  person: Person;
+  choices: EntryChoices;
+  /** When the debt is the one inside a trip. */
+  tripId?: string;
+};
 
 /** Records that a debt was paid back, all of it or a part. */
-export function PaybackButton({ person, choices }: PaybackButtonProps) {
+export function PaybackButton({ person, choices, tripId }: PaybackButtonProps) {
   const t = useTranslations("finance.debts");
   const [open, setOpen] = useState(false);
   const owesYou = person.balanceCents > 0;
@@ -32,6 +37,7 @@ export function PaybackButton({ person, choices }: PaybackButtonProps) {
             kind: owesYou ? "payback_in" : "payback_out",
             cents: Math.abs(person.balanceCents),
             personId: person.id,
+            tripId,
           }}
           onSaved={() => setOpen(false)}
         />

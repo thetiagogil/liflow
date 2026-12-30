@@ -26,6 +26,7 @@ export type EntryFormProps = {
     note?: string;
     categoryId?: string | null;
     personId?: string;
+    tripId?: string;
     /** People who share it in equal parts. */
     splitWith?: string[];
   };
@@ -39,7 +40,7 @@ export type EntryFormProps = {
 };
 
 export function EntryForm({
-  choices: { accounts, categories, people },
+  choices: { accounts, categories, people, trips },
   firstAccountId = accounts.find(({ isArchived }) => !isArchived)?.id,
   start,
   isReadyToSave = false,
@@ -62,6 +63,7 @@ export function EntryForm({
     entry?.accountId ?? firstAccountId ?? "",
   );
   const [toAccount, setToAccount] = useState(entry?.toAccountId ?? "");
+  const [trip, setTrip] = useState(entry?.tripId ?? start?.tripId ?? "");
   const [day, setDay] = useState(entry?.day ?? today());
   const [note, setNote] = useState(entry?.note ?? start?.note ?? "");
   const { problem, isPending, submit } = useSave(saveEntry, onSaved);
@@ -189,6 +191,21 @@ export function EntryForm({
           payer={person}
           onPayerChange={setPerson}
         />
+      )}
+      {isExpense && trips.length > 0 && !listItemId && (
+        <SelectField
+          label={t("trip")}
+          name="trip"
+          options={[
+            { value: "", label: t("noTrip") },
+            ...trips.map(({ id, name }) => ({ value: id, label: name })),
+          ]}
+          value={trip}
+          onValueChange={setTrip}
+        />
+      )}
+      {!isWritten && !isGain && !listItemId && trip !== "" && (
+        <input type="hidden" name="trip" value={trip} />
       )}
       <TextField
         label={t("note")}
