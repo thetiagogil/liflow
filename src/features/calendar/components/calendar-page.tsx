@@ -21,21 +21,24 @@ export function CalendarPage({ today, month, items }: CalendarPageProps) {
   const t = useTranslations("calendar");
 
   return (
-    <div className="max-w-[60rem]">
+    <div className="flex grow flex-col">
       <PageHeader
         title={`${showMonth(month)} ${month.slice(0, 4)}`}
         actions={<MonthButtons page="/calendar" {...{ month, today }} />}
       />
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,24rem),1fr))] items-start gap-x-12 gap-y-8">
-        <MonthTable {...{ today, month, items }} />
-        <div className="flex min-w-0 flex-col gap-8">
-          {items.length === 0 && (
-            <EmptyMessage
-              boxed
-              title={t("emptyTitle")}
-              detail={t("emptyDetail")}
-            />
-          )}
+      <div className="flex flex-col gap-4 @3xl:grow">
+        <div className="grid @3xl:grow">
+          <MonthTable {...{ today, month, items }} />
+        </div>
+        {items.length === 0 && (
+          <EmptyMessage
+            boxed
+            title={t("emptyTitle")}
+            detail={t("emptyDetail")}
+          />
+        )}
+        {/* With room, the days of the table have it all. */}
+        <div className="flex min-w-0 flex-col gap-4 @3xl:hidden">
           {groupByDay(items, month).map((group) => (
             <div
               key={group.day}

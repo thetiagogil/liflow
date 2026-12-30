@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Card } from "@/shared/components/card";
 import { EmptyMessage } from "@/shared/components/empty-message";
-import { Figure } from "@/shared/components/figure";
+import { Figure, Figures } from "@/shared/components/figure";
 import { showCents } from "@/shared/utils/money";
 import type { EntryChoices } from "../../entries/domain/choices";
 import { addUpList, type List } from "../domain/list";
@@ -22,15 +22,16 @@ export function ListPage({ list, choices, expenses }: ListPageProps) {
   const { plannedCents, realCents } = addUpList(list.items);
 
   return (
-    <div className="max-w-2xl">
-      <ListHeader list={list} />
-      <div className="flex flex-col gap-8">
-        <Card title={t("cost")} tone="finance">
-          <dl className="flex flex-wrap gap-x-8 gap-y-3">
-            <Figure name={t("planned")} value={showCents(plannedCents)} />
-            <Figure name={t("real")} value={showCents(realCents)} />
-          </dl>
-        </Card>
+    <div>
+      <ListHeader
+        list={list}
+        add={<AddItem list={list} people={choices.people} />}
+      />
+      <div className="grid gap-4">
+        <Figures>
+          <Figure name={t("planned")} value={showCents(plannedCents)} />
+          <Figure name={t("real")} value={showCents(realCents)} />
+        </Figures>
         {list.items.length > 0 ? (
           <Card title={t("items")}>
             <ul>
@@ -48,9 +49,6 @@ export function ListPage({ list, choices, expenses }: ListPageProps) {
             )}
           />
         )}
-        <div>
-          <AddItem list={list} people={choices.people} />
-        </div>
       </div>
     </div>
   );

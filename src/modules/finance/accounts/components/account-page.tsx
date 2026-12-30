@@ -1,9 +1,13 @@
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import { Figure } from "@/shared/components/figure";
+import { Card } from "@/shared/components/card";
+import { Figure, Figures } from "@/shared/components/figure";
 import { PageHeader } from "@/shared/components/page-header";
 import { showDay } from "@/shared/utils/date";
 import { showCents, showChange } from "@/shared/utils/money";
+import { EntryRow } from "../../entries/components/entry-row";
+import type { Entry } from "../../entries/domain/entry";
+import { entriesHref } from "../../entries/domain/filters";
 import type { Account } from "../domain/account";
 import { AccountEditor } from "./account-editor";
 import { ArchiveButton } from "./archive-button";
@@ -14,49 +18,82 @@ type AccountPageProps = {
   check?: ReactNode;
   /** What an investment won or lost since the start. */
   gainedCents: number;
+  /** The newest ones. The rest is in Movimentos. */
+  entries: Entry[];
 };
 
 /** One account: its balance, and what a person can do with it. */
-export function AccountPage({ account, check, gainedCents }: AccountPageProps) {
+export function AccountPage({
+  account,
+  check,
+  gainedCents,
+  entries,
+}: AccountPageProps) {
   const t = useTranslations("finance.accounts");
   const kind = t(`kinds.${account.kind}`);
-
   const isInvestment = account.kind === "investment";
 
   return (
-    <div className="max-w-2xl">
+    <div>
       <PageHeader
         back={{ label: t("all"), href: "/finance/accounts" }}
         title={account.name}
         detail={account.isArchived ? t("archivedKind", { kind }) : kind}
         actions={
           <>
-            {check}
-            <AccountEditor account={account} />
             <ArchiveButton account={account} />
+            <AccountEditor account={account} />
+            {check}
           </>
         }
       />
-      <p className="text-sm text-muted">
-        {t(isInvestment ? "worth" : "balance")}
-      </p>
-      <p className="text-xl font-medium">{showCents(account.balanceCents)}</p>
-      {account.checkedOn && (
-        <p className="text-sm text-muted">
-          {t(isInvestment ? "valuedOn" : "checkedOn", {
-            day: showDay(account.checkedOn),
-          })}
-        </p>
-      )}
-      {isInvestment && (
-        <dl className="mt-6 flex flex-wrap gap-x-12 gap-y-4">
+      <div className="grid gap-4">
+        <Figures>
           <Figure
-            name={t("putIn")}
-            value={showCents(account.balanceCents - gainedCents)}
+            name={t(isInvestment ? "worth" : "balance")}
+            value={showCents(account.balanceCents)}
+            detail={
+              account.checkedOn
+                ? t(isInvestment ? "valuedOn" : "checkedOn", {
+                    day: showDay(account.checkedOn),
+                  })
+                : undefined
+            }
           />
-          <Figure name={t("gained")} value={showChange(gainedCents)} />
-        </dl>
-      )}
+          {isInvestment && (
+            <>
+              <Figure
+                name={t("putIn")}
+                value={showCents(account.balanceCents - gainedCents)}
+              />
+              <Figure name={t("gained")} value={showChange(gainedCents)} />
+            </>
+          )}
+        </Figures>
+        <Card
+          title={t("lastEntries")}
+          href={
+            entries.length > 0
+              ? entriesHref({ account: account.id })
+              : undefined
+          }
+        >
+          {entries.length > 0 ? (
+            <ul className="@container">
+              {entries.map((entry) => (
+                <EntryRow
+                  key={entry.id}
+                  entry={entry}
+                  day={showDay(entry.day)}
+                  href={`/finance/entries/${entry.id}`}
+                />
+              ))}
+            </ul>
+          ) : (
+            <p className="text-muted">{t("noEntries")}</p>
+          )}
+        </Card>
+      </div>
     </div>
   );
 }

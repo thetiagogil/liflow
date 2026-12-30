@@ -10,9 +10,11 @@ import { FormError } from "@/shared/components/form-error";
 import { ListRow } from "@/shared/components/list-row";
 import { MoneyField } from "@/shared/components/money-field";
 import { SelectField } from "@/shared/components/select-field";
+import { Tile } from "@/shared/components/tile";
 import { showCents } from "@/shared/utils/money";
 import { useSave } from "@/shared/utils/use-save";
 import type { Category } from "../../categories/domain/category";
+import { findLook } from "../../categories/domain/look";
 import { deleteBudget, saveBudget } from "../actions/budgets";
 import type { Budget } from "../domain/limits";
 
@@ -72,6 +74,7 @@ function BudgetRow({
   return (
     <>
       <ListRow
+        picture={<Tile {...findLook(category.name)} />}
         title={category.name}
         value={showCents(budget.cents)}
         onOpen={() => setOpen(true)}

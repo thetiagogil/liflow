@@ -1,14 +1,18 @@
 const paths = {
   back: "M15 5l-7 7 7 7",
+  bag: "M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0",
   bank: "M4 10l8-5 8 5zM6 10v8M12 10v8M18 10v8M4 19h16",
   calendar:
     "M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 11h16M8 3v4M16 3v4",
+  cart: "M3 5h3l2 10h10l2-7H7M9 19h.01M17 19h.01",
   check: "M5 13l4 4L19 7",
   checklist: "M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 17h7",
   close: "M6 6l12 12M18 6L6 18",
   down: "M6 9l6 6 6-6",
   forward: "M9 5l7 7-7 7",
+  food: "M7 4v16M4 4v5a3 3 0 0 0 6 0V4M17 4c-3 2-3 7 0 9v7",
   goal: "M6 21V4M6 5h11l-2.5 4 2.5 4H6",
+  heart: "M12 20s-8-5-8-11a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z",
   home: "M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z",
   list: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",
   plus: "M12 5v14M5 12h14",
@@ -16,6 +20,10 @@ const paths = {
     "M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4",
   search: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l4 4",
   summary: "M5 19v-6M12 19V5M19 19v-9",
+  tag: "M4 4h8l8 8-8 8-8-8zM8 8h.01",
+  ticket: "M4 7h16v4a2 2 0 0 0 0 3v4H4v-4a2 2 0 0 0 0-3zM14 7v11",
+  train:
+    "M7 4h10a2 2 0 0 1 2 2v9H5V6a2 2 0 0 1 2-2zM5 10h14M8 19l-2 2M16 19l2 2",
   wallet:
     "M18 8V5H6a2 2 0 0 0 0 4h13a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V7M16 14h.01",
 };

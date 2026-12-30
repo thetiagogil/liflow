@@ -24,17 +24,24 @@ test("the value of an investment is apart from spent and received", async ({
   expect(await findProblems(page)).toEqual([]);
   await page.keyboard.press("Enter");
   await expect(window).toHaveCount(0);
-  await expect(page.locator("dd")).toHaveText(["500,00 €", "+12,50 €"]);
+  await expect(page.locator("dd")).toHaveText([
+    "512,50 €",
+    /^Atualizado: /,
+    "500,00 €",
+    "+12,50 €",
+  ]);
   expect(await findProblems(page)).toEqual([]);
   await page.addStyleTag({ content: "html { font-size: 200% }" });
   expect(await findBadBoxes(page, 44)).toEqual([]);
 
   await page.goto("/finance");
-  await expect(page.locator("dd")).toHaveText([
-    "0,00 €",
-    "0,00 €",
-    "512,50 €",
-    "+12,50 €",
+  await expect(page.locator("dd")).toHaveText(["0,00 €", "0,00 €"]);
+  const investments = page
+    .locator("section")
+    .filter({ has: page.getByRole("heading", { name: "Investimentos" }) });
+  await expect(investments.getByRole("listitem")).toHaveText([
+    /512,50\s€$/,
+    /\+12,50\s€$/,
   ]);
 
   // It can be corrected, but it stays a gain of its investment.

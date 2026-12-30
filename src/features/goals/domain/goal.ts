@@ -1,4 +1,5 @@
 import type { ModuleColour } from "@/shared/module";
+import { addMonths, monthStart } from "@/shared/utils/date";
 
 export type Goal = {
   id: string;
@@ -34,6 +35,28 @@ export function measureGoal(
     state: missing === 0 ? "reached" : targetDay < today ? "late" : "going",
     perMonthCents: Math.ceil(missing / months),
   };
+}
+
+/**
+ * What a goal has now and at up to three more moments until its date, when the
+ * same amount is set aside every month.
+ */
+export function forecastGoal(goal: Goal, today: string) {
+  const { perMonthCents } = measureGoal(goal, today);
+  const months = Math.max(1, countMonths(goal.targetDay) - countMonths(today));
+  const steps = Math.min(3, months);
+
+  return Array.from({ length: steps + 1 }, (_, step) => {
+    const after = Math.round((months * step) / steps);
+
+    return {
+      month: addMonths(monthStart(today), after),
+      cents: Math.min(
+        goal.targetCents,
+        goal.savedCents + perMonthCents * after,
+      ),
+    };
+  });
 }
 
 function countMonths(day: string) {

@@ -10,7 +10,10 @@
 
   --color-*: initial;
   --color-surface: #ffffff;
-  --color-soft: #f1f4f7;
+  /* Behind the page. A module gives it its own tint, below. */
+  --color-canvas: #e3edf8;
+  --color-card: #f6f8fa;
+  --color-soft: #edf1f5;
   --color-line: #e4e8ed;
   --color-edge: #c3cbd5;
   --color-ink: #16202e;
@@ -20,8 +23,16 @@
   --color-danger: #a8323e;
 
   /* One colour per module, for its lines and titles. */
-  --color-finance: #1f5fa8;
+  --color-finance: #1b7048;
   --color-body: #1b6f80;
+  /* For small pictures and shares of a whole. See `Tile`. */
+  --color-violet: #7a5cc0;
+  --color-green: #2b7f57;
+  --color-orange: #a85a12;
+  --color-pink: #b0437a;
+  --color-red: #b93a49;
+  --color-teal: #1b7480;
+  --color-steel: #4a6fa5;
   /* The colour of the module around it. Set below, by data-module. */
   --color-module: var(--color-muted);
 
@@ -43,7 +54,17 @@
 
   --radius-*: initial;
   --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  --animate-page: page 260ms cubic-bezier(0.22, 0.8, 0.24, 1);
+
+  @keyframes page {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
 }
 
 @layer base {
@@ -53,12 +74,21 @@
     font-variant-numeric: tabular-nums;
   }
 
-  [data-module="finance"] {
+  /* An open module gives its colour to all of the screen, also to windows. */
+  [data-module="finance"],
+  body:has([data-open-module="finance"]) {
     --color-module: var(--color-finance);
+    --color-accent: var(--color-finance);
+    --color-accent-strong: #155a3a;
+    --color-canvas: #e0f0e7;
   }
 
-  [data-module="body"] {
+  [data-module="body"],
+  body:has([data-open-module="body"]) {
     --color-module: var(--color-body);
+    --color-accent: var(--color-body);
+    --color-accent-strong: #155a68;
+    --color-canvas: #e0eef0;
   }
 
   :focus-visible {
@@ -71,6 +101,42 @@
     ::before,
     ::after {
       transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+/*
+ * The white shape behind the current place of a menu. It slides to the next
+ * one. A browser that can't do that gets a plain white background.
+ */
+@utility menu-marker {
+  position: relative;
+  isolation: isolate;
+  anchor-scope: --current;
+
+  & [aria-current] {
+    anchor-name: --current;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    position-anchor: --current;
+    inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+    border-radius: var(--radius-md);
+    background: var(--marker, var(--color-surface));
+    transition: inset 300ms cubic-bezier(0.22, 0.8, 0.24, 1);
+  }
+
+  @supports not (anchor-name: --current) {
+    &::before {
+      content: none;
+    }
+
+    & [aria-current] {
+      background: var(--marker, var(--color-surface));
     }
   }
 }

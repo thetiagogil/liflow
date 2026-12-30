@@ -8,7 +8,7 @@ const looks = {
   main: "bg-accent text-surface hover:bg-accent-strong",
   soft: "bg-soft text-accent hover:bg-line",
   plain: "text-accent hover:bg-soft",
-  outline: "border border-edge text-accent hover:bg-soft",
+  outline: "border border-edge bg-surface text-accent hover:bg-soft",
 };
 
 const sizes = {

@@ -1,8 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Icon } from "@/shared/components/icon";
-import { MenuLink } from "@/shared/components/menu-link";
+import { MenuLink, MenuList } from "@/shared/components/menu-link";
 import { PersonMenu } from "@/shared/components/person-menu";
 import { AddButton } from "./add-window";
 import { commonPages } from "../domain/common-pages";
@@ -17,7 +19,10 @@ type MenusProps = {
   children: ReactNode;
 };
 
-/** Two sidebars on a computer. A row on top and a bar below on a phone. */
+/**
+ * One menu that is either the one of the whole app or the one of a module. A
+ * sidebar on a computer. A row on top and a bar below on a phone.
+ */
 export function Menus({
   modules,
   address,
@@ -29,7 +34,12 @@ export function Menus({
   const current = findCurrentPage(modules, address);
   const open = current?.module;
 
-  const mainLinks = (layout: "row" | "icon" | "bar") => (
+  // The menu of a module stays drawn while it slides away.
+  const [lastName, setLastName] = useState(open?.name);
+  if (open && open.name !== lastName) setLastName(open.name);
+  const shown = open ?? modules.find(({ name }) => name === lastName);
+
+  const commonLinks = (layout: "row" | "bar") => (
     <>
       <MenuLink
         href="/"
@@ -56,27 +66,27 @@ export function Menus({
           {t(name)}
         </MenuLink>
       ))}
-      {modules.map((module) => (
-        <MenuLink
-          key={module.name}
-          href={module.pages[0].href}
-          icon={module.icon}
-          layout={layout}
-          current={module === open ? "true" : undefined}
-        >
-          {t(module.name)}
-        </MenuLink>
-      ))}
     </>
   );
+  const moduleLinks = (layout: "row" | "bar") =>
+    modules.map((module) => (
+      <MenuLink
+        key={module.name}
+        href={module.pages[0].href}
+        icon={module.icon}
+        layout={layout}
+      >
+        {t(module.name)}
+      </MenuLink>
+    ));
   const pageLinks = (layout: "row" | "bar") =>
-    open?.pages.map((page) => (
+    shown?.pages.map((page) => (
       <MenuLink
         key={page.href}
         href={page.href}
         icon={page.icon}
         layout={layout}
-        current={page === current?.page ? "page" : undefined}
+        current={page.href === current?.page.href ? "page" : undefined}
       >
         {t(page.name)}
       </MenuLink>
@@ -94,42 +104,64 @@ export function Menus({
   );
 
   return (
-    <div className="flex min-h-dvh flex-col md:flex-row">
-      <header className="sticky top-0 hidden h-dvh shrink-0 md:flex">
-        <div
-          className={`flex flex-col gap-4 overflow-y-auto border-r border-line py-5 ${open ? "w-17 px-2.75" : "w-56 px-3"}`}
-        >
-          <p
-            className={`font-semibold text-accent ${open ? "text-center text-sm leading-6.5" : "px-3 text-lg"}`}
-          >
-            {t("app.name")}
-          </p>
-          <AddButton icon="plus" iconOnly={Boolean(open)} wide={!open}>
-            {t("shell.add")}
-          </AddButton>
-          <nav aria-label={t("shell.mainMenu")}>
-            <ul className="flex flex-col gap-1">
-              {mainLinks(open ? "icon" : "row")}
-            </ul>
-          </nav>
-          <div className="mt-auto">{personMenu(!open)}</div>
+    <div
+      data-open-module={open?.colour}
+      // Windows open outside this, and stay above all of it.
+      className="isolate flex min-h-dvh flex-col bg-canvas transition-colors duration-300 md:flex-row"
+    >
+      {/* Its first line is as high as the title of the page. */}
+      <header className="sticky top-0 hidden h-dvh w-59 shrink-0 flex-col gap-2 overflow-x-hidden overflow-y-auto px-3.5 pt-7.5 pb-2.5 *:shrink-0 md:flex">
+        <div className="-mx-3.5 grid grow content-start">
+          <MenuPane isOpen={!open} side="start">
+            <div className="px-3.5 pb-1">
+              <p className="flex min-h-11 items-center px-3 text-lg font-semibold text-accent">
+                {t("app.name")}
+              </p>
+              <nav aria-label={t("shell.mainMenu")} className="mt-2">
+                <MenuList layout="row">
+                  {commonLinks("row")}
+                  <li className="px-3 pt-4 pb-1 text-sm text-muted">
+                    {t("shell.modules")}
+                  </li>
+                  {moduleLinks("row")}
+                </MenuList>
+              </nav>
+            </div>
+          </MenuPane>
+          <MenuPane isOpen={Boolean(open)} side="end">
+            {shown && (
+              <div data-module={shown.colour} className="px-3.5 pb-1">
+                <Link
+                  href="/"
+                  className="flex min-h-11 items-center gap-3 rounded-md px-3 text-sm font-medium text-muted transition-colors hover:bg-surface/60"
+                >
+                  <Icon name="back" />
+                  <span>
+                    <span className="sr-only">{t("shell.back")}</span>
+                    {t("app.name")}
+                  </span>
+                </Link>
+                <p className="mt-2 flex min-h-11 items-center gap-3 px-3 text-lg font-semibold text-module">
+                  {/* In the middle of the column of icons below. */}
+                  <span className="-mx-1.5 flex size-8 items-center justify-center rounded-md bg-module text-surface">
+                    <Icon name={shown.icon} />
+                  </span>
+                  {t(shown.name)}
+                </p>
+                <nav aria-label={t(shown.name)} className="mt-2">
+                  <MenuList layout="row">{pageLinks("row")}</MenuList>
+                </nav>
+              </div>
+            )}
+          </MenuPane>
         </div>
-        {open && (
-          <div className="flex w-56 flex-col gap-4 overflow-y-auto border-r border-line px-3 py-5">
-            <p
-              data-module={open.colour}
-              className="px-3 text-lg font-semibold text-module"
-            >
-              {t(open.name)}
-            </p>
-            <nav aria-label={t(open.name)}>
-              <ul className="flex flex-col gap-1">{pageLinks("row")}</ul>
-            </nav>
-          </div>
-        )}
+        <AddButton look="outline" icon="plus" wide>
+          {t("shell.add")}
+        </AddButton>
+        {personMenu(true)}
       </header>
 
-      <header className="flex items-center justify-between gap-3 border-b border-line px-5 py-1.5 md:hidden">
+      <header className="flex items-center justify-between gap-3 px-5 py-1.5 md:hidden">
         {open ? (
           <Link
             href="/"
@@ -150,18 +182,48 @@ export function Menus({
 
       <nav
         aria-label={open ? t(open.name) : t("shell.mainMenu")}
-        className="sticky bottom-0 border-t border-line bg-surface px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] md:hidden"
+        className="sticky bottom-0 z-10 flex items-center gap-1.5 border-t border-line bg-surface px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] md:hidden"
       >
-        {/* With large text, it takes more lines. */}
-        <ul className="flex flex-wrap items-center gap-0.5">
-          {open ? pageLinks("bar") : mainLinks("bar")}
-          <li className="ml-1 flex">
-            <AddButton icon="plus" iconOnly>
-              {t("shell.add")}
-            </AddButton>
-          </li>
-        </ul>
+        <div className="grid min-w-0 flex-1 items-center overflow-hidden">
+          <MenuPane isOpen={!open} side="start">
+            <MenuList layout="bar">
+              {commonLinks("bar")}
+              {moduleLinks("bar")}
+            </MenuList>
+          </MenuPane>
+          <MenuPane isOpen={Boolean(open)} side="end">
+            <MenuList layout="bar">{pageLinks("bar")}</MenuList>
+          </MenuPane>
+        </div>
+        <AddButton icon="plus" iconOnly>
+          {t("shell.add")}
+        </AddButton>
       </nav>
+    </div>
+  );
+}
+
+/** One of two menus in the same place. The closed one waits at its side. */
+function MenuPane({
+  isOpen,
+  side,
+  children,
+}: {
+  isOpen: boolean;
+  side: "start" | "end";
+  children: ReactNode;
+}) {
+  const closed =
+    side === "start"
+      ? "invisible -translate-x-full opacity-0"
+      : "invisible translate-x-full opacity-0";
+
+  return (
+    <div
+      inert={!isOpen}
+      className={`col-start-1 row-start-1 min-w-0 transition-[translate,opacity,visibility] duration-300 ease-out ${isOpen ? "" : closed}`}
+    >
+      {children}
     </div>
   );
 }

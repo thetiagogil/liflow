@@ -1,8 +1,9 @@
 import { useTranslations } from "next-intl";
 import { Button } from "@/shared/components/button";
 import { Card } from "@/shared/components/card";
+import { CardGrid } from "@/shared/components/card-grid";
 import { EmptyMessage } from "@/shared/components/empty-message";
-import { Figure } from "@/shared/components/figure";
+import { Figure, Figures } from "@/shared/components/figure";
 import { PageHeader } from "@/shared/components/page-header";
 import { showCents } from "@/shared/utils/money";
 import type { EntryChoices } from "../../entries/domain/choices";
@@ -37,52 +38,49 @@ export function PlanPage({
   const back = addUpRepeats(repeats.filter(({ type }) => type === "income"));
 
   return (
-    <div className="max-w-2xl">
+    <div>
       <PageHeader
         title={t("title")}
         actions={hasAccount && <AddRepeat choices={choices} />}
       />
-      {repeats.length === 0 && (
-        <EmptyMessage
-          boxed
-          title={t("emptyTitle")}
-          detail={t(hasAccount ? "emptyDetail" : "firstAccount")}
-          action={
-            !hasAccount && (
-              <Button href="/finance/accounts">{t("goToAccounts")}</Button>
-            )
-          }
-        />
-      )}
-      {repeats.length > 0 && (
-        <div className="flex flex-col gap-8">
-          {due.length > 0 && (
-            <Card title={t("due")}>
-              <ul>
-                {due.map((repeat) => (
-                  <DueRow
-                    // Its next date is another payment to confirm.
-                    key={`${repeat.id} ${repeat.nextDay}`}
-                    repeat={repeat}
-                    accounts={choices.accounts}
-                    startsOpen={repeat.id === confirmId}
-                  />
-                ))}
-              </ul>
-            </Card>
-          )}
-          <Card title={t("totals")} tone="finance">
-            <dl className="flex flex-wrap gap-x-8 gap-y-3">
-              <Figure name={t("outMonth")} value={showCents(out.monthCents)} />
-              <Figure name={t("outYear")} value={showCents(out.yearCents)} />
-              {back.yearCents > 0 && (
-                <Figure
-                  name={t("inMonth")}
-                  value={showCents(back.monthCents)}
+      <div className="grid gap-4">
+        {repeats.length === 0 && (
+          <EmptyMessage
+            boxed
+            title={t("emptyTitle")}
+            detail={t(hasAccount ? "emptyDetail" : "firstAccount")}
+            action={
+              !hasAccount && (
+                <Button href="/finance/accounts">{t("goToAccounts")}</Button>
+              )
+            }
+          />
+        )}
+        {due.length > 0 && (
+          <Card title={t("due")}>
+            <ul>
+              {due.map((repeat) => (
+                <DueRow
+                  // Its next date is another payment to confirm.
+                  key={`${repeat.id} ${repeat.nextDay}`}
+                  repeat={repeat}
+                  accounts={choices.accounts}
+                  startsOpen={repeat.id === confirmId}
                 />
-              )}
-            </dl>
+              ))}
+            </ul>
           </Card>
+        )}
+        {repeats.length > 0 && (
+          <Figures>
+            <Figure name={t("outMonth")} value={showCents(out.monthCents)} />
+            <Figure name={t("outYear")} value={showCents(out.yearCents)} />
+            {back.yearCents > 0 && (
+              <Figure name={t("inMonth")} value={showCents(back.monthCents)} />
+            )}
+          </Figures>
+        )}
+        <CardGrid>
           {repeatTypes.map((type) => {
             const some = repeats.filter((repeat) => repeat.type === type);
             if (some.length === 0) return null;
@@ -97,10 +95,8 @@ export function PlanPage({
               </Card>
             );
           })}
-        </div>
-      )}
-      <div className="mt-8">
-        <BudgetsCard budgets={budgets} categories={choices.categories} />
+          <BudgetsCard budgets={budgets} categories={choices.categories} />
+        </CardGrid>
       </div>
     </div>
   );

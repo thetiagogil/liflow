@@ -28,7 +28,7 @@ test("a trip shows its cost against the budget and who owes what", async ({
   await window.getByLabel("Orçamento").fill("50");
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(window).toHaveCount(0);
-  await page.getByRole("link", { name: /^Praia.*2027/ }).click();
+  await page.getByRole("link", { name: /^Praia/ }).click();
   await expect(page.getByText("19–22 de janeiro de 2027")).toBeVisible();
   await expect(page.getByText("Ainda sem despesas")).toBeVisible();
 

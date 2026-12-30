@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 import { ConfirmButton } from "@/shared/components/confirm-button";
 import { PageHeader } from "@/shared/components/page-header";
 import { showDay, showPeriod } from "@/shared/utils/date";
@@ -6,8 +7,14 @@ import { deleteList } from "../actions/lists";
 import { nameList, type List } from "../domain/list";
 import { ListEditor } from "./list-editor";
 
+type ListHeaderProps = {
+  list: List;
+  /** The button that adds something to it. */
+  add?: ReactNode;
+};
+
 /** The name and days of a list, with the buttons that change it. */
-export function ListHeader({ list }: { list: List }) {
+export function ListHeader({ list, add }: ListHeaderProps) {
   const t = useTranslations("finance.lists");
   const { day, trip } = list;
 
@@ -28,6 +35,7 @@ export function ListHeader({ list }: { list: List }) {
           >
             {t("delete")}
           </ConfirmButton>
+          {add}
         </>
       }
     />

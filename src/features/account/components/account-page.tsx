@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Button } from "@/shared/components/button";
 import { Card } from "@/shared/components/card";
+import { CardGrid } from "@/shared/components/card-grid";
 import { PageHeader } from "@/shared/components/page-header";
 import type { AppModule } from "@/shared/module";
 import { DeleteAccount } from "./delete-account";
@@ -16,9 +17,12 @@ export function AccountPage({ email, files }: AccountPageProps) {
   const t = useTranslations();
 
   return (
-    <div className="max-w-2xl">
-      <PageHeader title={t("account.title")} detail={email} />
-      <div className="flex flex-col gap-8">
+    <div>
+      <PageHeader
+        title={t("account.title")}
+        actions={<p className="wrap-anywhere text-muted">{email}</p>}
+      />
+      <CardGrid>
         <Card title={t("account.export")}>
           <p className="text-muted">{t("account.exportDetail")}</p>
           <div className="mt-3 flex flex-wrap gap-3">
@@ -38,7 +42,7 @@ export function AccountPage({ email, files }: AccountPageProps) {
             <DeleteAccount />
           </div>
         </Card>
-      </div>
+      </CardGrid>
     </div>
   );
 }

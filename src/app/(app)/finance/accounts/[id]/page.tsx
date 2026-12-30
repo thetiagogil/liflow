@@ -4,7 +4,10 @@ import { BalanceCheck } from "@/modules/finance/balance-checks/components/balanc
 import { ValueUpdate } from "@/modules/finance/balance-checks/components/value-update";
 import { canBeChecked } from "@/modules/finance/balance-checks/domain/due";
 import { readChoices } from "@/modules/finance/entries/server/choices";
-import { readTotals } from "@/modules/finance/entries/server/entries";
+import {
+  readEntries,
+  readTotals,
+} from "@/modules/finance/entries/server/entries";
 
 export default async function FinanceAccountPage({
   params,
@@ -18,12 +21,17 @@ export default async function FinanceAccountPage({
   const account = choices.accounts.find((one) => one.id === id);
   if (!account) notFound();
 
-  const { gainedCents } = await readTotals({ account: id });
+  const filters = { account: id };
+  const [{ gainedCents }, entries] = await Promise.all([
+    readTotals(filters),
+    readEntries({ limit: 10, filters }),
+  ]);
 
   return (
     <AccountPage
       account={account}
       gainedCents={gainedCents}
+      entries={entries}
       check={
         canBeChecked(account) ? (
           <BalanceCheck {...{ account, choices }} startsOpen={check === "1"} />

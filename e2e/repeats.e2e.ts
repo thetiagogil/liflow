@@ -56,7 +56,7 @@ test("a payment is confirmed on its day, and only once", async ({ page }) => {
 test("skipping saves nothing, and the next days show on Início", async ({
   page,
   person,
-}) => {
+}, { project }) => {
   const { data: account } = await person.database
     .from("accounts")
     .select("id")
@@ -87,9 +87,18 @@ test("skipping saves nothing, and the next days show on Início", async ({
   const next = page
     .locator("section")
     .filter({ has: page.getByRole("heading", { name: "A seguir" }) });
-  await expect(next.getByRole("listitem")).toHaveCount(2);
-  await expect(next).toContainText("Internet");
-  await expect(next).toContainText("Renova: ");
+  if (project.name === "phone") {
+    await expect(next.getByRole("listitem")).toHaveCount(2);
+    await expect(next.getByText("Renova: ")).toBeVisible();
+  } else {
+    // Two weeks from today, with everything the calendar has in them.
+    await expect(next.getByRole("listitem")).toHaveCount(14);
+    await expect(next.getByRole("link")).toHaveText([
+      /^Renda/,
+      /^Internet/,
+      /^Seguro/,
+    ]);
+  }
 
   await page.getByRole("button", { name: "Saltar desta vez" }).click();
   await expect(page.getByText("Renda, 10,00 €")).toHaveCount(0);

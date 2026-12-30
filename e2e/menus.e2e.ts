@@ -1,7 +1,7 @@
 import { findBadBoxes, findProblems, tabTo } from "./checks";
 import { expect, test } from "./person";
 
-const blue = "rgb(31, 95, 168)";
+const green = "rgb(27, 112, 72)";
 const pages = [
   "/",
   "/calendar",
@@ -36,7 +36,7 @@ test("Início shows the day, and says when there is nothing yet", async ({
 
 test("finance opens from Início with its own menu and colour", async ({
   page,
-}, { project }) => {
+}) => {
   await page.getByRole("main").getByRole("link", { name: "Finanças" }).click();
   await expect(page).toHaveURL("/finance");
   await expect(page.getByRole("heading", { name: "Resumo" })).toBeVisible();
@@ -51,35 +51,57 @@ test("finance opens from Início with its own menu and colour", async ({
   ]);
   await expect(menu.locator("[aria-current=page]")).toHaveText("Resumo");
 
-  const name = page.getByRole("banner").locator("[data-module=finance]");
-  await expect(name.filter({ visible: true })).toHaveCSS("color", blue);
+  const name = page.getByRole("banner").getByText("Finanças");
+  await expect(name.filter({ visible: true })).toHaveCSS("color", green);
 
+  // The menu of finance takes the place of the main one.
   const mainMenu = page.getByRole("navigation", { name: "Menu principal" });
-  if (project.name === "phone") {
-    // The bar below now belongs to finance, and the arrow goes back.
-    await expect(mainMenu).toHaveCount(0);
-    await page.getByRole("link", { name: "Voltar ao Início" }).click();
-    await expect(page).toHaveURL("/");
-    await expect(mainMenu.getByRole("link")).toHaveText([
-      "Início",
-      "Calendário",
-      "Objetivos",
-      "Finanças",
-    ]);
-  } else {
-    // Only pictures, which still have a name.
-    await expect(mainMenu.getByRole("link")).toHaveText(["", "", "", ""]);
-    const box = await mainMenu.locator("..").boundingBox();
-    expect(box?.width).toBe(68);
-    await mainMenu.getByRole("link", { name: "Início" }).click();
-    await expect(page).toHaveURL("/");
-    await expect(mainMenu.getByRole("link")).toHaveText([
-      "Início",
-      "Calendário",
-      "Objetivos",
-      "Finanças",
-    ]);
+  await expect(mainMenu).toHaveCount(0);
+  const place = await page.getByRole("main").boundingBox();
+  await page.getByRole("link", { name: "Voltar ao Início" }).click();
+  await expect(page).toHaveURL("/");
+  await expect(menu).toHaveCount(0);
+  await expect(mainMenu.getByRole("link")).toHaveText([
+    "Início",
+    "Calendário",
+    "Objetivos",
+    "Finanças",
+  ]);
+
+  // The page stays where it is when the menu changes.
+  const { x, y, width } = (await page.getByRole("main").boundingBox())!;
+  expect({ x, y, width }).toEqual({
+    x: place!.x,
+    y: place!.y,
+    width: place!.width,
+  });
+});
+
+test("the pages use all the width, and start at the same height", async ({
+  page,
+}) => {
+  const places = [];
+  for (const address of ["/calendar", "/goals", "/finance", "/finance/lists"]) {
+    await page.goto(address);
+    const main = page.getByRole("main");
+    const card = main
+      .locator("section, table, .border-dashed")
+      .filter({ visible: true })
+      .first();
+    const box = (await card.boundingBox())!;
+    const { left, right } = await main.evaluate((element) => {
+      const { paddingLeft, paddingRight } = getComputedStyle(element);
+      const box = element.getBoundingClientRect();
+      return {
+        left: box.left + parseFloat(paddingLeft),
+        right: box.right - parseFloat(paddingRight),
+      };
+    });
+    expect(box.x).toBeCloseTo(left, 0);
+    expect(box.x + box.width).toBeCloseTo(right, 0);
+    places.push(Math.round(box.y));
   }
+  expect(new Set(places).size).toBe(1);
 });
 
 test("the menus work with the keyboard alone", async ({ page }) => {

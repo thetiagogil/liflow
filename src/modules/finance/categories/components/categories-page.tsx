@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Card } from "@/shared/components/card";
+import { CardGrid } from "@/shared/components/card-grid";
 import { PageHeader } from "@/shared/components/page-header";
 import { categoryKinds, type Category } from "../domain/category";
 import { AddCategory, CategoryRow } from "./category-editor";
@@ -8,13 +9,13 @@ export function CategoriesPage({ categories }: { categories: Category[] }) {
   const t = useTranslations("finance");
 
   return (
-    <div className="max-w-2xl">
+    <div>
       <PageHeader
         back={{ label: t("entries.all"), href: "/finance/entries" }}
         title={t("categories.title")}
         actions={<AddCategory />}
       />
-      <div className="flex flex-col gap-8">
+      <CardGrid>
         {categoryKinds.map((kind) => (
           <Card key={kind} title={t(`categories.plural.${kind}`)}>
             <ul>
@@ -26,7 +27,7 @@ export function CategoriesPage({ categories }: { categories: Category[] }) {
             </ul>
           </Card>
         ))}
-      </div>
+      </CardGrid>
     </div>
   );
 }

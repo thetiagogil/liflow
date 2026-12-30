@@ -17,7 +17,7 @@ test("adds, renames and archives an account", async ({ page }) => {
   await expect(window).toHaveCount(0);
 
   await page.getByRole("link", { name: /^Carteira/ }).click();
-  await expect(page.getByText("1 250,50 €")).toBeVisible();
+  await expect(page.getByText("1 250,50 €").first()).toBeVisible();
 
   await page.getByRole("button", { name: "Editar conta" }).click();
   await expect(window.getByLabel("Saldo inicial")).toHaveValue("1250,50");

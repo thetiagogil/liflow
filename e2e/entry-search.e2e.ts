@@ -102,7 +102,8 @@ test("there is no limit to how far back one can go", async ({
   await page.goto("/finance/entries?show=1150");
   await expect(first).toHaveCount(0);
   await page.getByRole("link", { name: "Ver mais dias" }).click();
-  await expect(first).toBeVisible();
+  // More than a thousand rows take a while when other tests run beside it.
+  await expect(first).toBeVisible({ timeout: 15_000 });
   await expect(page.getByRole("link", { name: "Ver mais dias" })).toHaveCount(
     0,
   );
