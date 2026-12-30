@@ -4,6 +4,7 @@ import { monthStart, showDay, showMonth, today } from "@/shared/utils/date";
 import { showCents } from "@/shared/utils/money";
 import { readAccounts } from "../../accounts/server/accounts";
 import { isCheckDue } from "../../balance-checks/domain/due";
+import { readFree } from "../../budgets/server/budgets";
 import { addQuietDay } from "../../entries/actions/entries";
 import { describeEntry } from "../../entries/domain/entry";
 import { isQuietDay, readEntries } from "../../entries/server/entries";
@@ -33,6 +34,7 @@ export async function loadHome(): Promise<ModuleHome> {
     };
   }
 
+  const free = await readFree(day, month);
   const logged = entries.map((entry) => describeEntry(entry, tEntries));
   const hasExpense = entries.some(({ kind }) => kind === "expense");
   const isDone = hasExpense || isQuiet;
@@ -72,9 +74,17 @@ export async function loadHome(): Promise<ModuleHome> {
         ? [...logged, { title: t("home.quietDay") }]
         : logged,
     next: repeats.next,
-    line: {
-      value: showCents(month.spentCents),
-      detail: t("home.spent", { month: showMonth(day).toLowerCase() }),
-    },
+    line: free
+      ? {
+          value: showCents(free.cents),
+          detail:
+            free.perDayCents > 0
+              ? t("home.freePerDay", { amount: showCents(free.perDayCents) })
+              : t("home.free"),
+        }
+      : {
+          value: showCents(month.spentCents),
+          detail: t("home.spent", { month: showMonth(day).toLowerCase() }),
+        },
   };
 }

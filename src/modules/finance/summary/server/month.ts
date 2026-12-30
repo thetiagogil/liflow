@@ -4,7 +4,7 @@ export type Month = {
   spentCents: number;
   receivedCents: number;
   /** What was spent in each category, the biggest first. */
-  categories: { name: string | null; cents: number }[];
+  categories: { id: string | null; name: string | null; cents: number }[];
 };
 
 /** What was spent and received in the month that starts on this day. */
@@ -22,6 +22,7 @@ export async function readMonth(month: string): Promise<Month> {
 
   const rows = totals.data.map(({ kind, category_id, cents }) => ({
     kind,
+    id: category_id,
     cents: cents ?? 0,
     name: names.data.find(({ id }) => id === category_id)?.name ?? null,
   }));
@@ -35,7 +36,7 @@ export async function readMonth(month: string): Promise<Month> {
     receivedCents: sum("income"),
     categories: rows
       .filter(({ kind }) => kind === "expense")
-      .map(({ name, cents }) => ({ name, cents }))
+      .map(({ id, name, cents }) => ({ id, name, cents }))
       .sort((a, b) => b.cents - a.cents),
   };
 }
