@@ -44,7 +44,8 @@ export async function findBadBoxes(page: Page, smallest: number) {
 
     const visible = (selector: string) =>
       [...document.querySelectorAll<HTMLElement>(selector)].filter((element) =>
-        element.checkVisibility(),
+        // Of the two menus, the closed one is there but not seen.
+        element.checkVisibility({ visibilityProperty: true }),
       );
     const barName = "nav.sticky";
     const [bar] = visible(barName);
@@ -90,7 +91,10 @@ export async function findBadBoxes(page: Page, smallest: number) {
       const parent = words.currentNode.parentElement!;
       const place = parent.closest("a, button, p, h1, h2");
       const isOnlyRead = parent.classList.contains("sr-only");
-      if (!place?.checkVisibility() || isOnlyRead) continue;
+      if (!place || !parent.checkVisibility({ visibilityProperty: true })) {
+        continue;
+      }
+      if (isOnlyRead) continue;
 
       const range = document.createRange();
       range.selectNodeContents(words.currentNode);

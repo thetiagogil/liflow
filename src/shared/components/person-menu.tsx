@@ -26,11 +26,11 @@ export function PersonMenu({
   return (
     <Menu.Root>
       <Menu.Trigger
-        className={`flex min-h-11 min-w-11 cursor-pointer items-center gap-3 rounded-md transition-colors hover:bg-soft data-popup-open:bg-soft ${showName ? "w-full px-3 py-1" : "justify-center"}`}
+        className={`flex min-h-11 min-w-11 cursor-pointer items-center gap-3 rounded-md transition-colors hover:bg-surface/60 data-popup-open:bg-surface/60 ${showName ? "w-full px-3 py-1" : "-mr-1.5 justify-center"}`}
       >
         <span
           aria-hidden="true"
-          className="flex size-8 shrink-0 items-center justify-center rounded-full bg-line text-sm font-semibold text-accent"
+          className={`flex size-8 shrink-0 items-center justify-center rounded-full bg-surface text-sm font-semibold text-accent ${showName ? "-mx-1.5" : ""}`}
         >
           {Array.from(name)[0]?.toUpperCase()}
         </span>

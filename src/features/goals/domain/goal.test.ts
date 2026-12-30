@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { measureGoal, type Goal } from "./goal";
+import { forecastGoal, measureGoal, type Goal } from "./goal";
 
 const goal: Goal = {
   id: "1",
@@ -37,4 +37,14 @@ test("a goal is late after its date", () => {
     state: "late",
     perMonthCents: 75000,
   });
+});
+
+test("a forecast starts now and ends with the goal", () => {
+  expect(forecastGoal(goal, "2026-12-30")).toEqual([
+    { month: "2026-12-01", cents: 25000 },
+    { month: "2027-04-01", cents: 50000 },
+    { month: "2027-08-01", cents: 75000 },
+    { month: "2027-12-01", cents: 100000 },
+  ]);
+  expect(forecastGoal(goal, "2027-12-30")).toHaveLength(2);
 });

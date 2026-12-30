@@ -3,7 +3,13 @@
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { showMonth, showShortDay } from "@/shared/utils/date";
-import { findOnDay, listWeeks, type CalendarItem } from "../domain/month";
+import {
+  findOnDay,
+  listWeeks,
+  weekdays,
+  type CalendarItem,
+} from "../domain/month";
+import { DayItem } from "./day-item";
 
 type MonthTableProps = {
   today: string;
@@ -12,14 +18,15 @@ type MonthTableProps = {
   items: CalendarItem[];
 };
 
-const weekdays = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
-
-/** A month as a table. A day with something goes to its place in the list. */
+/**
+ * A month as a table. With room, each day has its things inside. If not, it has
+ * a dot for each, and goes to its place in the list.
+ */
 export function MonthTable({ today, month, items }: MonthTableProps) {
   const t = useTranslations("calendar");
 
   return (
-    <table className="w-full table-fixed border-t-2 border-line text-center">
+    <table className="h-full w-full table-fixed border-separate border-spacing-0 rounded-lg bg-card py-2 text-center @3xl:overflow-hidden @3xl:border @3xl:border-line @3xl:bg-surface @3xl:p-0 @3xl:text-left">
       <caption className="sr-only">{showMonth(month)}</caption>
       <thead>
         <tr>
@@ -28,7 +35,7 @@ export function MonthTable({ today, month, items }: MonthTableProps) {
               key={day}
               abbr={t(`weekdays.${day}.long`)}
               scope="col"
-              className="py-2 text-xs font-semibold text-muted"
+              className="py-2 text-xs font-semibold text-muted @3xl:bg-card @3xl:px-3"
             >
               {t(`weekdays.${day}.short`)}
             </th>
@@ -39,14 +46,28 @@ export function MonthTable({ today, month, items }: MonthTableProps) {
         {listWeeks(month).map((week, index) => (
           <tr key={index}>
             {week.map((day, place) => (
-              <td key={place} className="p-0">
+              <td
+                key={place}
+                className="p-0 @3xl:h-29 @3xl:border-t @3xl:border-line @3xl:p-1 @3xl:align-top @3xl:not-first:border-l"
+              >
                 {day && (
-                  <DayCell
-                    day={day}
-                    month={month}
-                    isToday={day === today}
-                    items={findOnDay(items, day)}
-                  />
+                  <>
+                    <div className="@3xl:hidden">
+                      <DayCell
+                        day={day}
+                        month={month}
+                        isToday={day === today}
+                        items={findOnDay(items, day)}
+                      />
+                    </div>
+                    <div className="hidden @3xl:block">
+                      <WideDay
+                        day={day}
+                        isToday={day === today}
+                        items={findOnDay(items, day)}
+                      />
+                    </div>
+                  </>
                 )}
               </td>
             ))}
@@ -57,17 +78,27 @@ export function MonthTable({ today, month, items }: MonthTableProps) {
   );
 }
 
-function DayCell({
-  day,
-  month,
-  isToday,
-  items,
-}: {
-  day: string;
-  month: string;
-  isToday: boolean;
-  items: CalendarItem[];
-}) {
+type DayProps = { day: string; isToday: boolean; items: CalendarItem[] };
+
+function WideDay({ day, isToday, items }: DayProps) {
+  return (
+    <>
+      <span
+        aria-current={isToday ? "date" : undefined}
+        className={`mb-1 flex h-7 min-w-7 items-center justify-center rounded-full text-sm font-semibold ${isToday ? "ml-0.5 w-7 bg-accent text-surface" : "w-fit px-2"}`}
+      >
+        {Number(day.slice(8))}
+      </span>
+      <span className="flex flex-col gap-1">
+        {items.map((item, index) => (
+          <DayItem key={index} {...item} />
+        ))}
+      </span>
+    </>
+  );
+}
+
+function DayCell({ day, month, isToday, items }: DayProps & { month: string }) {
   const t = useTranslations("calendar");
   const number = Number(day.slice(8));
   const box = `flex min-h-13 flex-col items-center justify-center gap-1 rounded-md ${isToday ? "bg-soft font-semibold text-accent" : ""}`;

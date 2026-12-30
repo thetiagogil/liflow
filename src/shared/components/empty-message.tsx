@@ -19,7 +19,7 @@ export function EmptyMessage({
 }: EmptyMessageProps) {
   return (
     <div
-      className={`flex flex-col items-center gap-1 px-5 py-10 text-center ${boxed ? "mt-2 rounded-lg border border-dashed border-edge" : ""}`}
+      className={`flex flex-col items-center gap-1 px-5 py-10 text-center ${boxed ? "rounded-lg border border-dashed border-edge" : ""}`}
     >
       <p className="text-lg font-medium">{title}</p>
       <p className="max-w-xs text-muted">{detail}</p>

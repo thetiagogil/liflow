@@ -1,16 +1,19 @@
 import type { ReactNode } from "react";
 import { Button } from "@/shared/components/button";
 import { Card } from "@/shared/components/card";
+import { CardGrid } from "@/shared/components/card-grid";
 import { EmptyMessage } from "@/shared/components/empty-message";
-import { Figure } from "@/shared/components/figure";
+import { Figure, Figures } from "@/shared/components/figure";
 import { MonthButtons } from "@/shared/components/month-buttons";
 import { FormError } from "@/shared/components/form-error";
 import { ListRow } from "@/shared/components/list-row";
-import { MenuLink } from "@/shared/components/menu-link";
+import { MenuLink, MenuList } from "@/shared/components/menu-link";
 import { PageHeader } from "@/shared/components/page-header";
 import { PageMessage } from "@/shared/components/page-message";
 import { MoneyField } from "@/shared/components/money-field";
 import { TextField } from "@/shared/components/text-field";
+import { ShareBar } from "@/shared/components/share-bar";
+import { Tile } from "@/shared/components/tile";
 import { TextLink } from "@/shared/components/text-link";
 import { ChoiceExample } from "./choice-example";
 import { DialogExample } from "./dialog-example";
@@ -22,6 +25,8 @@ import { SelectExample } from "./select-example";
 
 const colours = [
   ["surface", "bg-surface"],
+  ["canvas", "bg-canvas"],
+  ["card", "bg-card"],
   ["soft", "bg-soft"],
   ["line", "bg-line"],
   ["edge", "bg-edge"],
@@ -32,10 +37,17 @@ const colours = [
   ["danger", "bg-danger"],
   ["finance", "bg-finance"],
   ["body", "bg-body"],
+  ["violet", "bg-violet"],
+  ["green", "bg-green"],
+  ["orange", "bg-orange"],
+  ["pink", "bg-pink"],
+  ["red", "bg-red"],
+  ["teal", "bg-teal"],
+  ["steel", "bg-steel"],
 ];
 
 const texts = [
-  ["2xl", "text-2xl font-medium"],
+  ["2xl", "text-2xl wrap-anywhere font-medium"],
   ["xl", "text-xl font-medium"],
   ["lg", "text-lg font-medium"],
   ["base", "text-base"],
@@ -54,7 +66,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 
 export function ComponentGallery() {
   return (
-    <main className="mx-auto flex max-w-5xl flex-col gap-12 px-5 py-8 md:px-10">
+    <main className="@container mx-auto flex max-w-6xl flex-col gap-12 px-5 py-8 md:px-10">
       <h1 className="text-xl font-medium">Components</h1>
 
       <Group title="Colours">
@@ -153,7 +165,7 @@ export function ComponentGallery() {
       </Group>
 
       <Group title="Card and list row">
-        <div className="grid items-start gap-8 md:grid-cols-3">
+        <CardGrid layout="many">
           <Card title="A seguir" value="55,00 €">
             <ul>
               <ListRow title="Internet" detail="2 jan" value="30,00 €" />
@@ -163,10 +175,17 @@ export function ComponentGallery() {
           </Card>
           <Card title="Finanças" tone="finance">
             <ul>
-              <ListRow title="Movimentos" href="/components" />
+              <ListRow
+                title="Almoço"
+                picture={<Tile icon="food" colour="red" />}
+                detail="Restaurantes"
+                value="-9,80 €"
+                href="/components"
+              />
+              <ListRow title="Livro" mark="done" value="15,10 €" />
               <ListRow
                 title="Ginásio"
-                mark
+                mark="todo"
                 action={
                   <Button look="outline" href="/components">
                     Registar
@@ -176,11 +195,32 @@ export function ComponentGallery() {
               <ListRow title="Listas" detail="3 abertas" href="/components" />
             </ul>
           </Card>
-          <Card title="Corpo" tone="body" href="/components">
-            <p className="text-xl font-medium">3 de 4</p>
-            <p className="text-sm text-muted">treinos esta semana</p>
+          <Card title="Corpo" tone="body" filled href="/components" opensWhole>
+            <p className="text-xl font-semibold">3 de 4</p>
+            <p className="text-sm">treinos esta semana</p>
           </Card>
+        </CardGrid>
+      </Group>
+
+      <Group title="Tile and share bar">
+        <div className="flex flex-wrap gap-3">
+          <Tile icon="cart" colour="green" />
+          <Tile icon="food" colour="red" />
+          <Tile icon="home" colour="violet" />
+          <Tile icon="train" colour="steel" />
+          <Tile icon="heart" colour="teal" />
+          <Tile icon="bag" colour="pink" />
+          <Tile icon="ticket" colour="orange" />
+          <Tile icon="bank" colour="finance" />
+          <Tile icon="tag" colour="muted" />
         </div>
+        <ShareBar
+          parts={[
+            { size: 60, colour: "finance" },
+            { size: 30, colour: "violet" },
+            { size: 10, colour: "orange" },
+          ]}
+        />
       </Group>
 
       <Group title="Month buttons">
@@ -189,45 +229,34 @@ export function ComponentGallery() {
         </div>
       </Group>
       <Group title="Figure">
-        <dl className="flex flex-wrap gap-x-12 gap-y-4">
+        <Figures>
           <Figure name="Gasto" value="250,00 €" />
           <Figure
             name="Recebido"
             value="1 000,00 €"
             detail="Novembro: 900,00 €"
           />
-        </dl>
+        </Figures>
       </Group>
 
-      <Group title="Menu link">
-        <div className="grid items-start gap-8 md:grid-cols-3">
-          <ul>
-            <MenuLink href="/components" icon="home" layout="row">
-              Início
-            </MenuLink>
-            <MenuLink
-              href="/components"
-              icon="wallet"
-              layout="row"
-              current="page"
-            >
-              Finanças
-            </MenuLink>
-          </ul>
-          <ul>
-            <MenuLink href="/components" icon="home" layout="icon">
-              Início
-            </MenuLink>
-            <MenuLink
-              href="/components"
-              icon="wallet"
-              layout="icon"
-              current="true"
-            >
-              Finanças
-            </MenuLink>
-          </ul>
-          <ul className="flex">
+      <Group title="Menu list and menu link">
+        <div className="grid items-start gap-8 md:grid-cols-2">
+          <div className="rounded-lg bg-canvas p-3.5">
+            <MenuList layout="row">
+              <MenuLink href="/components" icon="home" layout="row">
+                Início
+              </MenuLink>
+              <MenuLink
+                href="/components"
+                icon="wallet"
+                layout="row"
+                current="page"
+              >
+                Finanças
+              </MenuLink>
+            </MenuList>
+          </div>
+          <MenuList layout="bar">
             <MenuLink href="/components" icon="home" layout="bar">
               Início
             </MenuLink>
@@ -239,7 +268,7 @@ export function ComponentGallery() {
             >
               Finanças
             </MenuLink>
-          </ul>
+          </MenuList>
         </div>
       </Group>
 

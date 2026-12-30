@@ -1,9 +1,12 @@
 import { useTranslations } from "next-intl";
+import { TwoWeeks } from "@/features/calendar/components/two-weeks";
+import type { CalendarItem } from "@/features/calendar/domain/month";
 import { AddButton } from "@/features/shell/components/add-window";
 import { Button } from "@/shared/components/button";
 import { Card } from "@/shared/components/card";
 import { EmptyMessage } from "@/shared/components/empty-message";
 import { ListRow } from "@/shared/components/list-row";
+import { PageHeader } from "@/shared/components/page-header";
 import type { AppModule, HomeItem, ModuleHome } from "@/shared/module";
 import { showDay } from "@/shared/utils/date";
 import { chooseTitle } from "../domain/title";
@@ -16,26 +19,33 @@ type HomeViewProps = {
     module: Pick<AppModule, "name" | "colour" | "pages">;
     home: ModuleHome;
   }[];
+  /** What the calendar has for the next two weeks. */
+  dates: CalendarItem[];
 };
 
 /** Início: what about today? See the page map in docs/design.md. */
-export function HomeView({ today, blocks }: HomeViewProps) {
+export function HomeView({ today, blocks, dates }: HomeViewProps) {
   const t = useTranslations();
 
   const toLog = blocks.flatMap(({ home }) => home.toLog);
   const logged = blocks.flatMap(({ home }) => home.logged);
   const next = blocks.flatMap(({ home }) => home.next);
   const title = chooseTitle(toLog.length, logged.length);
+  const loggedCard = logged.length > 0 && (
+    <Card title={t("home.logged")}>
+      <ItemList items={logged} />
+    </Card>
+  );
 
   return (
-    <div className="max-w-[60rem]">
-      <p className="text-sm text-muted">{showDay(today)}</p>
-      <h1 className="mt-1 text-xl font-medium">
-        {t(`home.title.${title}`, { count: toLog.length })}
-      </h1>
-      <div className="mt-8 grid gap-x-12 gap-y-8 lg:grid-cols-[1.55fr_1fr]">
-        <div className="flex min-w-0 flex-col gap-8">
-          {toLog.length > 0 && (
+    <div className="flex grow flex-col">
+      <PageHeader
+        title={t(`home.title.${title}`, { count: toLog.length })}
+        actions={<p className="text-muted">{showDay(today)}</p>}
+      />
+      <div className="grid gap-4 *:min-w-0 @3xl:grow @3xl:grid-cols-3 @3xl:grid-rows-[auto_1fr]">
+        <div className="grid @3xl:col-span-2">
+          {toLog.length > 0 ? (
             <Card title={t("home.toLog")}>
               <ul>
                 {toLog.map((task, index) => (
@@ -43,38 +53,60 @@ export function HomeView({ today, blocks }: HomeViewProps) {
                 ))}
               </ul>
             </Card>
+          ) : (
+            loggedCard || (
+              <Card title={t("home.toLog")}>
+                <EmptyMessage
+                  title={t("home.empty.title")}
+                  detail={t("home.empty.detail")}
+                />
+              </Card>
+            )
           )}
-          {title === "nothing" && (
-            <Card title={t("home.toLog")}>
-              <EmptyMessage
-                boxed
-                title={t("home.empty.title")}
-                detail={t("home.empty.detail")}
-              />
-            </Card>
-          )}
-          <ItemList title={t("home.logged")} items={logged} />
         </div>
-        <div className="flex min-w-0 flex-col gap-8">
+        <div className="grid gap-4">
           {blocks.map(({ module, home: { line } }) => (
             <Card
               key={module.name}
               title={t(module.name)}
               tone={module.colour}
+              filled
               href={module.pages[0].href}
+              opensWhole
             >
               {"empty" in line ? (
-                <p className="text-muted">{line.empty}</p>
+                <p>{line.empty}</p>
               ) : (
                 <>
-                  <p className="text-xl font-medium">{line.value}</p>
-                  <p className="text-sm text-muted">{line.detail}</p>
+                  <p className="text-2xl font-semibold wrap-anywhere">
+                    {line.value}
+                  </p>
+                  <p className="text-sm">{line.detail}</p>
                 </>
               )}
             </Card>
           ))}
-          <ItemList title={t("home.next")} items={next} />
         </div>
+        {(next.length > 0 || dates.length > 0) && (
+          <div
+            className={`@3xl:col-span-3 ${next.length > 0 ? "grid" : "hidden @3xl:grid"}`}
+          >
+            <Card title={t("home.next")} fills>
+              {/* With room, all the days are there, also the empty ones. */}
+              <div className={dates.length > 0 ? "@3xl:hidden" : ""}>
+                <ItemList items={next} />
+              </div>
+              {dates.length > 0 && (
+                <div className="hidden @3xl:grid">
+                  <TwoWeeks today={today} items={dates} />
+                </div>
+              )}
+            </Card>
+          </div>
+        )}
+        {toLog.length > 0 && loggedCard && (
+          <div className="grid @3xl:col-span-3">{loggedCard}</div>
+        )}
       </div>
     </div>
   );
@@ -83,7 +115,7 @@ export function HomeView({ today, blocks }: HomeViewProps) {
 function TaskRow({ title, detail, action, skip }: ModuleHome["toLog"][number]) {
   return (
     <ListRow
-      mark
+      mark="todo"
       title={title}
       detail={detail}
       action={
@@ -108,16 +140,12 @@ function TaskRow({ title, detail, action, skip }: ModuleHome["toLog"][number]) {
   );
 }
 
-function ItemList({ title, items }: { title: string; items: HomeItem[] }) {
-  if (items.length === 0) return null;
-
+function ItemList({ items }: { items: HomeItem[] }) {
   return (
-    <Card title={title}>
-      <ul>
-        {items.map((item, index) => (
-          <ListRow key={index} {...item} />
-        ))}
-      </ul>
-    </Card>
+    <ul>
+      {items.map((item, index) => (
+        <ListRow key={index} {...item} />
+      ))}
+    </ul>
   );
 }

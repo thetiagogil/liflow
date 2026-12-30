@@ -8,9 +8,11 @@ import { ChoiceField } from "@/shared/components/choice-field";
 import { Dialog } from "@/shared/components/dialog";
 import { FormError } from "@/shared/components/form-error";
 import { ListRow } from "@/shared/components/list-row";
+import { Tile } from "@/shared/components/tile";
 import { TextField } from "@/shared/components/text-field";
 import { useSave } from "@/shared/utils/use-save";
 import { saveCategory } from "../actions/categories";
+import { findLook } from "../domain/look";
 import { categoryKinds, type Category } from "../domain/category";
 
 /** The button that adds a category, and its window. */
@@ -38,6 +40,7 @@ export function CategoryRow({ category }: { category: Category }) {
   return (
     <>
       <ListRow
+        picture={<Tile {...findLook(category.name)} />}
         title={category.name}
         detail={category.isHidden ? t("hidden") : undefined}
         onOpen={() => setOpen(true)}

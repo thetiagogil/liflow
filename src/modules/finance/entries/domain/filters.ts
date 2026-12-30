@@ -32,3 +32,11 @@ export function entriesHref(filters: EntryFilters, show?: number): string {
 
   return query.size > 0 ? `/finance/entries?${query}` : "/finance/entries";
 }
+
+/** The address of one entry. It keeps the filters of the list beside it. */
+export function entryHref(id: string, filters: EntryFilters, show?: number) {
+  return entriesHref(filters, show).replace(
+    "/finance/entries",
+    `/finance/entries/${id}`,
+  );
+}

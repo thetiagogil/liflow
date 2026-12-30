@@ -25,7 +25,7 @@ export function AddItem({ list, people }: AddItemProps) {
 
   return (
     <>
-      <Button look="soft" icon="plus" onClick={() => setOpen(true)}>
+      <Button icon="plus" onClick={() => setOpen(true)}>
         {title}
       </Button>
       <Dialog title={title} open={open} onOpenChange={setOpen}>

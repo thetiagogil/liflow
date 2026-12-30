@@ -18,7 +18,23 @@ const home: ModuleHome = {
   },
 };
 
+const dates = [
+  {
+    title: "Renda",
+    value: "350,00 €",
+    day: "2027-01-01",
+    href: "/components",
+    module: "finance" as const,
+  },
+];
+
 /** Início on a day with something in every list. */
 export function HomeExample() {
-  return <HomeView today="2026-12-30" blocks={[{ module: finance, home }]} />;
+  return (
+    <HomeView
+      today="2026-12-30"
+      blocks={[{ module: finance, home }]}
+      dates={dates}
+    />
+  );
 }

@@ -41,8 +41,9 @@ test("adds, changes and deletes an expense, and every total follows", async ({
   await expect(window).toHaveCount(0);
 
   await expect(page.getByText("As despesas de hoje")).toHaveCount(0);
-  await expect(page.getByText("-18,60 €")).toBeVisible();
-  await expect(page.getByText("Restaurantes, Banco")).toBeVisible();
+  const logged = page.getByRole("listitem").filter({ hasText: "Almoço" });
+  await expect(logged).toContainText("-18,60 €");
+  await expect(logged).toContainText("Restaurantes, Banco");
   await expect(page.getByText("18,60 €", { exact: true })).toBeVisible();
 
   await page.goto("/finance/entries");
@@ -66,7 +67,8 @@ test("adds, changes and deletes an expense, and every total follows", async ({
   await expect(page).toHaveURL("/finance/entries");
   await expect(page.getByText("Ainda sem movimentos")).toBeVisible();
   await page.goto("/finance/accounts");
-  await expect(page.getByText("100,00 €")).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Banco/ })).toBeVisible();
+  await expect(page.getByText("100,00 €").first()).toBeVisible();
 });
 
 test("an income offers its own categories, and the day still asks", async ({

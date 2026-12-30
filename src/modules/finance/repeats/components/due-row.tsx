@@ -39,7 +39,7 @@ export function DueRow({ repeat, accounts, startsOpen }: DueRowProps) {
   return (
     <>
       <ListRow
-        mark
+        mark="todo"
         title={repeat.name}
         detail={t("dueOn", { day: showDay(repeat.nextDay) })}
         value={showCents(repeat.cents)}

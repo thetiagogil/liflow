@@ -35,8 +35,9 @@ export function DebtsCard({ choices, trip }: DebtsCardProps) {
             <ListRow
               key={person.id}
               title={person.name}
-              detail={person.balanceCents > 0 ? t("owesYou") : t("youOwe")}
-              value={showCents(Math.abs(person.balanceCents))}
+              detail={t(person.balanceCents > 0 ? "owesYou" : "youOwe", {
+                amount: showCents(Math.abs(person.balanceCents)),
+              })}
               action={
                 hasAccount && (
                   <PaybackButton

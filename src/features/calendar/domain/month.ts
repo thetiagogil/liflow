@@ -4,11 +4,25 @@ import { addDays, monthEnd } from "@/shared/utils/date";
 /** Something with a date, and the module it comes from, if any. */
 export type CalendarItem = DatedItem & { module: ModuleColour | null };
 
+export const weekdays = [
+  "mon",
+  "tue",
+  "wed",
+  "thu",
+  "fri",
+  "sat",
+  "sun",
+] as const;
+
+export function findWeekday(day: string) {
+  // Sunday is 0, and it is the last day of the week here.
+  return weekdays[(new Date(day).getUTCDay() + 6) % 7]!;
+}
+
 /** The weeks of a month, from Monday. A day of another month is null. */
 export function listWeeks(firstDay: string): (string | null)[][] {
   const lastDay = monthEnd(firstDay);
-  // Sunday is 0, and it is the last day of the week here.
-  const before = (new Date(firstDay).getUTCDay() + 6) % 7;
+  const before = weekdays.indexOf(findWeekday(firstDay));
   const weeks: (string | null)[][] = [];
 
   for (

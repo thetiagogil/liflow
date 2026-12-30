@@ -16,7 +16,7 @@ export function AddExpense({ tripId, choices }: AddExpenseProps) {
 
   return (
     <>
-      <Button look="soft" icon="plus" onClick={() => setOpen(true)}>
+      <Button icon="plus" onClick={() => setOpen(true)}>
         {t("add")}
       </Button>
       <Dialog title={t("add")} open={open} onOpenChange={setOpen}>

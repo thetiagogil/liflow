@@ -12,7 +12,7 @@ async function addList(page: Page, name?: string) {
   else await window.getByText("Presentes", { exact: true }).click();
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(window).toHaveCount(0);
-  await page.getByRole("main").getByRole("listitem").getByRole("link").click();
+  await page.getByRole("main").getByRole("link").click();
 
   return window;
 }

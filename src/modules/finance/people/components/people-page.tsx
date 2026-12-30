@@ -10,7 +10,7 @@ export function PeoplePage({ people }: { people: Person[] }) {
   const t = useTranslations("finance");
 
   return (
-    <div className="max-w-2xl">
+    <div>
       <PageHeader
         back={{ label: t("summary.title"), href: "/finance" }}
         title={t("people.title")}

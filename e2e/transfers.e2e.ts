@@ -48,7 +48,9 @@ test("a transfer moves money and is neither spent nor received", async ({
 
   await page.goto("/");
   await expect(page.getByText("As despesas de hoje")).toBeVisible();
-  await expect(page.getByText("Banco para Carteira")).toBeVisible();
+  await expect(
+    page.getByText("Banco para Carteira").filter({ visible: true }),
+  ).toBeVisible();
 
   await page.goto("/finance/entries");
   await row.click();

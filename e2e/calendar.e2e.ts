@@ -5,7 +5,7 @@ test("the calendar shows what every page has a date for", async ({
   page,
   person,
   home,
-}) => {
+}, { project }) => {
   void home;
   const { database } = person;
   const { data: account } = await database
@@ -53,24 +53,38 @@ test("the calendar shows what every page has a date for", async ({
     page.getByRole("heading", { name: "Fevereiro 2099" }),
   ).toBeVisible();
   const main = page.getByRole("main");
-  await expect(main.getByRole("listitem")).toHaveCount(4);
-  await expect(main.getByRole("link", { name: /^Renda/ })).toContainText(
-    "500,00 €",
-  );
-  // The payment of the 31st is on the last day of February.
   await expect(
-    main.getByRole("link", { name: "28 de fevereiro, 1 coisa" }),
-  ).toBeVisible();
-  await expect(
-    main.getByRole("link", { name: "2 de fevereiro, 1 coisa" }),
-  ).toHaveAttribute("href", "#d2099-02-01");
+    main.getByRole("link", { name: /^Renda/ }).filter({ visible: true }),
+  ).toContainText("500,00 €");
   expect(await findProblems(page)).toEqual([]);
 
-  // With the keyboard: from a day to its things, and to the page of one.
-  await tabTo(page, "10 de fevereiro, 2 coisas");
-  await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/#d2099-02-10$/);
-  await page.keyboard.press("Tab");
+  if (project.name === "phone") {
+    await expect(main.getByRole("listitem")).toHaveCount(4);
+    // The payment of the 31st is on the last day of February.
+    await expect(
+      main.getByRole("link", { name: "28 de fevereiro, 1 coisa" }),
+    ).toBeVisible();
+    await expect(
+      main.getByRole("link", { name: "2 de fevereiro, 1 coisa" }),
+    ).toHaveAttribute("href", "#d2099-02-01");
+
+    // With the keyboard: from a day to its things, and to the page of one.
+    await tabTo(page, "10 de fevereiro, 2 coisas");
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#d2099-02-10$/);
+    await page.keyboard.press("Tab");
+  } else {
+    // Each day has its things inside. The trip is on both of its days.
+    const day = (number: number) =>
+      // The first of this month is a Sunday, the last place of its week.
+      main.getByRole("cell").nth(number + 5);
+    await expect(day(1).getByRole("link")).toHaveText("Praia");
+    await expect(day(2).getByRole("link")).toHaveText("Praia");
+    await expect(day(10).getByRole("link")).toHaveText(["Mudança", /^Casa/]);
+    await expect(day(28).getByRole("link")).toHaveText(/^Renda/);
+    expect(await findBadBoxes(page, 44)).toEqual([]);
+    await tabTo(page, "Mudança");
+  }
   await expect(main.getByRole("link", { name: /^Mudança/ })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "Mudança" })).toBeVisible();
@@ -83,7 +97,9 @@ test("the calendar shows what every page has a date for", async ({
   await expect(
     page.getByRole("heading", { name: "Janeiro 2099" }),
   ).toBeVisible();
-  await expect(main.getByRole("link", { name: /^Praia/ })).toBeVisible();
+  await expect(
+    main.getByRole("link", { name: /^Praia/ }).first(),
+  ).toBeVisible();
   await page.addStyleTag({ content: "html { font-size: 200% }" });
   expect(await findBadBoxes(page, 44)).toEqual([]);
 

@@ -1,0 +1,17 @@
+import type { ReactNode } from "react";
+
+const layouts = {
+  /** Two in a line. The last one fills the line when it is alone in it. */
+  two: "@3xl:grid-cols-2 @3xl:[&>:last-child:nth-child(odd)]:col-span-2",
+  /** As many in a line as fit. */
+  many: "grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))]",
+};
+
+type CardGridProps = { layout?: keyof typeof layouts; children: ReactNode };
+
+/** Cards side by side, as tall as each other. One below the other on a phone. */
+export function CardGrid({ layout = "two", children }: CardGridProps) {
+  return (
+    <div className={`grid gap-4 *:min-w-0 ${layouts[layout]}`}>{children}</div>
+  );
+}

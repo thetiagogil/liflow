@@ -1,7 +1,8 @@
 import { useTranslations } from "next-intl";
 import { Card } from "@/shared/components/card";
+import { CardGrid } from "@/shared/components/card-grid";
 import { ConfirmButton } from "@/shared/components/confirm-button";
-import { Figure } from "@/shared/components/figure";
+import { Figure, Figures } from "@/shared/components/figure";
 import { ListRow } from "@/shared/components/list-row";
 import { PageHeader } from "@/shared/components/page-header";
 import { showDay, showPeriod } from "@/shared/utils/date";
@@ -26,7 +27,7 @@ export function GoalPage({ today, goal, moves, modules }: GoalPageProps) {
   const area = modules.find(({ colour }) => colour === goal.module);
 
   return (
-    <div className="max-w-2xl">
+    <div>
       <PageHeader
         back={{ label: t("goals.title"), href: "/goals" }}
         title={goal.name}
@@ -51,56 +52,59 @@ export function GoalPage({ today, goal, moves, modules }: GoalPageProps) {
           </>
         }
       />
-      <div className="flex flex-col gap-8">
-        <Card title={t("goals.progress")}>
-          <dl className="flex flex-wrap gap-x-8 gap-y-3">
+      <div className="grid gap-4">
+        <Figures>
+          <Figure name={t("goals.saved")} value={showCents(goal.savedCents)} />
+          <Figure
+            name={t("goals.target")}
+            value={showCents(goal.targetCents)}
+          />
+          {state === "going" && (
             <Figure
-              name={t("goals.saved")}
-              value={showCents(goal.savedCents)}
+              name={t("goals.perMonth")}
+              value={showCents(perMonthCents)}
             />
-            <Figure
-              name={t("goals.target")}
-              value={showCents(goal.targetCents)}
-            />
-            {state === "going" && (
-              <Figure
-                name={t("goals.perMonth")}
-                value={showCents(perMonthCents)}
-              />
-            )}
-          </dl>
-          <ul>
-            <ListRow
-              title={t("goals.percent", { percent: Math.floor(ratio * 100) })}
-              detail={
-                state === "going"
-                  ? undefined
-                  : t(`goals.states.${state}`, {
-                      amount: showCents(perMonthCents),
-                    })
-              }
-              progress={ratio}
-            />
-          </ul>
-          <div className="mt-3 flex flex-wrap gap-3">
-            <MoveButton goalId={goal.id} way="aside" />
-            {goal.savedCents > 0 && <MoveButton goalId={goal.id} way="back" />}
-          </div>
-        </Card>
-        {moves.length > 0 && (
-          <Card title={t("goals.moves")}>
+          )}
+        </Figures>
+        <CardGrid>
+          <Card title={t("goals.progress")}>
             <ul>
-              {moves.map(({ id, cents, day }) => (
-                <ListRow
-                  key={id}
-                  title={t(cents > 0 ? "goals.setAside" : "goals.tookBack")}
-                  detail={showDay(day)}
-                  value={showChange(cents)}
-                />
-              ))}
+              <ListRow
+                title={t("goals.percent", {
+                  percent: Math.floor(ratio * 100),
+                })}
+                detail={
+                  state === "going"
+                    ? undefined
+                    : t(`goals.states.${state}`, {
+                        amount: showCents(perMonthCents),
+                      })
+                }
+                progress={ratio}
+              />
             </ul>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <MoveButton goalId={goal.id} way="aside" />
+              {goal.savedCents > 0 && (
+                <MoveButton goalId={goal.id} way="back" />
+              )}
+            </div>
           </Card>
-        )}
+          {moves.length > 0 && (
+            <Card title={t("goals.moves")}>
+              <ul>
+                {moves.map(({ id, cents, day }) => (
+                  <ListRow
+                    key={id}
+                    title={t(cents > 0 ? "goals.setAside" : "goals.tookBack")}
+                    detail={showDay(day)}
+                    value={showChange(cents)}
+                  />
+                ))}
+              </ul>
+            </Card>
+          )}
+        </CardGrid>
       </div>
     </div>
   );

@@ -131,6 +131,7 @@ test("a second module gets its lists and its line on Início", async () => {
         { module: finance, home: nothing },
         { module: garden, home: await garden.loadHome() },
       ]}
+      dates={[]}
     />,
   );
 
@@ -150,6 +151,7 @@ test("Início holds the place of the lists while there is nothing", () => {
     <HomeView
       today="2026-12-30"
       blocks={[{ module: finance, home: nothing }]}
+      dates={[]}
     />,
   );
 

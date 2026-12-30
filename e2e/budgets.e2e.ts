@@ -1,4 +1,4 @@
-import { addDays, monthEnd, showShortDay, today } from "@/shared/utils/date";
+import { addDays, monthEnd, today } from "@/shared/utils/date";
 import { findBadBoxes, findProblems } from "./checks";
 import { expect, test } from "./person";
 
@@ -77,7 +77,7 @@ test("limits and what is left to spend follow the month", async ({
   // 1000 in, 60 spent and 100 still to pay.
   await expect(page.locator("dd").first()).toHaveText("840,00 €");
   await expect(main).toContainText(
-    `Por dia, até ${showShortDay(monthEnd(day))}`,
+    `Por dia, até dia ${Number(monthEnd(day).slice(8))}`,
   );
   await expect(main).toContainText("de 50,00 €, 10,00 € a mais");
   expect(await findProblems(page)).toEqual([]);

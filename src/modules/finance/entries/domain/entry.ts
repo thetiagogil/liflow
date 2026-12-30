@@ -53,7 +53,7 @@ function isSpentOrReceived({ kind }: Entry) {
   return kind === "expense" || kind === "income";
 }
 
-/** The words and the amount of an entry in a list. */
+/** The words and the amount of an entry in a list, also in two columns. */
 export function describeEntry(
   entry: Entry,
   t: ReturnType<typeof useTranslations<"finance.entries">>,
@@ -62,25 +62,31 @@ export function describeEntry(
   const title = note || entry.categoryName || t(`kinds.${kind}`);
 
   if (accountName !== null && toAccountName !== null) {
+    const detail = t("fromTo", { from: accountName, to: toAccountName });
+
     return {
       title,
-      detail: t("fromTo", { from: accountName, to: toAccountName }),
+      detail,
+      columns: [t(`kinds.${kind}`), detail],
       value: showCents(entry.cents),
     };
   }
 
+  const others = [
+    personName &&
+      (kind === "expense" ? t("paidBy", { name: personName }) : personName),
+    accountName,
+    entry.ownCents !== entry.cents &&
+      t("partOf", { amount: showCents(entry.cents) }),
+  ];
+
   return {
     title,
-    detail: [
-      note && entry.categoryName,
-      personName &&
-        (kind === "expense" ? t("paidBy", { name: personName }) : personName),
-      accountName,
-      entry.ownCents !== entry.cents &&
-        t("partOf", { amount: showCents(entry.cents) }),
-    ]
-      .filter(Boolean)
-      .join(", "),
+    detail: [note && entry.categoryName, ...others].filter(Boolean).join(", "),
+    columns: [
+      entry.categoryName ?? t(`kinds.${kind}`),
+      others.filter(Boolean).join(", "),
+    ],
     value: showChange(signedCents(entry)),
   };
 }

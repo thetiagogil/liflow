@@ -57,9 +57,7 @@ test("a month has the same numbers as Movimentos and compares with before", asyn
 
   await page.getByRole("link", { name: "Mês anterior" }).click();
   await expect(
-    page.getByRole("heading", {
-      name: `${showMonth(last)} ${last.slice(0, 4)}`,
-    }),
+    page.getByText(`${showMonth(last)} ${last.slice(0, 4)}`, { exact: true }),
   ).toBeVisible();
   await expect(page.locator("dd").first()).toHaveText("80,00 €");
   await expect(main).toContainText(`${showMonth(before)}: 10,00 €`);
@@ -67,13 +65,22 @@ test("a month has the same numbers as Movimentos and compares with before", asyn
   await expect(page.getByText("no total das tuas contas")).toHaveCount(0);
 
   const chart = page.getByRole("slider", { name: "Dia do mês" });
-  await expect(chart).toHaveAttribute("aria-valuetext", /: 60,00\s€$/);
+  await expect(chart).toHaveAttribute(
+    "aria-valuetext",
+    /: 60,00\s€\. Até aqui: 80,00\s€$/,
+  );
   await tabTo(page, "Dia do mês");
   await page.keyboard.press("Home");
-  await expect(chart).toHaveAttribute("aria-valuetext", /: 20,00\s€$/);
+  await expect(chart).toHaveAttribute(
+    "aria-valuetext",
+    /: 20,00\s€\. Até aqui: 20,00\s€$/,
+  );
   const box = (await chart.boundingBox())!;
   await page.mouse.move(box.x + box.width - 2, box.y + 10);
-  await expect(chart).toHaveAttribute("aria-valuetext", /: 0,00\s€$/);
+  await expect(chart).toHaveAttribute(
+    "aria-valuetext",
+    /: 0,00\s€\. Até aqui: 80,00\s€$/,
+  );
   expect(await findProblems(page)).toEqual([]);
   await page.addStyleTag({ content: "html { font-size: 200% }" });
   expect(await findBadBoxes(page, 44)).toEqual([]);
@@ -85,6 +92,6 @@ test("a month has the same numbers as Movimentos and compares with before", asyn
   // A month to come has nothing to say yet.
   await page.goto("/finance?month=2099-01");
   await expect(
-    page.getByRole("heading", { name: showMonth(now) }),
+    page.getByText(`${showMonth(now)} ${now.slice(0, 4)}`, { exact: true }),
   ).toBeVisible();
 });
