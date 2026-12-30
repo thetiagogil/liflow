@@ -3,8 +3,30 @@
     "name": "Liflow",
     "description": "As tuas finanças e a tua vida, num só lugar."
   },
+  "shell": {
+    "home": "Início",
+    "mainMenu": "Menu principal",
+    "back": "Voltar ao Início",
+    "person": "Conta de {name}"
+  },
   "home": {
-    "underConstruction": "Ainda estamos a construir esta página."
+    "title": {
+      "toLog": "{count, plural, one {Falta # registo} other {Faltam # registos}} hoje",
+      "allLogged": "Está tudo registado",
+      "nothing": "Ainda não há nada para registar"
+    },
+    "toLog": "Por registar",
+    "logged": "Registado hoje",
+    "next": "A seguir",
+    "empty": {
+      "title": "O teu dia aparece aqui",
+      "detail": "O que falta registar, o que já registaste hoje e o que vem a seguir."
+    }
+  },
+  "finance": {
+    "name": "Finanças",
+    "summary": "Resumo",
+    "noAccounts": "Ainda sem contas."
   },
   "dialog": {
     "close": "Fechar"

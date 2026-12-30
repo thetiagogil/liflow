@@ -1,12 +1,14 @@
 "use client";
 
 import { Button as BaseButton } from "@base-ui/react/button";
+import Link from "next/link";
 import { Icon, type IconName } from "./icon";
 
 const looks = {
   main: "bg-accent text-surface hover:bg-accent-strong",
   soft: "bg-soft text-accent hover:bg-line",
   plain: "text-accent hover:bg-soft",
+  outline: "border border-edge text-accent hover:bg-soft",
 };
 
 const sizes = {
@@ -26,6 +28,8 @@ type ButtonProps = {
   type?: "button" | "submit";
   disabled?: boolean;
   onClick?: () => void;
+  /** Opens a page instead of doing something. */
+  href?: string;
 };
 
 export function Button({
@@ -38,25 +42,42 @@ export function Button({
   type = "button",
   disabled,
   onClick,
+  href,
 }: ButtonProps) {
+  const name = iconOnly ? children : undefined;
+  const className = [
+    "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 font-semibold whitespace-nowrap transition-colors",
+    "data-disabled:cursor-not-allowed data-disabled:bg-line data-disabled:text-muted",
+    looks[look],
+    sizes[size],
+    iconOnly ? "aspect-square" : "px-5",
+    wide ? "w-full" : "",
+  ].join(" ");
+  const content = (
+    <>
+      {icon && <Icon name={icon} />}
+      {!iconOnly && children}
+    </>
+  );
+
+  if (href) {
+    return (
+      <Link href={href} aria-label={name} title={name} className={className}>
+        {content}
+      </Link>
+    );
+  }
+
   return (
     <BaseButton
       type={type}
       disabled={disabled}
       onClick={onClick}
-      aria-label={iconOnly ? children : undefined}
-      title={iconOnly ? children : undefined}
-      className={[
-        "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 font-semibold whitespace-nowrap transition-colors",
-        "data-disabled:cursor-not-allowed data-disabled:bg-line data-disabled:text-muted",
-        looks[look],
-        sizes[size],
-        iconOnly ? "aspect-square" : "px-5",
-        wide ? "w-full" : "",
-      ].join(" ")}
+      aria-label={name}
+      title={name}
+      className={className}
     >
-      {icon && <Icon name={icon} />}
-      {!iconOnly && children}
+      {content}
     </BaseButton>
   );
 }

@@ -22,6 +22,8 @@
   /* One colour per module, for its lines and titles. */
   --color-finance: #1f5fa8;
   --color-body: #1b6f80;
+  /* The colour of the module around it. Set below, by data-module. */
+  --color-module: var(--color-muted);
 
   --text-*: initial;
   --text-xs: 0.8125rem;
@@ -49,6 +51,14 @@
     background: var(--color-surface);
     color: var(--color-ink);
     font-variant-numeric: tabular-nums;
+  }
+
+  [data-module="finance"] {
+    --color-module: var(--color-finance);
+  }
+
+  [data-module="body"] {
+    --color-module: var(--color-body);
   }
 
   :focus-visible {

@@ -4,10 +4,13 @@ import { Card } from "@/shared/components/card";
 import { EmptyMessage } from "@/shared/components/empty-message";
 import { FormError } from "@/shared/components/form-error";
 import { ListRow } from "@/shared/components/list-row";
+import { MenuLink } from "@/shared/components/menu-link";
 import { MoneyField } from "@/shared/components/money-field";
 import { TextField } from "@/shared/components/text-field";
 import { TextLink } from "@/shared/components/text-link";
 import { DialogExample } from "./dialog-example";
+import { HomeExample } from "./home-example";
+import { PersonExample } from "./person-example";
 
 /* The words here are examples for developers, so they are not in pt.json. */
 
@@ -76,6 +79,10 @@ export function ComponentGallery() {
           <Button>Guardar</Button>
           <Button look="soft">Editar</Button>
           <Button look="plain">Cancelar</Button>
+          <Button look="outline">Confirmar</Button>
+          <Button look="outline" href="/components">
+            Abrir página
+          </Button>
           <Button icon="plus">Adicionar</Button>
           <Button icon="plus" iconOnly>
             Adicionar
@@ -134,14 +141,67 @@ export function ComponentGallery() {
           <Card title="Finanças" tone="finance">
             <ul>
               <ListRow title="Movimentos" href="/components" />
+              <ListRow
+                title="Ginásio"
+                mark
+                action={{ label: "Registar", href: "/components" }}
+              />
               <ListRow title="Listas" detail="3 abertas" href="/components" />
             </ul>
           </Card>
-          <Card title="Corpo" tone="body">
+          <Card title="Corpo" tone="body" href="/components">
             <p className="text-xl font-medium">3 de 4</p>
             <p className="text-sm text-muted">treinos esta semana</p>
           </Card>
         </div>
+      </Group>
+
+      <Group title="Menu link">
+        <div className="grid items-start gap-8 md:grid-cols-3">
+          <ul>
+            <MenuLink href="/components" icon="home" layout="row">
+              Início
+            </MenuLink>
+            <MenuLink
+              href="/components"
+              icon="wallet"
+              layout="row"
+              current="page"
+            >
+              Finanças
+            </MenuLink>
+          </ul>
+          <ul>
+            <MenuLink href="/components" icon="home" layout="icon">
+              Início
+            </MenuLink>
+            <MenuLink
+              href="/components"
+              icon="wallet"
+              layout="icon"
+              current="true"
+            >
+              Finanças
+            </MenuLink>
+          </ul>
+          <ul className="flex">
+            <MenuLink href="/components" icon="home" layout="bar">
+              Início
+            </MenuLink>
+            <MenuLink
+              href="/components"
+              icon="wallet"
+              layout="bar"
+              current="page"
+            >
+              Finanças
+            </MenuLink>
+          </ul>
+        </div>
+      </Group>
+
+      <Group title="Person menu">
+        <PersonExample />
       </Group>
 
       <Group title="Dialog">
@@ -154,6 +214,15 @@ export function ComponentGallery() {
           detail="Adiciona a primeira despesa para começar."
           action={<Button icon="plus">Adicionar</Button>}
         />
+        <EmptyMessage
+          boxed
+          title="O teu dia aparece aqui"
+          detail="O que falta registar e o que já registaste hoje."
+        />
+      </Group>
+
+      <Group title="Início with example data">
+        <HomeExample />
       </Group>
     </main>
   );

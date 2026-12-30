@@ -12,7 +12,7 @@ Liflow has a **common space** (Home, calendar, goals, menus, settings) and **mod
 
 The lint check enforces this. The rule is in `eslint-borders.mjs`.
 
-Each module tells the app its name, colour, pages and list for Home in one file, `src/modules/<module>/module.ts`. A new module is a new folder and one line in the module list.
+Each module tells the app its name, colour, icon, pages and what it gives to Início in one file, `src/modules/<module>/module.ts`. The type is in `src/shared/module.ts`. A new module is a new folder and one line in the module list, `src/features/shell/domain/modules.ts`. The menus and Início need nothing else. Its texts, colour and page addresses go where the table below says.
 
 ## Where code goes
 
@@ -26,6 +26,7 @@ A folder is created only when it has something in it.
 | The common space, or something for the whole app | `src/features/<feature>`        |
 | A connection to an outside service               | `src/platform`                  |
 | A button, field or window                        | `src/shared/components`         |
+| A colour, text size or corner                    | `src/app/globals.css`           |
 | App texts, language and time zone                | `src/shared/i18n`               |
 | Tables and database rules                        | `supabase/migrations`           |
 | Browser tests                                    | `e2e`                           |

@@ -10,7 +10,10 @@ export default defineConfig({
   workers: 1,
   use: { baseURL: address, locale: "pt-PT" },
   projects: [
-    { name: "phone", use: { ...devices["Pixel 7"] } },
+    {
+      name: "phone",
+      use: { ...devices["Pixel 7"], viewport: { width: 390, height: 844 } },
+    },
     { name: "computer", use: { ...devices["Desktop Chrome"] } },
   ],
   webServer: {

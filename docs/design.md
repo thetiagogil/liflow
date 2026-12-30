@@ -10,24 +10,42 @@ Calm, modern and minimalist: a white page, thin lines, small corners and blue as
 - Only pages that already work are shown in the menus.
 - Each page gets a final design with example data, and an OK, before it is built.
 
+### What goes where
+
+Each page answers one question. What doesn't answer it goes on another page.
+
+| Page                 | Its question                                                 |
+| -------------------- | ------------------------------------------------------------ |
+| Início               | What about today? Never charts, budgets, history or settings |
+| Finanças: Resumo     | How is my month going?                                       |
+| Finanças: Movimentos | What did I spend?                                            |
+| Finanças: Listas     | What do I want to buy?                                       |
+| Finanças: Contas     | Where is my money?                                           |
+| Finanças: Plano      | What repeats?                                                |
+| Calendário (phase 2) | What about the other days?                                   |
+| Objetivos (phase 2)  | How are my goals and habits going?                           |
+| The person's menu    | Account, modules on and off, and export                      |
+
 ## Components
 
 - The same job is always done by the same component. A page places components and never restyles them.
 - When a component can't do something, it gets a new option. There is no second copy.
 - They are in `src/shared/components`, built on Base UI. A new one goes in this list and on the components page.
 
-| Component      | Its job                                                                        |
-| -------------- | ------------------------------------------------------------------------------ |
-| `Button`       | Does something. Looks: main, soft, plain. Sizes: medium (44 px), large (56 px) |
-| `TextField`    | One line of text, with its label, hint, error and a small link                 |
-| `MoneyField`   | An amount in euros. Reads `18,60` and gives 1860 cents                         |
-| `FormError`    | What went wrong with a whole form, above its button                            |
-| `TextLink`     | A link in words that opens a page                                              |
-| `Card`         | A block of a page, with a line on top, plain or in a module's colour           |
-| `ListRow`      | One line of a list. With an address, the whole row opens a page                |
-| `Dialog`       | A window over the page: from the bottom on a phone, centred on a computer      |
-| `EmptyMessage` | What a page or list shows while it has nothing in it                           |
-| `Icon`         | A small picture beside words                                                   |
+| Component      | Its job                                                                                                                   |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `Button`       | Does something. Looks: main, soft, plain, outline. Sizes: medium (44 px), large (56 px). With an address, it opens a page |
+| `TextField`    | One line of text, with its label, hint, error and a small link                                                            |
+| `MoneyField`   | An amount in euros. Reads `18,60` and gives 1860 cents                                                                    |
+| `FormError`    | What went wrong with a whole form, above its button                                                                       |
+| `TextLink`     | A link in words that opens a page                                                                                         |
+| `Card`         | A block of a page, with a line on top, plain or in a module's colour. Its title can open a page                           |
+| `ListRow`      | One line of a list. With an address, the whole row opens a page. Can have an empty circle and a button                    |
+| `Dialog`       | A window over the page: from the bottom on a phone, centred on a computer                                                 |
+| `EmptyMessage` | What a page or list shows while it has nothing in it, with or without a dashed box                                        |
+| `MenuLink`     | One place in a menu: a row, only its icon, or in the bar of a phone                                                       |
+| `PersonMenu`   | The round initial of the person, which opens a small menu                                                                 |
+| `Icon`         | A small picture beside words                                                                                              |
 
 To see them all in every state, run `npm run dev` and open http://localhost:3000/components after logging in. That page doesn't exist online.
 

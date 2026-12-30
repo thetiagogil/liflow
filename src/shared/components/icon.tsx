@@ -1,7 +1,12 @@
 const paths = {
+  back: "M15 5l-7 7 7 7",
   close: "M6 6l12 12M18 6L6 18",
   forward: "M9 5l7 7-7 7",
+  home: "M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z",
   plus: "M12 5v14M5 12h14",
+  summary: "M5 19v-6M12 19V5M19 19v-9",
+  wallet:
+    "M18 8V5H6a2 2 0 0 0 0 4h13a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V7M16 14h.01",
 };
 
 export type IconName = keyof typeof paths;

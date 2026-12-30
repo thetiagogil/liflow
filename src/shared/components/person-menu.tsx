@@ -1,0 +1,60 @@
+"use client";
+
+import { Menu } from "@base-ui/react/menu";
+import { startTransition } from "react";
+
+type PersonMenuProps = {
+  name: string;
+  /** What a screen reader says for the round initial. */
+  label: string;
+  /** Shows the name beside the initial. */
+  showName?: boolean;
+  items: { label: string; onSelect: () => void }[];
+};
+
+/** The round initial of a person, which opens a small menu. */
+export function PersonMenu({
+  name,
+  label,
+  showName = false,
+  items,
+}: PersonMenuProps) {
+  return (
+    <Menu.Root>
+      <Menu.Trigger
+        className={`flex min-h-11 min-w-11 cursor-pointer items-center gap-3 rounded-md transition-colors hover:bg-soft data-popup-open:bg-soft ${showName ? "w-full px-3 py-1" : "justify-center"}`}
+      >
+        <span
+          aria-hidden="true"
+          className="flex size-8 shrink-0 items-center justify-center rounded-full bg-line text-sm font-semibold text-accent"
+        >
+          {Array.from(name)[0]?.toUpperCase()}
+        </span>
+        {showName && (
+          <span
+            aria-hidden="true"
+            className="min-w-0 text-left text-sm font-medium wrap-anywhere"
+          >
+            {name}
+          </span>
+        )}
+        <span className="sr-only">{label}</span>
+      </Menu.Trigger>
+      <Menu.Portal>
+        <Menu.Positioner sideOffset={6} align="start" collisionPadding={12}>
+          <Menu.Popup className="min-w-40 rounded-md border border-edge bg-surface p-1">
+            {items.map((item) => (
+              <Menu.Item
+                key={item.label}
+                onClick={() => startTransition(item.onSelect)}
+                className="flex min-h-11 cursor-pointer items-center rounded-md px-3 text-base outline-none data-highlighted:bg-soft data-highlighted:text-accent"
+              >
+                {item.label}
+              </Menu.Item>
+            ))}
+          </Menu.Popup>
+        </Menu.Positioner>
+      </Menu.Portal>
+    </Menu.Root>
+  );
+}
