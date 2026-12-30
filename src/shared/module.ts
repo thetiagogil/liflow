@@ -41,6 +41,16 @@ export type ModuleHome = {
   line: { value: string; detail: string } | { empty: string };
 };
 
+/** Something with a date, for the calendar. The texts are already translated. */
+export type DatedItem = HomeItem & {
+  /** Such as "2026-12-30". */
+  day: string;
+  /** When it takes more than one day. */
+  lastDay?: string;
+  /** The page it opens. */
+  href: string;
+};
+
 /** What a module tells the app about itself. See docs/architecture.md. */
 export type AppModule = {
   name: TextName;
@@ -49,6 +59,8 @@ export type AppModule = {
   /** Only pages that work. The first one opens with the module. */
   pages: [ModulePage, ...ModulePage[]];
   loadHome: () => Promise<ModuleHome>;
+  /** What it has between two days, for the calendar. */
+  loadDates?: (firstDay: string, lastDay: string) => Promise<DatedItem[]>;
   /** What it puts in the add window, which opens from every page. */
   AddContent?: () => Promise<ReactNode>;
 };

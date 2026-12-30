@@ -1,6 +1,8 @@
 const paths = {
   back: "M15 5l-7 7 7 7",
   bank: "M4 10l8-5 8 5zM6 10v8M12 10v8M18 10v8M4 19h16",
+  calendar:
+    "M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 11h16M8 3v4M16 3v4",
   check: "M5 13l4 4L19 7",
   checklist: "M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 17h7",
   close: "M6 6l12 12M18 6L6 18",

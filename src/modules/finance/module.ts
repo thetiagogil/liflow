@@ -1,5 +1,6 @@
 import type { AppModule } from "@/shared/module";
 import { AddEntryContent } from "./entries/components/add-entry-content";
+import { loadDates } from "./calendar/server/dates";
 import { loadHome } from "./home/server/home";
 
 export const finance: AppModule = {
@@ -18,5 +19,6 @@ export const finance: AppModule = {
     { name: "finance.plan.title", icon: "repeat", href: "/finance/plan" },
   ],
   loadHome,
+  loadDates,
   AddContent: AddEntryContent,
 };

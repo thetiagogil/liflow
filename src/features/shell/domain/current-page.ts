@@ -1,7 +1,7 @@
 import type { AppModule } from "@/shared/module";
 
 /** The part of a module that the menus need. It can go to the browser. */
-export type MenuModule = Omit<AppModule, "loadHome">;
+export type MenuModule = Omit<AppModule, "loadDates" | "loadHome">;
 
 /** The module and the page an address belongs to. Início belongs to none. */
 export function findCurrentPage(modules: MenuModule[], address: string) {
