@@ -160,6 +160,8 @@ test("adding works with the keyboard, large text and a screen reader", async ({
   await tabTo(page, "Adicionar");
   await page.keyboard.press("Enter");
   const window = page.getByRole("dialog");
+  await expect(window.getByLabel("Escreve numa linha")).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(window.getByLabel("Valor")).toBeFocused();
   expect(await findProblems(page)).toEqual([]);
   await page.keyboard.type("5");

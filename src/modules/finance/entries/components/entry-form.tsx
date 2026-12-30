@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/shared/components/button";
 import { ChoiceField } from "@/shared/components/choice-field";
 import { FormError } from "@/shared/components/form-error";
@@ -20,7 +20,17 @@ export type EntryFormProps = {
   /** The account that is already chosen in a new entry. */
   firstAccountId?: string;
   /** What a new entry already has written. */
-  start?: { kind: EntryKind; cents: number; personId?: string };
+  start?: {
+    kind: EntryKind;
+    cents: number;
+    note?: string;
+    categoryId?: string | null;
+    personId?: string;
+    /** People who share it in equal parts. */
+    splitWith?: string[];
+  };
+  /** Puts the cursor on the save button, when all is already filled in. */
+  isReadyToSave?: boolean;
   /** The entry to change. Without it, the form adds one. */
   entry?: Entry;
   onSaved: () => void;
@@ -30,6 +40,7 @@ export function EntryForm({
   choices: { accounts, categories, people },
   firstAccountId = accounts.find(({ isArchived }) => !isArchived)?.id,
   start,
+  isReadyToSave = false,
   entry,
   onSaved,
 }: EntryFormProps) {
@@ -41,14 +52,24 @@ export function EntryForm({
   const [person, setPerson] = useState(
     entry?.personId ?? start?.personId ?? "",
   );
-  const [category, setCategory] = useState(entry?.categoryId ?? "");
+  const [category, setCategory] = useState(
+    entry?.categoryId ?? start?.categoryId ?? "",
+  );
   const [account, setAccount] = useState(
     entry?.accountId ?? firstAccountId ?? "",
   );
   const [toAccount, setToAccount] = useState(entry?.toAccountId ?? "");
   const [day, setDay] = useState(entry?.day ?? today());
-  const [note, setNote] = useState(entry?.note ?? "");
+  const [note, setNote] = useState(entry?.note ?? start?.note ?? "");
   const { problem, isPending, submit } = useSave(saveEntry, onSaved);
+
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (!isReadyToSave) return;
+    formRef.current
+      ?.querySelector<HTMLButtonElement>("button[type=submit]")
+      ?.focus();
+  }, [isReadyToSave]);
 
   // What is hidden or archived shows only where it was already chosen.
   const openAccounts = accounts.filter(
@@ -75,7 +96,7 @@ export function EntryForm({
   const target = targets.find(({ value }) => value === toAccount) ?? targets[0];
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-5">
+    <form ref={formRef} onSubmit={submit} className="flex flex-col gap-5">
       {entry && <input type="hidden" name="id" value={entry.id} />}
       <MoneyField
         label={t("amount")}
@@ -160,6 +181,7 @@ export function EntryForm({
           cents={cents}
           people={people}
           saved={entry?.splits}
+          startWith={start?.splitWith}
           payer={person}
           onPayerChange={setPerson}
         />

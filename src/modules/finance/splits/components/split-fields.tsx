@@ -22,6 +22,8 @@ type SplitFieldsProps = {
   people: Person[];
   /** The parts of the others, when the expense already has them. */
   saved?: { personId: string; cents: number }[];
+  /** Who comes chosen in a new expense. */
+  startWith?: string[];
   /** Who paid. Empty when it was the person of the app. */
   payer: string;
   onPayerChange: (personId: string) => void;
@@ -32,16 +34,22 @@ export function SplitFields({
   cents,
   people,
   saved = [],
+  startWith = [],
   payer,
   onPayerChange,
 }: SplitFieldsProps) {
   const t = useTranslations("finance.splits");
-  const [isOn, setIsOn] = useState(saved.length > 0 || payer !== "");
+  const [isOn, setIsOn] = useState(
+    saved.length > 0 || startWith.length > 0 || payer !== "",
+  );
   // Who paid is always one of them, also when no part is theirs.
   const [chosen, setChosen] = useState<string[]>([
-    ...new Set(saved.map(({ personId }) => personId).concat(payer || [])),
+    ...new Set(
+      saved.map(({ personId }) => personId).concat(startWith, payer || []),
+    ),
   ]);
   const [method, setMethod] = useState<SplitMethod>(() => {
+    if (startWith.length > 0) return "equal";
     const parts = chosen.map((id) => ({
       cents: saved.find(({ personId }) => personId === id)?.cents ?? 0,
     }));
