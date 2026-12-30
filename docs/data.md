@@ -33,7 +33,7 @@ Two views add up the entries, so no total is ever stored: `account_balances` (wh
 
 1. Money is stored in whole cents, never decimals.
 2. An account's balance uses the full amount paid. Spending uses only your share.
-3. A payback clears a debt and is never income. If someone else paid, only your share counts and no account changes.
+3. A payback clears a debt and is never income. If someone else paid, only your share counts and no account changes. It covers the debts of its own trip, then the oldest ones, and what is left counts for the next debt. When the two are even, everything before is settled. `open_debts` holds this rule.
 4. Transfers and investment gains or losses are never income or expense.
 5. When a split doesn't divide evenly, the extra cent is yours.
 6. A save that touches several tables happens completely or not at all.
