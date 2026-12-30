@@ -30,7 +30,9 @@
       "title": "Resumo",
       "spent": "Gasto",
       "received": "Recebido",
-      "byCategory": "Gasto por categoria"
+      "byCategory": "Gasto por categoria",
+      "investments": "Investimentos",
+      "gained": "Ganho este mês"
     },
     "accounts": {
       "title": "Contas",
@@ -65,7 +67,11 @@
         "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
       },
       "firstOne": "Para registar um movimento, junta primeiro uma conta.",
-      "checkedOn": "Confirmado: {day}"
+      "checkedOn": "Confirmado: {day}",
+      "valuedOn": "Atualizado: {day}",
+      "worth": "Valor atual",
+      "putIn": "Posto aqui",
+      "gained": "Ganho desde o início"
     },
     "home": {
       "expenses": "As despesas de hoje",
@@ -92,7 +98,9 @@
       "kinds": {
         "expense": "Despesa",
         "income": "Receita",
-        "transfer": "Transferência"
+        "transfer": "Transferência",
+        "gain": "Ganho",
+        "loss": "Perda"
       },
       "category": "Categoria",
       "noCategory": "Sem categoria",
@@ -121,7 +129,8 @@
       "sums": {
         "spent": "Gasto: {amount}",
         "received": "Recebido: {amount}",
-        "moved": "Transferido: {amount}"
+        "moved": "Transferido: {amount}",
+        "gained": "Ganhos e perdas: {amount}"
       },
       "clear": "Limpar",
       "noneTitle": "Nada encontrado",
@@ -167,6 +176,14 @@
         "changed": "O saldo mudou entretanto. Vê a diferença outra vez.",
         "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
       }
+    },
+    "valueUpdate": {
+      "title": "Atualizar valor",
+      "worth": "Quanto vale agora?",
+      "last": "Da última vez valia {amount}.",
+      "gain": "Ganho de {amount}",
+      "loss": "Perda de {amount}",
+      "save": "Guardar"
     }
   },
   "offline": {

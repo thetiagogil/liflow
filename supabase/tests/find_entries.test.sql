@@ -27,7 +27,7 @@ set local request.jwt.claims = '{"sub": "aaaaaaaa-0000-0000-0000-000000000000"}'
 
 select results_eq(
   $$ select * from public.total_entries() $$,
-  $$ values (4::bigint, 300::bigint, 5000::bigint, 300::bigint) $$,
+  $$ values (4::bigint, 300::bigint, 5000::bigint, 300::bigint, 0::bigint) $$,
   'without filters, everything counts, and transfers stay apart'
 );
 select results_eq(
@@ -67,7 +67,7 @@ select results_eq(
 );
 select results_eq(
   $$ select * from public.total_entries(of_kind => 'expense', first_day => '2026-12-01') $$,
-  $$ values (1::bigint, 200::bigint, 0::bigint, 0::bigint) $$,
+  $$ values (1::bigint, 200::bigint, 0::bigint, 0::bigint, 0::bigint) $$,
   'filters work together'
 );
 

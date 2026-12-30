@@ -44,6 +44,8 @@ export type EntryTotals = {
   spentCents: number;
   receivedCents: number;
   movedCents: number;
+  /** What investments won, less what they lost. */
+  gainedCents: number;
 };
 
 /** What all the entries that match add up to, also the ones not on screen. */
@@ -59,6 +61,7 @@ export async function readTotals(filters: EntryFilters): Promise<EntryTotals> {
     spentCents: data.spent_cents,
     receivedCents: data.received_cents,
     movedCents: data.moved_cents,
+    gainedCents: data.gained_cents,
   };
 }
 

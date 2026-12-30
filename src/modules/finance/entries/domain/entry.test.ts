@@ -22,6 +22,8 @@ const entries = [
   entry("2026-12-30", "income", 1000),
   entry("2026-12-28", "expense", 500),
   entry("2026-12-28", "transfer", 9000),
+  entry("2026-12-28", "gain", 700),
+  entry("2026-12-28", "loss", 30),
 ];
 
 test("each day adds up what came in and what went out", () => {
