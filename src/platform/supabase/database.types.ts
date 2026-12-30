@@ -228,6 +228,73 @@ export type Database = {
           },
         ];
       };
+      goal_moves: {
+        Row: {
+          cents: number;
+          created_at: string;
+          goal_id: string;
+          id: string;
+          moved_on: string;
+          owner_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          cents: number;
+          created_at?: string;
+          goal_id: string;
+          id?: string;
+          moved_on: string;
+          owner_id?: string;
+        };
+        Update: {
+          cents?: number;
+          created_at?: string;
+          goal_id?: string;
+          id?: string;
+          moved_on?: string;
+          owner_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "goal_moves_owner_id_goal_id_fkey";
+            columns: ["owner_id", "goal_id"];
+            isOneToOne: false;
+            referencedRelation: "goals";
+            referencedColumns: ["owner_id", "id"];
+          },
+        ];
+      };
+      goals: {
+        Row: {
+          created_at: string;
+          id: string;
+          module: string | null;
+          name: string;
+          owner_id: string;
+          target_cents: number;
+          target_on: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          module?: string | null;
+          name: string;
+          owner_id?: string;
+          target_cents: number;
+          target_on: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          module?: string | null;
+          name?: string;
+          owner_id?: string;
+          target_cents?: number;
+          target_on?: string;
+        };
+        Relationships: [];
+      };
       list_items: {
         Row: {
           created_at: string;
@@ -509,6 +576,22 @@ export type Database = {
           cents: number | null;
           person_id: string | null;
           trip_id: string | null;
+        };
+        ComputedFields: never;
+        Relationships: [];
+      };
+      goal_totals: {
+        Row: {
+          cents: number;
+          goal_id: string;
+        };
+        ComputedFields: never;
+        Relationships: [];
+      };
+      monthly_set_aside: {
+        Row: {
+          cents: number | null;
+          month: string | null;
         };
         ComputedFields: never;
         Relationships: [];

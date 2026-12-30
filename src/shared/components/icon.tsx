@@ -6,6 +6,7 @@ const paths = {
   close: "M6 6l12 12M18 6L6 18",
   down: "M6 9l6 6 6-6",
   forward: "M9 5l7 7-7 7",
+  goal: "M6 21V4M6 5h11l-2.5 4 2.5 4H6",
   home: "M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z",
   list: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",
   plus: "M12 5v14M5 12h14",

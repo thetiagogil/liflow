@@ -452,5 +452,51 @@
       "oldLink": "Este link já não funciona. Pede outro.",
       "unavailable": "Não conseguimos ligar-nos agora. Tenta outra vez daqui a pouco."
     }
+  },
+  "goals": {
+    "title": "Objetivos",
+    "all": "Os teus objetivos",
+    "add": "Novo objetivo",
+    "edit": "Editar",
+    "editTitle": "Editar objetivo",
+    "name": "Para quê",
+    "target": "Objetivo",
+    "day": "Até quando",
+    "module": "Área",
+    "noModule": "Toda a app",
+    "save": "Guardar",
+    "delete": "Apagar",
+    "deleteTitle": "Apagar o objetivo?",
+    "deleteDetail": "O que puseste de lado para ele também é apagado. As contas ficam iguais.",
+    "of": "de {amount}",
+    "until": "Até {day}",
+    "states": {
+      "going": "{amount} por mês",
+      "reached": "conseguido",
+      "late": "a data passou, faltam {amount}"
+    },
+    "progress": "Como vai",
+    "saved": "De lado",
+    "perMonth": "Precisa, por mês",
+    "percent": "{percent}%",
+    "ways": {
+      "aside": "Pôr de lado",
+      "back": "Tirar"
+    },
+    "amount": "Valor",
+    "noAccount": "Só marca o dinheiro. As contas não mudam.",
+    "moveDay": "Data",
+    "moves": "Histórico",
+    "setAside": "Posto de lado",
+    "tookBack": "Tirado",
+    "emptyTitle": "Ainda sem objetivos",
+    "emptyDetail": "Junta o primeiro, por exemplo a entrada para uma casa.",
+    "problems": {
+      "name": "Escreve um nome, até 60 letras.",
+      "amount": "Escreve um valor acima de zero, como 50.",
+      "day": "Escolhe uma data.",
+      "tooMuch": "Não tens tanto de lado neste objetivo.",
+      "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
+    }
   }
 }
