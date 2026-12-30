@@ -35,7 +35,7 @@ where id = '00000000-0000-0000-0000-000000000002';
 
 -- Ana has a bit of everything. Rui has nothing, to see the empty pages.
 insert into public.accounts (owner_id, name, kind, starting_cents, is_archived, created_at)
-select '00000000-0000-0000-0000-000000000001', name, kind, cents, is_archived, now() + n * interval '1 second'
+select '00000000-0000-0000-0000-000000000001', name, kind, cents, is_archived, now() - interval '60 days' + n * interval '1 second'
 from (values
   (1, 'Conta à ordem', 'bank', 124050, false),
   (2, 'Carteira', 'cash', 3500, false),
@@ -86,3 +86,14 @@ join public.accounts as origin
   on origin.name = from_name and origin.owner_id = '00000000-0000-0000-0000-000000000001'
 join public.accounts as target
   on target.name = to_name and target.owner_id = origin.owner_id;
+
+-- The bank was last compared more than a week ago, so Início asks for it.
+insert into public.balance_checks (owner_id, account_id, checked_on, real_cents)
+select owner_id, accounts.id, current_date - days_ago, real_cents
+from (values
+  ('Conta à ordem', 9, 101250),
+  ('Carteira', 2, 9850),
+  ('Cartão refeição', 1, 7660)
+) as checks (name, days_ago, real_cents)
+join public.accounts using (name)
+where owner_id = '00000000-0000-0000-0000-000000000001';

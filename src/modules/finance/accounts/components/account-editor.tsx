@@ -78,6 +78,7 @@ function AccountForm({
       <MoneyField
         label={t("starting")}
         name="starting"
+        canBeNegative
         hint={t("startingHint")}
         defaultCents={account?.startingCents}
       />

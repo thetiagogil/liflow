@@ -24,6 +24,11 @@ export function today(now = new Date()): string {
   return isoDay.format(now);
 }
 
+/** How many days go from one day to a later one. */
+export function daysBetween(from: string, to: string): number {
+  return (Date.parse(to) - Date.parse(from)) / 86_400_000;
+}
+
 /** The first day of the month of this day. */
 export function monthStart(day: string): string {
   return `${day.slice(0, 8)}01`;

@@ -64,14 +64,18 @@
         "amount": "Escreve um valor, como 18,60.",
         "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
       },
-      "firstOne": "Para registar um movimento, junta primeiro uma conta."
+      "firstOne": "Para registar um movimento, junta primeiro uma conta.",
+      "checkedOn": "Confirmado: {day}"
     },
     "home": {
       "expenses": "As despesas de hoje",
       "log": "Registar",
       "nothingSpent": "Hoje não gastei nada",
       "quietDay": "Sem despesas hoje",
-      "spent": "gastos em {month}"
+      "spent": "gastos em {month}",
+      "balance": "Saldo: {account}",
+      "neverChecked": "Ainda não foi confirmado.",
+      "check": "Confirmar"
     },
     "entries": {
       "title": "Movimentos",
@@ -143,6 +147,24 @@
       "problems": {
         "name": "Escreve um nome, até 40 letras.",
         "sameName": "Já tens uma categoria com este nome.",
+        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
+      }
+    },
+    "balanceCheck": {
+      "title": "Confirmar saldo",
+      "real": "Quanto tem agora: {account}",
+      "inApp": "Aqui tem {amount}.",
+      "right": "Bate certo.",
+      "missing": "{amount} por registar",
+      "cameIn": "A conta tem mais do que está aqui.",
+      "wentOut": "A conta tem menos do que está aqui.",
+      "confirm": "Confirmar",
+      "addMissing": "Adicionar o que falta",
+      "saveUntracked": "Guardar a diferença sem detalhe",
+      "untracked": "Sem detalhe",
+      "problems": {
+        "amount": "Escreve um valor, como 18,60.",
+        "changed": "O saldo mudou entretanto. Vê a diferença outra vez.",
         "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
       }
     }

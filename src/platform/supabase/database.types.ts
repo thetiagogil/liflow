@@ -40,6 +40,45 @@ export type Database = {
         };
         Relationships: [];
       };
+      balance_checks: {
+        Row: {
+          account_id: string;
+          checked_on: string;
+          created_at: string;
+          id: string;
+          owner_id: string;
+          real_cents: number;
+          untracked_cents: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          account_id: string;
+          checked_on: string;
+          created_at?: string;
+          id?: string;
+          owner_id?: string;
+          real_cents: number;
+          untracked_cents?: number;
+        };
+        Update: {
+          account_id?: string;
+          checked_on?: string;
+          created_at?: string;
+          id?: string;
+          owner_id?: string;
+          real_cents?: number;
+          untracked_cents?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "balance_checks_owner_id_account_id_fkey";
+            columns: ["owner_id", "account_id"];
+            isOneToOne: false;
+            referencedRelation: "accounts";
+            referencedColumns: ["owner_id", "id"];
+          },
+        ];
+      };
       categories: {
         Row: {
           created_at: string;
@@ -193,6 +232,16 @@ export type Database = {
       };
     };
     Functions: {
+      check_balance: {
+        Args: {
+          entry_note: string;
+          in_account: string;
+          on_day: string;
+          real_cents: number;
+          shown_cents: number;
+        };
+        Returns: undefined;
+      };
       find_entries: {
         Args: {
           first_day?: string;

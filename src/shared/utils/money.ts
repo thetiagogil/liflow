@@ -28,9 +28,16 @@ export function showChange(cents: number): string {
   return changes.format(cents / 100);
 }
 
-/** Reads an amount as people type it in Portugal. Gives null if it isn't one. */
+/**
+ * Reads an amount as people type it in Portugal, also below zero. Gives null
+ * if it isn't one.
+ */
 export function parseCents(text: string): number | null {
-  const typed = text.replace(/[\s€]/g, "").replace(/^,(?=\d)/, "0,");
+  const typed = text
+    .replace(/[\s€]/g, "")
+    .replace(/^[-−]/, "")
+    .replace(/^,(?=\d)/, "0,");
+  const isNegative = /^\s*[-−]/.test(text);
 
   const match =
     // 18 | 18,6 | 18,60 | 1250 | 1.250,00
@@ -42,12 +49,15 @@ export function parseCents(text: string): number | null {
   const [, euros = "", decimals = ""] = match;
   const cents = Number(euros.replaceAll(".", "") + decimals.padEnd(2, "0"));
 
-  return Number.isSafeInteger(cents) ? cents : null;
+  if (!Number.isSafeInteger(cents)) return null;
+
+  return isNegative && cents > 0 ? -cents : cents;
 }
 
 /** 1860 becomes "18,60", ready to be edited in a field. */
 export function centsToText(cents: number): string {
-  const digits = String(cents).padStart(3, "0");
+  const digits = String(Math.abs(cents)).padStart(3, "0");
+  const sign = cents < 0 ? "-" : "";
 
-  return `${digits.slice(0, -2)},${digits.slice(-2)}`;
+  return `${sign}${digits.slice(0, -2)},${digits.slice(-2)}`;
 }
