@@ -444,7 +444,11 @@
       "email": "Email",
       "password": "Palavra-passe",
       "submit": "Entrar",
-      "forgot": "Esqueceste-te?"
+      "forgot": "Esqueceste-te?",
+      "example": "Entrar como",
+      "noExample": "Escolhe um exemplo",
+      "everything": "{name}, com tudo preenchido",
+      "nothing": "{name}, sem nada ainda"
     },
     "forgotPassword": {
       "title": "Nova palavra-passe",
