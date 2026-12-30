@@ -72,6 +72,7 @@ test("one line fills in the form, and Enter saves it", async ({
   await window.getByRole("button", { name: "Dividir com Ana" }).click();
   await expect(window.getByText("A tua parte: 10,00 €")).toBeVisible();
   await window.getByRole("button", { name: "Guardar" }).click();
+  await expect(window).toHaveCount(0);
   await expect(rows.first()).toContainText("-10,00 €");
   expect(await findBadBoxes(page, 44)).toEqual([]);
 });

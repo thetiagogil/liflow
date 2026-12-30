@@ -1,7 +1,12 @@
 import { expect, test } from "vitest";
 import { countFree } from "./free";
 
-const month = { receivedCents: 100000, spentCents: 40000, comingCents: 9990 };
+const month = {
+  receivedCents: 100000,
+  spentCents: 40000,
+  comingCents: 9990,
+  setAsideCents: 0,
+};
 
 test("what came in, less what was spent and what is still to pay", () => {
   expect(countFree(month, "2026-12-30", "2026-12-31")).toEqual({
@@ -26,4 +31,12 @@ test("there is nothing to say before any money comes in", () => {
   expect(
     countFree({ ...month, receivedCents: 0 }, "2026-12-30", "2026-12-31"),
   ).toBeNull();
+});
+
+test("money set aside is not free, and money taken back is again", () => {
+  const free = (setAsideCents: number) =>
+    countFree({ ...month, setAsideCents }, "2026-12-30", "2026-12-31")?.cents;
+
+  expect(free(10000)).toBe(40010);
+  expect(free(-10000)).toBe(60010);
 });

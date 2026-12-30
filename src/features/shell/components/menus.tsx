@@ -5,6 +5,7 @@ import { Icon } from "@/shared/components/icon";
 import { MenuLink } from "@/shared/components/menu-link";
 import { PersonMenu } from "@/shared/components/person-menu";
 import { AddButton } from "./add-window";
+import { commonPages } from "../domain/common-pages";
 import { findCurrentPage, type MenuModule } from "../domain/current-page";
 
 type MenusProps = {
@@ -38,6 +39,23 @@ export function Menus({
       >
         {t("shell.home")}
       </MenuLink>
+      {commonPages.map(({ name, icon, href }) => (
+        <MenuLink
+          key={href}
+          href={href}
+          icon={icon}
+          layout={layout}
+          current={
+            address === href
+              ? "page"
+              : address.startsWith(`${href}/`)
+                ? "true"
+                : undefined
+          }
+        >
+          {t(name)}
+        </MenuLink>
+      ))}
       {modules.map((module) => (
         <MenuLink
           key={module.name}

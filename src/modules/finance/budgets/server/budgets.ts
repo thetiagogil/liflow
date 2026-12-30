@@ -18,10 +18,25 @@ export async function readBudgets(): Promise<Budget[]> {
 /** "Livre este mês" on this day, from what its month has so far. */
 export async function readFree(today: string, month: Month) {
   const lastDay = monthEnd(today);
-  const coming = await readComingRepeats(monthStart(today), lastDay);
+  const supabase = await createClient();
+  const [coming, setAside] = await Promise.all([
+    readComingRepeats(monthStart(today), lastDay),
+    // Goals belong to the whole app, so this only reads their total.
+    supabase
+      .from("monthly_set_aside")
+      .select("cents")
+      .eq("month", monthStart(today))
+      .maybeSingle(),
+  ]);
+  if (setAside.error) throw setAside.error;
+
   const comingCents = coming
     .filter(({ repeat }) => repeat.type !== "income")
     .reduce((sum, { repeat }) => sum + repeat.cents, 0);
 
-  return countFree({ ...month, comingCents }, today, lastDay);
+  return countFree(
+    { ...month, comingCents, setAsideCents: setAside.data?.cents ?? 0 },
+    today,
+    lastDay,
+  );
 }

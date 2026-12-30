@@ -194,3 +194,14 @@ select owner_id, id, cents
 from (values ('Supermercado', 20000), ('Restaurantes', 3500), ('Compras', 3000)) as limits (name, cents)
 join public.categories using (name)
 where owner_id = '00000000-0000-0000-0000-000000000001' and kind = 'expense';
+
+-- A goal, with money set aside last month and this month.
+insert into public.goals (id, owner_id, name, module, target_cents, target_on) values
+  ('00000000-0000-4000-8004-000000000001', '00000000-0000-0000-0000-000000000001', 'Entrada para a casa',
+   'finance', 1000000, (date_trunc('month', current_date) + interval '3 years')::date);
+insert into public.goal_moves (owner_id, goal_id, cents, moved_on)
+select '00000000-0000-0000-0000-000000000001', '00000000-0000-4000-8004-000000000001', cents, day
+from (values
+  (150000, (date_trunc('month', current_date) - interval '10 days')::date),
+  (10000, date_trunc('month', current_date)::date)
+) as moves (cents, day);

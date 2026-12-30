@@ -24,6 +24,8 @@ Everything is on Supabase. There is no database on the phone.
 | `list_items`     | One thing in a list: who it is for, the planned cost, and what it cost, which is its expense or an amount written by hand                                       |
 | `repeats`        | A payment or income that comes back: amount, account, category, how often and its next date. It saves nothing by itself                                         |
 | `budgets`        | The most a person wants to spend in a category each month                                                                                                       |
+| `goals`          | What a person saves for, with an amount and a date. It belongs to the whole app or to one module                                                                |
+| `goal_moves`     | Money set aside for a goal, or taken back. No account changes                                                                                                   |
 
 Two views add up the entries, so no total is ever stored: `account_balances` (what each account has now) and `monthly_totals` (each month, by kind and category). Two functions search them: `find_entries` gives the rows that match, and `total_entries` their count and sums. The view `person_balances` has what each person owes. `trip_totals` and `trip_balances` have the same for each trip: what it cost, your share and in full, and who owes what in it. An entry is always saved with its split by the function `save_entry`. What is bought from a list is saved with its expense by `buy_list_item`, so it never counts twice. `confirm_repeat` saves the entry of a repeat and moves it to its next date, and `skip_repeat` only moves it. `coming_repeats` gives every date still to come.
 
@@ -35,7 +37,7 @@ Two views add up the entries, so no total is ever stored: `account_balances` (wh
 4. Transfers and investment gains or losses are never income or expense.
 5. When a split doesn't divide evenly, the extra cent is yours.
 6. A save that touches several tables happens completely or not at all.
-7. "Livre este mês" is what came in this month, less what was spent and the repeating payments still to pay. It shows once some money came in.
+7. "Livre este mês" is what came in this month, less what was spent, the repeating payments still to pay and what was set aside for goals. It shows once some money came in.
 
 ## Database commands
 

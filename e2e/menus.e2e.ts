@@ -4,6 +4,7 @@ import { expect, test } from "./person";
 const blue = "rgb(31, 95, 168)";
 const pages = [
   "/",
+  "/goals",
   "/finance",
   "/finance/entries",
   "/finance/entries/categories",
@@ -57,15 +58,23 @@ test("finance opens from Início with its own menu and colour", async ({
     await expect(mainMenu).toHaveCount(0);
     await page.getByRole("link", { name: "Voltar ao Início" }).click();
     await expect(page).toHaveURL("/");
-    await expect(mainMenu.getByRole("link")).toHaveText(["Início", "Finanças"]);
+    await expect(mainMenu.getByRole("link")).toHaveText([
+      "Início",
+      "Objetivos",
+      "Finanças",
+    ]);
   } else {
     // Only pictures, which still have a name.
-    await expect(mainMenu.getByRole("link")).toHaveText(["", ""]);
+    await expect(mainMenu.getByRole("link")).toHaveText(["", "", ""]);
     const box = await mainMenu.locator("..").boundingBox();
     expect(box?.width).toBe(68);
     await mainMenu.getByRole("link", { name: "Início" }).click();
     await expect(page).toHaveURL("/");
-    await expect(mainMenu.getByRole("link")).toHaveText(["Início", "Finanças"]);
+    await expect(mainMenu.getByRole("link")).toHaveText([
+      "Início",
+      "Objetivos",
+      "Finanças",
+    ]);
   }
 });
 
