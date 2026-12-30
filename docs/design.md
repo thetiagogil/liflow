@@ -1,6 +1,6 @@
 # Design
 
-Calm, modern and minimalist: a white page, thin lines, small corners and blue as the main colour. No boxes around content. Every page is designed for phone and computer.
+Calm, modern and minimalist: a white page, thin lines, small corners and blue as the main colour. No boxes around content, except the login pages, which are a white card on light grey on a computer. Every page is designed for phone and computer.
 
 ## Pages
 
@@ -19,15 +19,17 @@ Calm, modern and minimalist: a white page, thin lines, small corners and blue as
 | Component      | Its job                                                                        |
 | -------------- | ------------------------------------------------------------------------------ |
 | `Button`       | Does something. Looks: main, soft, plain. Sizes: medium (44 px), large (56 px) |
-| `TextField`    | One line of text, with its label, hint and error                               |
+| `TextField`    | One line of text, with its label, hint, error and a small link                 |
 | `MoneyField`   | An amount in euros. Reads `18,60` and gives 1860 cents                         |
+| `FormError`    | What went wrong with a whole form, above its button                            |
+| `TextLink`     | A link in words that opens a page                                              |
 | `Card`         | A block of a page, with a line on top, plain or in a module's colour           |
 | `ListRow`      | One line of a list. With an address, the whole row opens a page                |
 | `Dialog`       | A window over the page: from the bottom on a phone, centred on a computer      |
 | `EmptyMessage` | What a page or list shows while it has nothing in it                           |
 | `Icon`         | A small picture beside words                                                   |
 
-To see them all in every state, run `npm run dev` and open http://localhost:3000/components. That page doesn't exist online.
+To see them all in every state, run `npm run dev` and open http://localhost:3000/components after logging in. That page doesn't exist online.
 
 ## Texts
 

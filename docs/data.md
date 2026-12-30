@@ -21,7 +21,7 @@ Everything is on Supabase. There is no database on the phone.
 
 ## Database commands
 
-They need Docker, for example OrbStack. The local database uses the ports 54720 to 54723, so it runs beside other projects.
+They need Docker, for example OrbStack. The local database uses the ports 54720 to 54724, so it runs beside other projects.
 
 | Command               | What it does                                                         |
 | --------------------- | -------------------------------------------------------------------- |
@@ -34,7 +34,9 @@ They need Docker, for example OrbStack. The local database uses the ports 54720 
 | `npm run db:types`    | Writes the TypeScript types from the local database                  |
 | `npm run db:push`     | Sends the new SQL files to the online project. Asks before it starts |
 
-To look at the tables, open http://localhost:54723. The example user is `ana@example.com`, with the password `liflow-local`. It exists only on the computer.
+To look at the tables, open http://localhost:54723. Emails the app sends open at http://localhost:54724 and never leave the computer.
+
+The example people are `ana@example.com` and `rui@example.com`, both with the password `liflow-local`. They exist only on the computer. The browser tests change Rui's password, so use Ana.
 
 After changing the database, run `db:reset`, `db:test` and `db:types`.
 
@@ -47,16 +49,26 @@ Once per computer, log in with `npx supabase login` and choose the project with 
 
 A file that was already sent never changes. A fix is a new file.
 
+## Login
+
+People log in with an email and a password. New accounts are closed. `src/proxy.ts` sends everyone without a session to the login page, and the database rules protect the data itself.
+
+`supabase/config.jsonc` has the login settings of the local database only. The online project has the same ones, set by hand in the Supabase dashboard:
+
+- New sign-ups are off.
+- A password has at least 8 characters.
+- The app's address, and its `/new-password` page as an allowed redirect.
+
 ## Private values
 
 Git ignores every file that starts with `.env`.
 
 | File                | What it holds                                                              |
 | ------------------- | -------------------------------------------------------------------------- |
-| `.env.local`        | The app's values for a local database. It doesn't exist yet                |
+| `.env.local`        | The app's values for the local database                                    |
 | `.env.local.hosted` | The same values for the online Supabase. Next.js doesn't read it by itself |
 | `.env.database`     | `SUPABASE_DB_PASSWORD`, only for database commands in the terminal         |
 
-The app's values are `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+The app's values are `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. For the local database, `npm run db:status` shows both: the project URL and the publishable key.
 
 A name that starts with `NEXT_PUBLIC_` ends up in the page, so it never holds a secret.

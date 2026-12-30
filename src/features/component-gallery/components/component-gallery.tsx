@@ -2,9 +2,11 @@ import type { ReactNode } from "react";
 import { Button } from "@/shared/components/button";
 import { Card } from "@/shared/components/card";
 import { EmptyMessage } from "@/shared/components/empty-message";
+import { FormError } from "@/shared/components/form-error";
 import { ListRow } from "@/shared/components/list-row";
 import { MoneyField } from "@/shared/components/money-field";
 import { TextField } from "@/shared/components/text-field";
+import { TextLink } from "@/shared/components/text-link";
 import { DialogExample } from "./dialog-example";
 
 /* The words here are examples for developers, so they are not in pt.json. */
@@ -93,6 +95,14 @@ export function ComponentGallery() {
           <TextField label="Nome" hint="Só tu vês este nome." />
           <TextField label="Nome" error="Escreve um nome." />
           <TextField label="Nome" defaultValue="Dinheiro" disabled />
+          <TextField
+            label="Palavra-passe"
+            link={
+              <TextLink size="small" href="/components">
+                Esqueceste-te?
+              </TextLink>
+            }
+          />
         </div>
       </Group>
 
@@ -102,6 +112,13 @@ export function ComponentGallery() {
           <MoneyField label="Valor" defaultCents={1860} />
           <MoneyField label="Valor" error="Falta o valor." />
           <MoneyField label="Valor" defaultCents={1860} disabled />
+        </div>
+      </Group>
+
+      <Group title="Form error and text link">
+        <FormError>O email ou a palavra-passe não estão certos.</FormError>
+        <div>
+          <TextLink href="/components">Voltar a entrar</TextLink>
         </div>
       </Group>
 

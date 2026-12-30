@@ -1,0 +1,74 @@
+import { expect, test, type APIRequestContext } from "@playwright/test";
+import { logIn } from "./log-in";
+
+const inbox = "http://localhost:54724/api/v1";
+
+/** The link in the newest email to this address, sent after `since`. */
+async function readLink(
+  request: APIRequestContext,
+  email: string,
+  since: Date,
+): Promise<string> {
+  let link: string | undefined;
+
+  await expect(async () => {
+    const list = await request.get(`${inbox}/search?query=to:${email}`);
+    const { messages } = await list.json();
+    expect(new Date(messages[0].Created) >= since).toBe(true);
+
+    const message = await request.get(`${inbox}/message/${messages[0].ID}`);
+    link = (await message.json()).Text.match(/http\S+verify\S+[^\s)]/)?.[0];
+    expect(link).toBeDefined();
+  }).toPass({ timeout: 10_000 });
+
+  return link!;
+}
+
+test("changes a forgotten password, also from another browser", async ({
+  page,
+  browser,
+  request,
+}) => {
+  const since = new Date();
+  const password = `new-${since.getTime()}`;
+
+  await page.goto("/login");
+  await page.getByRole("link", { name: "Esqueceste-te?" }).click();
+  // Both pages have an email field, so wait for the second one.
+  await expect(page).toHaveURL("/forgot-password");
+  await page.getByLabel("Email").fill("rui@example.com");
+  await page.getByRole("button", { name: "Enviar link" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Vê o teu email" }),
+  ).toBeVisible();
+
+  // On a phone, the email opens outside the installed app.
+  const link = await readLink(request, "rui@example.com", since);
+  const other = await browser.newContext();
+  const otherPage = await other.newPage();
+  await otherPage.goto(link);
+  await otherPage.getByLabel("Palavra-passe").fill("short");
+  await otherPage.getByRole("button", { name: "Guardar e entrar" }).click();
+  await expect(otherPage.getByText("Esta palavra-passe é curta")).toBeVisible();
+
+  await otherPage.getByLabel("Palavra-passe").fill(password);
+  await otherPage.getByRole("button", { name: "Guardar e entrar" }).click();
+  await expect(otherPage).toHaveURL("/");
+
+  // The link works once.
+  await otherPage.goto(link);
+  await expect(otherPage.getByText("Este link já não funciona")).toBeVisible();
+  await other.close();
+
+  await logIn(page, "rui@example.com", password);
+  await expect(page).toHaveURL("/");
+});
+
+test("does not tell who has an account", async ({ page }) => {
+  await page.goto("/forgot-password");
+  await page.getByLabel("Email").fill("nobody@example.com");
+  await page.getByRole("button", { name: "Enviar link" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Vê o teu email" }),
+  ).toBeVisible();
+});

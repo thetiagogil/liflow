@@ -4,26 +4,28 @@ One app for your life, made of modules. Finance comes first.
 
 ## Start it
 
-You need [Node.js](https://nodejs.org) 22.12 or newer.
+You need [Node.js](https://nodejs.org) 22.12 or newer, and Docker for the local database.
 
 ```bash
 npm install
+npm run db:start
 npm run dev
 ```
 
-Open http://localhost:3000.
+Before the first `npm run dev`, create `.env.local` with the two values from [Data](docs/data.md#private-values). Git ignores it.
 
-The app needs no private values yet. [Data](docs/data.md#private-values) lists the files for them. Git ignores them all.
+Open http://localhost:3000 and log in with the [example person](docs/data.md#database-commands).
 
 ## Commands
 
-| Command          | What it does                                |
-| ---------------- | ------------------------------------------- |
-| `npm run dev`    | Starts the app and reloads it as you change |
-| `npm run check`  | Runs the same 6 checks as GitHub            |
-| `npm run format` | Fixes the format of every file              |
-| `npm run build`  | Builds the app as it runs online            |
-| `npm run start`  | Runs that build on the computer             |
+| Command            | What it does                                |
+| ------------------ | ------------------------------------------- |
+| `npm run dev`      | Starts the app and reloads it as you change |
+| `npm run check`    | Runs the same 6 checks as GitHub            |
+| `npm run test:e2e` | Runs the browser tests                      |
+| `npm run format`   | Fixes the format of every file              |
+| `npm run build`    | Builds the app as it runs online            |
+| `npm run start`    | Runs that build on the computer             |
 
 The database has its own commands. They are in [Data](docs/data.md#database-commands).
 

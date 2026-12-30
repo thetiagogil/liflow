@@ -16,8 +16,20 @@
   "studio": {
     "port": 54723,
   },
+  // Emails stay on the computer. They open at http://localhost:54724.
+  "local_smtp": {
+    "port": 54724,
+  },
+  "auth": {
+    // New accounts are closed. The first one is created by hand.
+    "enable_signup": false,
+    "minimum_password_length": 8,
+    "site_url": "http://localhost:3000",
+    // Any port, because the app takes the next one when 3000 is busy.
+    "additional_redirect_urls": ["http://localhost:*/new-password"],
+    "rate_limit": { "email_sent": 100 },
+  },
   // Parts of Supabase that Liflow doesn't use.
-  "local_smtp": { "enabled": false },
   "realtime": { "enabled": false },
   "storage": { "enabled": false },
   "edge_runtime": { "enabled": false },
