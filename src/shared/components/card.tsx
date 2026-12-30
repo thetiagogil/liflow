@@ -1,26 +1,38 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
-
-const tones = {
-  plain: "border-line text-muted",
-  finance: "border-finance text-finance",
-  body: "border-body text-body",
-};
+import type { ModuleColour } from "../module";
+import { Icon } from "./icon";
 
 type CardProps = {
   title: string;
   /** Plain, or the colour of a module. */
-  tone?: keyof typeof tones;
+  tone?: "plain" | ModuleColour;
+  /** Makes the title open a page, with an arrow. */
+  href?: string;
   children: ReactNode;
 };
 
 /** A block of a page: a line on top, a title and its content. */
-export function Card({ title, tone = "plain", children }: CardProps) {
+export function Card({ title, tone = "plain", href, children }: CardProps) {
+  const isPlain = tone === "plain";
+
   return (
     <section>
       <h2
-        className={`border-t-2 pt-3 pb-2 text-sm font-semibold ${tones[tone]}`}
+        data-module={isPlain ? undefined : tone}
+        className={`border-t-2 text-sm font-semibold ${isPlain ? "border-line text-muted" : "border-module text-module"} ${href ? "" : "pt-3 pb-2"}`}
       >
-        {title}
+        {href ? (
+          <Link
+            href={href}
+            className="flex min-h-11 items-center justify-between gap-3 underline-offset-4 hover:underline"
+          >
+            {title}
+            <Icon name="forward" />
+          </Link>
+        ) : (
+          title
+        )}
       </h2>
       {children}
     </section>

@@ -1,0 +1,143 @@
+import { NextIntlClientProvider } from "next-intl";
+import type { ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { expect, test } from "vitest";
+import { HomeView } from "@/features/home/components/home-view";
+import { finance } from "@/modules/finance/module";
+import { defaultLocale, timeZone } from "@/shared/i18n/config";
+import messages from "@/shared/i18n/pt.json";
+import type { AppModule, ModuleHome, TextName } from "@/shared/module";
+import { Menus } from "../components/menus";
+import { findCurrentPage } from "./current-page";
+import { modules } from "./modules";
+
+/** What a second module would have in its own file. It is never shipped. */
+const garden: AppModule = {
+  name: "garden.name" as TextName,
+  colour: "body",
+  icon: "summary",
+  pages: [
+    { name: "garden.today" as TextName, icon: "summary", href: "/garden" },
+    { name: "garden.plants" as TextName, icon: "home", href: "/garden/plants" },
+  ],
+  loadHome: async () => ({
+    toLog: [
+      { title: "Regar", action: { label: "Registar", href: "/garden/plants" } },
+    ],
+    logged: [{ title: "Podar", detail: "Roseira" }],
+    next: [{ title: "Semear", detail: "sexta, 1 jan", value: "3 vasos" }],
+    line: { value: "7 plantas", detail: "todas regadas" },
+  }),
+};
+
+/** The one line it would add to the module list. */
+const withGarden = [...modules, garden];
+
+const nothing: ModuleHome = {
+  toLog: [],
+  logged: [],
+  next: [],
+  line: { empty: "Ainda sem contas." },
+};
+
+const texts = {
+  ...messages,
+  garden: { name: "Jardim", today: "Hoje", plants: "Plantas" },
+};
+
+/** The words of a page, as a person reads them, and its HTML. */
+function render(content: ReactNode) {
+  const html = renderToStaticMarkup(
+    <NextIntlClientProvider
+      locale={defaultLocale}
+      timeZone={timeZone}
+      messages={texts}
+    >
+      {content}
+    </NextIntlClientProvider>,
+  );
+
+  return { html, text: html.replace(/<[^>]+>/g, "|").replace(/\|+/g, "|") };
+}
+
+function renderMenus(address: string) {
+  return render(
+    <Menus
+      modules={withGarden}
+      address={address}
+      personName="Ana"
+      onLogOut={() => {}}
+    >
+      <main />
+    </Menus>,
+  );
+}
+
+test("finance is the only module, with only the page that works", () => {
+  expect(modules).toEqual([finance]);
+  expect(finance.pages.map(({ href }) => href)).toEqual(["/finance"]);
+});
+
+test("no two modules or pages share an address", () => {
+  const addresses = modules.flatMap(({ pages }) => pages.map((p) => p.href));
+
+  expect(new Set(addresses).size).toBe(addresses.length);
+});
+
+test.each([
+  ["/", undefined],
+  ["/finance", "/finance"],
+  ["/finance/lists", "/finance"],
+  ["/financeiro", undefined],
+  ["/garden", "/garden"],
+  ["/garden/plants", "/garden/plants"],
+  ["/garden/plants/rose", "/garden/plants"],
+])("%s belongs to the page %s", (address, page) => {
+  expect(findCurrentPage(withGarden, address)?.page.href).toBe(page);
+});
+
+test("a second module gets its place in the menus", () => {
+  expect(renderMenus("/").html).toContain('href="/garden"');
+  expect(renderMenus("/").text).toContain("Jardim");
+
+  const inside = renderMenus("/garden/plants");
+  expect(inside.html).toContain('data-module="body"');
+  expect(inside.text).toContain("Plantas");
+  expect(inside.text).not.toContain("Resumo");
+});
+
+test("a second module gets its lists and its line on Início", async () => {
+  const { html, text } = render(
+    <HomeView
+      today={new Date("2026-12-30T12:00:00Z")}
+      blocks={[
+        { module: finance, home: nothing },
+        { module: garden, home: await garden.loadHome() },
+      ]}
+    />,
+  );
+
+  expect(text).toContain("|quarta, 30 de dezembro|");
+  expect(text).toContain("|Falta 1 registo hoje|");
+  expect(text).toContain("|Por registar|Regar|Registar|");
+  expect(text).toContain("|Registado hoje|Podar|Roseira|");
+  expect(text).toContain("|Finanças|Ainda sem contas.|");
+  expect(text).toContain("|Jardim|7 plantas|todas regadas|");
+  expect(text).toContain("|A seguir|Semear|sexta, 1 jan|3 vasos|");
+  expect(text).not.toContain("O teu dia aparece aqui");
+  expect(html).toContain('href="/garden"');
+});
+
+test("Início holds the place of the lists while there is nothing", () => {
+  const { text } = render(
+    <HomeView
+      today={new Date("2026-12-30T12:00:00Z")}
+      blocks={[{ module: finance, home: nothing }]}
+    />,
+  );
+
+  expect(text).toContain("|Ainda não há nada para registar|");
+  expect(text).toContain("|Por registar|O teu dia aparece aqui|");
+  expect(text).not.toContain("Registado hoje");
+  expect(text).not.toContain("A seguir");
+});

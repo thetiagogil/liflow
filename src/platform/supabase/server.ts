@@ -5,8 +5,9 @@ import { cookieOptions, readSupabaseEnv } from "./env";
 
 /** The database, as the person who made this request. Never shared by two. */
 export async function createClient() {
-  const { url, key } = readSupabaseEnv();
+  // First, so that Next.js never makes the page while it builds the app.
   const store = await cookies();
+  const { url, key } = readSupabaseEnv();
 
   return createServerClient<Database>(url, key, {
     cookieOptions,

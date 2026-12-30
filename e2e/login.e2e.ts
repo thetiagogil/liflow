@@ -49,7 +49,8 @@ test("logs in, stays in after closing the browser, and logs out", async ({
   await again.goto("/login");
   await expect(again).toHaveURL("/");
 
-  await again.getByRole("button", { name: "Sair" }).click();
+  await again.getByRole("button", { name: "Conta de Ana" }).click();
+  await again.getByRole("menuitem", { name: "Sair" }).click();
   await expect(again).toHaveURL("/login");
   await again.goto("/");
   await expect(again).toHaveURL("/login");
