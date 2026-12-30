@@ -14,6 +14,12 @@ const longDay = new Intl.DateTimeFormat(defaultLocale, {
   timeZone: "UTC",
 });
 
+const shortDay = new Intl.DateTimeFormat(defaultLocale, {
+  day: "numeric",
+  month: "long",
+  timeZone: "UTC",
+});
+
 const period = new Intl.DateTimeFormat(defaultLocale, {
   day: "numeric",
   month: "long",
@@ -48,6 +54,12 @@ export function monthStart(day: string): string {
   return `${day.slice(0, 8)}01`;
 }
 
+/** The last day of the month of this day. */
+export function monthEnd(day: string): string {
+  // No month is longer than 31 days, so this is a day of the next one.
+  return addDays(monthStart(addDays(monthStart(day), 31)), -1);
+}
+
 /** "2026-12-30" becomes "Quarta, 30 de dezembro", with the year if it's another. */
 export function showDay(day: string, thisYear = today().slice(0, 4)): string {
   const text = capital(longDay.format(new Date(day)).replace("-feira", ""));
@@ -58,6 +70,11 @@ export function showDay(day: string, thisYear = today().slice(0, 4)): string {
 /** Two days become "19–22 de janeiro de 2027". */
 export function showPeriod(from: string, to: string): string {
   return period.formatRange(new Date(from), new Date(to));
+}
+
+/** "2026-12-30" becomes "30 de dezembro". */
+export function showShortDay(day: string): string {
+  return shortDay.format(new Date(day));
 }
 
 /** "2026-12-30" becomes "Dezembro". */

@@ -79,6 +79,39 @@ export type Database = {
           },
         ];
       };
+      budgets: {
+        Row: {
+          category_id: string;
+          cents: number;
+          created_at: string;
+          kind: string;
+          owner_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          category_id: string;
+          cents: number;
+          created_at?: string;
+          kind?: string;
+          owner_id?: string;
+        };
+        Update: {
+          category_id?: string;
+          cents?: number;
+          created_at?: string;
+          kind?: string;
+          owner_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "budgets_owner_id_kind_category_id_fkey";
+            columns: ["owner_id", "kind", "category_id"];
+            isOneToOne: false;
+            referencedRelation: "categories";
+            referencedColumns: ["owner_id", "kind", "id"];
+          },
+        ];
+      };
       categories: {
         Row: {
           created_at: string;

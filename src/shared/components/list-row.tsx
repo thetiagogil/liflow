@@ -7,6 +7,8 @@ type ListRowProps = {
   detail?: string;
   /** What stands at the end, such as an amount. */
   value?: string;
+  /** A thin line that fills up, from 0 to 1. Above 1, it is too much. */
+  progress?: number;
   /** Makes the row open a page. */
   href?: string;
   /** Makes the row open a window. */
@@ -24,6 +26,7 @@ export function ListRow({
   title,
   detail,
   value,
+  progress,
   href,
   onOpen,
   mark = false,
@@ -40,6 +43,18 @@ export function ListRow({
       >
         <span className="font-medium wrap-break-word">{title}</span>
         {detail && <span className="text-sm text-muted">{detail}</span>}
+        {/* The words beside it say the same. */}
+        {progress !== undefined && (
+          <span
+            aria-hidden="true"
+            className="mt-1.5 h-1.5 overflow-hidden rounded-md bg-line"
+          >
+            <span
+              className={`block h-full rounded-md ${progress > 1 ? "bg-danger" : "bg-accent"}`}
+              style={{ width: `${Math.min(progress, 1) * 100}%` }}
+            />
+          </span>
+        )}
       </span>
       {value && (
         <span className="font-semibold whitespace-nowrap">{value}</span>

@@ -187,3 +187,10 @@ join public.accounts
   on accounts.name = 'Conta à ordem' and accounts.owner_id = '00000000-0000-0000-0000-000000000001'
 left join public.categories
   on categories.name = category and categories.kind = plan.kind and categories.owner_id = accounts.owner_id;
+
+-- Monthly limits: one with room, one almost used, and one that was passed.
+insert into public.budgets (owner_id, category_id, cents)
+select owner_id, id, cents
+from (values ('Supermercado', 20000), ('Restaurantes', 3500), ('Compras', 3000)) as limits (name, cents)
+join public.categories using (name)
+where owner_id = '00000000-0000-0000-0000-000000000001' and kind = 'expense';

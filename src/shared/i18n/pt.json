@@ -32,7 +32,9 @@
       "received": "Recebido",
       "byCategory": "Gasto por categoria",
       "investments": "Investimentos",
-      "gained": "Ganho este mês"
+      "gained": "Ganho este mês",
+      "free": "Livre este mês",
+      "perDay": "Por dia, até {day}"
     },
     "accounts": {
       "title": "Contas",
@@ -81,7 +83,9 @@
       "spent": "gastos em {month}",
       "balance": "Saldo: {account}",
       "neverChecked": "Ainda não foi confirmado.",
-      "check": "Confirmar"
+      "check": "Confirmar",
+      "free": "livre este mês",
+      "freePerDay": "livre este mês, {amount} por dia"
     },
     "entries": {
       "title": "Movimentos",
@@ -382,6 +386,23 @@
         "amount": "Escreve um valor acima de zero, como 18,60.",
         "day": "Escolhe uma data.",
         "alreadyDone": "Este pagamento já foi confirmado.",
+        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
+      }
+    },
+    "budgets": {
+      "title": "Limites por mês",
+      "none": "Escolhe quanto queres gastar, no máximo, em cada categoria.",
+      "add": "Adicionar limite",
+      "category": "Categoria",
+      "amount": "Limite por mês",
+      "save": "Guardar",
+      "delete": "Apagar",
+      "deleteTitle": "Apagar o limite?",
+      "deleteDetail": "Os movimentos ficam iguais.",
+      "left": "de {limit}, sobram {amount}",
+      "over": "de {limit}, {amount} a mais",
+      "problems": {
+        "amount": "Escreve um valor acima de zero, como 150.",
         "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
       }
     }

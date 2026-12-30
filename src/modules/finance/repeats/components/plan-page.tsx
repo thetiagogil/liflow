@@ -6,6 +6,8 @@ import { Figure } from "@/shared/components/figure";
 import { PageHeader } from "@/shared/components/page-header";
 import { showCents } from "@/shared/utils/money";
 import type { EntryChoices } from "../../entries/domain/choices";
+import { BudgetsCard } from "../../budgets/components/budgets-card";
+import type { Budget } from "../../budgets/domain/limits";
 import { addUpRepeats, repeatTypes, type Repeat } from "../domain/repeat";
 import { DueRow } from "./due-row";
 import { AddRepeat, RepeatRow } from "./repeat-editor";
@@ -14,15 +16,17 @@ type PlanPageProps = {
   /** Such as "2026-12-30". */
   today: string;
   repeats: Repeat[];
+  budgets: Budget[];
   choices: Pick<EntryChoices, "accounts" | "categories">;
   /** The repeat a person came to confirm. */
   confirmId?: string;
 };
 
-/** Plano: what repeats? */
+/** Plano: what repeats, and how much can I spend? */
 export function PlanPage({
   today,
   repeats,
+  budgets,
   choices,
   confirmId,
 }: PlanPageProps) {
@@ -95,6 +99,9 @@ export function PlanPage({
           })}
         </div>
       )}
+      <div className="mt-8">
+        <BudgetsCard budgets={budgets} categories={choices.categories} />
+      </div>
     </div>
   );
 }
