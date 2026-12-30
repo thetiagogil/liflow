@@ -5,5 +5,11 @@
   },
   "home": {
     "underConstruction": "Ainda estamos a construir esta página."
+  },
+  "dialog": {
+    "close": "Fechar"
+  },
+  "moneyField": {
+    "invalid": "Escreve um valor, como 18,60."
   }
 }
