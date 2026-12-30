@@ -12,6 +12,6 @@ Read the doc for what you are changing:
 Always:
 
 - This Next.js version is newer than your training data. Read the guide you need in `node_modules/next/dist/docs/` first.
-- No text is written directly in a screen. It goes in `src/messages/pt.json`, in European Portuguese.
+- No text is written directly in a screen. It goes in `src/shared/i18n/pt.json`, in European Portuguese.
 - The repo is public. No real amounts, statements, names or private values in it, also not in tests or examples.
 - Build only what the issue asks for. No folder, option or package for later.

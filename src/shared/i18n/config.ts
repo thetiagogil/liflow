@@ -1,4 +1,4 @@
-import type messages from "@/messages/pt.json";
+import type messages from "./pt.json";
 
 /** European Portuguese. English is added as a second locale later. */
 export const defaultLocale = "pt-PT";

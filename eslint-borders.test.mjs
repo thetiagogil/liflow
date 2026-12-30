@@ -69,9 +69,9 @@ test.each([
     'import "@/modules/finance/module";',
   ],
   [
-    "texts from shared code",
-    "shared/i18n/a.ts",
-    'import "@/messages/pt.json";',
+    "shared code from a connection",
+    "platform/supabase/a.ts",
+    'import "@/shared/utils/b";',
   ],
   ["a feature from a page", "app/page.tsx", 'import "@/features/home/b";'],
   ["a package", "modules/finance/a.ts", 'import "react";'],
