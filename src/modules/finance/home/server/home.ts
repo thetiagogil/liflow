@@ -7,19 +7,22 @@ import { isCheckDue } from "../../balance-checks/domain/due";
 import { addQuietDay } from "../../entries/actions/entries";
 import { describeEntry } from "../../entries/domain/entry";
 import { isQuietDay, readEntries } from "../../entries/server/entries";
+import { loadRepeats } from "../../repeats/server/home";
 import { readMonth } from "../../summary/server/month";
 
 /** What finance gives to Início. */
 export async function loadHome(): Promise<ModuleHome> {
   const day = today();
-  const [t, tEntries, accounts, entries, isQuiet, month] = await Promise.all([
-    getTranslations("finance"),
-    getTranslations("finance.entries"),
-    readAccounts(),
-    readEntries({ limit: 100, filters: { from: day, to: day } }),
-    isQuietDay(day),
-    readMonth(monthStart(day)),
-  ]);
+  const [t, tEntries, accounts, entries, isQuiet, month, repeats] =
+    await Promise.all([
+      getTranslations("finance"),
+      getTranslations("finance.entries"),
+      readAccounts(),
+      readEntries({ limit: 100, filters: { from: day, to: day } }),
+      isQuietDay(day),
+      readMonth(monthStart(day)),
+      loadRepeats(day),
+    ]);
 
   if (accounts.every(({ isArchived }) => isArchived)) {
     return {
@@ -61,13 +64,14 @@ export async function loadHome(): Promise<ModuleHome> {
               },
             },
           ]),
+      ...repeats.toLog,
       ...checks,
     ],
     logged:
       isQuiet && !hasExpense
         ? [...logged, { title: t("home.quietDay") }]
         : logged,
-    next: [],
+    next: repeats.next,
     line: {
       value: showCents(month.spentCents),
       detail: t("home.spent", { month: showMonth(day).toLowerCase() }),

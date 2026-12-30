@@ -1,0 +1,121 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { Button } from "@/shared/components/button";
+import { Dialog } from "@/shared/components/dialog";
+import { FormError } from "@/shared/components/form-error";
+import { ListRow } from "@/shared/components/list-row";
+import { MoneyField } from "@/shared/components/money-field";
+import { SelectField } from "@/shared/components/select-field";
+import { TextField } from "@/shared/components/text-field";
+import { showDay } from "@/shared/utils/date";
+import { showCents } from "@/shared/utils/money";
+import { useSave } from "@/shared/utils/use-save";
+import type { Account } from "../../accounts/domain/account";
+import { confirmRepeat, skipRepeat } from "../actions/repeats";
+import type { Repeat } from "../domain/repeat";
+
+type DueRowProps = {
+  repeat: Repeat;
+  accounts: Account[];
+  /** Opens the window at once, when a person comes from Início to do it. */
+  startsOpen: boolean;
+};
+
+/** A payment whose day has come, to confirm or skip. */
+export function DueRow({ repeat, accounts, startsOpen }: DueRowProps) {
+  const t = useTranslations("finance.plan");
+  const router = useRouter();
+  const [open, setOpen] = useState(startsOpen);
+
+  function close() {
+    setOpen(false);
+    // Without the address that opened it, so it doesn't open again.
+    if (startsOpen) router.replace("/finance/plan");
+  }
+
+  return (
+    <>
+      <ListRow
+        mark
+        title={repeat.name}
+        detail={t("dueOn", { day: showDay(repeat.nextDay) })}
+        value={showCents(repeat.cents)}
+        action={
+          <>
+            <form action={skipRepeat.bind(null, repeat.id, repeat.nextDay)}>
+              <Button type="submit" look="plain">
+                {t("skip")}
+              </Button>
+            </form>
+            <Button look="outline" onClick={() => setOpen(true)}>
+              {t("confirm")}
+            </Button>
+          </>
+        }
+      />
+      <Dialog
+        title={repeat.name}
+        open={open}
+        onOpenChange={(next) => (next ? setOpen(true) : close())}
+      >
+        <ConfirmForm {...{ repeat, accounts }} onSaved={close} />
+      </Dialog>
+    </>
+  );
+}
+
+function ConfirmForm({
+  repeat,
+  accounts,
+  onSaved,
+}: Pick<DueRowProps, "accounts" | "repeat"> & { onSaved: () => void }) {
+  const t = useTranslations("finance.plan");
+  const tEntries = useTranslations("finance.entries");
+  const [account, setAccount] = useState(repeat.accountId);
+  const [day, setDay] = useState(repeat.nextDay);
+  const { problem, isPending, submit } = useSave(confirmRepeat, onSaved);
+
+  return (
+    <form onSubmit={submit} className="flex flex-col gap-5">
+      <input type="hidden" name="id" value={repeat.id} />
+      <input type="hidden" name="dueDay" value={repeat.nextDay} />
+      <p className="text-muted">
+        {t(repeat.type === "income" ? "cameIn" : "wentOut")}
+      </p>
+      <MoneyField
+        label={tEntries("amount")}
+        name="amount"
+        required
+        defaultCents={repeat.cents}
+      />
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-5">
+        <SelectField
+          label={tEntries("account")}
+          name="account"
+          options={accounts
+            .filter(
+              ({ id, isArchived }) => !isArchived || id === repeat.accountId,
+            )
+            .map(({ id, name }) => ({ value: id, label: name }))}
+          value={account}
+          onValueChange={setAccount}
+        />
+        <TextField
+          label={tEntries("day")}
+          name="day"
+          type="date"
+          required
+          value={day}
+          onValueChange={setDay}
+        />
+      </div>
+      <FormError>{problem ? t(`problems.${problem}`) : undefined}</FormError>
+      <Button type="submit" size="large" wide disabled={isPending}>
+        {t("confirm")}
+      </Button>
+    </form>
+  );
+}

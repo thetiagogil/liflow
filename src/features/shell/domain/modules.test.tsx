@@ -80,6 +80,7 @@ test("finance is the only module, with only the pages that work", () => {
     "/finance/entries",
     "/finance/lists",
     "/finance/accounts",
+    "/finance/plan",
   ]);
 });
 

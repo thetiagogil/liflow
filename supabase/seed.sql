@@ -171,3 +171,19 @@ where accounts.name = 'Conta à ordem' and accounts.owner_id = '00000000-0000-00
 insert into public.splits (owner_id, entry_id, person_id, cents) values
   ('00000000-0000-0000-0000-000000000001', '00000000-0000-4000-8002-000000000005',
    '00000000-0000-4000-8001-000000000001', 4500);
+
+-- What repeats: one is due today, one in the next days, and one renews soon.
+insert into public.repeats (owner_id, kind, is_subscription, name, cents, account_id, category_id, every, starts_on, next_on)
+select accounts.owner_id, plan.kind, is_subscription, plan.name, cents, accounts.id, categories.id,
+  every, current_date + days, current_date + days
+from (values
+  ('expense', true, 'Ginásio', 2990, 'Saúde', 'month', 0),
+  ('expense', false, 'Internet', 3500, 'Casa', 'month', 3),
+  ('expense', true, 'Música', 799, 'Lazer', 'month', 11),
+  ('expense', false, 'Seguro da casa', 12000, 'Casa', 'year', 45),
+  ('income', false, 'Ordenado', 100000, 'Ordenado', 'month', 20)
+) as plan (kind, is_subscription, name, cents, category, every, days)
+join public.accounts
+  on accounts.name = 'Conta à ordem' and accounts.owner_id = '00000000-0000-0000-0000-000000000001'
+left join public.categories
+  on categories.name = category and categories.kind = plan.kind and categories.owner_id = accounts.owner_id;

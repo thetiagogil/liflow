@@ -9,6 +9,7 @@ const pages = [
   "/finance/entries/categories",
   "/finance/accounts",
   "/finance/lists",
+  "/finance/plan",
   "/finance/people",
 ];
 
@@ -43,6 +44,7 @@ test("finance opens from Início with its own menu and colour", async ({
     "Movimentos",
     "Listas",
     "Contas",
+    "Plano",
   ]);
   await expect(menu.locator("[aria-current=page]")).toHaveText("Resumo");
 
@@ -108,3 +110,14 @@ for (const address of pages) {
     expect(await findBadBoxes(page, 44)).toEqual([]);
   });
 }
+
+test("the bar of a phone is one line, also on a small phone", async ({ page }, {
+  project,
+}) => {
+  test.skip(project.name !== "phone");
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto("/finance");
+  const bar = page.getByRole("navigation", { name: "Finanças" });
+  expect((await bar.boundingBox())?.height).toBeLessThan(80);
+  expect(await findBadBoxes(page, 44)).toEqual([]);
+});

@@ -36,6 +36,13 @@ export function daysBetween(from: string, to: string): number {
   return (Date.parse(to) - Date.parse(from)) / 86_400_000;
 }
 
+/** The day that comes this many days later. */
+export function addDays(day: string, days: number): string {
+  return new Date(Date.parse(day) + days * 86_400_000)
+    .toISOString()
+    .slice(0, 10);
+}
+
 /** The first day of the month of this day. */
 export function monthStart(day: string): string {
   return `${day.slice(0, 8)}01`;
