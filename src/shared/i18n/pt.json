@@ -331,6 +331,59 @@
       "add": "Juntar despesa",
       "emptyTitle": "Ainda sem despesas",
       "emptyDetail": "Junta uma aqui, ou escolhe a viagem ao adicionar uma despesa."
+    },
+    "plan": {
+      "title": "Plano",
+      "add": "Adicionar pagamento",
+      "addTitle": "O que se repete",
+      "editTitle": "Editar",
+      "type": "Tipo",
+      "types": {
+        "subscription": "Subscrição",
+        "bill": "Conta fixa",
+        "income": "Receita"
+      },
+      "groups": {
+        "subscription": "Subscrições",
+        "bill": "Contas fixas",
+        "income": "Receitas"
+      },
+      "name": "Nome",
+      "every": "Repete-se",
+      "steps": {
+        "week": "Cada semana",
+        "month": "Cada mês",
+        "year": "Cada ano"
+      },
+      "nextDay": "Próxima data",
+      "next": "{every}. Próximo: {day}",
+      "save": "Guardar",
+      "delete": "Apagar",
+      "deleteTitle": "Apagar do plano?",
+      "deleteDetail": "Os movimentos que já confirmaste ficam.",
+      "due": "Por confirmar",
+      "dueToday": "Previsto para hoje.",
+      "dueOn": "Previsto: {day}.",
+      "wentOut": "Já saiu da conta?",
+      "cameIn": "Já entrou na conta?",
+      "confirm": "Confirmar",
+      "skip": "Saltar desta vez",
+      "renews": "Renova: {day}",
+      "totals": "No total",
+      "outMonth": "Sai por mês",
+      "outYear": "Sai por ano",
+      "inMonth": "Entra por mês",
+      "emptyTitle": "Ainda nada se repete",
+      "emptyDetail": "Junta as subscrições, as contas fixas e o ordenado. A app pergunta por eles no dia certo.",
+      "firstAccount": "Primeiro, junta uma conta de onde sai o dinheiro.",
+      "goToAccounts": "Ir para as contas",
+      "problems": {
+        "name": "Escreve um nome, até 60 letras.",
+        "amount": "Escreve um valor acima de zero, como 18,60.",
+        "day": "Escolhe uma data.",
+        "alreadyDone": "Este pagamento já foi confirmado.",
+        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
+      }
     }
   },
   "offline": {

@@ -129,12 +129,12 @@ export function Menus({
 
       <nav
         aria-label={open ? t(open.name) : t("shell.mainMenu")}
-        className="sticky bottom-0 border-t border-line bg-surface px-3 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] md:hidden"
+        className="sticky bottom-0 border-t border-line bg-surface px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] md:hidden"
       >
         {/* With large text, it takes more lines. */}
-        <ul className="flex flex-wrap items-center gap-1">
+        <ul className="flex flex-wrap items-center gap-0.5">
           {open ? pageLinks("bar") : mainLinks("bar")}
-          <li className="ml-2 flex">
+          <li className="ml-1 flex">
             <AddButton icon="plus" iconOnly>
               {t("shell.add")}
             </AddButton>

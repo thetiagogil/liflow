@@ -4,7 +4,7 @@ import { Icon, type IconName } from "./icon";
 const layouts = {
   row: "min-h-11 gap-3 px-3 py-2 text-base",
   icon: "size-11 justify-center",
-  bar: "min-h-13 flex-col justify-center gap-0.5 px-2 py-1 text-xs",
+  bar: "min-h-13 flex-col justify-center gap-0.5 px-1 py-1 text-xs",
 };
 
 type MenuLinkProps = {

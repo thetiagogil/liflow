@@ -363,6 +363,67 @@ export type Database = {
         };
         Relationships: [];
       };
+      repeats: {
+        Row: {
+          account_id: string;
+          category_id: string | null;
+          cents: number;
+          created_at: string;
+          every: string;
+          id: string;
+          is_subscription: boolean;
+          kind: string;
+          name: string;
+          next_on: string;
+          owner_id: string;
+          starts_on: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          account_id: string;
+          category_id?: string | null;
+          cents: number;
+          created_at?: string;
+          every: string;
+          id?: string;
+          is_subscription?: boolean;
+          kind: string;
+          name: string;
+          next_on: string;
+          owner_id?: string;
+          starts_on: string;
+        };
+        Update: {
+          account_id?: string;
+          category_id?: string | null;
+          cents?: number;
+          created_at?: string;
+          every?: string;
+          id?: string;
+          is_subscription?: boolean;
+          kind?: string;
+          name?: string;
+          next_on?: string;
+          owner_id?: string;
+          starts_on?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "repeats_owner_id_account_id_fkey";
+            columns: ["owner_id", "account_id"];
+            isOneToOne: false;
+            referencedRelation: "accounts";
+            referencedColumns: ["owner_id", "id"];
+          },
+          {
+            foreignKeyName: "repeats_owner_id_kind_category_id_fkey";
+            columns: ["owner_id", "kind", "category_id"];
+            isOneToOne: false;
+            referencedRelation: "categories";
+            referencedColumns: ["owner_id", "kind", "id"];
+          },
+        ];
+      };
       splits: {
         Row: {
           cents: number;
@@ -471,6 +532,23 @@ export type Database = {
         };
         Returns: undefined;
       };
+      coming_repeats: {
+        Args: { first_day: string; last_day: string };
+        Returns: {
+          day: string;
+          repeat_id: string;
+        }[];
+      };
+      confirm_repeat: {
+        Args: {
+          due_on: string;
+          in_account: string;
+          in_cents: number;
+          in_day: string;
+          in_repeat: string;
+        };
+        Returns: undefined;
+      };
       find_entries: {
         Args: {
           first_day?: string;
@@ -504,6 +582,10 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      repeat_dates: {
+        Args: { every: string; last_day: string; starts_on: string };
+        Returns: string[];
+      };
       save_entry: {
         Args: {
           in_account?: string;
@@ -521,6 +603,10 @@ export type Database = {
           split_by?: string;
         };
         Returns: string;
+      };
+      skip_repeat: {
+        Args: { due_on: string; in_repeat: string };
+        Returns: undefined;
       };
       total_entries: {
         Args: {

@@ -15,6 +15,7 @@ export const finance: AppModule = {
       href: "/finance/lists",
     },
     { name: "finance.accounts.title", icon: "bank", href: "/finance/accounts" },
+    { name: "finance.plan.title", icon: "repeat", href: "/finance/plan" },
   ],
   loadHome,
   AddContent: AddEntryContent,
