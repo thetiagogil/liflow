@@ -151,7 +151,13 @@
       "paidBy": "{name} pagou",
       "partOf": "a tua parte de {amount}",
       "trip": "Viagem",
-      "noTrip": "Nenhuma"
+      "noTrip": "Nenhuma",
+      "csv": {
+        "name": "Movimentos em CSV",
+        "ownShare": "A tua parte",
+        "toAccount": "Para a conta",
+        "person": "Pessoa"
+      }
     },
     "categories": {
       "title": "Categorias",
@@ -544,5 +550,22 @@
     "before": "Mês anterior",
     "after": "Mês seguinte",
     "now": "Este mês"
+  },
+  "account": {
+    "title": "Conta",
+    "export": "Os teus dados",
+    "exportDetail": "Guarda uma cópia de tudo o que tens aqui. O CSV abre no Excel e no Numbers.",
+    "exportAll": "Exportar tudo",
+    "delete": "Apagar conta",
+    "deleteDetail": "Apaga o teu acesso e tudo o que registaste.",
+    "deleteTitle": "Apagar a conta?",
+    "deleteWarning": "Tudo desaparece de vez, e nada volta. Se quiseres uma cópia, exporta primeiro.",
+    "word": "APAGAR",
+    "typeWord": "Escreve {word} para confirmar",
+    "deleteForever": "Apagar para sempre",
+    "problems": {
+      "word": "Para apagar a conta, escreve {word}.",
+      "unavailable": "Não conseguimos apagar a conta. Tenta outra vez daqui a pouco."
+    }
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { Menu } from "@base-ui/react/menu";
+import Link from "next/link";
 import { startTransition } from "react";
 
 type PersonMenuProps = {
@@ -9,7 +10,10 @@ type PersonMenuProps = {
   label: string;
   /** Shows the name beside the initial. */
   showName?: boolean;
-  items: { label: string; onSelect: () => void }[];
+  /** Each one opens a page or does something. */
+  items: (
+    { label: string; href: string } | { label: string; onSelect: () => void }
+  )[];
 };
 
 /** The round initial of a person, which opens a small menu. */
@@ -46,7 +50,9 @@ export function PersonMenu({
             {items.map((item) => (
               <Menu.Item
                 key={item.label}
-                onClick={() => startTransition(item.onSelect)}
+                {...("href" in item
+                  ? { render: <Link href={item.href} /> }
+                  : { onClick: () => startTransition(item.onSelect) })}
                 className="flex min-h-11 cursor-pointer items-center rounded-md px-3 text-base outline-none data-highlighted:bg-soft data-highlighted:text-accent"
               >
                 {item.label}

@@ -21,6 +21,7 @@ Each page answers one question. What doesn't answer it goes on another page.
 | Finanças: Movimentos | What did I spend?                                            |
 | Finanças: Listas     | What do I want to buy?                                       |
 | Finanças: Contas     | Where is my money?                                           |
+| Conta                | What is mine here, and how do I take it with me?             |
 | Finanças: Plano      | What repeats, and what are my limits?                        |
 | Calendário           | What about the other days?                                   |
 | Objetivos            | How are my goals and habits going?                           |

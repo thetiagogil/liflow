@@ -30,6 +30,8 @@ type ButtonProps = {
   onClick?: () => void;
   /** Opens a page, after `onClick` if there is one. */
   href?: string;
+  /** The address is a file, to save and not to open. */
+  download?: boolean;
 };
 
 export function Button({
@@ -43,6 +45,7 @@ export function Button({
   disabled,
   onClick,
   href,
+  download = false,
 }: ButtonProps) {
   const name = iconOnly ? children : undefined;
   const className = [
@@ -59,6 +62,15 @@ export function Button({
       {!iconOnly && children}
     </>
   );
+
+  if (href && download) {
+    return (
+      // Not a `Link`, which would already read the file to be faster.
+      <a href={href} download onClick={onClick} className={className}>
+        {content}
+      </a>
+    );
+  }
 
   if (href) {
     return (

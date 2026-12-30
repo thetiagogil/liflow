@@ -27,7 +27,7 @@ export function PageHeader({ title, detail, back, actions }: PageHeaderProps) {
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
         <div className="min-w-0">
           <h1 className="text-xl font-medium wrap-anywhere">{title}</h1>
-          {detail && <p className="mt-1 text-muted">{detail}</p>}
+          {detail && <p className="mt-1 wrap-anywhere text-muted">{detail}</p>}
         </div>
         {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
       </div>
