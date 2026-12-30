@@ -1,5 +1,6 @@
-import { expect, test, type APIRequestContext } from "@playwright/test";
+import type { APIRequestContext } from "@playwright/test";
 import { logIn } from "./log-in";
+import { expect, test } from "./person";
 
 const inbox = "http://localhost:54724/api/v1";
 
@@ -26,6 +27,7 @@ async function readLink(
 
 test("changes a forgotten password, also from another browser", async ({
   page,
+  person,
   browser,
   request,
 }) => {
@@ -36,14 +38,14 @@ test("changes a forgotten password, also from another browser", async ({
   await page.getByRole("link", { name: "Esqueceste-te?" }).click();
   // Both pages have an email field, so wait for the second one.
   await expect(page).toHaveURL("/forgot-password");
-  await page.getByLabel("Email").fill("rui@example.com");
+  await page.getByLabel("Email").fill(person.email);
   await page.getByRole("button", { name: "Enviar link" }).click();
   await expect(
     page.getByRole("heading", { name: "Vê o teu email" }),
   ).toBeVisible();
 
   // On a phone, the email opens outside the installed app.
-  const link = await readLink(request, "rui@example.com", since);
+  const link = await readLink(request, person.email, since);
   const other = await browser.newContext();
   const otherPage = await other.newPage();
   await otherPage.goto(link);
@@ -60,7 +62,7 @@ test("changes a forgotten password, also from another browser", async ({
   await expect(otherPage.getByText("Este link já não funciona")).toBeVisible();
   await other.close();
 
-  await logIn(page, "rui@example.com", password);
+  await logIn(page, person.email, password);
   await expect(page).toHaveURL("/");
 });
 

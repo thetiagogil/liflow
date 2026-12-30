@@ -1,7 +1,20 @@
+import { defaultLocale } from "../i18n/config";
+
 /*
- * Money is stored in whole cents. These two are the only place where typed
- * text becomes cents and cents become text to edit.
+ * Money is stored in whole cents. This is the only place where typed text
+ * becomes cents, and cents become text.
  */
+
+const euros = new Intl.NumberFormat(defaultLocale, {
+  style: "currency",
+  currency: "EUR",
+  useGrouping: "always",
+});
+
+/** 124050 becomes "1 240,50 €", to read. */
+export function showCents(cents: number): string {
+  return euros.format(cents / 100);
+}
 
 /** Reads an amount as people type it in Portugal. Gives null if it isn't one. */
 export function parseCents(text: string): number | null {

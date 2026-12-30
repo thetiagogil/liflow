@@ -10,6 +10,11 @@ Everything is on Supabase. There is no database on the phone.
 - The same file says who may read and change the table. Every table shows a row only to its owner, with a test where a second user tries to get in.
 - Changes are built and tested on the local database first, with made-up data. Then the same files go to the online project.
 
+| Table      | One row is                                                                                    |
+| ---------- | --------------------------------------------------------------------------------------------- |
+| `profiles` | How the app is set up for a person                                                            |
+| `accounts` | A place a person keeps money in, with what it had at the start. It is archived, never deleted |
+
 ## Money rules
 
 1. Money is stored in whole cents, never decimals.
@@ -36,7 +41,7 @@ They need Docker, for example OrbStack. The local database uses the ports 54720 
 
 To look at the tables, open http://localhost:54723. Emails the app sends open at http://localhost:54724 and never leave the computer.
 
-The example people are `ana@example.com` and `rui@example.com`, both with the password `liflow-local`. They exist only on the computer. The browser tests change Rui's password, so use Ana.
+The example people are `ana@example.com` and `rui@example.com`, both with the password `liflow-local`. They exist only on the computer. Ana has made-up examples of everything, and Rui has nothing, to see the empty pages. The browser tests make their own people and delete them.
 
 After changing the database, run `db:reset`, `db:test` and `db:types`.
 

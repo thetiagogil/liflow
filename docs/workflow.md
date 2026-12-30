@@ -11,6 +11,6 @@ GitHub runs 6 checks on every pull request, one after the other: format, lint, t
 
 ## Tests
 
-Browser tests are in `e2e`. They open the built app on a phone and a computer size, with the local database. Run them with `npm run db:start` and then `npm run test:e2e` when a change touches a page. The first time, get the browser with `npx playwright install chromium`. GitHub doesn't run them.
+Browser tests are in `e2e`. They open the built app on a phone and a computer size, with the local database. Run them with `npm run db:start` and then `npm run test:e2e` when a change touches a page. The first time, get the browser with `npx playwright install chromium`. GitHub doesn't run them. A test that writes uses `person` from `e2e/person.ts`, someone new who goes away after it.
 
 Every bug fix adds a test that failed before the fix. Money rules are tested first.

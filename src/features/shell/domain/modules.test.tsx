@@ -73,9 +73,12 @@ function renderMenus(address: string) {
   );
 }
 
-test("finance is the only module, with only the page that works", () => {
+test("finance is the only module, with only the pages that work", () => {
   expect(modules).toEqual([finance]);
-  expect(finance.pages.map(({ href }) => href)).toEqual(["/finance"]);
+  expect(finance.pages.map(({ href }) => href)).toEqual([
+    "/finance",
+    "/finance/accounts",
+  ]);
 });
 
 test("no two modules or pages share an address", () => {

@@ -36,9 +36,11 @@ Each page answers one question. What doesn't answer it goes on another page.
 | -------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | `Button`       | Does something. Looks: main, soft, plain, outline. Sizes: medium (44 px), large (56 px). With an address, it opens a page |
 | `TextField`    | One line of text, with its label, hint, error and a small link                                                            |
+| `SelectField`  | One choice from a list                                                                                                    |
 | `MoneyField`   | An amount in euros. Reads `18,60` and gives 1860 cents                                                                    |
 | `FormError`    | What went wrong with a whole form, above its button                                                                       |
 | `TextLink`     | A link in words that opens a page                                                                                         |
+| `PageHeader`   | The title of a page, with its buttons at the end                                                                          |
 | `Card`         | A block of a page, with a line on top, plain or in a module's colour. Its title can open a page                           |
 | `ListRow`      | One line of a list. With an address, the whole row opens a page. Can have an empty circle and a button                    |
 | `Dialog`       | A window over the page: from the bottom on a phone, centred on a computer                                                 |

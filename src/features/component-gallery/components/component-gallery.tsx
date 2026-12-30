@@ -5,12 +5,14 @@ import { EmptyMessage } from "@/shared/components/empty-message";
 import { FormError } from "@/shared/components/form-error";
 import { ListRow } from "@/shared/components/list-row";
 import { MenuLink } from "@/shared/components/menu-link";
+import { PageHeader } from "@/shared/components/page-header";
 import { MoneyField } from "@/shared/components/money-field";
 import { TextField } from "@/shared/components/text-field";
 import { TextLink } from "@/shared/components/text-link";
 import { DialogExample } from "./dialog-example";
 import { HomeExample } from "./home-example";
 import { PersonExample } from "./person-example";
+import { SelectExample } from "./select-example";
 
 /* The words here are examples for developers, so they are not in pt.json. */
 
@@ -111,6 +113,18 @@ export function ComponentGallery() {
             }
           />
         </div>
+      </Group>
+
+      <Group title="Select field">
+        <SelectExample />
+      </Group>
+
+      <Group title="Page header">
+        <PageHeader
+          title="Conta à ordem"
+          detail="Banco"
+          actions={<Button look="soft">Editar</Button>}
+        />
       </Group>
 
       <Group title="Money field">

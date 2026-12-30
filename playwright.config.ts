@@ -6,9 +6,15 @@ const address = "http://localhost:54725";
 export default defineConfig({
   testDir: "e2e",
   testMatch: "*.e2e.ts",
-  // One at a time: both sizes change the password of the same person.
-  workers: 1,
-  use: { baseURL: address, locale: "pt-PT" },
+  // Each test that writes has its own person, so they can run side by side.
+  fullyParallel: true,
+  workers: 4,
+  use: {
+    baseURL: address,
+    locale: "pt-PT",
+    // Windows open at once, so a check never sees them half open.
+    contextOptions: { reducedMotion: "reduce" },
+  },
   projects: [
     {
       name: "phone",
