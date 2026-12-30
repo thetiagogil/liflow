@@ -1,4 +1,4 @@
-export const listKinds = ["general", "gifts"] as const;
+export const listKinds = ["general", "gifts", "trip"] as const;
 
 export type ListKind = (typeof listKinds)[number];
 
@@ -14,6 +14,15 @@ export type ListItem = {
   entryId: string | null;
 };
 
+type Trip = {
+  lastDay: string;
+  budgetCents: number | null;
+  /** Your share of its expenses. */
+  ownCents: number;
+  /** All of them, also what others pay. */
+  fullCents: number;
+};
+
 export type List = {
   id: string;
   kind: ListKind;
@@ -22,7 +31,11 @@ export type List = {
   year: number | null;
   day: string | null;
   items: ListItem[];
+  /** Only in a trip. */
+  trip: Trip | null;
 };
+
+export type TripName = { id: string; name: string };
 
 /** The translator of "finance.lists". */
 type Translator = (key: "giftsOf", values: { year: string }) => string;

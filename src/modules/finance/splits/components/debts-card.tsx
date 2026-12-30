@@ -5,16 +5,30 @@ import { showCents } from "@/shared/utils/money";
 import type { EntryChoices } from "../../entries/domain/choices";
 import { PaybackButton } from "./payback-button";
 
+type DebtsCardProps = {
+  choices: EntryChoices;
+  /** Only what is inside a trip: its id, and what each person owes in it. */
+  trip?: { id: string; debts: Map<string, number> };
+};
+
 /** "Quem deve o quê": everyone with something to settle. */
-export function DebtsCard({ choices }: { choices: EntryChoices }) {
+export function DebtsCard({ choices, trip }: DebtsCardProps) {
   const t = useTranslations("finance.debts");
-  const debts = choices.people.filter(({ balanceCents }) => balanceCents !== 0);
+  const people = trip
+    ? choices.people
+        .filter(({ id }) => trip.debts.has(id))
+        .map((one) => ({ ...one, balanceCents: trip.debts.get(one.id) ?? 0 }))
+    : choices.people;
+  const debts = people.filter(({ balanceCents }) => balanceCents !== 0);
   const hasAccount = choices.accounts.some(({ isArchived }) => !isArchived);
 
-  if (choices.people.length === 0) return null;
+  if (people.length === 0) return null;
 
   return (
-    <Card title={t("title")} href="/finance/people">
+    <Card
+      title={t(trip ? "inTrip" : "title")}
+      href={trip ? undefined : "/finance/people"}
+    >
       {debts.length > 0 ? (
         <ul>
           {debts.map((person) => (
@@ -25,7 +39,11 @@ export function DebtsCard({ choices }: { choices: EntryChoices }) {
               value={showCents(Math.abs(person.balanceCents))}
               action={
                 hasAccount && (
-                  <PaybackButton person={person} choices={choices} />
+                  <PaybackButton
+                    person={person}
+                    choices={choices}
+                    tripId={trip?.id}
+                  />
                 )
               }
             />

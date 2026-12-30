@@ -31,6 +31,7 @@ export type Entry = {
   /** Who paid an expense instead, or who a payback is with. */
   personId: string | null;
   personName: string | null;
+  tripId: string | null;
   splits: { personId: string; cents: number }[];
   /** Where a transfer arrives. */
   toAccountId: string | null;

@@ -4,7 +4,7 @@ import { noCategory, type EntryFilters } from "../domain/filters";
 
 // `find_entries` can only be sorted by a column that is asked for.
 const columns =
-  "id, created_at, kind, cents, others_cents, happened_on, account_id, to_account_id, category_id, note, account:accounts!entries_account_fkey(name), to_account:accounts!entries_to_account_fkey(name), categories(name), person_id, person:people!entries_person_fkey(name), splits(person_id, cents)";
+  "id, created_at, kind, cents, others_cents, happened_on, account_id, to_account_id, category_id, note, account:accounts!entries_account_fkey(name), to_account:accounts!entries_to_account_fkey(name), categories(name), person_id, trip_id, person:people!entries_person_fkey(name), splits(person_id, cents)";
 
 /** The database gives at most this many rows at a time. */
 const mostRows = 1000;
@@ -37,6 +37,21 @@ export async function readEntries({
   }
 
   return entries;
+}
+
+/** What belongs to a trip, the newest first. */
+export async function readTripEntries(tripId: string): Promise<Entry[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("entries")
+    .select(columns)
+    .eq("trip_id", tripId)
+    .order("happened_on", { ascending: false })
+    .order("created_at", { ascending: false })
+    .limit(mostRows);
+  if (error) throw error;
+
+  return data.map(toEntry);
 }
 
 export type EntryTotals = {
@@ -111,6 +126,7 @@ function toEntry(row: {
   others_cents: number;
   account_id: string | null;
   person_id: string | null;
+  trip_id: string | null;
   person: { name: string } | null;
   splits: { person_id: string; cents: number }[];
   category_id: string | null;
@@ -130,6 +146,7 @@ function toEntry(row: {
     accountName: row.account?.name ?? null,
     personId: row.person_id,
     personName: row.person?.name ?? null,
+    tripId: row.trip_id,
     splits: row.splits.map((share) => ({
       personId: share.person_id,
       cents: share.cents,

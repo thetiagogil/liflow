@@ -155,3 +155,19 @@ from (values
 ) as items (list, name, person, planned, is_done, real)
 left join public.people
   on people.name = person and people.owner_id = '00000000-0000-0000-0000-000000000001';
+
+-- A trip that is already over, with one expense paid by each of the two.
+insert into public.lists (id, owner_id, kind, name, happens_on, ends_on, budget_cents) values
+  ('00000000-0000-4000-8003-000000000003', '00000000-0000-0000-0000-000000000001', 'trip',
+   'Fim de semana na praia', current_date - 6, current_date - 4, 15000);
+update public.entries set trip_id = '00000000-0000-4000-8003-000000000003'
+where id = '00000000-0000-4000-8002-000000000002';
+insert into public.entries (id, owner_id, kind, cents, happened_on, account_id, category_id, trip_id, note, created_at)
+select '00000000-0000-4000-8002-000000000005', accounts.owner_id, 'expense', 9000, current_date - 6,
+  accounts.id, categories.id, '00000000-0000-4000-8003-000000000003', 'Alojamento', now() - interval '6 days'
+from public.accounts
+join public.categories on categories.owner_id = accounts.owner_id and categories.name = 'Lazer'
+where accounts.name = 'Conta à ordem' and accounts.owner_id = '00000000-0000-0000-0000-000000000001';
+insert into public.splits (owner_id, entry_id, person_id, cents) values
+  ('00000000-0000-0000-0000-000000000001', '00000000-0000-4000-8002-000000000005',
+   '00000000-0000-4000-8001-000000000001', 4500);

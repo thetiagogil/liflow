@@ -26,19 +26,34 @@ const listForm = z.object({
   name: z.string().trim().max(60).default(""),
   year: optional(z.coerce.number().int()),
   day: optional(z.iso.date()),
+  lastDay: optional(z.iso.date()),
+  budget: amount,
 });
 
-type ListProblem = "name" | "sameYear" | "unavailable";
+type ListProblem = "amount" | "days" | "name" | "sameYear" | "unavailable";
 
 /** Adds a list, or changes the one with this id. */
 export async function saveList(form: FormData): Promise<ListProblem | null> {
   const values = listForm.safeParse(Object.fromEntries(form));
-  if (!values.success) return "unavailable";
+  if (!values.success) {
+    const isBudget = values.error.issues.some(
+      ({ path }) => path[0] === "budget",
+    );
+    return isBudget ? "amount" : "unavailable";
+  }
 
-  const { id, kind, name, year, day } = values.data;
-  if (kind === "general" && name === "") return "name";
+  const { id, kind, name, year, day, lastDay, budget } = values.data;
+  if (kind !== "gifts" && name === "") return "name";
+  if (kind === "trip" && (!day || !lastDay || lastDay < day)) return "days";
 
-  const list = { name, year, happens_on: day };
+  const list = {
+    name,
+    year,
+    happens_on: day,
+    ends_on: lastDay,
+    // A budget of zero is no budget.
+    budget_cents: budget || null,
+  };
   const supabase = await createClient();
   const { error } = id
     ? await supabase.from("lists").update(list).eq("id", id)

@@ -12,6 +12,7 @@ function entry(day: string, kind: Entry["kind"], cents: number): Entry {
     accountName: "Carteira",
     personId: null,
     personName: null,
+    tripId: null,
     splits: [],
     toAccountId: null,
     toAccountName: null,

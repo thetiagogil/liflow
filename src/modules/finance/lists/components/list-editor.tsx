@@ -6,6 +6,7 @@ import { Button } from "@/shared/components/button";
 import { ChoiceField } from "@/shared/components/choice-field";
 import { Dialog } from "@/shared/components/dialog";
 import { FormError } from "@/shared/components/form-error";
+import { MoneyField } from "@/shared/components/money-field";
 import { SelectField } from "@/shared/components/select-field";
 import { TextField } from "@/shared/components/text-field";
 import { today } from "@/shared/utils/date";
@@ -45,6 +46,7 @@ function ListForm({ list, onSaved }: { list?: List; onSaved: () => void }) {
   const [name, setName] = useState(list?.name ?? "");
   const [year, setYear] = useState(String(list?.year ?? thisYear));
   const [day, setDay] = useState(list?.day ?? "");
+  const [lastDay, setLastDay] = useState(list?.trip?.lastDay ?? "");
   const { problem, isPending, submit } = useSave(saveList, onSaved);
 
   const years = new Set([thisYear, thisYear + 1, list?.year ?? thisYear]);
@@ -90,13 +92,41 @@ function ListForm({ list, onSaved }: { list?: List; onSaved: () => void }) {
           onValueChange={setName}
         />
       )}
-      <TextField
-        label={t("day")}
-        name="day"
-        type="date"
-        value={day}
-        onValueChange={setDay}
-      />
+      {kind === "trip" ? (
+        <>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-5">
+            <TextField
+              label={t("firstDay")}
+              name="day"
+              type="date"
+              required
+              value={day}
+              onValueChange={setDay}
+            />
+            <TextField
+              label={t("lastDay")}
+              name="lastDay"
+              type="date"
+              required
+              value={lastDay}
+              onValueChange={setLastDay}
+            />
+          </div>
+          <MoneyField
+            label={t("budget")}
+            name="budget"
+            defaultCents={list?.trip?.budgetCents ?? undefined}
+          />
+        </>
+      ) : (
+        <TextField
+          label={t("day")}
+          name="day"
+          type="date"
+          value={day}
+          onValueChange={setDay}
+        />
+      )}
       <FormError>{problem ? t(`problems.${problem}`) : undefined}</FormError>
       <Button type="submit" size="large" wide disabled={isPending}>
         {t("save")}

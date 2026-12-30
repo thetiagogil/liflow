@@ -21,7 +21,7 @@ type AddItemProps = { list: List; people: Person[] };
 export function AddItem({ list, people }: AddItemProps) {
   const t = useTranslations("finance.lists");
   const [open, setOpen] = useState(false);
-  const title = t(`addItem.${list.kind}`);
+  const title = t(`addItem.${list.kind === "gifts" ? "gifts" : "general"}`);
 
   return (
     <>
