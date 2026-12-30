@@ -3,6 +3,7 @@ import { Button } from "@/shared/components/button";
 import { Card } from "@/shared/components/card";
 import { EmptyMessage } from "@/shared/components/empty-message";
 import { Figure } from "@/shared/components/figure";
+import { MonthButtons } from "@/shared/components/month-buttons";
 import { FormError } from "@/shared/components/form-error";
 import { ListRow } from "@/shared/components/list-row";
 import { MenuLink } from "@/shared/components/menu-link";
@@ -181,10 +182,19 @@ export function ComponentGallery() {
         </div>
       </Group>
 
+      <Group title="MonthButtons">
+        <div className="flex flex-wrap gap-3">
+          <MonthButtons page="/finance" month="2026-11-01" today="2026-12-30" />
+        </div>
+      </Group>
       <Group title="Figure">
         <dl className="flex flex-wrap gap-x-12 gap-y-4">
           <Figure name="Gasto" value="250,00 €" />
-          <Figure name="Recebido" value="1 000,00 €" />
+          <Figure
+            name="Recebido"
+            value="1 000,00 €"
+            detail="Novembro: 900,00 €"
+          />
         </dl>
       </Group>
 

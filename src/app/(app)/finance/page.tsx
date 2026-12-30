@@ -5,25 +5,37 @@ import {
 import { readChoices } from "@/modules/finance/entries/server/choices";
 import { readTotals } from "@/modules/finance/entries/server/entries";
 import { SummaryPage } from "@/modules/finance/summary/components/summary-page";
-import { readMonth } from "@/modules/finance/summary/server/month";
-import { monthStart, showMonth, today } from "@/shared/utils/date";
+import { readDays, readMonth } from "@/modules/finance/summary/server/month";
+import {
+  monthEnd,
+  monthStart,
+  readMonthName,
+  today,
+} from "@/shared/utils/date";
 
-export default async function FinancePage() {
+export default async function FinancePage({
+  searchParams,
+}: PageProps<"/finance">) {
   const day = today();
-  const start = monthStart(day);
-  const [choices, month, budgets, { gainedCents }] = await Promise.all([
+  const now = monthStart(day);
+  const asked = readMonthName((await searchParams).month, day);
+  const start = asked > now ? now : asked;
+  const [choices, month, days, budgets, { gainedCents }] = await Promise.all([
     readChoices(),
     readMonth(start),
+    readDays(start),
     readBudgets(),
-    readTotals({ from: start, to: day }),
+    readTotals({ from: start, to: monthEnd(start) }),
   ]);
 
   return (
     <SummaryPage
+      today={day}
+      start={start}
       choices={choices}
-      monthName={showMonth(start)}
       month={month}
-      free={await readFree(day, month)}
+      days={days}
+      free={start === now ? await readFree(day, month) : null}
       budgets={budgets}
       gainedCents={gainedCents}
     />

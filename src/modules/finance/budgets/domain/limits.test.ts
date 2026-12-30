@@ -5,8 +5,8 @@ test("each category has its limit, also when nothing was spent", () => {
   expect(
     compareWithLimits(
       [
-        { id: "food", name: "Restaurantes", cents: 3000 },
-        { id: null, name: null, cents: 500 },
+        { id: "food", name: "Restaurantes", cents: 3000, before: null },
+        { id: null, name: null, cents: 500, before: null },
       ],
       [
         { categoryId: "food", cents: 2500 },
@@ -19,8 +19,14 @@ test("each category has its limit, also when nothing was spent", () => {
       ],
     ),
   ).toEqual([
-    { id: "food", name: "Restaurantes", cents: 3000, limitCents: 2500 },
-    { id: null, name: null, cents: 500, limitCents: null },
-    { id: "home", name: "Casa", cents: 0, limitCents: 9000 },
+    {
+      id: "food",
+      name: "Restaurantes",
+      cents: 3000,
+      before: null,
+      limitCents: 2500,
+    },
+    { id: null, name: null, cents: 500, before: null, limitCents: null },
+    { id: "home", name: "Casa", cents: 0, before: null, limitCents: 9000 },
   ]);
 });

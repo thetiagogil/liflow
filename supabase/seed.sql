@@ -37,7 +37,7 @@ where id = '00000000-0000-0000-0000-000000000002';
 insert into public.accounts (owner_id, name, kind, starting_cents, is_archived, created_at)
 select '00000000-0000-0000-0000-000000000001', name, kind, cents, is_archived, now() - interval '60 days' + n * interval '1 second'
 from (values
-  (1, 'Conta à ordem', 'bank', 124050, false),
+  (1, 'Conta à ordem', 'bank', 67640, false),
   (2, 'Carteira', 'cash', 3500, false),
   (3, 'Cartão refeição', 'meal_card', 8640, false),
   (4, 'Poupança investida', 'investment', 50000, false),
@@ -64,7 +64,11 @@ from (values
   (16, 'income', 100000, 'Conta à ordem', 'Ordenado', ''),
   (21, 'expense', 2990, 'Conta à ordem', 'Lazer', 'Ginásio'),
   (33, 'expense', 5230, 'Conta à ordem', 'Supermercado', ''),
-  (40, 'expense', 35000, 'Conta à ordem', 'Casa', 'Renda')
+  (40, 'expense', 35000, 'Conta à ordem', 'Casa', 'Renda'),
+  (47, 'income', 100000, 'Conta à ordem', 'Ordenado', ''),
+  (64, 'expense', 6140, 'Conta à ordem', 'Supermercado', ''),
+  (71, 'expense', 35000, 'Conta à ordem', 'Casa', 'Renda'),
+  (74, 'expense', 2450, 'Conta à ordem', 'Restaurantes', 'Jantar')
 ) as movements (days_ago, kind, cents, account, category, note)
 join public.accounts
   on accounts.name = movements.account
