@@ -25,6 +25,8 @@ The app needs no private values yet. [Data](docs/data.md#private-values) lists t
 | `npm run build`  | Builds the app as it runs online            |
 | `npm run start`  | Runs that build on the computer             |
 
+The database has its own commands. They are in [Data](docs/data.md#database-commands).
+
 ## Read more
 
 - [Architecture](docs/architecture.md): where each piece of code goes

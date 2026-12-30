@@ -1,0 +1,25 @@
+{
+  // The local database. What isn't here keeps Supabase's own default.
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "liflow",
+  // Ports of its own, so it can run beside another project's database.
+  "api": {
+    "port": 54721,
+    // Like the online project: a new table is closed until its file opens it.
+    "auto_expose_new_tables": false,
+  },
+  "db": {
+    "port": 54722,
+    "shadow_port": 54720,
+    "major_version": 17,
+  },
+  "studio": {
+    "port": 54723,
+  },
+  // Parts of Supabase that Liflow doesn't use.
+  "local_smtp": { "enabled": false },
+  "realtime": { "enabled": false },
+  "storage": { "enabled": false },
+  "edge_runtime": { "enabled": false },
+  "analytics": { "enabled": false },
+}

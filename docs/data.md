@@ -19,6 +19,34 @@ Everything is on Supabase. There is no database on the phone.
 5. When a split doesn't divide evenly, the extra cent is yours.
 6. A save that touches several tables happens completely or not at all.
 
+## Database commands
+
+They need Docker, for example OrbStack. The local database uses the ports 54720 to 54723, so it runs beside other projects.
+
+| Command               | What it does                                                         |
+| --------------------- | -------------------------------------------------------------------- |
+| `npm run db:start`    | Starts the local database. The first time, it builds it too          |
+| `npm run db:stop`     | Stops it and keeps its data                                          |
+| `npm run db:status`   | Shows its addresses                                                  |
+| `npm run db:new name` | Creates an empty SQL file for a change                               |
+| `npm run db:reset`    | Builds the local database again from zero, with the example data     |
+| `npm run db:test`     | Runs the database tests in `supabase/tests`                          |
+| `npm run db:types`    | Writes the TypeScript types from the local database                  |
+| `npm run db:push`     | Sends the new SQL files to the online project. Asks before it starts |
+
+To look at the tables, open http://localhost:54723. The example user is `ana@example.com`, with the password `liflow-local`. It exists only on the computer.
+
+After changing the database, run `db:reset`, `db:test` and `db:types`.
+
+### Send it to the online project
+
+Once per computer, log in with `npx supabase login` and choose the project with `npx supabase link`.
+
+1. See what would be sent: `npm run db:push -- --dry-run`.
+2. Send it: `npm run db:push`. The example data stays on the computer.
+
+A file that was already sent never changes. A fix is a new file.
+
 ## Private values
 
 Git ignores every file that starts with `.env`.
