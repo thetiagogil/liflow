@@ -1,7 +1,9 @@
 import { NextIntlClientProvider } from "next-intl";
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
+import { CalendarPage } from "@/features/calendar/components/calendar-page";
+import { readDates } from "@/features/calendar/server/dates";
 import { HomeView } from "@/features/home/components/home-view";
 import { finance } from "@/modules/finance/module";
 import { defaultLocale, timeZone } from "@/shared/i18n/config";
@@ -10,6 +12,11 @@ import type { AppModule, ModuleHome, TextName } from "@/shared/module";
 import { Menus } from "../components/menus";
 import { findCurrentPage } from "./current-page";
 import { modules } from "./modules";
+
+// Goals come from the database, which these tests don't have.
+vi.mock("@/features/goals/server/goals", () => ({
+  readGoalDates: async () => [],
+}));
 
 /** What a second module would have in its own file. It is never shipped. */
 const garden: AppModule = {
@@ -28,6 +35,9 @@ const garden: AppModule = {
     next: [{ title: "Semear", detail: "sexta, 1 jan", value: "3 vasos" }],
     line: { value: "7 plantas", detail: "todas regadas" },
   }),
+  loadDates: async () => [
+    { title: "Colher", day: "2027-01-05", href: "/garden/plants" },
+  ],
 };
 
 /** The one line it would add to the module list. */
@@ -147,4 +157,18 @@ test("Início holds the place of the lists while there is nothing", () => {
   expect(text).toContain("|Por registar|O teu dia aparece aqui|");
   expect(text).not.toContain("Registado hoje");
   expect(text).not.toContain("A seguir");
+});
+
+test("the dates of a second module show in the calendar", async () => {
+  const items = await readDates([garden], "2027-01-01", "2027-01-31");
+  const { html, text } = render(
+    <CalendarPage today="2026-12-30" month="2027-01-01" items={items} />,
+  );
+
+  expect(text).toContain("|Janeiro 2027|");
+  expect(text).toContain("|Terça, 5 de janeiro");
+  expect(text).toContain("|Colher|");
+  expect(html).toContain('href="#d2027-01-05"');
+  expect(html).toContain('data-module="body"');
+  expect(html).toContain('href="/garden/plants"');
 });

@@ -322,7 +322,8 @@
       },
       "firstDay": "Primeiro dia",
       "lastDay": "Último dia",
-      "budget": "Orçamento (opcional)"
+      "budget": "Orçamento (opcional)",
+      "one": "Lista"
     },
     "trips": {
       "cost": "Custo",
@@ -498,5 +499,44 @@
       "tooMuch": "Não tens tanto de lado neste objetivo.",
       "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
     }
+  },
+  "calendar": {
+    "title": "Calendário",
+    "before": "Mês anterior",
+    "after": "Mês seguinte",
+    "now": "Este mês",
+    "weekdays": {
+      "mon": {
+        "short": "seg",
+        "long": "segunda"
+      },
+      "tue": {
+        "short": "ter",
+        "long": "terça"
+      },
+      "wed": {
+        "short": "qua",
+        "long": "quarta"
+      },
+      "thu": {
+        "short": "qui",
+        "long": "quinta"
+      },
+      "fri": {
+        "short": "sex",
+        "long": "sexta"
+      },
+      "sat": {
+        "short": "sáb",
+        "long": "sábado"
+      },
+      "sun": {
+        "short": "dom",
+        "long": "domingo"
+      }
+    },
+    "dayLabel": "{day}, {count, plural, one {1 coisa} other {# coisas}}",
+    "emptyTitle": "Nada marcado neste mês",
+    "emptyDetail": "Aqui aparecem os pagamentos que se repetem, as listas, as viagens e os objetivos."
   }
 }

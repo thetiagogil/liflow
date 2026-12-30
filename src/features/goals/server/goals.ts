@@ -1,5 +1,7 @@
+import { getTranslations } from "next-intl/server";
 import { createClient } from "@/platform/supabase/server";
-import type { ModuleColour } from "@/shared/module";
+import type { DatedItem, ModuleColour } from "@/shared/module";
+import { showCents } from "@/shared/utils/money";
 import type { Goal, GoalMove } from "../domain/goal";
 
 /** Every goal, the one with the nearest date first. */
@@ -45,4 +47,22 @@ export async function readGoalMoves(goalId: string): Promise<GoalMove[]> {
     cents: row.cents,
     day: row.moved_on,
   }));
+}
+
+/** The goals whose date is between two days, for the calendar. */
+export async function readGoalDates(
+  firstDay: string,
+  lastDay: string,
+): Promise<DatedItem[]> {
+  const [t, goals] = await Promise.all([getTranslations("goals"), readGoals()]);
+
+  return goals
+    .filter(({ targetDay }) => targetDay >= firstDay && targetDay <= lastDay)
+    .map(({ id, name, targetCents, targetDay }) => ({
+      title: name,
+      detail: t("target"),
+      value: showCents(targetCents),
+      day: targetDay,
+      href: `/goals/${id}`,
+    }));
 }

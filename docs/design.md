@@ -22,7 +22,7 @@ Each page answers one question. What doesn't answer it goes on another page.
 | Finanças: Listas     | What do I want to buy?                                       |
 | Finanças: Contas     | Where is my money?                                           |
 | Finanças: Plano      | What repeats, and what are my limits?                        |
-| Calendário (phase 2) | What about the other days?                                   |
+| Calendário           | What about the other days?                                   |
 | Objetivos            | How are my goals and habits going?                           |
 | The person's menu    | Account, modules on and off, and export                      |
 
