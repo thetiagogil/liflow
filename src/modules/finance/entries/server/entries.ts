@@ -1,28 +1,79 @@
 import { createClient } from "@/platform/supabase/server";
 import type { Entry, EntryKind } from "../domain/entry";
+import { noCategory, type EntryFilters } from "../domain/filters";
 
+// `find_entries` can only be sorted by a column that is asked for.
 const columns =
-  "id, kind, cents, happened_on, account_id, to_account_id, category_id, note, account:accounts!entries_account_fkey(name), to_account:accounts!entries_to_account_fkey(name), categories(name)";
+  "id, created_at, kind, cents, happened_on, account_id, to_account_id, category_id, note, account:accounts!entries_account_fkey(name), to_account:accounts!entries_to_account_fkey(name), categories(name)";
 
-/** The newest entries first. With a day, only the ones of that day. */
+/** The database gives at most this many rows at a time. */
+const mostRows = 1000;
+
+/** The newest entries that match the filters, up to `limit`. */
 export async function readEntries({
   limit,
-  day,
+  filters = {},
 }: {
   limit: number;
-  day?: string;
+  filters?: EntryFilters;
 }): Promise<Entry[]> {
   const supabase = await createClient();
-  let query = supabase.from("entries").select(columns);
-  if (day) query = query.eq("happened_on", day);
+  const entries: Entry[] = [];
 
-  const { data, error } = await query
-    .order("happened_on", { ascending: false })
-    .order("created_at", { ascending: false })
-    .limit(limit);
+  while (entries.length < limit) {
+    const start = entries.length;
+    const size = Math.min(limit - start, mostRows);
+    const { data, error } = await supabase
+      .rpc("find_entries", toArguments(filters))
+      .select(columns)
+      .order("happened_on", { ascending: false })
+      .order("created_at", { ascending: false })
+      .order("id")
+      .range(start, start + size - 1);
+    if (error) throw error;
+
+    entries.push(...data.map(toEntry));
+    if (data.length < size) break;
+  }
+
+  return entries;
+}
+
+export type EntryTotals = {
+  found: number;
+  spentCents: number;
+  receivedCents: number;
+  movedCents: number;
+};
+
+/** What all the entries that match add up to, also the ones not on screen. */
+export async function readTotals(filters: EntryFilters): Promise<EntryTotals> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .rpc("total_entries", toArguments(filters))
+    .single();
   if (error) throw error;
 
-  return data.map(toEntry);
+  return {
+    found: data.found,
+    spentCents: data.spent_cents,
+    receivedCents: data.received_cents,
+    movedCents: data.moved_cents,
+  };
+}
+
+function toArguments(filters: EntryFilters) {
+  const { words, account, category, kind, from, to } = filters;
+
+  return {
+    words,
+    in_account: account,
+    in_category: category === noCategory ? undefined : category,
+    without_category: category === noCategory,
+    of_kind: kind,
+    first_day: from,
+    last_day: to,
+  };
 }
 
 export async function readEntry(id: string): Promise<Entry | null> {

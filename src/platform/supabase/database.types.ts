@@ -193,7 +193,52 @@ export type Database = {
       };
     };
     Functions: {
-      [_ in never]: never;
+      find_entries: {
+        Args: {
+          first_day?: string;
+          in_account?: string;
+          in_category?: string;
+          last_day?: string;
+          of_kind?: string;
+          without_category?: boolean;
+          words?: string;
+        };
+        Returns: {
+          account_id: string;
+          category_id: string | null;
+          cents: number;
+          created_at: string;
+          happened_on: string;
+          id: string;
+          kind: string;
+          note: string;
+          owner_id: string;
+          to_account_id: string | null;
+        }[];
+        SetofOptions: {
+          from: "*";
+          to: "entries";
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
+      };
+      total_entries: {
+        Args: {
+          first_day?: string;
+          in_account?: string;
+          in_category?: string;
+          last_day?: string;
+          of_kind?: string;
+          without_category?: boolean;
+          words?: string;
+        };
+        Returns: {
+          found: number;
+          moved_cents: number;
+          received_cents: number;
+          spent_cents: number;
+        }[];
+      };
     };
     Enums: {
       [_ in never]: never;

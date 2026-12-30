@@ -1,0 +1,156 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { Button } from "@/shared/components/button";
+import { Dialog } from "@/shared/components/dialog";
+import { SelectField } from "@/shared/components/select-field";
+import { TextField } from "@/shared/components/text-field";
+import type { Account } from "../../accounts/domain/account";
+import type { Category } from "../../categories/domain/category";
+import { entryKinds } from "../domain/entry";
+import {
+  entriesHref,
+  noCategory,
+  readFilters,
+  type EntryFilters,
+} from "../domain/filters";
+
+type EntrySearchProps = {
+  filters: EntryFilters;
+  accounts: Account[];
+  categories: Category[];
+};
+
+/** Looks for words, and opens the window with the other filters. */
+export function EntrySearch({
+  filters,
+  accounts,
+  categories,
+}: EntrySearchProps) {
+  const t = useTranslations("finance.entries");
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const { words, ...others } = filters;
+  const count = Object.keys(others).length;
+
+  /** Keeps the filters that this form doesn't have. */
+  function search(form: HTMLFormElement, kept: EntryFilters) {
+    const typed = Object.fromEntries(new FormData(form));
+    router.push(entriesHref(readFilters({ ...kept, ...typed })));
+  }
+
+  return (
+    <div className="flex flex-wrap items-end gap-3">
+      <form
+        role="search"
+        className="flex min-w-0 flex-1 basis-60 items-end gap-3"
+        onSubmit={(event) => {
+          event.preventDefault();
+          search(event.currentTarget, others);
+        }}
+      >
+        <div className="min-w-0 flex-1">
+          <TextField
+            label={t("search")}
+            name="words"
+            type="search"
+            autoComplete="off"
+            maxLength={100}
+            defaultValue={words}
+          />
+        </div>
+        <Button type="submit" look="soft" icon="search" iconOnly>
+          {t("search")}
+        </Button>
+      </form>
+      <Button look="outline" onClick={() => setOpen(true)}>
+        {t("filters", { count })}
+      </Button>
+      <Dialog
+        title={t("filters", { count: 0 })}
+        open={open}
+        onOpenChange={setOpen}
+      >
+        <form
+          className="flex flex-col gap-5"
+          onSubmit={(event) => {
+            event.preventDefault();
+            search(event.currentTarget, { words });
+            setOpen(false);
+          }}
+        >
+          <FilterFields {...{ filters, accounts, categories }} />
+          <Button type="submit" size="large" wide>
+            {t("showResults")}
+          </Button>
+        </form>
+      </Dialog>
+    </div>
+  );
+}
+
+function FilterFields({ filters, accounts, categories }: EntrySearchProps) {
+  const t = useTranslations("finance.entries");
+  const [kind, setKind] = useState<string>(filters.kind ?? "");
+  const [category, setCategory] = useState(filters.category ?? "");
+  const [account, setAccount] = useState(filters.account ?? "");
+
+  return (
+    <>
+      <SelectField
+        label={t("kind")}
+        name="kind"
+        options={[
+          { value: "", label: t("allKinds") },
+          ...entryKinds.map((value) => ({ value, label: t(`kinds.${value}`) })),
+        ]}
+        value={kind}
+        onValueChange={(next) => {
+          setKind(next);
+          setCategory("");
+        }}
+      />
+      {kind !== "transfer" && (
+        <SelectField
+          label={t("category")}
+          name="category"
+          options={[
+            { value: "", label: t("allCategories") },
+            { value: noCategory, label: t("noCategory") },
+            ...categories
+              .filter((one) => kind === "" || one.kind === kind)
+              .map(({ id, name }) => ({ value: id, label: name })),
+          ]}
+          value={category}
+          onValueChange={setCategory}
+        />
+      )}
+      <SelectField
+        label={t("account")}
+        name="account"
+        options={[
+          { value: "", label: t("allAccounts") },
+          ...accounts.map(({ id, name }) => ({ value: id, label: name })),
+        ]}
+        value={account}
+        onValueChange={setAccount}
+      />
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-5">
+        <TextField
+          label={t("fromDay")}
+          name="from"
+          type="date"
+          defaultValue={filters.from}
+        />
+        <TextField
+          label={t("toDay")}
+          name="to"
+          type="date"
+          defaultValue={filters.to}
+        />
+      </div>
+    </>
+  );
+}
