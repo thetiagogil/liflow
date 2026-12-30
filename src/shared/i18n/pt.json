@@ -8,7 +8,16 @@
     "mainMenu": "Menu principal",
     "back": "Voltar ao Início",
     "person": "Conta de {name}",
-    "add": "Adicionar"
+    "add": "Adicionar",
+    "missing": {
+      "title": "Esta página não existe",
+      "detail": "O endereço pode estar errado, ou o que estava aqui foi apagado."
+    },
+    "error": {
+      "title": "Algo correu mal",
+      "detail": "Não conseguimos mostrar esta página. O que já guardaste está seguro.",
+      "retry": "Tentar outra vez"
+    }
   },
   "home": {
     "title": {

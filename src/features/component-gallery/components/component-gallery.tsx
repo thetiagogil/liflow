@@ -8,6 +8,7 @@ import { FormError } from "@/shared/components/form-error";
 import { ListRow } from "@/shared/components/list-row";
 import { MenuLink } from "@/shared/components/menu-link";
 import { PageHeader } from "@/shared/components/page-header";
+import { PageMessage } from "@/shared/components/page-message";
 import { MoneyField } from "@/shared/components/money-field";
 import { TextField } from "@/shared/components/text-field";
 import { TextLink } from "@/shared/components/text-link";
@@ -182,7 +183,7 @@ export function ComponentGallery() {
         </div>
       </Group>
 
-      <Group title="MonthButtons">
+      <Group title="Month buttons">
         <div className="flex flex-wrap gap-3">
           <MonthButtons page="/finance" month="2026-11-01" today="2026-12-30" />
         </div>
@@ -263,6 +264,13 @@ export function ComponentGallery() {
         />
       </Group>
 
+      <Group title="Page message">
+        <PageMessage
+          title="Esta página não existe"
+          detail="O endereço pode estar errado."
+          action={<Button href="/components">Voltar</Button>}
+        />
+      </Group>
       <Group title="Início with example data">
         <HomeExample />
       </Group>

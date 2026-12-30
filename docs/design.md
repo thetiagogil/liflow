@@ -51,6 +51,7 @@ Each page answers one question. What doesn't answer it goes on another page.
 | `MonthButtons`  | Go to the month before, the one after, or this one                                                                                            |
 | `Dialog`        | A window over the page: from the bottom on a phone, centred on a computer                                                                     |
 | `EmptyMessage`  | What a page or list shows while it has nothing in it, with or without a dashed box                                                            |
+| `PageMessage`   | What a whole page says when it is missing, broken or offline                                                                                  |
 | `MenuLink`      | One place in a menu: a row, only its icon, or in the bar of a phone                                                                           |
 | `PersonMenu`    | The round initial of the person, which opens a small menu                                                                                     |
 | `Icon`          | A small picture beside words                                                                                                                  |
