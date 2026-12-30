@@ -11,7 +11,13 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   }));
 
   return (
-    <AppShell modules={menu} personName={await readPersonName()}>
+    <AppShell
+      modules={menu}
+      personName={await readPersonName()}
+      addContent={modules.map(
+        ({ name, AddContent }) => AddContent && <AddContent key={name} />,
+      )}
+    >
       {children}
     </AppShell>
   );

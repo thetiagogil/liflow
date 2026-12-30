@@ -2,7 +2,13 @@ import { findBadBoxes, findProblems, tabTo } from "./checks";
 import { expect, test } from "./person";
 
 const blue = "rgb(31, 95, 168)";
-const pages = ["/", "/finance", "/finance/accounts"];
+const pages = [
+  "/",
+  "/finance",
+  "/finance/entries",
+  "/finance/entries/categories",
+  "/finance/accounts",
+];
 
 test.beforeEach(({ home }) => home);
 
@@ -14,7 +20,9 @@ test("Início shows the day, and says when there is nothing yet", async ({
   ).toBeVisible();
   await expect(page.getByText("O teu dia aparece aqui")).toBeVisible();
   await expect(page.getByText("Ainda sem contas.")).toBeVisible();
-  await expect(page.getByText(/^[a-zç]+, \d+ de [a-zç]+$/)).toBeVisible();
+  await expect(
+    page.getByText(/^\p{Lu}\p{Ll}+, \d+ de \p{Ll}+$/u),
+  ).toBeVisible();
   for (const name of ["Registado hoje", "A seguir"]) {
     await expect(page.getByRole("heading", { name })).toHaveCount(0);
   }
@@ -28,7 +36,11 @@ test("finance opens from Início with its own menu and colour", async ({
   await expect(page.getByRole("heading", { name: "Resumo" })).toBeVisible();
 
   const menu = page.getByRole("navigation", { name: "Finanças" });
-  await expect(menu.getByRole("link")).toHaveText(["Resumo", "Contas"]);
+  await expect(menu.getByRole("link")).toHaveText([
+    "Resumo",
+    "Movimentos",
+    "Contas",
+  ]);
   await expect(menu.locator("[aria-current=page]")).toHaveText("Resumo");
 
   const name = page.getByRole("banner").locator("[data-module=finance]");

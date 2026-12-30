@@ -1,12 +1,16 @@
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { AddButton } from "@/features/shell/components/add-window";
+import { Button } from "@/shared/components/button";
 import { Card } from "@/shared/components/card";
 import { EmptyMessage } from "@/shared/components/empty-message";
 import { ListRow } from "@/shared/components/list-row";
 import type { AppModule, HomeItem, ModuleHome } from "@/shared/module";
+import { showDay } from "@/shared/utils/date";
 import { chooseTitle } from "../domain/title";
 
 type HomeViewProps = {
-  today: Date;
+  /** Such as "2026-12-30". */
+  today: string;
   /** Each module, with what it gives to this page. */
   blocks: {
     module: Pick<AppModule, "name" | "colour" | "pages">;
@@ -17,21 +21,15 @@ type HomeViewProps = {
 /** Início: what about today? See the page map in docs/design.md. */
 export function HomeView({ today, blocks }: HomeViewProps) {
   const t = useTranslations();
-  const format = useFormatter();
 
   const toLog = blocks.flatMap(({ home }) => home.toLog);
   const logged = blocks.flatMap(({ home }) => home.logged);
   const next = blocks.flatMap(({ home }) => home.next);
   const title = chooseTitle(toLog.length, logged.length);
 
-  // "quarta-feira, 30 de dezembro" is shown as "Quarta, 30 de dezembro".
-  const day = format
-    .dateTime(today, { weekday: "long", day: "numeric", month: "long" })
-    .replace("-feira", "");
-
   return (
     <div className="max-w-[60rem]">
-      <p className="text-sm text-muted first-letter:uppercase">{day}</p>
+      <p className="text-sm text-muted">{showDay(today)}</p>
       <h1 className="mt-1 text-xl font-medium">
         {t(`home.title.${title}`, { count: toLog.length })}
       </h1>
@@ -41,7 +39,7 @@ export function HomeView({ today, blocks }: HomeViewProps) {
             <Card title={t("home.toLog")}>
               <ul>
                 {toLog.map((task, index) => (
-                  <ListRow key={index} mark {...task} />
+                  <TaskRow key={index} {...task} />
                 ))}
               </ul>
             </Card>
@@ -79,6 +77,34 @@ export function HomeView({ today, blocks }: HomeViewProps) {
         </div>
       </div>
     </div>
+  );
+}
+
+function TaskRow({ title, detail, action, skip }: ModuleHome["toLog"][number]) {
+  return (
+    <ListRow
+      mark
+      title={title}
+      detail={detail}
+      action={
+        <>
+          {skip && (
+            <form action={skip.run}>
+              <Button type="submit" look="plain">
+                {skip.label}
+              </Button>
+            </form>
+          )}
+          {action.href ? (
+            <Button look="outline" href={action.href}>
+              {action.label}
+            </Button>
+          ) : (
+            <AddButton look="outline">{action.label}</AddButton>
+          )}
+        </>
+      }
+    />
   );
 }
 

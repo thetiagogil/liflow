@@ -5,7 +5,7 @@ import type { AxeResults } from "axe-core";
 export async function tabTo(page: Page, name: string) {
   const focused = page.locator(":focus");
 
-  for (let presses = 0; presses < 15; presses++) {
+  for (let presses = 0; presses < 40; presses++) {
     await page.keyboard.press("Tab");
     const label = await focused.evaluateAll(([element]) =>
       element

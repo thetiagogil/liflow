@@ -51,7 +51,8 @@ test("says there is no connection, and comes back with it", async ({
   await context.setOffline(false);
   await retry.click();
   await expect(page).toHaveURL("/");
-  await expect(page.getByText("O teu dia aparece aqui")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(title).toHaveCount(0);
 
   await context.setOffline(true);
   await page.getByRole("main").getByRole("link", { name: "Finanças" }).click();

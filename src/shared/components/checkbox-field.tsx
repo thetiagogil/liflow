@@ -1,0 +1,37 @@
+"use client";
+
+import { Icon } from "./icon";
+
+type CheckboxFieldProps = {
+  label: string;
+  name: string;
+  checked: boolean;
+  onCheckedChange: (checked: boolean) => void;
+};
+
+/** Something that is on or off. */
+export function CheckboxField({
+  label,
+  name,
+  checked,
+  onCheckedChange,
+}: CheckboxFieldProps) {
+  return (
+    <label className="relative flex min-h-11 cursor-pointer items-center gap-3 rounded-md has-focus-visible:outline-2 has-focus-visible:outline-accent">
+      <input
+        type="checkbox"
+        name={name}
+        checked={checked}
+        onChange={(event) => onCheckedChange(event.target.checked)}
+        className="absolute inset-0 cursor-pointer opacity-0"
+      />
+      <span
+        aria-hidden="true"
+        className={`flex size-6 shrink-0 items-center justify-center rounded-md border ${checked ? "border-accent bg-accent text-surface" : "border-edge"}`}
+      >
+        {checked && <Icon name="check" />}
+      </span>
+      {label}
+    </label>
+  );
+}

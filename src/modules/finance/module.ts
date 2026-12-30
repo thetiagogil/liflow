@@ -1,8 +1,6 @@
-import { getTranslations } from "next-intl/server";
 import type { AppModule } from "@/shared/module";
-import { showCents } from "@/shared/utils/money";
-import { sumBalances } from "./accounts/domain/account";
-import { readAccounts } from "./accounts/server/accounts";
+import { AddEntryContent } from "./entries/components/add-entry-content";
+import { loadHome } from "./home/server/home";
 
 export const finance: AppModule = {
   name: "finance.name",
@@ -10,20 +8,9 @@ export const finance: AppModule = {
   icon: "wallet",
   pages: [
     { name: "finance.summary.title", icon: "summary", href: "/finance" },
+    { name: "finance.entries.title", icon: "list", href: "/finance/entries" },
     { name: "finance.accounts.title", icon: "bank", href: "/finance/accounts" },
   ],
-  async loadHome() {
-    const t = await getTranslations("finance.accounts");
-    const accounts = await readAccounts();
-    const hasOpen = accounts.some(({ isArchived }) => !isArchived);
-
-    return {
-      toLog: [],
-      logged: [],
-      next: [],
-      line: hasOpen
-        ? { value: showCents(sumBalances(accounts)), detail: t("total") }
-        : { empty: t("none") },
-    };
-  },
+  loadHome,
+  AddContent: AddEntryContent,
 };

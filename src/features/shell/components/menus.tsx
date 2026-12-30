@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Icon } from "@/shared/components/icon";
 import { MenuLink } from "@/shared/components/menu-link";
 import { PersonMenu } from "@/shared/components/person-menu";
+import { AddButton } from "./add-window";
 import { findCurrentPage, type MenuModule } from "../domain/current-page";
 
 type MenusProps = {
@@ -75,13 +76,16 @@ export function Menus({
     <div className="flex min-h-dvh flex-col md:flex-row">
       <header className="sticky top-0 hidden h-dvh shrink-0 md:flex">
         <div
-          className={`flex flex-col gap-4 overflow-y-auto border-r border-line px-3 py-5 ${open ? "w-17" : "w-56"}`}
+          className={`flex flex-col gap-4 overflow-y-auto border-r border-line py-5 ${open ? "w-17 px-2.75" : "w-56 px-3"}`}
         >
           <p
             className={`font-semibold text-accent ${open ? "text-center text-sm leading-6.5" : "px-3 text-lg"}`}
           >
             {t("app.name")}
           </p>
+          <AddButton icon="plus" iconOnly={Boolean(open)} wide={!open}>
+            {t("shell.add")}
+          </AddButton>
           <nav aria-label={t("shell.mainMenu")}>
             <ul className="flex flex-col gap-1">
               {mainLinks(open ? "icon" : "row")}
@@ -127,8 +131,14 @@ export function Menus({
         aria-label={open ? t(open.name) : t("shell.mainMenu")}
         className="fixed inset-x-0 bottom-0 border-t border-line bg-surface px-3 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] md:hidden"
       >
-        <ul className="flex gap-1">
+        {/* With large text, it takes two lines. */}
+        <ul className="flex flex-wrap items-center gap-1">
           {open ? pageLinks("bar") : mainLinks("bar")}
+          <li className="ml-2 flex">
+            <AddButton icon="plus" iconOnly>
+              {t("shell.add")}
+            </AddButton>
+          </li>
         </ul>
       </nav>
     </div>

@@ -16,6 +16,18 @@ export function showCents(cents: number): string {
   return euros.format(cents / 100);
 }
 
+const changes = new Intl.NumberFormat(defaultLocale, {
+  style: "currency",
+  currency: "EUR",
+  useGrouping: "always",
+  signDisplay: "exceptZero",
+});
+
+/** 2500 becomes "+25,00 €" and -980 becomes "-9,80 €". */
+export function showChange(cents: number): string {
+  return changes.format(cents / 100);
+}
+
 /** Reads an amount as people type it in Portugal. Gives null if it isn't one. */
 export function parseCents(text: string): number | null {
   const typed = text.replace(/[\s€]/g, "").replace(/^,(?=\d)/, "0,");

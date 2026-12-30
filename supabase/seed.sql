@@ -43,3 +43,33 @@ from (values
   (4, 'Poupança investida', 'investment', 50000, false),
   (5, 'Conta antiga', 'bank', 0, true)
 ) as accounts (n, name, kind, cents, is_archived);
+
+-- The last weeks of Ana. Nothing today, so that Início has something to ask.
+insert into public.entries (owner_id, kind, cents, happened_on, account_id, category_id, note, created_at)
+select
+  accounts.owner_id, movements.kind, cents, current_date - days_ago, accounts.id, categories.id, note,
+  now() - days_ago * interval '1 day'
+from (values
+  (1, 'expense', 980, 'Cartão refeição', 'Restaurantes', 'Almoço'),
+  (1, 'expense', 2315, 'Conta à ordem', 'Supermercado', ''),
+  (2, 'expense', 1240, 'Conta à ordem', 'Transportes', 'Comboio'),
+  (3, 'expense', 3490, 'Conta à ordem', 'Compras', 'Presente'),
+  (3, 'expense', 150, 'Carteira', 'Restaurantes', 'Café'),
+  (5, 'expense', 4175, 'Conta à ordem', 'Supermercado', 'Compras da semana'),
+  (6, 'expense', 1200, 'Conta à ordem', 'Lazer', 'Cinema'),
+  (8, 'income', 2500, 'Carteira', 'Outras receitas', 'Venda de um livro'),
+  (9, 'expense', 1520, 'Conta à ordem', 'Saúde', 'Farmácia'),
+  (12, 'expense', 3860, 'Conta à ordem', 'Supermercado', ''),
+  (15, 'expense', 35000, 'Conta à ordem', 'Casa', 'Renda'),
+  (16, 'income', 100000, 'Conta à ordem', 'Ordenado', ''),
+  (21, 'expense', 2990, 'Conta à ordem', 'Lazer', 'Ginásio'),
+  (33, 'expense', 5230, 'Conta à ordem', 'Supermercado', ''),
+  (40, 'expense', 35000, 'Conta à ordem', 'Casa', 'Renda')
+) as movements (days_ago, kind, cents, account, category, note)
+join public.accounts
+  on accounts.name = movements.account
+  and accounts.owner_id = '00000000-0000-0000-0000-000000000001'
+join public.categories
+  on categories.name = movements.category
+  and categories.kind = movements.kind
+  and categories.owner_id = accounts.owner_id;

@@ -6,7 +6,7 @@ import { createClient } from "@/platform/supabase/server";
 import { parseCents } from "@/shared/utils/money";
 import { accountKinds } from "../domain/account";
 
-export type AccountProblem = "name" | "amount" | "unavailable";
+type AccountProblem = "name" | "amount" | "unavailable";
 
 const accountForm = z.object({
   id: z.uuid().optional(),

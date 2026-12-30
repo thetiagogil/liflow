@@ -1,14 +1,15 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useActionState, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/shared/components/button";
 import { Dialog } from "@/shared/components/dialog";
 import { FormError } from "@/shared/components/form-error";
 import { MoneyField } from "@/shared/components/money-field";
 import { SelectField } from "@/shared/components/select-field";
 import { TextField } from "@/shared/components/text-field";
-import { saveAccount, type AccountProblem } from "../actions/accounts";
+import { useSave } from "@/shared/utils/use-save";
+import { saveAccount } from "../actions/accounts";
 import { accountKinds, type Account } from "../domain/account";
 
 /** The button that adds an account, or changes this one, and its window. */
@@ -46,17 +47,10 @@ function AccountForm({
   const t = useTranslations("finance.accounts");
   const [name, setName] = useState(account?.name ?? "");
   const [kind, setKind] = useState<string>(account?.kind ?? "bank");
-  const [problem, action, isPending] = useActionState(
-    async (_previous: AccountProblem | null, form: FormData) => {
-      const result = await saveAccount(form);
-      if (!result) onSaved();
-      return result;
-    },
-    null,
-  );
+  const { problem, isPending, submit } = useSave(saveAccount, onSaved);
 
   return (
-    <form action={action} className="flex flex-col gap-5">
+    <form onSubmit={submit} className="flex flex-col gap-5">
       {account && <input type="hidden" name="id" value={account.id} />}
       <TextField
         label={t("name")}
