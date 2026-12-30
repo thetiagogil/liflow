@@ -10,27 +10,25 @@ import { SelectField } from "@/shared/components/select-field";
 import { TextField } from "@/shared/components/text-field";
 import { today } from "@/shared/utils/date";
 import { useSave } from "@/shared/utils/use-save";
-import type { Account } from "../../accounts/domain/account";
-import type { Category } from "../../categories/domain/category";
+import { SplitFields } from "../../splits/components/split-fields";
 import { saveEntry } from "../actions/entries";
+import type { EntryChoices } from "../domain/choices";
 import { writtenKinds, type Entry, type EntryKind } from "../domain/entry";
 
 export type EntryFormProps = {
-  accounts: Account[];
-  categories: Category[];
+  choices: EntryChoices;
   /** The account that is already chosen in a new entry. */
   firstAccountId?: string;
   /** What a new entry already has written. */
-  start?: { kind: EntryKind; cents: number };
+  start?: { kind: EntryKind; cents: number; personId?: string };
   /** The entry to change. Without it, the form adds one. */
   entry?: Entry;
   onSaved: () => void;
 };
 
 export function EntryForm({
-  accounts,
-  categories,
-  firstAccountId,
+  choices: { accounts, categories, people },
+  firstAccountId = accounts.find(({ isArchived }) => !isArchived)?.id,
   start,
   entry,
   onSaved,
@@ -38,6 +36,10 @@ export function EntryForm({
   const t = useTranslations("finance.entries");
   const [kind, setKind] = useState<string>(
     entry?.kind ?? start?.kind ?? "expense",
+  );
+  const [cents, setCents] = useState(entry?.cents ?? start?.cents ?? null);
+  const [person, setPerson] = useState(
+    entry?.personId ?? start?.personId ?? "",
   );
   const [category, setCategory] = useState(entry?.categoryId ?? "");
   const [account, setAccount] = useState(
@@ -63,8 +65,11 @@ export function EntryForm({
     label: name,
   }));
   const isTransfer = kind === "transfer";
-  // It belongs to its investment, so only the amount, day and note change.
+  const isExpense = kind === "expense";
   const isGain = kind === "gain" || kind === "loss";
+  // Gains and paybacks come from elsewhere, so their kind never changes.
+  const isWritten = writtenKinds.some((value) => value === kind);
+  const isPaidByOther = isExpense && person !== "";
   const targets = accountOptions.filter(({ value }) => value !== account);
   // The other account can't be the one the money leaves.
   const target = targets.find(({ value }) => value === toAccount) ?? targets[0];
@@ -77,8 +82,12 @@ export function EntryForm({
         name="amount"
         required
         defaultCents={entry?.cents ?? start?.cents}
+        onCentsChange={setCents}
       />
-      {isGain ? (
+      {person !== "" && (isExpense || !isWritten) && (
+        <input type="hidden" name="person" value={person} />
+      )}
+      {!isWritten ? (
         <input type="hidden" name="kind" value={kind} />
       ) : (
         <ChoiceField
@@ -99,7 +108,7 @@ export function EntryForm({
           }}
         />
       )}
-      {!isTransfer && !isGain && (
+      {(isExpense || kind === "income") && (
         <SelectField
           label={t("category")}
           name="category"
@@ -115,17 +124,19 @@ export function EntryForm({
         />
       )}
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-5">
-        <SelectField
-          label={isTransfer ? t("from") : t("account")}
-          name="account"
-          options={
-            isGain
-              ? accountOptions.filter(({ value }) => value === account)
-              : accountOptions
-          }
-          value={account}
-          onValueChange={setAccount}
-        />
+        {!isPaidByOther && (
+          <SelectField
+            label={isTransfer ? t("from") : t("account")}
+            name="account"
+            options={
+              isGain
+                ? accountOptions.filter(({ value }) => value === account)
+                : accountOptions
+            }
+            value={account}
+            onValueChange={setAccount}
+          />
+        )}
         {isTransfer && target && (
           <SelectField
             label={t("to")}
@@ -144,6 +155,15 @@ export function EntryForm({
           onValueChange={setDay}
         />
       </div>
+      {isExpense && (
+        <SplitFields
+          cents={cents}
+          people={people}
+          saved={entry?.splits}
+          payer={person}
+          onPayerChange={setPerson}
+        />
+      )}
       <TextField
         label={t("note")}
         name="note"

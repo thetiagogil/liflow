@@ -4,7 +4,7 @@ import { noCategory, type EntryFilters } from "../domain/filters";
 
 // `find_entries` can only be sorted by a column that is asked for.
 const columns =
-  "id, created_at, kind, cents, happened_on, account_id, to_account_id, category_id, note, account:accounts!entries_account_fkey(name), to_account:accounts!entries_to_account_fkey(name), categories(name)";
+  "id, created_at, kind, cents, others_cents, happened_on, account_id, to_account_id, category_id, note, account:accounts!entries_account_fkey(name), to_account:accounts!entries_to_account_fkey(name), categories(name), person_id, person:people!entries_person_fkey(name), splits(person_id, cents)";
 
 /** The database gives at most this many rows at a time. */
 const mostRows = 1000;
@@ -108,10 +108,14 @@ function toEntry(row: {
   kind: string;
   cents: number;
   happened_on: string;
-  account_id: string;
+  others_cents: number;
+  account_id: string | null;
+  person_id: string | null;
+  person: { name: string } | null;
+  splits: { person_id: string; cents: number }[];
   category_id: string | null;
   note: string;
-  account: { name: string };
+  account: { name: string } | null;
   to_account_id: string | null;
   to_account: { name: string } | null;
   categories: { name: string } | null;
@@ -120,9 +124,16 @@ function toEntry(row: {
     id: row.id,
     kind: row.kind as EntryKind,
     cents: row.cents,
+    ownCents: row.cents - row.others_cents,
     day: row.happened_on,
     accountId: row.account_id,
-    accountName: row.account.name,
+    accountName: row.account?.name ?? null,
+    personId: row.person_id,
+    personName: row.person?.name ?? null,
+    splits: row.splits.map((share) => ({
+      personId: share.person_id,
+      cents: share.cents,
+    })),
     toAccountId: row.to_account_id,
     toAccountName: row.to_account?.name ?? null,
     categoryId: row.category_id,

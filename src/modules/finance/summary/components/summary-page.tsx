@@ -7,11 +7,13 @@ import { ListRow } from "@/shared/components/list-row";
 import { PageHeader } from "@/shared/components/page-header";
 import { showCents, showChange } from "@/shared/utils/money";
 import { AccountList } from "../../accounts/components/account-list";
-import { sumBalances, type Account } from "../../accounts/domain/account";
+import { sumBalances } from "../../accounts/domain/account";
+import type { EntryChoices } from "../../entries/domain/choices";
+import { DebtsCard } from "../../splits/components/debts-card";
 import type { Month } from "../server/month";
 
 type SummaryPageProps = {
-  accounts: Account[];
+  choices: EntryChoices;
   /** The name of the month, such as "Dezembro". */
   monthName: string;
   month: Month;
@@ -21,17 +23,18 @@ type SummaryPageProps = {
 
 /** Resumo: how is my month going? */
 export function SummaryPage({
-  accounts,
+  choices,
   monthName,
   month,
   gainedCents,
 }: SummaryPageProps) {
   const t = useTranslations("finance");
+  const { accounts, people } = choices;
   const open = accounts.filter(({ isArchived }) => !isArchived);
   const investments = open.filter(({ kind }) => kind === "investment");
   const hasMonth = month.spentCents > 0 || month.receivedCents > 0;
 
-  if (open.length === 0 && !hasMonth) {
+  if (open.length === 0 && people.length === 0 && !hasMonth) {
     return (
       <div className="max-w-2xl">
         <PageHeader title={t("summary.title")} />
@@ -78,6 +81,7 @@ export function SummaryPage({
             </ul>
           </Card>
         )}
+        <DebtsCard choices={choices} />
         {investments.length > 0 && (
           <Card title={t("summary.investments")}>
             <dl className="flex flex-wrap gap-x-12 gap-y-4">

@@ -109,7 +109,7 @@ export type Database = {
       };
       entries: {
         Row: {
-          account_id: string;
+          account_id: string | null;
           category_id: string | null;
           cents: number;
           created_at: string;
@@ -117,12 +117,14 @@ export type Database = {
           id: string;
           kind: string;
           note: string;
+          others_cents: number;
           owner_id: string;
+          person_id: string | null;
           to_account_id: string | null;
         };
         ComputedFields: never;
         Insert: {
-          account_id: string;
+          account_id?: string | null;
           category_id?: string | null;
           cents: number;
           created_at?: string;
@@ -130,11 +132,13 @@ export type Database = {
           id?: string;
           kind: string;
           note?: string;
+          others_cents?: number;
           owner_id?: string;
+          person_id?: string | null;
           to_account_id?: string | null;
         };
         Update: {
-          account_id?: string;
+          account_id?: string | null;
           category_id?: string | null;
           cents?: number;
           created_at?: string;
@@ -142,7 +146,9 @@ export type Database = {
           id?: string;
           kind?: string;
           note?: string;
+          others_cents?: number;
           owner_id?: string;
+          person_id?: string | null;
           to_account_id?: string | null;
         };
         Relationships: [
@@ -161,6 +167,13 @@ export type Database = {
             referencedColumns: ["owner_id", "kind", "id"];
           },
           {
+            foreignKeyName: "entries_person_fkey";
+            columns: ["owner_id", "person_id"];
+            isOneToOne: false;
+            referencedRelation: "people";
+            referencedColumns: ["owner_id", "id"];
+          },
+          {
             foreignKeyName: "entries_to_account_fkey";
             columns: ["owner_id", "to_account_id"];
             isOneToOne: false;
@@ -168,6 +181,31 @@ export type Database = {
             referencedColumns: ["owner_id", "id"];
           },
         ];
+      };
+      people: {
+        Row: {
+          created_at: string;
+          id: string;
+          is_hidden: boolean;
+          name: string;
+          owner_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          is_hidden?: boolean;
+          name: string;
+          owner_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          is_hidden?: boolean;
+          name?: string;
+          owner_id?: string;
+        };
+        Relationships: [];
       };
       profiles: {
         Row: {
@@ -210,6 +248,43 @@ export type Database = {
         };
         Relationships: [];
       };
+      splits: {
+        Row: {
+          cents: number;
+          entry_id: string;
+          owner_id: string;
+          person_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          cents: number;
+          entry_id: string;
+          owner_id?: string;
+          person_id: string;
+        };
+        Update: {
+          cents?: number;
+          entry_id?: string;
+          owner_id?: string;
+          person_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "splits_owner_id_entry_id_fkey";
+            columns: ["owner_id", "entry_id"];
+            isOneToOne: false;
+            referencedRelation: "entries";
+            referencedColumns: ["owner_id", "id"];
+          },
+          {
+            foreignKeyName: "splits_owner_id_person_id_fkey";
+            columns: ["owner_id", "person_id"];
+            isOneToOne: false;
+            referencedRelation: "people";
+            referencedColumns: ["owner_id", "id"];
+          },
+        ];
+      };
     };
     Views: {
       account_balances: {
@@ -226,6 +301,14 @@ export type Database = {
           cents: number | null;
           kind: string;
           month: string | null;
+        };
+        ComputedFields: never;
+        Relationships: [];
+      };
+      person_balances: {
+        Row: {
+          cents: number;
+          person_id: string;
         };
         ComputedFields: never;
         Relationships: [];
@@ -253,7 +336,7 @@ export type Database = {
           words?: string;
         };
         Returns: {
-          account_id: string;
+          account_id: string | null;
           category_id: string | null;
           cents: number;
           created_at: string;
@@ -261,7 +344,9 @@ export type Database = {
           id: string;
           kind: string;
           note: string;
+          others_cents: number;
           owner_id: string;
+          person_id: string | null;
           to_account_id: string | null;
         }[];
         SetofOptions: {
@@ -270,6 +355,23 @@ export type Database = {
           isOneToOne: false;
           isSetofReturn: true;
         };
+      };
+      save_entry: {
+        Args: {
+          in_account?: string;
+          in_category?: string;
+          in_cents: number;
+          in_day: string;
+          in_id?: string;
+          in_kind: string;
+          in_note?: string;
+          in_person?: string;
+          in_to_account?: string;
+          own_parts?: number;
+          shares?: Json;
+          split_by?: string;
+        };
+        Returns: string;
       };
       total_entries: {
         Args: {

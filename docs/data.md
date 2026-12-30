@@ -18,8 +18,10 @@ Everything is on Supabase. There is no database on the phone.
 | `entries`        | Money that came in, went out or moved between two accounts, and what an investment won or lost: kind, cents, day, account, the other account, category and note |
 | `quiet_days`     | A day the person said they spent nothing                                                                                                                        |
 | `balance_checks` | A day an account was compared with the real one, and what was missing                                                                                           |
+| `people`         | A name someone shares with. They have no login. It is hidden, never deleted                                                                                     |
+| `splits`         | The part of an expense that belongs to another person. What is left is yours                                                                                    |
 
-Two views add up the entries, so no total is ever stored: `account_balances` (what each account has now) and `monthly_totals` (each month, by kind and category). Two functions search them: `find_entries` gives the rows that match, and `total_entries` their count and sums.
+Two views add up the entries, so no total is ever stored: `account_balances` (what each account has now) and `monthly_totals` (each month, by kind and category). Two functions search them: `find_entries` gives the rows that match, and `total_entries` their count and sums. The view `person_balances` has what each person owes. An entry is always saved with its split by the function `save_entry`.
 
 ## Money rules
 

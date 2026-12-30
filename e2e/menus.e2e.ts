@@ -8,6 +8,7 @@ const pages = [
   "/finance/entries",
   "/finance/entries/categories",
   "/finance/accounts",
+  "/finance/people",
 ];
 
 test.beforeEach(({ home }) => home);

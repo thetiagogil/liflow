@@ -4,8 +4,17 @@ import { showCents, showChange } from "@/shared/utils/money";
 /** The kinds a person writes. */
 export const writtenKinds = ["expense", "income", "transfer"] as const;
 
-/** Gains and losses come from the value of an investment. */
-export const entryKinds = [...writtenKinds, "gain", "loss"] as const;
+/**
+ * Gains and losses come from the value of an investment, and paybacks from what
+ * a person owes.
+ */
+export const entryKinds = [
+  ...writtenKinds,
+  "gain",
+  "loss",
+  "payback_in",
+  "payback_out",
+] as const;
 
 export type EntryKind = (typeof entryKinds)[number];
 
@@ -14,8 +23,15 @@ export type Entry = {
   kind: EntryKind;
   cents: number;
   day: string;
-  accountId: string;
-  accountName: string;
+  /** What is left for the person of the app, after a split. */
+  ownCents: number;
+  /** No account when someone else paid. */
+  accountId: string | null;
+  accountName: string | null;
+  /** Who paid an expense instead, or who a payback is with. */
+  personId: string | null;
+  personName: string | null;
+  splits: { personId: string; cents: number }[];
   /** Where a transfer arrives. */
   toAccountId: string | null;
   toAccountName: string | null;
@@ -24,12 +40,14 @@ export type Entry = {
   note: string;
 };
 
-/** What the entry did to its account: below zero when money went out. */
-function signedCents({ kind, cents }: Entry) {
-  return kind === "income" || kind === "gain" ? cents : -cents;
+const comesIn: EntryKind[] = ["income", "gain", "payback_in"];
+
+/** Below zero when money went out. Of a split, only the own part. */
+function signedCents({ kind, ownCents }: Entry) {
+  return comesIn.includes(kind) ? ownCents : -ownCents;
 }
 
-/** Transfers, gains and losses are never spent or received. */
+/** Transfers, gains, losses and paybacks are never spent or received. */
 function isSpentOrReceived({ kind }: Entry) {
   return kind === "expense" || kind === "income";
 }
@@ -39,10 +57,10 @@ export function describeEntry(
   entry: Entry,
   t: ReturnType<typeof useTranslations<"finance.entries">>,
 ) {
-  const { kind, note, accountName, toAccountName } = entry;
+  const { kind, note, accountName, toAccountName, personName } = entry;
   const title = note || entry.categoryName || t(`kinds.${kind}`);
 
-  if (toAccountName !== null) {
+  if (accountName !== null && toAccountName !== null) {
     return {
       title,
       detail: t("fromTo", { from: accountName, to: toAccountName }),
@@ -52,7 +70,14 @@ export function describeEntry(
 
   return {
     title,
-    detail: [note && entry.categoryName, accountName]
+    detail: [
+      note && entry.categoryName,
+      personName &&
+        (kind === "expense" ? t("paidBy", { name: personName }) : personName),
+      accountName,
+      entry.ownCents !== entry.cents &&
+        t("partOf", { amount: showCents(entry.cents) }),
+    ]
       .filter(Boolean)
       .join(", "),
     value: showChange(signedCents(entry)),

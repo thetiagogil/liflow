@@ -100,7 +100,9 @@
         "income": "Receita",
         "transfer": "Transferência",
         "gain": "Ganho",
-        "loss": "Perda"
+        "loss": "Perda",
+        "payback_in": "Acerto recebido",
+        "payback_out": "Acerto pago"
       },
       "category": "Categoria",
       "noCategory": "Sem categoria",
@@ -112,7 +114,8 @@
         "amount": "Escreve um valor acima de zero, como 18,60.",
         "day": "Escolhe uma data.",
         "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco.",
-        "sameAccount": "Escolhe duas contas diferentes."
+        "sameAccount": "Escolhe duas contas diferentes.",
+        "split": "Vê a divisão: as partes não batem certo com o valor."
       },
       "from": "De",
       "to": "Para",
@@ -134,7 +137,9 @@
       },
       "clear": "Limpar",
       "noneTitle": "Nada encontrado",
-      "noneDetail": "Tenta outras palavras ou menos filtros."
+      "noneDetail": "Tenta outras palavras ou menos filtros.",
+      "paidBy": "{name} pagou",
+      "partOf": "a tua parte de {amount}"
     },
     "categories": {
       "title": "Categorias",
@@ -184,6 +189,50 @@
       "gain": "Ganho de {amount}",
       "loss": "Perda de {amount}",
       "save": "Guardar"
+    },
+    "splits": {
+      "divide": "Dividir com alguém",
+      "with": "Com quem",
+      "payer": "Quem pagou",
+      "me": "Eu",
+      "method": "Como dividir",
+      "methods": {
+        "equal": "Partes iguais",
+        "exact": "Valores",
+        "percent": "Percentagens",
+        "shares": "Quotas"
+      },
+      "own": "A tua parte: {amount}",
+      "other": "{name}: {amount}",
+      "wrong": "As partes não batem certo com o valor."
+    },
+    "debts": {
+      "title": "Quem deve o quê",
+      "owesYou": "deve-te",
+      "youOwe": "a quem deves",
+      "settle": "Acertar",
+      "settled": "Está tudo acertado.",
+      "theyPaid": "{name} pagou-te",
+      "youPaid": "Pagaste a {name}"
+    },
+    "people": {
+      "title": "Pessoas",
+      "sharedWith": "Com quem divides",
+      "add": "Adicionar pessoa",
+      "another": "Outra pessoa",
+      "join": "Juntar",
+      "edit": "Editar pessoa",
+      "name": "Nome",
+      "hidden": "Escondida",
+      "hide": "Esconder nas novas divisões",
+      "save": "Guardar",
+      "emptyTitle": "Ainda sem pessoas",
+      "emptyDetail": "Junta o nome de quem divide despesas contigo.",
+      "problems": {
+        "name": "Escreve um nome, até 40 letras.",
+        "sameName": "Já tens alguém com este nome.",
+        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
+      }
     }
   },
   "offline": {
