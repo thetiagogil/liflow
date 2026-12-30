@@ -61,6 +61,8 @@ export type AppModule = {
   loadHome: () => Promise<ModuleHome>;
   /** What it has between two days, for the calendar. */
   loadDates?: (firstDay: string, lastDay: string) => Promise<DatedItem[]>;
+  /** What it gives as a file, on the page Conta. */
+  files?: { name: TextName; href: string }[];
   /** What it puts in the add window, which opens from every page. */
   AddContent?: () => Promise<ReactNode>;
 };

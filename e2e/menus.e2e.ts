@@ -6,6 +6,7 @@ const pages = [
   "/",
   "/calendar",
   "/goals",
+  "/account",
   "/finance",
   "/finance/entries",
   "/finance/entries/categories",
@@ -92,10 +93,12 @@ test("the menus work with the keyboard alone", async ({ page }) => {
 
   await tabTo(page, "Conta de test-");
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("menuitem", { name: "Sair" })).toBeFocused();
+  await expect(page.getByRole("menuitem", { name: "Conta" })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("menuitem")).toHaveCount(0);
   await page.keyboard.press("Enter");
+  await expect(page.getByRole("menuitem", { name: "Conta" })).toBeFocused();
+  await page.keyboard.press("ArrowDown");
   await expect(page.getByRole("menuitem", { name: "Sair" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL("/login");
@@ -107,7 +110,7 @@ for (const address of pages) {
     expect(await findProblems(page)).toEqual([]);
 
     await page.getByRole("button", { name: "Conta de test-" }).click();
-    await expect(page.getByRole("menuitem")).toBeVisible();
+    await expect(page.getByRole("menuitem")).toHaveText(["Conta", "Sair"]);
     // An open menu floats outside the parts of the page, which is right.
     expect(await findProblems(page, ["region"])).toEqual([]);
   });

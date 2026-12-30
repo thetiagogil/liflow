@@ -56,6 +56,8 @@ They need Docker, for example OrbStack. The local database uses the ports 54720 
 
 To look at the tables, open http://localhost:54723. Emails the app sends open at http://localhost:54724 and never leave the computer.
 
+A person can take everything out and delete the account. `export_account` finds the tables by itself. `delete_account` deletes the login, and every table follows it. So a new table needs `owner_id` with `on delete cascade`, and a row in `supabase/tests/account.test.sql`, which fails without it.
+
 The example people are `ana@example.com` and `rui@example.com`, both with the password `liflow-local`. They exist only on the computer. Ana has made-up examples of everything, and Rui has nothing, to see the empty pages. The browser tests make their own people and delete them.
 
 After changing the database, run `db:reset`, `db:test` and `db:types`.

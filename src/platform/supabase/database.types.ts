@@ -673,6 +673,8 @@ export type Database = {
         };
         Returns: undefined;
       };
+      delete_account: { Args: Record<PropertyKey, never>; Returns: undefined };
+      export_account: { Args: Record<PropertyKey, never>; Returns: Json };
       find_entries: {
         Args: {
           first_day?: string;

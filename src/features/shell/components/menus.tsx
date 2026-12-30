@@ -86,7 +86,10 @@ export function Menus({
       name={personName}
       label={t("shell.person", { name: personName })}
       showName={showName}
-      items={[{ label: t("auth.logOut"), onSelect: onLogOut }]}
+      items={[
+        { label: t("account.title"), href: "/account" },
+        { label: t("auth.logOut"), onSelect: onLogOut },
+      ]}
     />
   );
 
