@@ -582,6 +582,10 @@ export type Database = {
       debt_moves: {
         Row: {
           cents: number | null;
+          created_at: string | null;
+          entry_id: string | null;
+          happened_on: string | null;
+          is_payback: boolean | null;
           person_id: string | null;
           trip_id: string | null;
         };
@@ -707,6 +711,14 @@ export type Database = {
           isOneToOne: false;
           isSetofReturn: true;
         };
+      };
+      open_debts: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          cents: number;
+          person_id: string;
+          trip_id: string;
+        }[];
       };
       repeat_dates: {
         Args: { every: string; last_day: string; starts_on: string };
