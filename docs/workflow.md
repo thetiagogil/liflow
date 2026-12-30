@@ -14,3 +14,12 @@ GitHub runs 6 checks on every pull request, one after the other: format, lint, t
 Browser tests are in `e2e`. They open the built app on a phone and a computer size, with the local database. Run them with `npm run db:start` and then `npm run test:e2e` when a change touches a page. The first time, get the browser with `npx playwright install chromium`. GitHub doesn't run them. A test that writes uses `person` from `e2e/person.ts`, someone new who goes away after it.
 
 Every bug fix adds a test that failed before the fix. Money rules are tested first.
+
+## Online
+
+The app runs on Vercel, in Paris like the database. `vercel.json` says where, and what is deployed.
+
+- Only `main` is deployed by itself. Other branches and pull requests make no deployment.
+- To see a branch online, make a preview by hand with `npx vercel`.
+- Vercel needs two values, `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. See `docs/data.md`.
+- New tables go online with `npm run db:push`, and before the code that uses them. `npm run db:push -- --dry-run` shows what would go.

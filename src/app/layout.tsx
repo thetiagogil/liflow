@@ -14,6 +14,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t("name"),
     description: t("description"),
     appleWebApp: { title: t("name") },
+    // A private app, so search engines don't list it.
+    robots: { index: false, follow: false },
   };
 }
 
