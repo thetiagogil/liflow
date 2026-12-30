@@ -1,16 +1,8 @@
 import type { DatedItem, ModuleColour } from "@/shared/module";
-import { addDays, monthEnd, monthStart } from "@/shared/utils/date";
+import { addDays, monthEnd } from "@/shared/utils/date";
 
 /** Something with a date, and the module it comes from, if any. */
 export type CalendarItem = DatedItem & { module: ModuleColour | null };
-
-/** The first day of the month in an address such as "2027-01". */
-export function readMonthName(text: unknown, today: string): string {
-  const isMonth =
-    typeof text === "string" && /^20\d\d-(0[1-9]|1[0-2])$/.test(text);
-
-  return isMonth ? `${text}-01` : monthStart(today);
-}
 
 /** The weeks of a month, from Monday. A day of another month is null. */
 export function listWeeks(firstDay: string): (string | null)[][] {

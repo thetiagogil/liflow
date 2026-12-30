@@ -1,42 +1,48 @@
 import { createClient } from "@/platform/supabase/server";
+import { addMonths, monthEnd } from "@/shared/utils/date";
+import { compareMonth, monthsBefore, type Month } from "../domain/month";
 
-export type Month = {
-  spentCents: number;
-  receivedCents: number;
-  /** What was spent in each category, the biggest first. */
-  categories: { id: string | null; name: string | null; cents: number }[];
-};
-
-/** What was spent and received in the month that starts on this day. */
+/** The month that starts on this day, compared with the ones before. */
 export async function readMonth(month: string): Promise<Month> {
   const supabase = await createClient();
   const [totals, names] = await Promise.all([
     supabase
       .from("monthly_totals")
-      .select("kind, category_id, cents")
-      .eq("month", month),
+      .select("month, kind, category_id, cents")
+      .gte("month", addMonths(month, -monthsBefore))
+      .lte("month", month),
     supabase.from("categories").select("id, name"),
   ]);
   if (totals.error) throw totals.error;
   if (names.error) throw names.error;
 
-  const rows = totals.data.map(({ kind, category_id, cents }) => ({
-    kind,
-    id: category_id,
-    cents: cents ?? 0,
-    name: names.data.find(({ id }) => id === category_id)?.name ?? null,
-  }));
-  const sum = (kind: string) =>
-    rows
-      .filter((row) => row.kind === kind)
-      .reduce((total, row) => total + row.cents, 0);
+  return compareMonth(
+    month,
+    totals.data.map((row) => ({
+      month: row.month ?? "",
+      kind: row.kind ?? "",
+      categoryId: row.category_id,
+      cents: row.cents ?? 0,
+    })),
+    new Map(names.data.map(({ id, name }) => [id, name])),
+  );
+}
 
-  return {
-    spentCents: sum("expense"),
-    receivedCents: sum("income"),
-    categories: rows
-      .filter(({ kind }) => kind === "expense")
-      .map(({ id, name, cents }) => ({ id, name, cents }))
-      .sort((a, b) => b.cents - a.cents),
-  };
+/** What was spent on each day of the month, from the first to the last. */
+export async function readDays(month: string): Promise<number[]> {
+  const supabase = await createClient();
+  const lastDay = monthEnd(month);
+  const { data, error } = await supabase
+    .from("daily_spending")
+    .select("day, cents")
+    .gte("day", month)
+    .lte("day", lastDay);
+  if (error) throw error;
+
+  const days = Array.from({ length: Number(lastDay.slice(8)) }, () => 0);
+  for (const { day, cents } of data) {
+    days[Number(day?.slice(8)) - 1] = cents ?? 0;
+  }
+
+  return days;
 }

@@ -1,9 +1,11 @@
 import { expect, test } from "vitest";
 import {
   addDays,
+  addMonths,
   daysBetween,
   monthEnd,
   monthStart,
+  readMonthName,
   showDay,
   showMonth,
   showPeriod,
@@ -45,4 +47,19 @@ test("shows two days as one period", () => {
   expect(showPeriod("2027-01-19", "2027-01-22")).toBe(
     "19–22 de janeiro de 2027",
   );
+});
+
+test.each([
+  ["2027-01", "2027-01-01"],
+  ["2027-13", "2026-12-01"],
+  ["agora", "2026-12-01"],
+  [undefined, "2026-12-01"],
+  [["2027-01"], "2026-12-01"],
+])("the address %j opens %s", (text, month) => {
+  expect(readMonthName(text, "2026-12-30")).toBe(month);
+});
+
+test("adds months over a year", () => {
+  expect(addMonths("2026-12-01", 1)).toBe("2027-01-01");
+  expect(addMonths("2027-02-01", -6)).toBe("2026-08-01");
 });

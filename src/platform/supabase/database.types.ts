@@ -571,6 +571,14 @@ export type Database = {
         ComputedFields: never;
         Relationships: [];
       };
+      daily_spending: {
+        Row: {
+          cents: number | null;
+          day: string;
+        };
+        ComputedFields: never;
+        Relationships: [];
+      };
       debt_moves: {
         Row: {
           cents: number | null;

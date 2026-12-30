@@ -1,11 +1,5 @@
 import { expect, test } from "vitest";
-import {
-  findOnDay,
-  groupByDay,
-  listWeeks,
-  readMonthName,
-  type CalendarItem,
-} from "./month";
+import { findOnDay, groupByDay, listWeeks, type CalendarItem } from "./month";
 
 test("a month starts on Monday and leaves other months out", () => {
   // 1 January 2027 is a Friday.
@@ -31,16 +25,6 @@ test.each([
   ["2027-08-01", 6],
 ])("%s has %i weeks", (month, weeks) => {
   expect(listWeeks(month)).toHaveLength(weeks);
-});
-
-test.each([
-  ["2027-01", "2027-01-01"],
-  ["2027-13", "2026-12-01"],
-  ["agora", "2026-12-01"],
-  [undefined, "2026-12-01"],
-  [["2027-01"], "2026-12-01"],
-])("the address %j opens %s", (text, month) => {
-  expect(readMonthName(text, "2026-12-30")).toBe(month);
 });
 
 const item = (title: string, day: string, lastDay?: string): CalendarItem => ({

@@ -1,7 +1,7 @@
 import { createClient } from "@/platform/supabase/server";
 import { monthEnd, monthStart } from "@/shared/utils/date";
 import { readComingRepeats } from "../../repeats/server/repeats";
-import type { Month } from "../../summary/server/month";
+import type { Month } from "../../summary/domain/month";
 import { countFree } from "../domain/free";
 import type { Budget } from "../domain/limits";
 

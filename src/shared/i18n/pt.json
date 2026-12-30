@@ -32,9 +32,13 @@
       "received": "Recebido",
       "byCategory": "Gasto por categoria",
       "investments": "Investimentos",
-      "gained": "Ganho este mês",
+      "gained": "Ganho no mês",
       "free": "Livre este mês",
-      "perDay": "Por dia, até {day}"
+      "perDay": "Por dia, até {day}",
+      "before": "{month}: {last}{count, plural, one {} other {, média de # meses: {average}}}",
+      "byDay": "Gasto por dia",
+      "dayAmount": "{day}: {amount}",
+      "chooseDay": "Dia do mês"
     },
     "accounts": {
       "title": "Contas",
@@ -502,9 +506,6 @@
   },
   "calendar": {
     "title": "Calendário",
-    "before": "Mês anterior",
-    "after": "Mês seguinte",
-    "now": "Este mês",
     "weekdays": {
       "mon": {
         "short": "seg",
@@ -538,5 +539,10 @@
     "dayLabel": "{day}, {count, plural, one {1 coisa} other {# coisas}}",
     "emptyTitle": "Nada marcado neste mês",
     "emptyDetail": "Aqui aparecem os pagamentos que se repetem, as listas, as viagens e os objetivos."
+  },
+  "months": {
+    "before": "Mês anterior",
+    "after": "Mês seguinte",
+    "now": "Este mês"
   }
 }

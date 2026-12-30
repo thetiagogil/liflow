@@ -4,8 +4,14 @@ import { Card } from "@/shared/components/card";
 import { EmptyMessage } from "@/shared/components/empty-message";
 import { Figure } from "@/shared/components/figure";
 import { ListRow } from "@/shared/components/list-row";
+import { MonthButtons } from "@/shared/components/month-buttons";
 import { PageHeader } from "@/shared/components/page-header";
-import { showShortDay } from "@/shared/utils/date";
+import {
+  addMonths,
+  monthStart,
+  showMonth,
+  showShortDay,
+} from "@/shared/utils/date";
 import { showCents, showChange } from "@/shared/utils/money";
 import { AccountList } from "../../accounts/components/account-list";
 import { sumBalances } from "../../accounts/domain/account";
@@ -13,25 +19,35 @@ import type { EntryChoices } from "../../entries/domain/choices";
 import { DebtsCard } from "../../splits/components/debts-card";
 import type { FreeMoney } from "../../budgets/domain/free";
 import { compareWithLimits, type Budget } from "../../budgets/domain/limits";
-import type { Month } from "../server/month";
+import type { Before, Month } from "../domain/month";
+import { DaysChart } from "./days-chart";
 
 type SummaryPageProps = {
+  /** Such as "2026-12-30". */
+  today: string;
+  /** The first day of the month on screen. */
+  start: string;
   choices: EntryChoices;
-  /** The name of the month, such as "Dezembro". */
-  monthName: string;
   month: Month;
+  /** What was spent on each day of the month. */
+  days: number[];
   /** What is left to spend, once some money came in. */
   free: FreeMoney | null;
   budgets: Budget[];
-  /** What investments won this month, less what they lost. */
+  /** What investments won in the month, less what they lost. */
   gainedCents: number;
 };
 
-/** Resumo: how is my month going? */
+/**
+ * Resumo: how is my month going? A month that ended shows only what is its own,
+ * and not the accounts and debts, which are always the ones of today.
+ */
 export function SummaryPage({
+  today,
+  start,
   choices,
-  monthName,
   month,
+  days,
   free,
   budgets,
   gainedCents,
@@ -45,9 +61,19 @@ export function SummaryPage({
     budgets,
     choices.categories,
   );
+  const isNow = start === monthStart(today);
+  const compare = (before: Before | null) =>
+    before
+      ? t("summary.before", {
+          month: showMonth(addMonths(start, -1)),
+          last: showCents(before.lastCents),
+          count: before.months,
+          average: showCents(before.averageCents),
+        })
+      : undefined;
   const hasMonth = month.spentCents > 0 || month.receivedCents > 0;
 
-  if (open.length === 0 && people.length === 0 && !hasMonth) {
+  if (open.length === 0 && people.length === 0 && !hasMonth && isNow) {
     return (
       <div className="max-w-2xl">
         <PageHeader title={t("summary.title")} />
@@ -67,9 +93,17 @@ export function SummaryPage({
 
   return (
     <div className="max-w-2xl">
-      <PageHeader title={t("summary.title")} />
+      <PageHeader
+        title={t("summary.title")}
+        actions={
+          <MonthButtons page="/finance" month={start} today={today} onlyPast />
+        }
+      />
       <div className="flex flex-col gap-8">
-        <Card title={monthName} tone="finance">
+        <Card
+          title={`${showMonth(start)} ${isNow ? "" : start.slice(0, 4)}`.trim()}
+          tone="finance"
+        >
           <dl className="flex flex-wrap gap-x-8 gap-y-4">
             {free && (
               <>
@@ -90,31 +124,37 @@ export function SummaryPage({
             <Figure
               name={t("summary.spent")}
               value={showCents(month.spentCents)}
+              detail={compare(month.spentBefore)}
             />
             <Figure
               name={t("summary.received")}
               value={showCents(month.receivedCents)}
+              detail={compare(month.receivedBefore)}
             />
           </dl>
         </Card>
+        {month.spentCents > 0 && (
+          <Card title={t("summary.byDay")}>
+            <DaysChart key={start} month={start} days={days} />
+          </Card>
+        )}
         {spent.length > 0 && (
           <Card title={t("summary.byCategory")}>
             <ul>
-              {spent.map(({ id, name, cents, limitCents }) => (
+              {spent.map(({ id, name, cents, limitCents, before }) => (
                 <ListRow
                   key={id}
                   title={name ?? t("entries.noCategory")}
-                  detail={
-                    limitCents === null
-                      ? undefined
-                      : t(
-                          cents > limitCents ? "budgets.over" : "budgets.left",
-                          {
-                            limit: showCents(limitCents),
-                            amount: showCents(Math.abs(limitCents - cents)),
-                          },
-                        )
-                  }
+                  detail={[
+                    limitCents !== null &&
+                      t(cents > limitCents ? "budgets.over" : "budgets.left", {
+                        limit: showCents(limitCents),
+                        amount: showCents(Math.abs(limitCents - cents)),
+                      }),
+                    compare(before),
+                  ]
+                    .filter(Boolean)
+                    .join(". ")}
                   value={showCents(cents)}
                   progress={
                     limitCents === null ? undefined : cents / limitCents
@@ -124,14 +164,16 @@ export function SummaryPage({
             </ul>
           </Card>
         )}
-        <DebtsCard choices={choices} />
+        {isNow && <DebtsCard choices={choices} />}
         {investments.length > 0 && (
           <Card title={t("summary.investments")}>
             <dl className="flex flex-wrap gap-x-12 gap-y-4">
-              <Figure
-                name={t("accounts.worth")}
-                value={showCents(sumBalances(investments))}
-              />
+              {isNow && (
+                <Figure
+                  name={t("accounts.worth")}
+                  value={showCents(sumBalances(investments))}
+                />
+              )}
               <Figure
                 name={t("summary.gained")}
                 value={showChange(gainedCents)}
@@ -139,7 +181,7 @@ export function SummaryPage({
             </dl>
           </Card>
         )}
-        {open.length > 0 && (
+        {isNow && open.length > 0 && (
           <Card title={t("accounts.title")} href="/finance/accounts">
             <p className="text-xl font-medium">
               {showCents(sumBalances(open))}

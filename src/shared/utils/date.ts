@@ -60,6 +60,22 @@ export function monthEnd(day: string): string {
   return addDays(monthStart(addDays(monthStart(day), 31)), -1);
 }
 
+/** The first day of the month in an address such as "2027-01". */
+export function readMonthName(text: unknown, today: string): string {
+  const isMonth =
+    typeof text === "string" && /^20\d\d-(0[1-9]|1[0-2])$/.test(text);
+
+  return isMonth ? `${text}-01` : monthStart(today);
+}
+
+/** The first day of the month that comes this many months after another. */
+export function addMonths(firstDay: string, months: number): string {
+  const date = new Date(firstDay);
+  date.setUTCMonth(date.getUTCMonth() + months);
+
+  return date.toISOString().slice(0, 10);
+}
+
 /** "2026-12-30" becomes "Quarta, 30 de dezembro", with the year if it's another. */
 export function showDay(day: string, thisYear = today().slice(0, 4)): string {
   const text = capital(longDay.format(new Date(day)).replace("-feira", ""));
