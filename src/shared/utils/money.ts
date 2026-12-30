@@ -1,0 +1,28 @@
+/*
+ * Money is stored in whole cents. These two are the only place where typed
+ * text becomes cents and cents become text to edit.
+ */
+
+/** Reads an amount as people type it in Portugal. Gives null if it isn't one. */
+export function parseCents(text: string): number | null {
+  const typed = text.replace(/[\s€]/g, "").replace(/^,(?=\d)/, "0,");
+
+  const match =
+    // 18 | 18,6 | 18,60 | 1250 | 1.250,00
+    typed.match(/^([1-9]\d{0,2}(?:\.\d{3})+|\d+)(?:,(\d{0,2}))?$/) ??
+    // 18.60, as some keyboards and people write it
+    typed.match(/^(\d+)\.(\d{1,2})$/);
+  if (!match) return null;
+
+  const [, euros = "", decimals = ""] = match;
+  const cents = Number(euros.replaceAll(".", "") + decimals.padEnd(2, "0"));
+
+  return Number.isSafeInteger(cents) ? cents : null;
+}
+
+/** 1860 becomes "18,60", ready to be edited in a field. */
+export function centsToText(cents: number): string {
+  const digits = String(cents).padStart(3, "0");
+
+  return `${digits.slice(0, -2)},${digits.slice(-2)}`;
+}
