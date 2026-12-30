@@ -1,18 +1,19 @@
 import { getTranslations } from "next-intl/server";
 import type { ModuleHome } from "@/shared/module";
 import { monthStart, showMonth, today } from "@/shared/utils/date";
-import { showCents, showChange } from "@/shared/utils/money";
+import { showCents } from "@/shared/utils/money";
 import { readAccounts } from "../../accounts/server/accounts";
 import { addQuietDay } from "../../entries/actions/entries";
-import { describeEntry, signedCents } from "../../entries/domain/entry";
+import { describeEntry } from "../../entries/domain/entry";
 import { isQuietDay, readEntries } from "../../entries/server/entries";
 import { readMonth } from "../../summary/server/month";
 
 /** What finance gives to Início. */
 export async function loadHome(): Promise<ModuleHome> {
   const day = today();
-  const [t, accounts, entries, isQuiet, month] = await Promise.all([
+  const [t, tEntries, accounts, entries, isQuiet, month] = await Promise.all([
     getTranslations("finance"),
+    getTranslations("finance.entries"),
     readAccounts(),
     readEntries({ limit: 100, day }),
     isQuietDay(day),
@@ -28,10 +29,7 @@ export async function loadHome(): Promise<ModuleHome> {
     };
   }
 
-  const logged = entries.map((entry) => ({
-    ...describeEntry(entry, t(`entries.kinds.${entry.kind}`)),
-    value: showChange(signedCents(entry)),
-  }));
+  const logged = entries.map((entry) => describeEntry(entry, tEntries));
   const hasExpense = entries.some(({ kind }) => kind === "expense");
   const isDone = hasExpense || isQuiet;
 

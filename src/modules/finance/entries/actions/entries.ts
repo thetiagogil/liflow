@@ -12,12 +12,15 @@ const entryForm = z.object({
   kind: z.enum(entryKinds),
   amount: z.string().transform((text) => parseCents(text) ?? 0),
   account: z.uuid(),
-  category: z.union([z.uuid(), z.literal("").transform(() => null)]),
+  toAccount: z.uuid().nullable().default(null),
+  category: z
+    .union([z.uuid(), z.literal("").transform(() => null)])
+    .default(null),
   day: z.iso.date(),
   note: z.string().trim().max(200),
 });
 
-type EntryProblem = "amount" | "day" | "unavailable";
+type EntryProblem = "amount" | "day" | "sameAccount" | "unavailable";
 
 /** Adds an entry, or changes the one with this id. */
 export async function saveEntry(form: FormData): Promise<EntryProblem | null> {
@@ -27,13 +30,16 @@ export async function saveEntry(form: FormData): Promise<EntryProblem | null> {
     return isDay ? "day" : "unavailable";
   }
 
-  const { id, amount, account, category, day, ...rest } = values.data;
+  const { id, amount, account, toAccount, category, day, ...rest } =
+    values.data;
   if (amount === 0) return "amount";
+  if (account === toAccount) return "sameAccount";
 
   const row = {
     ...rest,
     cents: amount,
     account_id: account,
+    to_account_id: toAccount,
     category_id: category,
     happened_on: day,
   };

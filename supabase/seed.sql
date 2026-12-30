@@ -73,3 +73,16 @@ join public.categories
   on categories.name = movements.category
   and categories.kind = movements.kind
   and categories.owner_id = accounts.owner_id;
+
+insert into public.entries (owner_id, kind, cents, happened_on, account_id, to_account_id, note, created_at)
+select
+  origin.owner_id, 'transfer', cents, current_date - days_ago, origin.id, target.id, note,
+  now() - days_ago * interval '1 day'
+from (values
+  (4, 4000, 'Conta à ordem', 'Carteira', 'Levantamento'),
+  (15, 10000, 'Conta à ordem', 'Poupança investida', '')
+) as transfers (days_ago, cents, from_name, to_name, note)
+join public.accounts as origin
+  on origin.name = from_name and origin.owner_id = '00000000-0000-0000-0000-000000000001'
+join public.accounts as target
+  on target.name = to_name and target.owner_id = origin.owner_id;

@@ -1,4 +1,7 @@
-export const entryKinds = ["expense", "income"] as const;
+import type { useTranslations } from "next-intl";
+import { showCents, showChange } from "@/shared/utils/money";
+
+export const entryKinds = ["expense", "income", "transfer"] as const;
 
 export type EntryKind = (typeof entryKinds)[number];
 
@@ -9,24 +12,47 @@ export type Entry = {
   day: string;
   accountId: string;
   accountName: string;
+  /** Where a transfer arrives. */
+  toAccountId: string | null;
+  toAccountName: string | null;
   categoryId: string | null;
   categoryName: string | null;
   note: string;
 };
 
-/** What the entry did to the money: below zero when it went out. */
-export function signedCents({ kind, cents }: Pick<Entry, "kind" | "cents">) {
+/**
+ * What the entry did to all the money together: below zero when it went out,
+ * and nothing for a transfer.
+ */
+function signedCents({ kind, cents }: Entry) {
+  if (kind === "transfer") return 0;
+
   return kind === "income" ? cents : -cents;
 }
 
-/** The words of an entry in a list. */
-export function describeEntry(entry: Entry, kindName: string) {
-  const title = entry.note || entry.categoryName || kindName;
-  const detail = [entry.note && entry.categoryName, entry.accountName]
-    .filter(Boolean)
-    .join(", ");
+/** The words and the amount of an entry in a list. */
+export function describeEntry(
+  entry: Entry,
+  t: ReturnType<typeof useTranslations<"finance.entries">>,
+) {
+  const { kind, note, accountName, toAccountName } = entry;
+  const title = note || entry.categoryName || t(`kinds.${kind}`);
 
-  return { title, detail };
+  if (toAccountName !== null) {
+    return {
+      title,
+      detail: t("fromTo", { from: accountName, to: toAccountName }),
+      value: showCents(entry.cents),
+    };
+  }
+
+  return {
+    title,
+    detail: [note && entry.categoryName, accountName]
+      .filter(Boolean)
+      .join(", "),
+    value: showChange(signedCents(entry)),
+  };
 }
 
 /**

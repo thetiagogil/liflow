@@ -56,10 +56,13 @@ test("the account pages work with the keyboard and large text", async ({
   page,
   person,
 }) => {
-  await person.database.from("accounts").insert([
-    { name: "Conta à ordem", kind: "bank", starting_cents: 124050 },
-    { name: "Poupança investida", kind: "investment", starting_cents: 50000 },
-  ]);
+  await person.database
+    .from("accounts")
+    .insert([
+      { name: "Conta à ordem", kind: "bank", starting_cents: 124050 },
+      { name: "Poupança investida", kind: "investment", starting_cents: 50000 },
+    ])
+    .throwOnError();
   await page.goto("/finance/accounts");
   expect(await findProblems(page)).toEqual([]);
 

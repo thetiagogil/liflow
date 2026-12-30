@@ -6,12 +6,7 @@ import { ListRow } from "@/shared/components/list-row";
 import { PageHeader } from "@/shared/components/page-header";
 import { showDay } from "@/shared/utils/date";
 import { showChange } from "@/shared/utils/money";
-import {
-  describeEntry,
-  groupByDay,
-  signedCents,
-  type Entry,
-} from "../domain/entry";
+import { describeEntry, groupByDay, type Entry } from "../domain/entry";
 
 type EntriesPageProps = {
   entries: Entry[];
@@ -22,6 +17,7 @@ type EntriesPageProps = {
 /** Movimentos: what did I spend? */
 export function EntriesPage({ entries, moreHref }: EntriesPageProps) {
   const t = useTranslations("finance");
+  const tEntries = useTranslations("finance.entries");
 
   return (
     <div className="max-w-2xl">
@@ -51,8 +47,7 @@ export function EntriesPage({ entries, moreHref }: EntriesPageProps) {
               {group.entries.map((entry) => (
                 <ListRow
                   key={entry.id}
-                  {...describeEntry(entry, t(`entries.kinds.${entry.kind}`))}
-                  value={showChange(signedCents(entry))}
+                  {...describeEntry(entry, tEntries)}
                   href={`/finance/entries/${entry.id}`}
                 />
               ))}

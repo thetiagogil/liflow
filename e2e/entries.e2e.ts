@@ -27,7 +27,8 @@ test("adds, changes and deletes an expense, and every total follows", async ({
 }) => {
   await person.database
     .from("accounts")
-    .insert({ name: "Banco", kind: "bank", starting_cents: 10000 });
+    .insert({ name: "Banco", kind: "bank", starting_cents: 10000 })
+    .throwOnError();
   await page.goto("/");
   await expect(page.getByText("As despesas de hoje")).toBeVisible();
 
@@ -74,7 +75,8 @@ test("an income offers its own categories, and the day still asks", async ({
 }) => {
   await person.database
     .from("accounts")
-    .insert({ name: "Banco", kind: "bank" });
+    .insert({ name: "Banco", kind: "bank" })
+    .throwOnError();
   await page.goto("/");
   await addButton(page).click();
   const window = page.getByRole("dialog");
@@ -93,7 +95,8 @@ test("an income offers its own categories, and the day still asks", async ({
 test("a day with nothing spent is kept", async ({ page, person }) => {
   await person.database
     .from("accounts")
-    .insert({ name: "Banco", kind: "bank" });
+    .insert({ name: "Banco", kind: "bank" })
+    .throwOnError();
   await page.goto("/");
   await page.getByRole("button", { name: "Hoje não gastei nada" }).click();
   await expect(page.getByText("Sem despesas hoje")).toBeVisible();
@@ -105,7 +108,8 @@ test("a day with nothing spent is kept", async ({ page, person }) => {
 test("adds, renames and hides a category", async ({ page, person }) => {
   await person.database
     .from("accounts")
-    .insert({ name: "Banco", kind: "bank" });
+    .insert({ name: "Banco", kind: "bank" })
+    .throwOnError();
   await page.goto("/finance/entries");
   await page.getByRole("link", { name: "Categorias" }).click();
   await page.getByRole("button", { name: "Adicionar categoria" }).click();
@@ -139,14 +143,18 @@ test("adding works with the keyboard, large text and a screen reader", async ({
     .from("accounts")
     .insert({ name: "Conta à ordem", kind: "bank" })
     .select("id")
-    .single();
-  await person.database.from("entries").insert({
-    kind: "expense",
-    cents: 124050,
-    happened_on: "2026-01-05",
-    account_id: data!.id,
-    note: "Compra grande",
-  });
+    .single()
+    .throwOnError();
+  await person.database
+    .from("entries")
+    .insert({
+      kind: "expense",
+      cents: 124050,
+      happened_on: "2026-01-05",
+      account_id: data!.id,
+      note: "Compra grande",
+    })
+    .throwOnError();
 
   await page.goto("/finance/entries");
   await tabTo(page, "Adicionar");

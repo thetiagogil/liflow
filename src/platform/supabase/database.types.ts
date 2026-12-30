@@ -79,6 +79,7 @@ export type Database = {
           kind: string;
           note: string;
           owner_id: string;
+          to_account_id: string | null;
         };
         ComputedFields: never;
         Insert: {
@@ -91,6 +92,7 @@ export type Database = {
           kind: string;
           note?: string;
           owner_id?: string;
+          to_account_id?: string | null;
         };
         Update: {
           account_id?: string;
@@ -102,10 +104,11 @@ export type Database = {
           kind?: string;
           note?: string;
           owner_id?: string;
+          to_account_id?: string | null;
         };
         Relationships: [
           {
-            foreignKeyName: "entries_owner_id_account_id_fkey";
+            foreignKeyName: "entries_account_fkey";
             columns: ["owner_id", "account_id"];
             isOneToOne: false;
             referencedRelation: "accounts";
@@ -117,6 +120,13 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "categories";
             referencedColumns: ["owner_id", "kind", "id"];
+          },
+          {
+            foreignKeyName: "entries_to_account_fkey";
+            columns: ["owner_id", "to_account_id"];
+            isOneToOne: false;
+            referencedRelation: "accounts";
+            referencedColumns: ["owner_id", "id"];
           },
         ];
       };
