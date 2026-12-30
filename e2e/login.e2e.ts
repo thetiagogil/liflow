@@ -115,3 +115,11 @@ test("the built app knows nothing of the example people", async ({ page }) => {
     expect(text.includes("ana@example.com")).toBe(false);
   }
 });
+
+test("search engines are asked not to list the app", async ({ page }) => {
+  await page.goto("/login");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    "content",
+    "noindex, nofollow",
+  );
+});
