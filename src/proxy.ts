@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { readSession } from "@/platform/supabase/proxy";
 
 /** The only pages that open without a session. */
-const openPages = ["/login", "/forgot-password", "/new-password"];
+const openPages = ["/login", "/forgot-password", "/new-password", "/offline"];
 
 export async function proxy(request: NextRequest) {
   const { isLoggedIn, response } = await readSession(request);
@@ -29,6 +29,9 @@ function redirect(to: string, request: NextRequest, response: NextResponse) {
 }
 
 export const config = {
-  // Everything but the files that Next.js makes, such as styles and fonts.
-  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+  // Everything but files: the ones that Next.js makes, such as styles, and the
+  // ones a phone reads to install the app.
+  matcher: [
+    "/((?!_next/static|_next/image|manifest.webmanifest$|sw.js$|(?:apple-)?icon[^/]*$).*)",
+  ],
 };
