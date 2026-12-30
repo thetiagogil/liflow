@@ -5,19 +5,42 @@ import { EmptyMessage } from "@/shared/components/empty-message";
 import { ListRow } from "@/shared/components/list-row";
 import { PageHeader } from "@/shared/components/page-header";
 import { showDay } from "@/shared/utils/date";
-import { showChange } from "@/shared/utils/money";
+import { showCents, showChange } from "@/shared/utils/money";
+import type { Account } from "../../accounts/domain/account";
+import type { Category } from "../../categories/domain/category";
 import { describeEntry, groupByDay, type Entry } from "../domain/entry";
+import { entriesHref, type EntryFilters } from "../domain/filters";
+import type { EntryTotals } from "../server/entries";
+import { EntrySearch } from "./entry-search";
 
 type EntriesPageProps = {
   entries: Entry[];
+  totals: EntryTotals;
+  filters: EntryFilters;
+  accounts: Account[];
+  categories: Category[];
   /** Opens this page with more days, when there are more. */
   moreHref?: string;
 };
 
 /** Movimentos: what did I spend? */
-export function EntriesPage({ entries, moreHref }: EntriesPageProps) {
+export function EntriesPage({
+  entries,
+  totals,
+  filters,
+  accounts,
+  categories,
+  moreHref,
+}: EntriesPageProps) {
   const t = useTranslations("finance");
   const tEntries = useTranslations("finance.entries");
+
+  const isFiltered = Object.keys(filters).length > 0;
+  const sums = [
+    { kind: "spent", cents: totals.spentCents },
+    { kind: "received", cents: totals.receivedCents },
+    { kind: "moved", cents: totals.movedCents },
+  ] as const;
 
   return (
     <div className="max-w-2xl">
@@ -29,11 +52,41 @@ export function EntriesPage({ entries, moreHref }: EntriesPageProps) {
           </Button>
         }
       />
+      {(entries.length > 0 || isFiltered) && (
+        <div className="mb-8">
+          {/* The key starts the fields again when the filters are cleared. */}
+          <EntrySearch
+            key={entriesHref(filters)}
+            {...{ filters, accounts, categories }}
+          />
+        </div>
+      )}
+      <div role="status">
+        {isFiltered && (
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+            <div>
+              <p className="font-semibold">
+                {t("entries.found", { count: totals.found })}
+              </p>
+              {sums
+                .filter(({ cents }) => cents > 0)
+                .map(({ kind, cents }) => (
+                  <p key={kind} className="text-muted">
+                    {t(`entries.sums.${kind}`, { amount: showCents(cents) })}
+                  </p>
+                ))}
+            </div>
+            <Button look="plain" href="/finance/entries">
+              {t("entries.clear")}
+            </Button>
+          </div>
+        )}
+      </div>
       {entries.length === 0 && (
         <EmptyMessage
           boxed
-          title={t("entries.emptyTitle")}
-          detail={t("entries.emptyDetail")}
+          title={t(isFiltered ? "entries.noneTitle" : "entries.emptyTitle")}
+          detail={t(isFiltered ? "entries.noneDetail" : "entries.emptyDetail")}
         />
       )}
       <div className="flex flex-col gap-8">

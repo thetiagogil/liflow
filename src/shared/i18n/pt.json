@@ -104,7 +104,24 @@
       },
       "from": "De",
       "to": "Para",
-      "fromTo": "{from} para {to}"
+      "fromTo": "{from} para {to}",
+      "search": "Procurar",
+      "filters": "{count, plural, =0 {Filtros} other {Filtros (#)}}",
+      "showResults": "Ver movimentos",
+      "allKinds": "Todos",
+      "allCategories": "Todas",
+      "allAccounts": "Todas",
+      "fromDay": "Desde",
+      "toDay": "Até",
+      "found": "{count, plural, one {# movimento} other {# movimentos}}",
+      "sums": {
+        "spent": "Gasto: {amount}",
+        "received": "Recebido: {amount}",
+        "moved": "Transferido: {amount}"
+      },
+      "clear": "Limpar",
+      "noneTitle": "Nada encontrado",
+      "noneDetail": "Tenta outras palavras ou menos filtros."
     },
     "categories": {
       "title": "Categorias",

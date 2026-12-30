@@ -15,7 +15,7 @@ export async function loadHome(): Promise<ModuleHome> {
     getTranslations("finance"),
     getTranslations("finance.entries"),
     readAccounts(),
-    readEntries({ limit: 100, day }),
+    readEntries({ limit: 100, filters: { from: day, to: day } }),
     isQuietDay(day),
     readMonth(monthStart(day)),
   ]);

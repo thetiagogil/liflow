@@ -18,7 +18,7 @@ Everything is on Supabase. There is no database on the phone.
 | `entries`    | Money that came in, went out or moved between two accounts: kind, cents, day, account, the other account, category and note |
 | `quiet_days` | A day the person said they spent nothing                                                                                    |
 
-Two views add up the entries, so no total is ever stored: `account_balances` (what each account has now) and `monthly_totals` (each month, by kind and category).
+Two views add up the entries, so no total is ever stored: `account_balances` (what each account has now) and `monthly_totals` (each month, by kind and category). Two functions search them: `find_entries` gives the rows that match, and `total_entries` their count and sums.
 
 ## Money rules
 
