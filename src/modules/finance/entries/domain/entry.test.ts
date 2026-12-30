@@ -8,7 +8,11 @@ function entry(day: string, kind: Entry["kind"], cents: number): Entry {
     cents,
     day,
     accountId: "1",
+    ownCents: cents,
     accountName: "Carteira",
+    personId: null,
+    personName: null,
+    splits: [],
     toAccountId: null,
     toAccountName: null,
     categoryId: null,
@@ -24,12 +28,14 @@ const entries = [
   entry("2026-12-28", "transfer", 9000),
   entry("2026-12-28", "gain", 700),
   entry("2026-12-28", "loss", 30),
+  entry("2026-12-28", "payback_in", 40),
+  { ...entry("2026-12-28", "expense", 80), ownCents: 20 },
 ];
 
-test("each day adds up what came in and what went out", () => {
+test("each day adds up what was received and the own part of what was spent", () => {
   expect(groupByDay(entries).map((day) => [day.day, day.totalCents])).toEqual([
     ["2026-12-30", 20],
-    ["2026-12-28", -500],
+    ["2026-12-28", -520],
   ]);
 });
 

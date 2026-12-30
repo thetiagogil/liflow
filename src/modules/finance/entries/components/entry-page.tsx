@@ -4,20 +4,18 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { ConfirmButton } from "@/shared/components/confirm-button";
 import { PageHeader } from "@/shared/components/page-header";
-import type { Account } from "../../accounts/domain/account";
-import type { Category } from "../../categories/domain/category";
 import { deleteEntry } from "../actions/entries";
+import type { EntryChoices } from "../domain/choices";
 import type { Entry } from "../domain/entry";
 import { EntryForm } from "./entry-form";
 
 type EntryPageProps = {
   entry: Entry;
-  accounts: Account[];
-  categories: Category[];
+  choices: EntryChoices;
 };
 
 /** One entry, to change or delete. */
-export function EntryPage({ entry, accounts, categories }: EntryPageProps) {
+export function EntryPage({ entry, choices }: EntryPageProps) {
   const t = useTranslations("finance.entries");
   const router = useRouter();
 
@@ -37,7 +35,7 @@ export function EntryPage({ entry, accounts, categories }: EntryPageProps) {
         }
       />
       <EntryForm
-        {...{ entry, accounts, categories }}
+        {...{ entry, choices }}
         onSaved={() => router.push("/finance/entries")}
       />
     </div>

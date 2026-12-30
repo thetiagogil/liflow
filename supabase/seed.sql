@@ -107,3 +107,29 @@ insert into public.balance_checks (owner_id, account_id, checked_on, real_cents,
 select owner_id, id, current_date - 3, 61250, 1250
 from public.accounts
 where name = 'Poupança investida' and owner_id = '00000000-0000-0000-0000-000000000001';
+
+-- What Ana shares with others, who only exist as names.
+insert into public.people (id, owner_id, name) values
+  ('00000000-0000-0000-0001-000000000001', '00000000-0000-0000-0000-000000000001', 'Rui'),
+  ('00000000-0000-0000-0001-000000000002', '00000000-0000-0000-0000-000000000001', 'Vizinha');
+insert into public.entries (id, owner_id, kind, cents, happened_on, account_id, category_id, person_id, note, created_at)
+select examples.id::uuid, accounts.owner_id, examples.kind, cents, current_date - days_ago,
+  case when paid_by is null or examples.kind <> 'expense' then accounts.id end,
+  categories.id, paid_by::uuid, note, now() - days_ago * interval '1 day'
+from (values
+  ('00000000-0000-0000-0002-000000000001', 2, 'expense', 3600, 'Restaurantes', null, 'Jantar'),
+  ('00000000-0000-0000-0002-000000000002', 6, 'expense', 1400, 'Lazer', '00000000-0000-0000-0001-000000000001', 'Bilhetes'),
+  ('00000000-0000-0000-0002-000000000003', 11, 'expense', 1000, 'Casa', null, 'Lâmpadas da escada'),
+  ('00000000-0000-0000-0002-000000000004', 7, 'payback_in', 200, null, '00000000-0000-0000-0001-000000000002', '')
+) as examples (id, days_ago, kind, cents, category, paid_by, note)
+join public.accounts
+  on accounts.name = 'Conta à ordem' and accounts.owner_id = '00000000-0000-0000-0000-000000000001'
+left join public.categories
+  on categories.name = category and categories.owner_id = accounts.owner_id and categories.kind = 'expense';
+insert into public.splits (owner_id, entry_id, person_id, cents)
+select '00000000-0000-0000-0000-000000000001', entry_id::uuid, person_id::uuid, cents
+from (values
+  ('00000000-0000-0000-0002-000000000001', '00000000-0000-0000-0001-000000000001', 1800),
+  ('00000000-0000-0000-0002-000000000002', '00000000-0000-0000-0001-000000000001', 700),
+  ('00000000-0000-0000-0002-000000000003', '00000000-0000-0000-0001-000000000002', 500)
+) as parts (entry_id, person_id, cents);

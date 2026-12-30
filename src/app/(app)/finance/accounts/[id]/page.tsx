@@ -1,23 +1,21 @@
 import { notFound } from "next/navigation";
 import { AccountPage } from "@/modules/finance/accounts/components/account-page";
-import { readAccounts } from "@/modules/finance/accounts/server/accounts";
 import { BalanceCheck } from "@/modules/finance/balance-checks/components/balance-check";
 import { ValueUpdate } from "@/modules/finance/balance-checks/components/value-update";
 import { canBeChecked } from "@/modules/finance/balance-checks/domain/due";
-import { readCategories } from "@/modules/finance/categories/server/categories";
+import { readChoices } from "@/modules/finance/entries/server/choices";
 import { readTotals } from "@/modules/finance/entries/server/entries";
 
 export default async function FinanceAccountPage({
   params,
   searchParams,
 }: PageProps<"/finance/accounts/[id]">) {
-  const [{ id }, { check }, accounts, categories] = await Promise.all([
+  const [{ id }, { check }, choices] = await Promise.all([
     params,
     searchParams,
-    readAccounts(),
-    readCategories(),
+    readChoices(),
   ]);
-  const account = accounts.find((one) => one.id === id);
+  const account = choices.accounts.find((one) => one.id === id);
   if (!account) notFound();
 
   const { gainedCents } = await readTotals({ account: id });
@@ -28,10 +26,7 @@ export default async function FinanceAccountPage({
       gainedCents={gainedCents}
       check={
         canBeChecked(account) ? (
-          <BalanceCheck
-            {...{ account, accounts, categories }}
-            startsOpen={check === "1"}
-          />
+          <BalanceCheck {...{ account, choices }} startsOpen={check === "1"} />
         ) : (
           !account.isArchived && <ValueUpdate account={account} />
         )

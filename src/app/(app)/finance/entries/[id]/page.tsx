@@ -1,8 +1,7 @@
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import { readAccounts } from "@/modules/finance/accounts/server/accounts";
-import { readCategories } from "@/modules/finance/categories/server/categories";
 import { EntryPage } from "@/modules/finance/entries/components/entry-page";
+import { readChoices } from "@/modules/finance/entries/server/choices";
 import { readEntry } from "@/modules/finance/entries/server/entries";
 
 export default async function FinanceEntryPage({
@@ -11,12 +10,8 @@ export default async function FinanceEntryPage({
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) notFound();
 
-  const [entry, accounts, categories] = await Promise.all([
-    readEntry(id),
-    readAccounts(),
-    readCategories(),
-  ]);
+  const [entry, choices] = await Promise.all([readEntry(id), readChoices()]);
   if (!entry) notFound();
 
-  return <EntryPage {...{ entry, accounts, categories }} />;
+  return <EntryPage {...{ entry, choices }} />;
 }

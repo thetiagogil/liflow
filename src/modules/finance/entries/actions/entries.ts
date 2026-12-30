@@ -7,46 +7,69 @@ import { createClient } from "@/platform/supabase/server";
 import { parseCents } from "@/shared/utils/money";
 import { entryKinds } from "../domain/entry";
 
+const split = z.object({
+  by: z.enum(["parts", "exact"]),
+  own: z.number().int().min(0),
+  shares: z
+    .array(z.object({ person: z.uuid(), value: z.number().int().min(0) }))
+    .min(1),
+});
+
 const entryForm = z.object({
   id: z.uuid().optional(),
   kind: z.enum(entryKinds),
   amount: z.string().transform((text) => parseCents(text) ?? 0),
-  account: z.uuid(),
-  toAccount: z.uuid().nullable().default(null),
+  account: z.uuid().optional(),
+  toAccount: z.uuid().optional(),
   category: z
-    .union([z.uuid(), z.literal("").transform(() => null)])
-    .default(null),
+    .union([z.uuid(), z.literal("").transform(() => undefined)])
+    .optional(),
+  person: z.uuid().optional(),
+  split: z
+    .string()
+    .transform((text, context) => {
+      try {
+        return split.parse(JSON.parse(text));
+      } catch {
+        context.addIssue("The split is not right.");
+        return z.NEVER;
+      }
+    })
+    .optional(),
   day: z.iso.date(),
   note: z.string().trim().max(200),
 });
 
-type EntryProblem = "amount" | "day" | "sameAccount" | "unavailable";
+type EntryProblem = "amount" | "day" | "sameAccount" | "split" | "unavailable";
 
-/** Adds an entry, or changes the one with this id. */
+/** Adds an entry with its split, or changes the one with this id. */
 export async function saveEntry(form: FormData): Promise<EntryProblem | null> {
   const values = entryForm.safeParse(Object.fromEntries(form));
   if (!values.success) {
-    const isDay = values.error.issues.some(({ path }) => path[0] === "day");
-    return isDay ? "day" : "unavailable";
+    const fields = values.error.issues.map(({ path }) => path[0]);
+    if (fields.includes("day")) return "day";
+    return fields.includes("split") ? "split" : "unavailable";
   }
 
-  const { id, amount, account, toAccount, category, day, ...rest } =
-    values.data;
+  const { id, kind, amount, account, toAccount, category, day } = values.data;
   if (amount <= 0) return "amount";
-  if (account === toAccount) return "sameAccount";
+  if (account && account === toAccount) return "sameAccount";
 
-  const row = {
-    ...rest,
-    cents: amount,
-    account_id: account,
-    to_account_id: toAccount,
-    category_id: category,
-    happened_on: day,
-  };
   const supabase = await createClient();
-  const { error } = id
-    ? await supabase.from("entries").update(row).eq("id", id)
-    : await supabase.from("entries").insert(row);
+  const { error } = await supabase.rpc("save_entry", {
+    in_id: id,
+    in_kind: kind,
+    in_cents: amount,
+    in_day: day,
+    in_note: values.data.note,
+    in_account: account,
+    in_to_account: toAccount,
+    in_category: category,
+    in_person: values.data.person,
+    split_by: values.data.split?.by,
+    own_parts: values.data.split?.own,
+    shares: values.data.split?.shares,
+  });
   if (error) return "unavailable";
 
   revalidatePath("/", "layout");

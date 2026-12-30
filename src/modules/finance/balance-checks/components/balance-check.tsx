@@ -9,14 +9,13 @@ import { MoneyField } from "@/shared/components/money-field";
 import { centsToText, showCents } from "@/shared/utils/money";
 import { useSave } from "@/shared/utils/use-save";
 import type { Account } from "../../accounts/domain/account";
-import type { Category } from "../../categories/domain/category";
 import { EntryForm } from "../../entries/components/entry-form";
+import type { EntryChoices } from "../../entries/domain/choices";
 import { saveCheck } from "../actions/balance-checks";
 
 type BalanceCheckProps = {
   account: Account;
-  accounts: Account[];
-  categories: Category[];
+  choices: EntryChoices;
   /** Opens at once, when a person comes from Início to do it. */
   startsOpen: boolean;
 };
@@ -24,8 +23,7 @@ type BalanceCheckProps = {
 /** Compares an account with the real one, and helps to find what is missing. */
 export function BalanceCheck({
   account,
-  accounts,
-  categories,
+  choices,
   startsOpen,
 }: BalanceCheckProps) {
   const t = useTranslations("finance.balanceCheck");
@@ -51,8 +49,7 @@ export function BalanceCheck({
       >
         {isAdding && difference !== null ? (
           <EntryForm
-            accounts={accounts}
-            categories={categories}
+            choices={choices}
             firstAccountId={account.id}
             start={{
               kind: difference > 0 ? "income" : "expense",
