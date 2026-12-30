@@ -233,6 +233,14 @@
         "sameName": "Já tens alguém com este nome.",
         "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
       }
+    },
+    "oneLine": {
+      "label": "Escreve numa linha",
+      "example": "18,60 jantar com a Ana",
+      "understood": "Percebi: {what}",
+      "noAmount": "Falta o valor, como 18,60.",
+      "fill": "Preencher",
+      "split": "Dividir com {names}"
     }
   },
   "offline": {
