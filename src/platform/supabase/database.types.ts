@@ -40,6 +40,86 @@ export type Database = {
         };
         Relationships: [];
       };
+      categories: {
+        Row: {
+          created_at: string;
+          id: string;
+          is_hidden: boolean;
+          kind: string;
+          name: string;
+          owner_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          is_hidden?: boolean;
+          kind: string;
+          name: string;
+          owner_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          is_hidden?: boolean;
+          kind?: string;
+          name?: string;
+          owner_id?: string;
+        };
+        Relationships: [];
+      };
+      entries: {
+        Row: {
+          account_id: string;
+          category_id: string | null;
+          cents: number;
+          created_at: string;
+          happened_on: string;
+          id: string;
+          kind: string;
+          note: string;
+          owner_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          account_id: string;
+          category_id?: string | null;
+          cents: number;
+          created_at?: string;
+          happened_on: string;
+          id?: string;
+          kind: string;
+          note?: string;
+          owner_id?: string;
+        };
+        Update: {
+          account_id?: string;
+          category_id?: string | null;
+          cents?: number;
+          created_at?: string;
+          happened_on?: string;
+          id?: string;
+          kind?: string;
+          note?: string;
+          owner_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "entries_owner_id_account_id_fkey";
+            columns: ["owner_id", "account_id"];
+            isOneToOne: false;
+            referencedRelation: "accounts";
+            referencedColumns: ["owner_id", "id"];
+          },
+          {
+            foreignKeyName: "entries_owner_id_kind_category_id_fkey";
+            columns: ["owner_id", "kind", "category_id"];
+            isOneToOne: false;
+            referencedRelation: "categories";
+            referencedColumns: ["owner_id", "kind", "id"];
+          },
+        ];
+      };
       profiles: {
         Row: {
           created_at: string;
@@ -65,9 +145,42 @@ export type Database = {
         };
         Relationships: [];
       };
+      quiet_days: {
+        Row: {
+          day: string;
+          owner_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          day: string;
+          owner_id?: string;
+        };
+        Update: {
+          day?: string;
+          owner_id?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
-      [_ in never]: never;
+      account_balances: {
+        Row: {
+          account_id: string;
+          cents: number | null;
+        };
+        ComputedFields: never;
+        Relationships: [];
+      };
+      monthly_totals: {
+        Row: {
+          category_id: string | null;
+          cents: number | null;
+          kind: string;
+          month: string | null;
+        };
+        ComputedFields: never;
+        Relationships: [];
+      };
     };
     Functions: {
       [_ in never]: never;

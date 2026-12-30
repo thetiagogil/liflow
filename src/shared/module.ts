@@ -1,4 +1,5 @@
 import type { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 import type { IconName } from "./components/icon";
 
 /** The name of a text in pt.json, such as "finance.name". */
@@ -25,7 +26,10 @@ export type HomeItem = {
 type HomeTask = {
   title: string;
   detail?: string;
-  action: { label: string; href: string };
+  /** Opens a page, or the add window when there is no address. */
+  action: { label: string; href?: string };
+  /** Says there is nothing to log. `run` is a server action. */
+  skip?: { label: string; run: () => Promise<void> };
 };
 
 /** What a module gives to Início. */
@@ -45,4 +49,6 @@ export type AppModule = {
   /** Only pages that work. The first one opens with the module. */
   pages: [ModulePage, ...ModulePage[]];
   loadHome: () => Promise<ModuleHome>;
+  /** What it puts in the add window, which opens from every page. */
+  AddContent?: () => Promise<ReactNode>;
 };

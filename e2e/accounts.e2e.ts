@@ -25,8 +25,11 @@ test("adds, renames and archives an account", async ({ page }) => {
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(page.getByRole("heading", { name: "Bolso" })).toBeVisible();
 
-  await page.goto("/");
-  await expect(page.getByText("1 250,50 €")).toBeVisible();
+  await page.goto("/finance");
+  await expect(page.getByText("no total das tuas contas")).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Bolso/ })).toContainText(
+    "1 250,50 €",
+  );
 
   await page.goto("/finance/accounts");
   await page.getByRole("link", { name: /^Bolso/ }).click();

@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { centsToText, parseCents, showCents } from "./money";
+import { centsToText, parseCents, showCents, showChange } from "./money";
 
 test.each([
   ["18,60", 1860],
@@ -56,4 +56,12 @@ test.each([
   [124050, "1 240,50 €"],
 ])("shows %i cents as %j", (cents, text) => {
   expect(showCents(cents).replace(/\u00a0/g, " ")).toBe(text);
+});
+
+test("a change says which way the money went", () => {
+  const texts = [2500, -980, 0].map((cents) =>
+    showChange(cents).replace(/\u00a0/g, " "),
+  );
+
+  expect(texts).toEqual(["+25,00 €", "-9,80 €", "0,00 €"]);
 });

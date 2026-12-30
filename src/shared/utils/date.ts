@@ -1,0 +1,46 @@
+import { defaultLocale, timeZone } from "../i18n/config";
+
+/*
+ * A day is a text such as "2026-12-30", as the database keeps it. It has no
+ * hour, so it is the same day everywhere.
+ */
+
+const isoDay = new Intl.DateTimeFormat("en-CA", { timeZone });
+
+const longDay = new Intl.DateTimeFormat(defaultLocale, {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  timeZone: "UTC",
+});
+
+const monthName = new Intl.DateTimeFormat(defaultLocale, {
+  month: "long",
+  timeZone: "UTC",
+});
+
+/** Today in Portugal. */
+export function today(now = new Date()): string {
+  return isoDay.format(now);
+}
+
+/** The first day of the month of this day. */
+export function monthStart(day: string): string {
+  return `${day.slice(0, 8)}01`;
+}
+
+/** "2026-12-30" becomes "Quarta, 30 de dezembro", with the year if it's another. */
+export function showDay(day: string, thisYear = today().slice(0, 4)): string {
+  const text = capital(longDay.format(new Date(day)).replace("-feira", ""));
+
+  return day.startsWith(thisYear) ? text : `${text} de ${day.slice(0, 4)}`;
+}
+
+/** "2026-12-30" becomes "Dezembro". */
+export function showMonth(day: string): string {
+  return capital(monthName.format(new Date(day)));
+}
+
+function capital(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}

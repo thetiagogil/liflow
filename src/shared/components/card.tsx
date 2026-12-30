@@ -7,13 +7,21 @@ type CardProps = {
   title: string;
   /** Plain, or the colour of a module. */
   tone?: "plain" | ModuleColour;
+  /** What stands across from the title, such as a total. */
+  value?: string;
   /** Makes the title open a page, with an arrow. */
   href?: string;
   children: ReactNode;
 };
 
 /** A block of a page: a line on top, a title and its content. */
-export function Card({ title, tone = "plain", href, children }: CardProps) {
+export function Card({
+  title,
+  tone = "plain",
+  value,
+  href,
+  children,
+}: CardProps) {
   const isPlain = tone === "plain";
 
   return (
@@ -31,7 +39,10 @@ export function Card({ title, tone = "plain", href, children }: CardProps) {
             <Icon name="forward" />
           </Link>
         ) : (
-          title
+          <span className="flex flex-wrap justify-between gap-x-4">
+            <span>{title}</span>
+            {value && <span className="whitespace-nowrap">{value}</span>}
+          </span>
         )}
       </h2>
       {children}

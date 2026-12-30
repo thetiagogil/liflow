@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Button } from "./button";
+import type { ReactNode } from "react";
 import { Icon } from "./icon";
 
 type ListRowProps = {
@@ -9,10 +9,12 @@ type ListRowProps = {
   value?: string;
   /** Makes the whole row open a page. */
   href?: string;
+  /** Makes the whole row open a window. */
+  onOpen?: () => void;
   /** Shows an empty circle first: this is still to do. */
   mark?: boolean;
-  /** A button at the end that opens a page. */
-  action?: { label: string; href: string };
+  /** Buttons at the end. */
+  action?: ReactNode;
 };
 
 /** One line of a list. Goes inside a `ul` or an `ol`. */
@@ -21,6 +23,7 @@ export function ListRow({
   detail,
   value,
   href,
+  onOpen,
   mark = false,
   action,
 }: ListRowProps) {
@@ -39,13 +42,11 @@ export function ListRow({
         <span className="font-semibold whitespace-nowrap">{value}</span>
       )}
       {action && (
-        <Button look="outline" href={action.href}>
-          {action.label}
-        </Button>
+        <span className="flex max-w-full flex-wrap gap-2">{action}</span>
       )}
     </>
   );
-  // With large text, the button goes to a line of its own.
+  // With large text, the buttons go to a line of their own.
   const layout = `flex min-h-14 items-center gap-x-4 gap-y-2 py-2 ${action ? "flex-wrap" : ""}`;
 
   return (
@@ -58,6 +59,15 @@ export function ListRow({
           {content}
           <Icon name="forward" />
         </Link>
+      ) : onOpen ? (
+        <button
+          type="button"
+          onClick={onOpen}
+          className={`${layout} w-full cursor-pointer text-left transition-colors hover:text-accent`}
+        >
+          {content}
+          <Icon name="forward" />
+        </button>
       ) : (
         <div className={layout}>{content}</div>
       )}

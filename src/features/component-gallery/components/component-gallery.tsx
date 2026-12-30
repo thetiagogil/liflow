@@ -9,6 +9,7 @@ import { PageHeader } from "@/shared/components/page-header";
 import { MoneyField } from "@/shared/components/money-field";
 import { TextField } from "@/shared/components/text-field";
 import { TextLink } from "@/shared/components/text-link";
+import { ChoiceExample } from "./choice-example";
 import { DialogExample } from "./dialog-example";
 import { HomeExample } from "./home-example";
 import { PersonExample } from "./person-example";
@@ -119,10 +120,15 @@ export function ComponentGallery() {
         <SelectExample />
       </Group>
 
+      <Group title="Choice and checkbox field">
+        <ChoiceExample />
+      </Group>
+
       <Group title="Page header">
         <PageHeader
           title="Conta à ordem"
           detail="Banco"
+          back={{ label: "Todas as contas", href: "/components" }}
           actions={<Button look="soft">Editar</Button>}
         />
       </Group>
@@ -145,7 +151,7 @@ export function ComponentGallery() {
 
       <Group title="Card and list row">
         <div className="grid items-start gap-8 md:grid-cols-3">
-          <Card title="A seguir">
+          <Card title="A seguir" value="55,00 €">
             <ul>
               <ListRow title="Internet" detail="2 jan" value="30,00 €" />
               <ListRow title="Ginásio" detail="5 jan" value="25,00 €" />
@@ -158,7 +164,11 @@ export function ComponentGallery() {
               <ListRow
                 title="Ginásio"
                 mark
-                action={{ label: "Registar", href: "/components" }}
+                action={
+                  <Button look="outline" href="/components">
+                    Registar
+                  </Button>
+                }
               />
               <ListRow title="Listas" detail="3 abertas" href="/components" />
             </ul>

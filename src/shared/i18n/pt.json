@@ -7,7 +7,8 @@
     "home": "Início",
     "mainMenu": "Menu principal",
     "back": "Voltar ao Início",
-    "person": "Conta de {name}"
+    "person": "Conta de {name}",
+    "add": "Adicionar"
   },
   "home": {
     "title": {
@@ -26,7 +27,10 @@
   "finance": {
     "name": "Finanças",
     "summary": {
-      "title": "Resumo"
+      "title": "Resumo",
+      "spent": "Gasto",
+      "received": "Recebido",
+      "byCategory": "Gasto por categoria"
     },
     "accounts": {
       "title": "Contas",
@@ -58,6 +62,65 @@
       "problems": {
         "name": "Escreve um nome, até 60 letras.",
         "amount": "Escreve um valor, como 18,60.",
+        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
+      },
+      "firstOne": "Para registar um movimento, junta primeiro uma conta."
+    },
+    "home": {
+      "expenses": "As despesas de hoje",
+      "log": "Registar",
+      "nothingSpent": "Hoje não gastei nada",
+      "quietDay": "Sem despesas hoje",
+      "spent": "gastos em {month}"
+    },
+    "entries": {
+      "title": "Movimentos",
+      "all": "Todos os movimentos",
+      "emptyTitle": "Ainda sem movimentos",
+      "emptyDetail": "Regista a primeira despesa ou receita no botão Adicionar.",
+      "more": "Ver mais dias",
+      "edit": "Editar movimento",
+      "delete": "Apagar",
+      "deleteTitle": "Apagar este movimento?",
+      "deleteDetail": "O saldo da conta muda, e não dá para voltar atrás.",
+      "amount": "Valor",
+      "kind": "Tipo",
+      "kinds": {
+        "expense": "Despesa",
+        "income": "Receita"
+      },
+      "category": "Categoria",
+      "noCategory": "Sem categoria",
+      "account": "Conta",
+      "day": "Data",
+      "note": "Nota",
+      "save": "Guardar",
+      "problems": {
+        "amount": "Escreve um valor acima de zero, como 18,60.",
+        "day": "Escolhe uma data.",
+        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
+      }
+    },
+    "categories": {
+      "title": "Categorias",
+      "add": "Adicionar categoria",
+      "edit": "Editar categoria",
+      "hidden": "Escondida",
+      "hide": "Esconder nos novos movimentos",
+      "name": "Nome",
+      "kind": "Tipo",
+      "kinds": {
+        "expense": "Despesa",
+        "income": "Receita"
+      },
+      "plural": {
+        "expense": "Despesas",
+        "income": "Receitas"
+      },
+      "save": "Guardar",
+      "problems": {
+        "name": "Escreve um nome, até 40 letras.",
+        "sameName": "Já tens uma categoria com este nome.",
         "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
       }
     }

@@ -28,7 +28,7 @@ export function MenuLink({
   const isIcon = layout === "icon";
 
   return (
-    <li className={layout === "bar" ? "min-w-0 flex-1" : undefined}>
+    <li className={layout === "bar" ? "min-w-fit flex-1" : undefined}>
       <Link
         href={href}
         aria-current={current}

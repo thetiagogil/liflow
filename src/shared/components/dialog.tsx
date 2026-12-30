@@ -2,8 +2,15 @@
 
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import { Button } from "./button";
+
+const CloseDialog = createContext(() => {});
+
+/** Closes the window this is in. For content that comes from elsewhere. */
+export function useCloseDialog() {
+  return useContext(CloseDialog);
+}
 
 type DialogProps = {
   title: string;
@@ -31,7 +38,9 @@ export function Dialog({ title, open, onOpenChange, children }: DialogProps) {
             <BaseDialog.Title className="mb-4 pr-12 text-lg font-semibold">
               {title}
             </BaseDialog.Title>
-            {children}
+            <CloseDialog value={() => onOpenChange(false)}>
+              {children}
+            </CloseDialog>
             {/* Last, so that opening the window puts the cursor on its content. */}
             <div className="absolute top-3 right-3">
               <Button

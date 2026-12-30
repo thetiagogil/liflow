@@ -20,10 +20,5 @@ const home: ModuleHome = {
 
 /** Início on a day with something in every list. */
 export function HomeExample() {
-  return (
-    <HomeView
-      today={new Date("2026-12-30T12:00:00Z")}
-      blocks={[{ module: finance, home }]}
-    />
-  );
+  return <HomeView today="2026-12-30" blocks={[{ module: finance, home }]} />;
 }

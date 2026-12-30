@@ -77,6 +77,7 @@ test("finance is the only module, with only the pages that work", () => {
   expect(modules).toEqual([finance]);
   expect(finance.pages.map(({ href }) => href)).toEqual([
     "/finance",
+    "/finance/entries",
     "/finance/accounts",
   ]);
 });
@@ -112,7 +113,7 @@ test("a second module gets its place in the menus", () => {
 test("a second module gets its lists and its line on Início", async () => {
   const { html, text } = render(
     <HomeView
-      today={new Date("2026-12-30T12:00:00Z")}
+      today="2026-12-30"
       blocks={[
         { module: finance, home: nothing },
         { module: garden, home: await garden.loadHome() },
@@ -120,7 +121,7 @@ test("a second module gets its lists and its line on Início", async () => {
     />,
   );
 
-  expect(text).toContain("|quarta, 30 de dezembro|");
+  expect(text).toContain("|Quarta, 30 de dezembro");
   expect(text).toContain("|Falta 1 registo hoje|");
   expect(text).toContain("|Por registar|Regar|Registar|");
   expect(text).toContain("|Registado hoje|Podar|Roseira|");
@@ -134,7 +135,7 @@ test("a second module gets its lists and its line on Início", async () => {
 test("Início holds the place of the lists while there is nothing", () => {
   const { text } = render(
     <HomeView
-      today={new Date("2026-12-30T12:00:00Z")}
+      today="2026-12-30"
       blocks={[{ module: finance, home: nothing }]}
     />,
   );

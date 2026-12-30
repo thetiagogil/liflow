@@ -28,7 +28,7 @@ type ButtonProps = {
   type?: "button" | "submit";
   disabled?: boolean;
   onClick?: () => void;
-  /** Opens a page instead of doing something. */
+  /** Opens a page, after `onClick` if there is one. */
   href?: string;
 };
 
@@ -62,7 +62,13 @@ export function Button({
 
   if (href) {
     return (
-      <Link href={href} aria-label={name} title={name} className={className}>
+      <Link
+        href={href}
+        onClick={onClick}
+        aria-label={name}
+        title={name}
+        className={className}
+      >
         {content}
       </Link>
     );
