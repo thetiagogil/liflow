@@ -15,8 +15,11 @@ export function useSave<Problem extends string>(
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    send(new FormData(event.currentTarget));
+  }
 
+  /** For a second button, which saves something else. */
+  function send(form: FormData) {
     startTransition(async () => {
       // Without a connection, `save` never gets an answer.
       const result = await save(form).catch(() => "unavailable" as const);
@@ -27,5 +30,5 @@ export function useSave<Problem extends string>(
     });
   }
 
-  return { problem, isPending, submit };
+  return { problem, isPending, submit, send };
 }

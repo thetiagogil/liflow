@@ -11,12 +11,15 @@ type MoneyFieldProps = Pick<
 > & {
   /** The amount at the start, in cents. */
   defaultCents?: number;
+  /** For a balance, which can be below zero. */
+  canBeNegative?: boolean;
   /** Gives whole cents, or null while the text isn't an amount. */
   onCentsChange?: (cents: number | null) => void;
 };
 
 export function MoneyField({
   defaultCents,
+  canBeNegative = false,
   onCentsChange,
   error,
   ...field
@@ -27,14 +30,20 @@ export function MoneyField({
   );
   const [isWrong, setIsWrong] = useState(false);
 
+  function read(typed: string) {
+    const cents = parseCents(typed);
+
+    return cents !== null && cents < 0 && !canBeNegative ? null : cents;
+  }
+
   function change(next: string) {
     setText(next);
     setIsWrong(false);
-    onCentsChange?.(parseCents(next));
+    onCentsChange?.(read(next));
   }
 
   function leave() {
-    const cents = parseCents(text);
+    const cents = read(text);
 
     if (cents !== null) setText(centsToText(cents));
     setIsWrong(cents === null && text.trim() !== "");
@@ -43,7 +52,8 @@ export function MoneyField({
   return (
     <TextField
       {...field}
-      inputMode="decimal"
+      // The number keyboard of a phone has no minus sign.
+      inputMode={canBeNegative ? "text" : "decimal"}
       autoComplete="off"
       placeholder="0,00"
       suffix="€"

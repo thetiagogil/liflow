@@ -14,6 +14,9 @@ export type Account = {
   startingCents: number;
   balanceCents: number;
   isArchived: boolean;
+  addedOn: string;
+  /** The last day it was compared with the real one. */
+  checkedOn: string | null;
 };
 
 /** An archived account keeps its movements, but isn't money you have. */

@@ -1,8 +1,9 @@
 import { getTranslations } from "next-intl/server";
 import type { ModuleHome } from "@/shared/module";
-import { monthStart, showMonth, today } from "@/shared/utils/date";
+import { monthStart, showDay, showMonth, today } from "@/shared/utils/date";
 import { showCents } from "@/shared/utils/money";
 import { readAccounts } from "../../accounts/server/accounts";
+import { isCheckDue } from "../../balance-checks/domain/due";
 import { addQuietDay } from "../../entries/actions/entries";
 import { describeEntry } from "../../entries/domain/entry";
 import { isQuietDay, readEntries } from "../../entries/server/entries";
@@ -33,19 +34,35 @@ export async function loadHome(): Promise<ModuleHome> {
   const hasExpense = entries.some(({ kind }) => kind === "expense");
   const isDone = hasExpense || isQuiet;
 
+  const checks = accounts
+    .filter((account) => isCheckDue(account, day))
+    .map(({ id, name, checkedOn }) => ({
+      title: t("home.balance", { account: name }),
+      detail: checkedOn
+        ? t("accounts.checkedOn", { day: showDay(checkedOn) })
+        : t("home.neverChecked"),
+      action: {
+        label: t("home.check"),
+        href: `/finance/accounts/${id}?check=1`,
+      },
+    }));
+
   return {
-    toLog: isDone
-      ? []
-      : [
-          {
-            title: t("home.expenses"),
-            action: { label: t("home.log") },
-            skip: {
-              label: t("home.nothingSpent"),
-              run: addQuietDay.bind(null, day),
+    toLog: [
+      ...(isDone
+        ? []
+        : [
+            {
+              title: t("home.expenses"),
+              action: { label: t("home.log") },
+              skip: {
+                label: t("home.nothingSpent"),
+                run: addQuietDay.bind(null, day),
+              },
             },
-          },
-        ],
+          ]),
+      ...checks,
+    ],
     logged:
       isQuiet && !hasExpense
         ? [...logged, { title: t("home.quietDay") }]

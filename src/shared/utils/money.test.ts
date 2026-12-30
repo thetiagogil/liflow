@@ -16,6 +16,8 @@ test.each([
   ["1 250,00 €", 125000],
   ["1\u00a0250,00\u00a0€", 125000],
   // Decimals would give 114.99999999999999 and 113.99999999999999 here.
+  ["-5", -500],
+  ["-0,05 €", -5],
   ["1,15", 115],
   ["1,14", 114],
 ])("reads %j as %i cents", (text, cents) => {
@@ -31,7 +33,8 @@ test.each([
   "0.125",
   "1.25,00",
   "1,250.00",
-  "-5",
+  "5-",
+  "--5",
   "18,60 dinner",
   "99999999999999999999",
 ])("does not read %j as an amount", (text) => {
@@ -43,6 +46,8 @@ test.each([
   [5, "0,05"],
   [0, "0,00"],
   [125000, "1250,00"],
+  [-5, "-0,05"],
+  [-1860, "-18,60"],
 ])("writes %i cents as %j, and reads it back", (cents, text) => {
   expect(centsToText(cents)).toBe(text);
   expect(parseCents(text)).toBe(cents);

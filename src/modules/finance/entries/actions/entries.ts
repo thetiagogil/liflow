@@ -32,7 +32,7 @@ export async function saveEntry(form: FormData): Promise<EntryProblem | null> {
 
   const { id, amount, account, toAccount, category, day, ...rest } =
     values.data;
-  if (amount === 0) return "amount";
+  if (amount <= 0) return "amount";
   if (account === toAccount) return "sameAccount";
 
   const row = {

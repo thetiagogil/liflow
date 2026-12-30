@@ -13,13 +13,15 @@ import { useSave } from "@/shared/utils/use-save";
 import type { Account } from "../../accounts/domain/account";
 import type { Category } from "../../categories/domain/category";
 import { saveEntry } from "../actions/entries";
-import { entryKinds, type Entry } from "../domain/entry";
+import { entryKinds, type Entry, type EntryKind } from "../domain/entry";
 
 export type EntryFormProps = {
   accounts: Account[];
   categories: Category[];
   /** The account that is already chosen in a new entry. */
   firstAccountId?: string;
+  /** What a new entry already has written. */
+  start?: { kind: EntryKind; cents: number };
   /** The entry to change. Without it, the form adds one. */
   entry?: Entry;
   onSaved: () => void;
@@ -29,11 +31,14 @@ export function EntryForm({
   accounts,
   categories,
   firstAccountId,
+  start,
   entry,
   onSaved,
 }: EntryFormProps) {
   const t = useTranslations("finance.entries");
-  const [kind, setKind] = useState<string>(entry?.kind ?? "expense");
+  const [kind, setKind] = useState<string>(
+    entry?.kind ?? start?.kind ?? "expense",
+  );
   const [category, setCategory] = useState(entry?.categoryId ?? "");
   const [account, setAccount] = useState(
     entry?.accountId ?? firstAccountId ?? "",
@@ -69,7 +74,7 @@ export function EntryForm({
         label={t("amount")}
         name="amount"
         required
-        defaultCents={entry?.cents}
+        defaultCents={entry?.cents ?? start?.cents}
       />
       <ChoiceField
         label={t("kind")}

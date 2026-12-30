@@ -8,6 +8,8 @@ const account: Account = {
   startingCents: 0,
   balanceCents: 0,
   isArchived: false,
+  addedOn: "2026-12-01",
+  checkedOn: null,
 };
 
 test("the total has every open account, also the ones below zero", () => {
