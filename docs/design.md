@@ -46,6 +46,7 @@ Each page answers one question. What doesn't answer it goes on another page.
 | `PageHeader`    | The title of a page, with its buttons at the end and a way back to the page it is inside of                                    |
 | `Card`          | A block of a page, with a line on top, plain or in a module's colour. Its title can open a page or have a total across from it |
 | `ListRow`       | One line of a list. With an address, the whole row opens a page. Can have an empty circle and buttons                          |
+| `Figure`        | A number and what it means                                                                                                     |
 | `Dialog`        | A window over the page: from the bottom on a phone, centred on a computer                                                      |
 | `EmptyMessage`  | What a page or list shows while it has nothing in it, with or without a dashed box                                             |
 | `MenuLink`      | One place in a menu: a row, only its icon, or in the bar of a phone                                                            |

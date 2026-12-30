@@ -40,6 +40,7 @@ export function EntriesPage({
     { kind: "spent", cents: totals.spentCents },
     { kind: "received", cents: totals.receivedCents },
     { kind: "moved", cents: totals.movedCents },
+    { kind: "gained", cents: totals.gainedCents },
   ] as const;
 
   return (
@@ -69,7 +70,7 @@ export function EntriesPage({
                 {t("entries.found", { count: totals.found })}
               </p>
               {sums
-                .filter(({ cents }) => cents > 0)
+                .filter(({ cents }) => cents !== 0)
                 .map(({ kind, cents }) => (
                   <p key={kind} className="text-muted">
                     {t(`entries.sums.${kind}`, { amount: showCents(cents) })}

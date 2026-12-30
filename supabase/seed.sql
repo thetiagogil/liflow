@@ -97,3 +97,13 @@ from (values
 ) as checks (name, days_ago, real_cents)
 join public.accounts using (name)
 where owner_id = '00000000-0000-0000-0000-000000000001';
+
+-- The investment is worth 612,50 €: 500 at the start, 100 sent there, and a gain.
+insert into public.entries (owner_id, kind, cents, happened_on, account_id, created_at)
+select owner_id, 'gain', 1250, current_date - 3, id, now() - interval '3 days'
+from public.accounts
+where name = 'Poupança investida' and owner_id = '00000000-0000-0000-0000-000000000001';
+insert into public.balance_checks (owner_id, account_id, checked_on, real_cents, untracked_cents)
+select owner_id, id, current_date - 3, 61250, 1250
+from public.accounts
+where name = 'Poupança investida' and owner_id = '00000000-0000-0000-0000-000000000001';

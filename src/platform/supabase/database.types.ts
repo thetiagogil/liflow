@@ -283,6 +283,7 @@ export type Database = {
         };
         Returns: {
           found: number;
+          gained_cents: number;
           moved_cents: number;
           received_cents: number;
           spent_cents: number;

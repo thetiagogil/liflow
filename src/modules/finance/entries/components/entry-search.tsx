@@ -112,7 +112,7 @@ function FilterFields({ filters, accounts, categories }: EntrySearchProps) {
           setCategory("");
         }}
       />
-      {kind !== "transfer" && (
+      {["", "expense", "income"].includes(kind) && (
         <SelectField
           label={t("category")}
           name="category"

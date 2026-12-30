@@ -13,7 +13,7 @@ import { useSave } from "@/shared/utils/use-save";
 import type { Account } from "../../accounts/domain/account";
 import type { Category } from "../../categories/domain/category";
 import { saveEntry } from "../actions/entries";
-import { entryKinds, type Entry, type EntryKind } from "../domain/entry";
+import { writtenKinds, type Entry, type EntryKind } from "../domain/entry";
 
 export type EntryFormProps = {
   accounts: Account[];
@@ -63,6 +63,8 @@ export function EntryForm({
     label: name,
   }));
   const isTransfer = kind === "transfer";
+  // It belongs to its investment, so only the amount, day and note change.
+  const isGain = kind === "gain" || kind === "loss";
   const targets = accountOptions.filter(({ value }) => value !== account);
   // The other account can't be the one the money leaves.
   const target = targets.find(({ value }) => value === toAccount) ?? targets[0];
@@ -76,22 +78,28 @@ export function EntryForm({
         required
         defaultCents={entry?.cents ?? start?.cents}
       />
-      <ChoiceField
-        label={t("kind")}
-        name="kind"
-        options={entryKinds
-          .filter((value) => value !== "transfer" || accountOptions.length > 1)
-          .map((value) => ({
-            value,
-            label: t(`kinds.${value}`),
-          }))}
-        value={kind}
-        onValueChange={(next) => {
-          setKind(next);
-          setCategory("");
-        }}
-      />
-      {!isTransfer && (
+      {isGain ? (
+        <input type="hidden" name="kind" value={kind} />
+      ) : (
+        <ChoiceField
+          label={t("kind")}
+          name="kind"
+          options={writtenKinds
+            .filter(
+              (value) => value !== "transfer" || accountOptions.length > 1,
+            )
+            .map((value) => ({
+              value,
+              label: t(`kinds.${value}`),
+            }))}
+          value={kind}
+          onValueChange={(next) => {
+            setKind(next);
+            setCategory("");
+          }}
+        />
+      )}
+      {!isTransfer && !isGain && (
         <SelectField
           label={t("category")}
           name="category"
@@ -110,7 +118,11 @@ export function EntryForm({
         <SelectField
           label={isTransfer ? t("from") : t("account")}
           name="account"
-          options={accountOptions}
+          options={
+            isGain
+              ? accountOptions.filter(({ value }) => value === account)
+              : accountOptions
+          }
           value={account}
           onValueChange={setAccount}
         />
