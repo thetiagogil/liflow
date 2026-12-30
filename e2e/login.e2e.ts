@@ -1,3 +1,5 @@
+import { readdir, readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { logIn } from "./log-in";
 import { readSession, writeSession } from "./session-cookie";
@@ -90,4 +92,26 @@ test("renews an old session by itself", async ({ page, context }) => {
   await expect(page).toHaveURL("/");
   const after = await readSession(context);
   expect(after.content.refresh_token).not.toBe(before.content.refresh_token);
+});
+
+test("the built app knows nothing of the example people", async ({ page }) => {
+  const answer = await page.goto("/login");
+  await expect(page.getByRole("button", { name: "Entrar" })).toBeVisible();
+  await expect(page.getByRole("combobox")).toHaveCount(0);
+
+  // Everything a browser can get: the page itself, and each file it may read.
+  const files = await readdir(".next/static", {
+    recursive: true,
+    withFileTypes: true,
+  });
+  const texts = await Promise.all(
+    files
+      .filter((file) => file.isFile())
+      .map((file) => readFile(join(file.parentPath, file.name), "utf8")),
+  );
+  expect(texts.length).toBeGreaterThan(10);
+  for (const text of [...texts, await answer!.text()]) {
+    expect(text.includes(password)).toBe(false);
+    expect(text.includes("ana@example.com")).toBe(false);
+  }
 });
