@@ -1,6 +1,8 @@
 const paths = {
   back: "M15 5l-7 7 7 7",
+  bank: "M4 10l8-5 8 5zM6 10v8M12 10v8M18 10v8M4 19h16",
   close: "M6 6l12 12M18 6L6 18",
+  down: "M6 9l6 6 6-6",
   forward: "M9 5l7 7-7 7",
   home: "M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z",
   plus: "M12 5v14M5 12h14",

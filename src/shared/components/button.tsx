@@ -12,8 +12,8 @@ const looks = {
 };
 
 const sizes = {
-  medium: "h-11 rounded-md text-base",
-  large: "h-14 rounded-md text-base",
+  medium: "min-h-11 rounded-md text-base",
+  large: "min-h-14 rounded-md text-base",
 };
 
 type ButtonProps = {
@@ -46,11 +46,11 @@ export function Button({
 }: ButtonProps) {
   const name = iconOnly ? children : undefined;
   const className = [
-    "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 font-semibold whitespace-nowrap transition-colors",
+    "inline-flex max-w-full shrink-0 cursor-pointer items-center justify-center gap-2 text-center font-semibold transition-colors",
     "data-disabled:cursor-not-allowed data-disabled:bg-line data-disabled:text-muted",
     looks[look],
     sizes[size],
-    iconOnly ? "aspect-square" : "px-5",
+    iconOnly ? "aspect-square" : "px-5 py-1",
     wide ? "w-full" : "",
   ].join(" ");
   const content = (

@@ -1,0 +1,99 @@
+import { expect, type Page } from "@playwright/test";
+import type { AxeResults } from "axe-core";
+
+/** Presses Tab until something with this name has the focus, and shows it. */
+export async function tabTo(page: Page, name: string) {
+  const focused = page.locator(":focus");
+
+  for (let presses = 0; presses < 15; presses++) {
+    await page.keyboard.press("Tab");
+    const label = await focused.evaluateAll(([element]) =>
+      element
+        ? (element.getAttribute("aria-label") ?? element.textContent)
+        : null,
+    );
+    if (!label?.includes(name)) continue;
+
+    await expect(focused).toHaveCSS("outline-style", "solid");
+    await expect(focused).toHaveCSS("outline-width", "2px");
+    return;
+  }
+  throw new Error(`The Tab key never reached "${name}".`);
+}
+
+export async function findProblems(page: Page, skippedRules: string[] = []) {
+  // Base UI puts these around an open window, to keep the Tab key inside.
+  const everything = { exclude: [["[data-base-ui-focus-guard]"]] };
+  const rules = Object.fromEntries(
+    skippedRules.map((id) => [id, { enabled: false }]),
+  );
+  await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
+  const { violations } = await page.evaluate<AxeResults>(
+    `axe.run(${JSON.stringify(everything)}, { rules: ${JSON.stringify(rules)} })`,
+  );
+
+  return violations.map(({ id, nodes }) => [id, nodes.map((n) => n.html)]);
+}
+
+/** Links and buttons that are small, cut or on top of each other. */
+export async function findBadBoxes(page: Page, smallest: number) {
+  return page.evaluate((smallest) => {
+    const bad: string[] = [];
+    const root = document.documentElement;
+    if (root.scrollWidth > root.clientWidth) bad.push("page wider than screen");
+
+    const visible = (selector: string) =>
+      [...document.querySelectorAll<HTMLElement>(selector)].filter((element) =>
+        element.checkVisibility(),
+      );
+    const targets = visible("a, button");
+    const boxes = targets.map((element) => element.getBoundingClientRect());
+
+    targets.forEach((element, index) => {
+      const name = element.ariaLabel ?? element.textContent;
+      const box = boxes[index]!;
+      if (box.height < smallest || box.width < smallest) {
+        bad.push(`${name}: ${box.width} x ${box.height}`);
+      }
+
+      // The fixed bar of a phone may cover the page, which scrolls under it.
+      const isFixed = Boolean(element.closest(".fixed"));
+      targets.slice(index + 1).forEach((other, offset) => {
+        const to = boxes[index + 1 + offset]!;
+        if (Boolean(other.closest(".fixed")) !== isFixed) return;
+        const apart =
+          box.right <= to.left ||
+          to.right <= box.left ||
+          box.bottom <= to.top ||
+          to.bottom <= box.top;
+        if (!apart) bad.push(`${name} is on top of ${other.textContent}`);
+      });
+    });
+
+    const words = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT,
+    );
+    while (words.nextNode()) {
+      const parent = words.currentNode.parentElement!;
+      const place = parent.closest("a, button, p, h1, h2");
+      const isOnlyRead = parent.classList.contains("sr-only");
+      if (!place?.checkVisibility() || isOnlyRead) continue;
+
+      const range = document.createRange();
+      range.selectNodeContents(words.currentNode);
+      const text = range.getBoundingClientRect();
+      const box = place.getBoundingClientRect();
+      // The box of a letter is a bit taller than its line, also when it fits.
+      const room = parseFloat(getComputedStyle(place).fontSize) * 0.15 + 1;
+      const isCut =
+        text.left < Math.max(box.left, 0) - 1 ||
+        text.right > Math.min(box.right, root.clientWidth) + 1 ||
+        text.top < box.top - room ||
+        text.bottom > box.bottom + room;
+      if (isCut) bad.push(`cut: ${place.textContent}`);
+    }
+
+    return bad;
+  }, smallest);
+}

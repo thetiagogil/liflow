@@ -25,8 +25,42 @@
   },
   "finance": {
     "name": "Finanças",
-    "summary": "Resumo",
-    "noAccounts": "Ainda sem contas."
+    "summary": {
+      "title": "Resumo"
+    },
+    "accounts": {
+      "title": "Contas",
+      "none": "Ainda sem contas.",
+      "total": "no total das tuas contas",
+      "emptyTitle": "Ainda sem contas",
+      "emptyDetail": "Junta o banco, a carteira ou o cartão refeição, com o que têm agora.",
+      "goToAccounts": "Ir para Contas",
+      "add": "Adicionar conta",
+      "edit": "Editar conta",
+      "open": "Abertas",
+      "archived": "Arquivadas",
+      "archivedKind": "{kind}, arquivada",
+      "all": "Todas as contas",
+      "archive": "Arquivar",
+      "reopen": "Reabrir",
+      "name": "Nome",
+      "kind": "Tipo",
+      "kinds": {
+        "bank": "Banco",
+        "cash": "Dinheiro",
+        "meal_card": "Cartão refeição",
+        "investment": "Investimento"
+      },
+      "starting": "Saldo inicial",
+      "startingHint": "O que a conta tinha antes do primeiro movimento aqui.",
+      "balance": "Saldo",
+      "save": "Guardar",
+      "problems": {
+        "name": "Escreve um nome, até 60 letras.",
+        "amount": "Escreve um valor, como 18,60.",
+        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
+      }
+    }
   },
   "offline": {
     "title": "Estás sem ligação",
