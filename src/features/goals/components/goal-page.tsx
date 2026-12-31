@@ -22,7 +22,7 @@ type GoalPageProps = {
   modules: Areas;
 };
 
-/** One goal: how far it is, and the what was added to it. */
+/** One goal: how far it is, and what was added to it. */
 export function GoalPage({ today, goal, moves, modules }: GoalPageProps) {
   const t = useTranslations();
   const counted = goal.kind === "money" ? "money" : "number";

@@ -53,3 +53,36 @@ test("a module that is off is nowhere in the app, and keeps its data", async ({
   await page.goto("/health/appointments");
   await expect(appointment.first()).toBeVisible();
 });
+
+test("a module that is off is not an area, but stays on what had it", async ({
+  page,
+  person,
+  home,
+}) => {
+  void home;
+  await person.database
+    .from("habits")
+    .insert({ name: "Alongar", module: "fitness", times: 3 })
+    .throwOnError();
+  await person.database
+    .rpc("turn_module", { in_module: "fitness", in_on: false })
+    .throwOnError();
+  const window = page.getByRole("dialog");
+  const areas = window.getByLabel("Área").locator("option");
+
+  await page.goto("/goals");
+  await page
+    .locator("[data-page-top]")
+    .getByRole("button", { name: "Adicionar" })
+    .click();
+  await expect(areas).toHaveText(["Toda a app", "Finanças", "Saúde"]);
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: /^Editar/ }).click();
+  await expect(window.getByLabel("Área")).toHaveValue("fitness");
+  await expect(areas).toHaveCount(4);
+
+  // The health data is asked for in the module that is on.
+  await page.goto("/account");
+  await page.getByRole("link", { name: "Abrir a Saúde" }).click();
+  await expect(page).toHaveURL("/health");
+});

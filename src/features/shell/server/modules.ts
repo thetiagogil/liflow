@@ -14,6 +14,17 @@ export const readModules = cache(async () => {
   return modules.filter(({ colour }) => on.includes(colour));
 });
 
+/** Every module and whether it is on, for what can belong to one. */
+export async function readAreas() {
+  const on = await readModules();
+
+  return modules.map((module) => ({
+    name: module.name,
+    colour: module.colour,
+    isOn: on.includes(module),
+  }));
+}
+
 /** Sends away who opens an address of a module that is off. */
 export async function requireModule(colour: ModuleColour) {
   const on = await readModules();

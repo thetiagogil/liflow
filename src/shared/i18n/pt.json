@@ -470,7 +470,7 @@
       "start": "Continuar",
       "agreedOn": "Consentimento dado: {day}.",
       "notYet": "Ainda não deste o teu consentimento, por isso não existem dados guardados.",
-      "open": "Abrir o Fitness",
+      "open": { "fitness": "Abrir o Fitness", "health": "Abrir a Saúde" },
       "takeBack": "Retirar consentimento",
       "takeBackTitle": "Retirar o consentimento?",
       "takeBackDetail": "Todos os registos do Fitness e da Saúde são apagados definitivamente. Se quiseres uma cópia, exporta-a primeiro.",
