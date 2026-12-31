@@ -116,7 +116,7 @@
     "entries": {
       "title": "Movimentos",
       "all": "Todos os movimentos",
-      "future": "{day}, ainda fora do saldo",
+      "future": "O dia da vacina não pode ser depois de hoje.",
       "emptyTitle": "Ainda sem movimentos",
       "emptyDetail": "Regista a primeira despesa ou receita no botão Adicionar.",
       "more": "Ver mais dias",
@@ -727,6 +727,7 @@
         "name": "Introduz um nome, até 60 caracteres.",
         "day": "Escolhe um dia.",
         "time": "Introduz uma hora válida.",
+        "future": "O dia da vacina não pode ser depois de hoje.",
         "next": "A próxima dose tem de ser depois desta.",
         "unavailable": "Não foi possível guardar. Tenta novamente mais tarde."
       },
