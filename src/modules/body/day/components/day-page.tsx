@@ -26,11 +26,21 @@ type DayPageProps = {
   tracks: Track[];
 };
 
+/** One field that failed matters more than the others that were saved. */
+const worstFirst = ["failed", "saving", "saved"] as const;
+
 /** Hoje: what do I log for this day? The fields save by themselves. */
 export function DayPage({ today, day, logged, done, tracks }: DayPageProps) {
   const t = useTranslations("body");
-  const [status, setStatus] = useState<SaveStatus | null>(null);
-  const part = { day, onStatus: setStatus };
+  const [statuses, setStatuses] = useState<Record<string, SaveStatus>>({});
+  const status = worstFirst.find((one) =>
+    Object.values(statuses).includes(one),
+  );
+  const part = {
+    day,
+    onStatus: (field: string, next: SaveStatus) =>
+      setStatuses((before) => ({ ...before, [field]: next })),
+  };
   const has = (track: Track) => tracks.includes(track);
   const kinds = recordKinds.filter(has);
 
@@ -42,8 +52,9 @@ export function DayPage({ today, day, logged, done, tracks }: DayPageProps) {
           <>
             <p
               role="status"
-              // Empty, it takes no room beside the buttons.
-              className={`empty:absolute ${status === "failed" ? "text-danger" : "text-muted"}`}
+              // After the buttons on a phone and before them on a computer, so
+              // they never move. Its room on a phone is there from the start.
+              className={`order-last min-w-40 @3xl:order-first @3xl:min-w-0 @3xl:empty:absolute ${status === "failed" ? "text-danger" : "text-muted"}`}
             >
               {status && t(`day.status.${status}`)}
             </p>
