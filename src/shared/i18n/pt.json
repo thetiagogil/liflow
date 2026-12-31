@@ -45,6 +45,7 @@
       "investments": "Investimentos",
       "gained": "Ganho no mês",
       "free": "Livre este mês",
+      "expected": "Conta com {amount} por receber",
       "perDay": "Por dia, até dia {day}",
       "before": "{month}: {last}{count, plural, one {} other {, média de # meses: {average}}}",
       "byDay": "Gasto ao longo do mês",
@@ -103,7 +104,8 @@
       "neverChecked": "Ainda não foi confirmado.",
       "check": "Confirmar",
       "free": "livre este mês",
-      "freePerDay": "livre este mês, {amount} por dia"
+      "freePerDay": "livre este mês, {amount} por dia",
+      "expected": "Conta com {amount} por receber"
     },
     "entries": {
       "title": "Movimentos",

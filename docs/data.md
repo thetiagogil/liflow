@@ -44,7 +44,7 @@ Two views add up the entries, so no total is ever stored: `account_balances` (wh
 4. Transfers and investment gains or losses are never income or expense.
 5. When a split doesn't divide evenly, the extra cent is yours.
 6. A save that touches several tables happens completely or not at all.
-7. "Livre este mês" is what came in this month, less what was spent, the repeating payments still to pay and what was set aside for goals. It shows once some money came in.
+7. "Livre este mês" is what came in this month and the repeating income still to come, less what was spent, the repeating payments still to pay and what was set aside for goals. It says how much still has to come in, and shows only in a month with some income.
 
 ## Health data
 

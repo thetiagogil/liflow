@@ -28,7 +28,7 @@ type SummaryPageProps = {
   month: Month;
   /** What was spent on each day of the month. */
   days: number[];
-  /** What is left to spend, once some money came in. */
+  /** What is left to spend, in a month with some income. */
   free: FreeMoney | null;
   budgets: Budget[];
   /** What investments won in the month, less what they lost. */
@@ -110,7 +110,17 @@ export function SummaryPage({
         <div className="@3xl:col-span-3">
           <Figures>
             {free && (
-              <Figure name={t("summary.free")} value={showCents(free.cents)} />
+              <Figure
+                name={t("summary.free")}
+                value={showCents(free.cents)}
+                detail={
+                  free.expectedCents > 0
+                    ? t("summary.expected", {
+                        amount: showCents(free.expectedCents),
+                      })
+                    : undefined
+                }
+              />
             )}
             {free && free.perDayCents > 0 && (
               <Figure
