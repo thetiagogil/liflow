@@ -122,6 +122,7 @@ export function ComponentGallery() {
           <TextField label="Nome" hint="Só tu vês este nome." />
           <TextField label="Nome" error="Introduz um nome." />
           <TextField label="Nome" defaultValue="Dinheiro" disabled />
+          <TextField label="Endereço" value="liflow.example" readOnly />
           <TextField label="Almoço" layout="beside" placeholder="Escrever" />
           <TextField
             label="Jantar"

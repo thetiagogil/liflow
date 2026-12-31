@@ -40,6 +40,39 @@ export type Database = {
         };
         Relationships: [];
       };
+      assistant_keys: {
+        Row: {
+          agreed_at: string;
+          key_hash: string;
+          may: string[];
+          owner_id: string;
+          text_version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          agreed_at?: string;
+          key_hash: string;
+          may?: string[];
+          owner_id?: string;
+          text_version: number;
+        };
+        Update: {
+          agreed_at?: string;
+          key_hash?: string;
+          may?: string[];
+          owner_id?: string;
+          text_version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "assistant_keys_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: true;
+            referencedRelation: "health_agreements";
+            referencedColumns: ["owner_id"];
+          },
+        ];
+      };
       balance_checks: {
         Row: {
           account_id: string;
@@ -910,6 +943,13 @@ export type Database = {
         Returns: undefined;
       };
       delete_account: { Args: Record<PropertyKey, never>; Returns: undefined };
+      describe_assistant_key: {
+        Args: { in_key: string };
+        Returns: {
+          may: string[];
+          tracks: string[];
+        }[];
+      };
       export_account: { Args: Record<PropertyKey, never>; Returns: Json };
       find_entries: {
         Args: {
@@ -944,6 +984,14 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      open_assistant_key: {
+        Args: { in_key: string };
+        Returns: {
+          may: string[];
+          owner_id: string;
+          tracks: string[];
+        }[];
+      };
       open_debts: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -951,6 +999,10 @@ export type Database = {
           person_id: string;
           trip_id: string;
         }[];
+      };
+      read_body_logs: {
+        Args: { first_day: string; in_key: string; last_day: string };
+        Returns: Json;
       };
       repeat_dates: {
         Args: { every: string; last_day: string; starts_on: string };
@@ -995,6 +1047,10 @@ export type Database = {
           received_cents: number;
           spent_cents: number;
         }[];
+      };
+      write_body_logs: {
+        Args: { in_action: string; in_key: string; in_logs: Json };
+        Returns: Json;
       };
     };
     Enums: {

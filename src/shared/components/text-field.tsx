@@ -13,6 +13,7 @@ export type TextFieldProps = FieldFrameProps &
     | "onBlur"
     | "onValueChange"
     | "placeholder"
+    | "readOnly"
     | "required"
     | "type"
     | "value"

@@ -33,6 +33,7 @@ Everything is on Supabase. There is no database on the phone.
 | `workouts`          | Something trained on a day, with its minutes                                                                                                                    |
 | `pains`             | Where it hurt on a day, from 0 to 10                                                                                                                            |
 | `medicines`         | Something taken on a day, with its hour. It is a record, never advice                                                                                           |
+| `assistant_keys`    | The key that lets an assistant use the health data of a person: its fingerprint, the day they agreed, which text they read, and what it may do besides reading  |
 
 Two views add up the entries, so no total is ever stored: `account_balances` (what each account has today) and `monthly_totals` (each month, by kind and category). Two functions search them: `find_entries` gives the rows that match, and `total_entries` their count and sums. The view `person_balances` has what each person owes. `trip_totals` and `trip_balances` have the same for each trip: what it cost, your share and in full, and who owes what in it. An entry is always saved with its split by the function `save_entry`. What is bought from a list is saved with its expense by `buy_list_item`, so it never counts twice. `confirm_repeat` saves the entry of a repeat and moves it to its next date, and `skip_repeat` only moves it. `coming_repeats` gives every date still to come.
 
@@ -56,6 +57,18 @@ Everything in the body module is health data, so it has its own agreement.
 4. When what they agree to changes, the text in `pt.json` changes together with `textVersion` in `src/modules/body/agreement/domain/agreement.ts`.
 5. Each person chooses what they log. What they turn off is hidden, not deleted.
 6. Each thing has its own days of the week, or none. Início asks for it only on those, until it is logged. A day that passed is not asked again.
+
+## Assistant
+
+An assistant outside the app, such as a chat, can use the body logs. It connects to `/mcp` with the key of one person, over the Model Context Protocol. The code is in `src/modules/body/assistant`.
+
+1. Sharing is a second agreement, on the page Conta. When its text changes, `textVersion` in `domain/abilities.ts` goes up.
+2. The key is shown once. The database keeps only its fingerprint, and one key for each person.
+3. A key always reads. The person chooses if it can also add, change and delete, and starts with none.
+4. The database checks the key and what it may do, in the functions `read_body_logs` and `write_body_logs`. No other table or function opens with a key, and the app needs no secret value for it.
+5. Adding never writes over a log. Several logs are written completely or not at all.
+6. Deleting the key, or taking back the agreement to health data, stops it at once.
+7. A key or a log is never written to the logs of the server.
 
 ## Database commands
 

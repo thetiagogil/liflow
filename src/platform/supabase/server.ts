@@ -1,4 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
+import { createClient as createPlainClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import type { Database } from "./database.types";
 import { cookieOptions, readSupabaseEnv } from "./env";
@@ -23,5 +24,14 @@ export async function createClient() {
         }
       },
     },
+  });
+}
+
+/** The database without a login, for the functions that a key opens. */
+export function createKeyClient() {
+  const { url, key } = readSupabaseEnv();
+
+  return createPlainClient<Database>(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
   });
 }

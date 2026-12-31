@@ -7,6 +7,7 @@ const paths = {
   cart: "M3 5h3l2 10h10l2-7H7M9 19h.01M17 19h.01",
   check: "M5 13l4 4L19 7",
   checklist: "M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 17h7",
+  copy: "M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1zM16 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1",
   close: "M6 6l12 12M18 6L6 18",
   down: "M6 9l6 6 6-6",
   filter: "M5 7h14M8 12h8M10.5 17h3",

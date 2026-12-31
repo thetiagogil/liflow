@@ -474,6 +474,48 @@
         "unavailable": "Não foi possível guardar. Tenta novamente mais tarde."
       }
     },
+    "assistant": {
+      "title": "Assistente",
+      "what": "Liga um assistente de IA, como o Claude, para consultar ou registar o Corpo numa conversa.",
+      "connect": "Ligar assistente",
+      "share": "O assistente passa a ler o que registas no Corpo: peso, sono, comida, treinos, dores e medicação, com as notas. Não tem acesso às Finanças nem ao resto da conta.",
+      "leaves": "O que ler é enviado à empresa do assistente e fica na conversa, mesmo que o apagues no Liflow. Podes desligá-lo a qualquer momento.",
+      "may": "O que pode fazer",
+      "mayDetail": "Pode sempre consultar. Escolhe o que mais permites.",
+      "abilities": {
+        "add": "Adicionar registos",
+        "change": "Alterar registos",
+        "delete": "Apagar registos"
+      },
+      "can": {
+        "read": "consultar",
+        "add": "adicionar",
+        "change": "alterar",
+        "delete": "apagar"
+      },
+      "agree": "Concordo em partilhar os meus dados de saúde com o assistente",
+      "create": "Criar chave",
+      "ready": "Chave criada",
+      "once": "A chave só aparece agora. Quem a tiver pode usar os teus registos, por isso não a partilhes.",
+      "address": "Endereço",
+      "key": "Chave",
+      "copy": "Copiar: {what}",
+      "copied": "Copiado: {what}",
+      "steps": {
+        "open": "No assistente, adiciona um conector personalizado.",
+        "address": "Cola o endereço.",
+        "key": "Escolhe a opção de chave de API e cola a chave."
+      },
+      "connectedOn": "Ligado: {day}. Pode {may}.",
+      "change": "Escolher o que pode fazer",
+      "disconnect": "Desligar",
+      "disconnectTitle": "Desligar o assistente?",
+      "disconnectDetail": "A chave deixa de funcionar de imediato. Os teus registos são mantidos.",
+      "problems": {
+        "agree": "Para ligar o assistente, é necessário o teu consentimento.",
+        "unavailable": "Não foi possível guardar. Tenta novamente mais tarde."
+      }
+    },
     "day": {
       "night": "Ao acordar",
       "weight": "Peso",
