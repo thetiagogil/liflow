@@ -2,7 +2,11 @@ import { addDays, today } from "@/shared/utils/date";
 import { findBadBoxes, findProblems } from "./checks";
 import { expect, test } from "./person";
 
-const agreement = { text_version: 3, tracks: ["sleep"], ask_on: [] };
+const agreement = {
+  text_version: 3,
+  tracks: ["sleep", "pains", "medicines"],
+  ask_on: [],
+};
 
 test("an appointment shows on Início and in the calendar", async ({
   page,
@@ -84,6 +88,20 @@ test("a vaccine is due until the next dose is taken", async ({
   const window = page.getByRole("dialog");
   await window.getByText("Vacina", { exact: true }).first().click();
   await window.getByLabel("Vacina", { exact: true }).last().fill("gripe");
+  // On a phone, four choices side by side still have whole words.
+  const lines = await window
+    .getByText("Medicação", { exact: true })
+    .evaluate((element) => {
+      const range = document.createRange();
+      range.selectNodeContents(element.lastChild!);
+      return range.getClientRects().length;
+    });
+  expect(lines).toBe(1);
+
+  await window.getByLabel("Dia", { exact: true }).fill(addDays(today(), 2));
+  await window.getByRole("button", { name: "Guardar" }).click();
+  await expect(window.getByRole("alert")).toContainText("depois de hoje");
+  await window.getByLabel("Dia", { exact: true }).fill(today());
   await window.getByLabel("Próxima dose").fill(addDays(today(), -1));
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(window.getByRole("alert")).toContainText("depois desta");
