@@ -374,3 +374,27 @@ test("a save that fails never wins over what was typed after it", async ({
     expect(data).toEqual([{ eaten: "Arroz e peixe" }]);
   }).toPass({ timeout: 10_000 });
 });
+
+test("the add window starts with the day that is open", async ({
+  page,
+  person,
+  home,
+}) => {
+  void home;
+  await person.database
+    .from("health_agreements")
+    .insert(agreement)
+    .throwOnError();
+  const add = page
+    .getByRole("button", { name: "Adicionar", exact: true })
+    .filter({ visible: true });
+  const day = page.getByRole("dialog").getByLabel("Dia", { exact: true });
+  const before = addDays(today(), -3);
+
+  await page.goto(`/body?day=${before}`);
+  await add.click();
+  await expect(day).toHaveValue(before);
+  await page.goto("/body");
+  await add.click();
+  await expect(day).toHaveValue(today());
+});
