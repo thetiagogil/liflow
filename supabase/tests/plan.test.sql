@@ -2,7 +2,7 @@
 begin;
 
 create extension if not exists pgtap with schema extensions;
-select plan(28);
+select plan(31);
 
 insert into auth.users (id, email) values
   ('aaaaaaaa-0000-0000-0000-000000000000', 'first@example.com'),
@@ -57,7 +57,17 @@ select is_empty($$ select 1 from public.workouts $$, 'taking it back deletes tha
 select is_empty($$ select 1 from public.plan_ticks $$, 'and the tick');
 
 select public.tick_plan_item(pg_temp.find('Gym'), pg_temp.today(), true);
+select public.save_plan_item(pg_temp.find('Gym'), 'Gym', '{mon,tue,wed,thu,fri,sat,sun}', 60::smallint);
+select results_eq(
+  $$ select minutes::int from public.workouts $$, $$ values (60) $$, 'a change also counts for what was done today'
+);
+select public.tick_plan_item(pg_temp.find('Gym'), pg_temp.today(), false);
+select is_empty($$ select 1 from public.workouts $$, 'and it can still be taken back');
+
+select public.tick_plan_item(pg_temp.find('Gym'), pg_temp.today(), true);
 update public.workouts set note = 'Legs';
+select public.save_plan_item(pg_temp.find('Gym'), 'Gym', '{mon,tue,wed,thu,fri,sat,sun}', 45::smallint);
+select results_eq($$ select minutes::int from public.workouts $$, $$ values (60) $$, 'one with a note is not changed');
 select public.tick_plan_item(pg_temp.find('Gym'), pg_temp.today(), false);
 select results_eq($$ select note from public.workouts $$, $$ values ('Legs') $$, 'a workout with a note stays');
 select public.tick_plan_item(pg_temp.find('Gym'), pg_temp.today(), true);
