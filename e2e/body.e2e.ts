@@ -72,19 +72,19 @@ test("a day is saved while it is filled in", async ({ page, person, home }) => {
     .insert(agreement)
     .throwOnError();
   await page.goto("/");
-  await expect(page.getByText("Como vai o teu corpo hoje")).toBeVisible();
+  await expect(page.getByText("Como vai o teu corpo")).toBeVisible();
 
   await page.goto("/body");
   const saved = page.getByRole("status").getByText("Guardado", { exact: true });
-  await page.getByLabel("Peso do dia").fill("7");
+  await page.getByLabel("Peso", { exact: true }).fill("7");
   await page.getByLabel("Almoço", { exact: true }).fill("Sopa");
   await expect(page.getByText("Escreve um peso em quilos")).toBeVisible();
   await expect(saved).toBeVisible();
-  await page.getByLabel("Peso do dia").fill("78,1");
+  await page.getByLabel("Peso", { exact: true }).fill("78,1");
   await page.getByLabel("Deitaste-te").fill("23:30");
   await page.getByLabel("Acordaste").fill("07:00");
   await expect(page.getByText("7 h 30 min")).toBeVisible();
-  await page.getByText("4", { exact: true }).last().click();
+  await page.getByRole("radio", { name: "4" }).check();
   await expect(async () => {
     const { data: weight } = await person.database.from("weights").select();
     const { data: night } = await person.database.from("nights").select();
@@ -99,7 +99,7 @@ test("a day is saved while it is filled in", async ({ page, person, home }) => {
   expect(await findProblems(page)).toEqual([]);
 
   await page.reload();
-  await expect(page.getByLabel("Peso do dia")).toHaveValue("78,1");
+  await expect(page.getByLabel("Peso", { exact: true })).toHaveValue("78,1");
   await expect(page.getByLabel("Almoço", { exact: true })).toHaveValue("Sopa");
   await page.getByLabel("Almoço", { exact: true }).fill("");
   await expect(async () => {
@@ -110,12 +110,12 @@ test("a day is saved while it is filled in", async ({ page, person, home }) => {
   // Another day has its own fields.
   await page.getByRole("link", { name: "Semana anterior" }).click();
   await expect(page).toHaveURL(`/body?day=${addDays(today(), -7)}`);
-  await expect(page.getByLabel("Peso do dia")).toHaveValue("");
+  await expect(page.getByLabel("Peso", { exact: true })).toHaveValue("");
   await page.getByRole("main").getByRole("link", { name: "Hoje" }).click();
-  await expect(page.getByLabel("Peso do dia")).toHaveValue("78,1");
+  await expect(page.getByLabel("Peso", { exact: true })).toHaveValue("78,1");
 
   await page.goto("/");
-  await expect(page.getByText("Como vai o teu corpo hoje")).toHaveCount(0);
+  await expect(page.getByText("Como vai o teu corpo")).toHaveCount(0);
   await expect(page.getByText("peso médio desta semana")).toBeVisible();
 });
 
@@ -277,11 +277,7 @@ test("what fails to save says so until it is saved", async ({
     .insert(agreement)
     .throwOnError();
   await page.reload();
-  await page
-    .getByRole("navigation")
-    .getByRole("link", { name: "Corpo" })
-    .filter({ visible: true })
-    .click();
+  await page.getByRole("main").getByRole("link", { name: "Corpo" }).click();
   await expect(page).toHaveURL("/body");
   const status = page.getByRole("main").getByRole("status");
   const lunch = page.getByLabel("Almoço", { exact: true });

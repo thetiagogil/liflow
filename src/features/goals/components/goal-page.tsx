@@ -51,10 +51,10 @@ export function GoalPage({ today, goal, moves, modules }: GoalPageProps) {
             </ConfirmButton>
           </>
         }
-      />
-      <div className="grid gap-4">
+        answer={{ name: t("goals.saved"), value: showCents(goal.savedCents) }}
+        keepsTitle
+      >
         <Figures>
-          <Figure name={t("goals.saved")} value={showCents(goal.savedCents)} />
           <Figure
             name={t("goals.target")}
             value={showCents(goal.targetCents)}
@@ -66,46 +66,44 @@ export function GoalPage({ today, goal, moves, modules }: GoalPageProps) {
             />
           )}
         </Figures>
-        <CardGrid>
-          <Card title={t("goals.progress")}>
+      </PageHeader>
+      <CardGrid>
+        <Card title={t("goals.progress")}>
+          <ul>
+            <ListRow
+              title={t("goals.percent", {
+                percent: Math.floor(ratio * 100),
+              })}
+              detail={
+                state === "going"
+                  ? undefined
+                  : t(`goals.states.${state}`, {
+                      amount: showCents(perMonthCents),
+                    })
+              }
+              progress={ratio}
+            />
+          </ul>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <MoveButton goalId={goal.id} way="aside" />
+            {goal.savedCents > 0 && <MoveButton goalId={goal.id} way="back" />}
+          </div>
+        </Card>
+        {moves.length > 0 && (
+          <Card title={t("goals.moves")}>
             <ul>
-              <ListRow
-                title={t("goals.percent", {
-                  percent: Math.floor(ratio * 100),
-                })}
-                detail={
-                  state === "going"
-                    ? undefined
-                    : t(`goals.states.${state}`, {
-                        amount: showCents(perMonthCents),
-                      })
-                }
-                progress={ratio}
-              />
+              {moves.map(({ id, cents, day }) => (
+                <ListRow
+                  key={id}
+                  title={t(cents > 0 ? "goals.setAside" : "goals.tookBack")}
+                  detail={showDay(day)}
+                  value={showChange(cents)}
+                />
+              ))}
             </ul>
-            <div className="mt-3 flex flex-wrap gap-3">
-              <MoveButton goalId={goal.id} way="aside" />
-              {goal.savedCents > 0 && (
-                <MoveButton goalId={goal.id} way="back" />
-              )}
-            </div>
           </Card>
-          {moves.length > 0 && (
-            <Card title={t("goals.moves")}>
-              <ul>
-                {moves.map(({ id, cents, day }) => (
-                  <ListRow
-                    key={id}
-                    title={t(cents > 0 ? "goals.setAside" : "goals.tookBack")}
-                    detail={showDay(day)}
-                    value={showChange(cents)}
-                  />
-                ))}
-              </ul>
-            </Card>
-          )}
-        </CardGrid>
-      </div>
+        )}
+      </CardGrid>
     </div>
   );
 }

@@ -21,7 +21,7 @@ export function MoveButton({ goalId, way }: MoveButtonProps) {
   return (
     <>
       <Button
-        look={way === "aside" ? "main" : "outline"}
+        look={way === "aside" ? "main" : "soft"}
         onClick={() => setOpen(true)}
       >
         {t(`ways.${way}`)}

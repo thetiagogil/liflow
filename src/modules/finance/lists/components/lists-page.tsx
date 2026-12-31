@@ -41,7 +41,6 @@ function ListCard({ list }: { list: List }) {
   return (
     <Card
       title={nameList(list, t)}
-      tone="finance"
       href={`/finance/lists/${list.id}`}
       opensWhole
     >

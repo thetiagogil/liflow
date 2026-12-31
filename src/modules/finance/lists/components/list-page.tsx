@@ -26,30 +26,29 @@ export function ListPage({ list, choices, expenses }: ListPageProps) {
       <ListHeader
         list={list}
         add={<AddItem list={list} people={choices.people} />}
-      />
-      <div className="grid gap-4">
+        answer={{ name: t("planned"), value: showCents(plannedCents) }}
+      >
         <Figures>
-          <Figure name={t("planned")} value={showCents(plannedCents)} />
           <Figure name={t("real")} value={showCents(realCents)} />
         </Figures>
-        {list.items.length > 0 ? (
-          <Card title={t("items")}>
-            <ul>
-              {list.items.map((item) => (
-                <ItemRow key={item.id} {...{ list, item, choices, expenses }} />
-              ))}
-            </ul>
-          </Card>
-        ) : (
-          <EmptyMessage
-            boxed
-            title={t("noItemsTitle")}
-            detail={t(
-              `noItemsDetail.${list.kind === "gifts" ? "gifts" : "general"}`,
-            )}
-          />
-        )}
-      </div>
+      </ListHeader>
+      {list.items.length > 0 ? (
+        <Card title={t("items")}>
+          <ul>
+            {list.items.map((item) => (
+              <ItemRow key={item.id} {...{ list, item, choices, expenses }} />
+            ))}
+          </ul>
+        </Card>
+      ) : (
+        <EmptyMessage
+          boxed
+          title={t("noItemsTitle")}
+          detail={t(
+            `noItemsDetail.${list.kind === "gifts" ? "gifts" : "general"}`,
+          )}
+        />
+      )}
     </div>
   );
 }

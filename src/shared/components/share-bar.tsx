@@ -10,6 +10,7 @@ const colours: Record<TileColour, string> = {
   teal: "bg-teal",
   steel: "bg-steel",
   muted: "bg-muted",
+  module: "bg-module",
 };
 
 type ShareBarProps = {
@@ -22,7 +23,7 @@ export function ShareBar({ parts }: ShareBarProps) {
   return (
     <div
       aria-hidden="true"
-      className="flex h-3 gap-1 overflow-hidden rounded-md"
+      className="flex h-3 gap-1 overflow-hidden rounded-full"
     >
       {parts.map(({ size, colour }, index) => (
         <span

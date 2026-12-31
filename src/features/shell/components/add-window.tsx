@@ -88,7 +88,7 @@ function Contents({
 export function AddButton(
   props: Pick<
     ComponentProps<typeof Button>,
-    "children" | "icon" | "iconOnly" | "look" | "wide"
+    "children" | "icon" | "iconOnly" | "look" | "size" | "wide"
   >,
 ) {
   return <Button {...props} onClick={useContext(OpenAddWindow)} />;

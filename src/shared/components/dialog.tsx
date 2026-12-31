@@ -51,19 +51,19 @@ export function Dialog({
               true
             }
             className={[
-              "relative max-h-[90dvh] w-full overflow-y-auto rounded-t-lg bg-surface px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] transition duration-200",
+              "relative max-h-[90dvh] w-full overflow-y-auto rounded-t-xl bg-surface px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] transition duration-200",
               "data-ending-style:translate-y-full data-starting-style:translate-y-full",
-              "md:max-w-md md:rounded-lg md:px-6 md:data-ending-style:translate-y-2 md:data-ending-style:opacity-0 md:data-starting-style:translate-y-2 md:data-starting-style:opacity-0",
+              "md:max-w-md md:rounded-xl md:px-8 md:pt-8 md:data-ending-style:translate-y-2 md:data-ending-style:opacity-0 md:data-starting-style:translate-y-2 md:data-starting-style:opacity-0",
             ].join(" ")}
           >
-            <BaseDialog.Title className="mb-4 pr-12 text-lg font-semibold">
+            <BaseDialog.Title className="mb-5 pr-12 text-lg font-semibold">
               {title}
             </BaseDialog.Title>
             <CloseDialog value={() => onOpenChange(false)}>
               {children}
             </CloseDialog>
             {/* Last, so that opening the window puts the cursor on its content. */}
-            <div className="absolute top-3 right-3">
+            <div className="absolute top-4 right-4 md:top-6 md:right-6">
               <Button
                 look="plain"
                 icon="close"

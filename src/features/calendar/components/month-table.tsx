@@ -21,7 +21,9 @@ export function MonthTable({ today, month, items }: MonthTableProps) {
   const t = useTranslations("calendar");
 
   return (
-    <table className="h-full w-full table-fixed border-separate border-spacing-0 rounded-lg bg-card py-2 text-center @3xl:overflow-hidden @3xl:border @3xl:border-line @3xl:bg-surface @3xl:p-0 @3xl:text-left">
+    <table // A bit wider than the page, so its first and last circle are level with it.
+      className="-mx-2 h-full w-[calc(100%+1rem)] table-fixed border-separate border-spacing-0 text-center @3xl:mx-0 @3xl:w-full @3xl:overflow-hidden @3xl:rounded-lg @3xl:border @3xl:border-line @3xl:text-left"
+    >
       <caption className="sr-only">{showMonth(month)}</caption>
       <thead>
         <tr>
@@ -30,7 +32,7 @@ export function MonthTable({ today, month, items }: MonthTableProps) {
               key={day}
               abbr={t(`weekdays.${day}.long`)}
               scope="col"
-              className="py-2 text-xs font-semibold text-muted @3xl:bg-card @3xl:px-3"
+              className="py-2 text-sm font-medium text-muted @3xl:bg-canvas @3xl:px-3 @3xl:text-ink"
             >
               {t(`weekdays.${day}.short`)}
             </th>
@@ -80,7 +82,7 @@ function WideDay({ day, isToday, items }: DayProps) {
     <>
       <span
         aria-current={isToday ? "date" : undefined}
-        className={`mb-1 flex h-7 min-w-7 items-center justify-center rounded-full text-sm font-semibold ${isToday ? "ml-0.5 w-7 bg-accent text-surface" : "w-fit px-2"}`}
+        className={`mb-1 flex h-7 min-w-7 items-center justify-center rounded-full text-sm font-medium ${isToday ? "ml-0.5 w-7 bg-accent text-surface" : "w-fit px-2"}`}
       >
         {Number(day.slice(8))}
       </span>
@@ -96,13 +98,13 @@ function WideDay({ day, isToday, items }: DayProps) {
 function DayCell({ day, month, isToday, items }: DayProps & { month: string }) {
   const t = useTranslations("calendar");
   const number = Number(day.slice(8));
-  const box = `flex min-h-13 flex-col items-center justify-center gap-1 rounded-md ${isToday ? "bg-soft font-semibold text-accent" : ""}`;
+  const box = "mx-auto flex min-h-13 max-w-13 flex-col items-center gap-1";
+  const circle = `flex size-9 items-center justify-center rounded-full ${isToday ? "bg-accent font-medium text-surface" : items.length > 0 ? "bg-canvas font-medium text-accent" : ""}`;
 
   if (items.length === 0) {
     return (
       <span aria-current={isToday ? "date" : undefined} className={box}>
-        {number}
-        <span className="h-1.5" />
+        <span className={circle}>{number}</span>
       </span>
     );
   }
@@ -126,9 +128,9 @@ function DayCell({ day, month, isToday, items }: DayProps & { month: string }) {
         day: showShortDay(day),
         count: items.length,
       })}
-      className={`${box} font-semibold transition-colors hover:bg-soft`}
+      className={box}
     >
-      {number}
+      <span className={circle}>{number}</span>
       <span className="flex h-1.5 gap-1">
         {items.slice(0, 3).map((item, index) => (
           <span

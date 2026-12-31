@@ -90,10 +90,12 @@ export async function findBadBoxes(page: Page, smallest: number) {
     while (words.nextNode()) {
       const parent = words.currentNode.parentElement!;
       const place = parent.closest("a, button, p, h1, h2");
-      const isOnlyRead = parent.classList.contains("sr-only");
       if (!place || !parent.checkVisibility({ visibilityProperty: true })) {
         continue;
       }
+      // Words only for screen readers, some of them only on a phone.
+      const isOnlyRead =
+        parent.closest(".sr-only") || place.getBoundingClientRect().width <= 1;
       if (isOnlyRead) continue;
 
       const range = document.createRange();

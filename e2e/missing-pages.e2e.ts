@@ -1,4 +1,4 @@
-import { today } from "@/shared/utils/date";
+import { addDays, today } from "@/shared/utils/date";
 import { findBadBoxes, findProblems } from "./checks";
 import { expect, test } from "./person";
 
@@ -37,23 +37,16 @@ test("a page that breaks says so, and can be tried again", async ({
   home,
 }) => {
   void home;
-  const { data: account } = await person.database
-    .from("accounts")
-    .insert({ name: "Banco", kind: "bank" })
-    .select("id")
-    .single()
+  await person.database
+    .from("health_agreements")
+    .insert({ text_version: 1, tracks: ["weight"] })
     .throwOnError();
   await person.database
-    .from("entries")
-    .insert({
-      kind: "expense",
-      cents: 1000,
-      happened_on: today(),
-      account_id: account.id,
-    })
+    .from("weights")
+    .insert({ day: addDays(today(), -1), grams: 78100 })
     .throwOnError();
 
-  // No amount can be written in this browser until it is mended.
+  // No number can be written in this browser until it is mended.
   await page.addInitScript(() => {
     const { NumberFormat } = Intl;
     const own = Object.getOwnPropertyDescriptor(
@@ -70,7 +63,7 @@ test("a page that breaks says so, and can be tried again", async ({
       mend: () => Object.defineProperty(NumberFormat.prototype, "format", own),
     });
   });
-  await page.goto("/finance");
+  await page.goto("/body");
   await expect(
     page.getByRole("heading", { name: "Algo correu mal" }),
   ).toBeVisible();
@@ -78,5 +71,5 @@ test("a page that breaks says so, and can be tried again", async ({
 
   await page.evaluate(() => (window as unknown as { mend(): void }).mend());
   await page.getByRole("button", { name: "Tentar outra vez" }).click();
-  await expect(page.getByRole("heading", { name: "Resumo" })).toBeVisible();
+  await expect(page.getByText("78,1 kg")).toBeVisible();
 });

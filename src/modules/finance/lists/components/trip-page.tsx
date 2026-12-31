@@ -34,46 +34,47 @@ export function TripPage({ list, entries, debts, choices }: TripPageProps) {
             <AddExpense tripId={list.id} choices={choices} />
           )
         }
-      />
-      <div className="grid gap-4">
-        <Figures>
-          <Figure name={t("own")} value={showCents(ownCents)} />
-          {fullCents !== ownCents && (
-            <Figure name={t("full")} value={showCents(fullCents)} />
-          )}
-          {budgetCents !== null && left !== null && (
-            <>
-              <Figure name={t("budget")} value={showCents(budgetCents)} />
-              <Figure
-                name={t(left < 0 ? "over" : "left")}
-                value={showCents(Math.abs(left))}
-              />
-            </>
-          )}
-        </Figures>
-        <div className="grid items-start gap-4 @3xl:auto-cols-fr @3xl:grid-flow-col">
-          <DebtsCard choices={choices} trip={{ id: list.id, debts }} />
-          {entries.length > 0 ? (
-            <Card title={t("entries")}>
-              <ul>
-                {entries.map((entry) => (
-                  <EntryRow
-                    key={entry.id}
-                    entry={entry}
-                    day={showDay(entry.day)}
-                    href={`/finance/entries/${entry.id}`}
-                  />
-                ))}
-              </ul>
-            </Card>
-          ) : (
-            <EmptyMessage
-              boxed
-              title={t("emptyTitle")}
-              detail={t("emptyDetail")}
-            />
-          )}
-        </div>
+        answer={{ name: t("own"), value: showCents(ownCents) }}
+      >
+        {(fullCents !== ownCents || budgetCents !== null) && (
+          <Figures>
+            {fullCents !== ownCents && (
+              <Figure name={t("full")} value={showCents(fullCents)} />
+            )}
+            {budgetCents !== null && left !== null && (
+              <>
+                <Figure name={t("budget")} value={showCents(budgetCents)} />
+                <Figure
+                  name={t(left < 0 ? "over" : "left")}
+                  value={showCents(Math.abs(left))}
+                />
+              </>
+            )}
+          </Figures>
+        )}
+      </ListHeader>
+      <div className="grid items-start gap-x-16 gap-y-8 @3xl:auto-cols-fr @3xl:grid-flow-col">
+        <DebtsCard choices={choices} trip={{ id: list.id, debts }} />
+        {entries.length > 0 ? (
+          <Card title={t("entries")}>
+            <ul>
+              {entries.map((entry) => (
+                <EntryRow
+                  key={entry.id}
+                  entry={entry}
+                  day={showDay(entry.day)}
+                  href={`/finance/entries/${entry.id}`}
+                />
+              ))}
+            </ul>
+          </Card>
+        ) : (
+          <EmptyMessage
+            boxed
+            title={t("emptyTitle")}
+            detail={t("emptyDetail")}
+          />
+        )}
       </div>
     </div>
   );

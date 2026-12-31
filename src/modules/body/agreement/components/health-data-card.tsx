@@ -32,7 +32,7 @@ export async function HealthDataCard() {
             </ConfirmButton>
           </>
         ) : (
-          <Button look="outline" href="/body">
+          <Button look="soft" href="/body">
             {t("open")}
           </Button>
         )}

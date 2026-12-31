@@ -10,19 +10,21 @@ const colours = {
   teal: "bg-teal/12 text-teal",
   steel: "bg-steel/12 text-steel",
   muted: "bg-muted/12 text-muted",
+  /** The full colour of the module around it, for the module itself. */
+  module: "bg-module text-surface",
 };
 
 export type TileColour = keyof typeof colours;
 
 type TileProps = { icon: IconName; colour: TileColour };
 
-/** A small picture on its own colour, to tell things apart at a glance. */
+/** A small round picture on its own colour, to tell things apart at a glance. */
 export function Tile({ icon, colour }: TileProps) {
   return (
     <span
       aria-hidden="true"
       // Only for show, so with large text it gives its room to the words.
-      className={`flex size-9 shrink-0 items-center justify-center rounded-md @max-3xs:hidden ${colours[colour]}`}
+      className={`flex size-10 shrink-0 items-center justify-center rounded-full @max-3xs:hidden ${colours[colour]}`}
     >
       <Icon name={icon} />
     </span>

@@ -23,7 +23,7 @@ export function PaybackButton({ person, choices, tripId }: PaybackButtonProps) {
 
   return (
     <>
-      <Button look="outline" onClick={() => setOpen(true)}>
+      <Button look="soft" onClick={() => setOpen(true)}>
         {t("settle")}
       </Button>
       <Dialog

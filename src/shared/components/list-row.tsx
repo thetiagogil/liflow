@@ -1,13 +1,18 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import type { ModuleColour } from "../module";
 import { Icon } from "./icon";
 
 type ListRowProps = {
   title: string;
   detail?: string;
+  /** The detail says that something is wrong, such as a limit that was passed. */
+  isWrong?: boolean;
   /** What stands at the end, such as an amount. */
   value?: string;
-  /** A thin line that fills up, from 0 to 1. Above 1, it is too much. */
+  /** This row is a module: its number is large and in its colour. */
+  module?: ModuleColour;
+  /** A line that fills up, from 0 to 1. */
   progress?: number;
   /** Makes the row open a page. */
   href?: string;
@@ -21,13 +26,11 @@ type ListRowProps = {
   mark?: "todo" | "done";
   /** A picture first in the row, such as a `Tile`. */
   picture?: ReactNode;
-  /** Starts at the top of the row, for lists with rows side by side. */
-  fromTop?: boolean;
   /** The detail in columns, for when the list is wide. */
   columns?: string[];
   /** A box to tick, first in the row. */
   before?: ReactNode;
-  /** Buttons at the end. */
+  /** A button at the end. It works beside a row that opens something. */
   action?: ReactNode;
 };
 
@@ -35,7 +38,9 @@ type ListRowProps = {
 export function ListRow({
   title,
   detail,
+  isWrong = false,
   value,
+  module,
   progress,
   href,
   onOpen,
@@ -43,7 +48,6 @@ export function ListRow({
   isOpen = false,
   mark,
   picture,
-  fromTop = false,
   columns,
   before,
   action,
@@ -59,14 +63,12 @@ export function ListRow({
         </span>
       )}
       {picture}
-      <span
-        className={`flex min-w-0 ${action ? "grow basis-28" : "flex-1"} flex-wrap gap-x-3 gap-y-2 ${fromTop ? "items-start" : "items-center"}`}
-      >
+      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
         <span className="flex min-w-0 grow basis-28 flex-col">
-          <span className="font-medium wrap-break-word">{title}</span>
+          <span className="wrap-break-word">{title}</span>
           {detail && (
             <span
-              className={`text-sm text-muted ${columns ? "@2xl:hidden" : ""}`}
+              className={`text-sm ${isWrong ? "text-danger" : "text-muted"} ${columns ? "@2xl:hidden" : ""}`}
             >
               {detail}
             </span>
@@ -75,10 +77,10 @@ export function ListRow({
           {progress !== undefined && (
             <span
               aria-hidden="true"
-              className="mt-1.5 h-1.5 overflow-hidden rounded-md bg-line"
+              className="mt-2 h-2 overflow-hidden rounded-full bg-canvas"
             >
               <span
-                className={`block h-full rounded-md ${progress > 1 ? "bg-danger" : "bg-accent"}`}
+                className="block h-full rounded-full bg-accent"
                 style={{ width: `${Math.min(progress, 1) * 100}%` }}
               />
             </span>
@@ -94,25 +96,27 @@ export function ListRow({
         ))}
         {value && (
           <span
-            // The same width in every row, so that the columns are in line.
-            className={`ml-auto text-right font-semibold whitespace-nowrap ${columns ? "@2xl:min-w-32" : ""}`}
+            className={[
+              "ml-auto text-right font-medium whitespace-nowrap",
+              module ? "text-lg text-module @3xl:text-xl" : "",
+              // The same width in every row, so that the columns are in line.
+              columns ? "@2xl:min-w-32" : "",
+            ].join(" ")}
           >
             {value}
           </span>
         )}
       </span>
-      {action && (
-        <span className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-2">
-          {action}
-        </span>
-      )}
     </>
   );
-  const layout = `flex min-h-14 min-w-0 flex-1 ${fromTop ? "items-start" : "items-center"} gap-x-3 gap-y-2 py-2 ${action ? "flex-wrap" : ""}`;
-  const opens = `${layout} transition-colors hover:text-accent`;
+  const layout = `flex min-h-15 min-w-0 flex-1 items-center gap-x-4 gap-y-2 py-2 ${action ? "basis-36" : ""}`;
+  const opens = `${layout} rounded-md text-left transition-colors hover:text-accent`;
 
   return (
-    <li className="flex items-center border-t border-line first:border-t-0">
+    <li
+      data-module={module}
+      className={`flex items-center gap-x-3 ${action ? "flex-wrap" : ""}`}
+    >
       {before}
       {href ? (
         <Link
@@ -122,19 +126,20 @@ export function ListRow({
           className={`${opens} ${isOpen ? "text-accent" : ""}`}
         >
           {content}
-          <Icon name="forward" />
         </Link>
       ) : onOpen ? (
         <button
           type="button"
           onClick={onOpen}
-          className={`${opens} cursor-pointer text-left`}
+          className={`${opens} cursor-pointer`}
         >
           {content}
-          <Icon name="forward" />
         </button>
       ) : (
         <div className={layout}>{content}</div>
+      )}
+      {action && (
+        <div className="ml-auto max-w-full shrink-0 py-2">{action}</div>
       )}
     </li>
   );

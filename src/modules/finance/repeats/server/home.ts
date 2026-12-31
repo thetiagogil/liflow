@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import type { ModuleHome } from "@/shared/module";
-import { addDays, daysBetween, showDay } from "@/shared/utils/date";
+import { addDays, daysBetween } from "@/shared/utils/date";
 import { showCents } from "@/shared/utils/money";
 import { skipRepeat } from "../actions/repeats";
 import { daysAhead } from "../domain/repeat";
@@ -21,12 +21,7 @@ export async function loadRepeats(
       .filter(({ nextDay }) => nextDay <= day)
       .map(({ id, type, name, cents, nextDay }) => ({
         title: `${name}, ${showCents(cents)}`,
-        detail: [
-          nextDay === day
-            ? t("dueToday")
-            : t("dueOn", { day: showDay(nextDay) }),
-          t(type === "income" ? "cameIn" : "wentOut"),
-        ].join(" "),
+        detail: t(type === "income" ? "cameIn" : "wentOut"),
         action: {
           label: t("confirm"),
           href: `/finance/plan?confirm=${id}`,
@@ -39,10 +34,8 @@ export async function loadRepeats(
       )
       .map(({ repeat, day: date }) => ({
         title: repeat.name,
-        detail:
-          repeat.type === "subscription"
-            ? t("renews", { day: showDay(date) })
-            : showDay(date),
+        day: date,
+        detail: repeat.type === "subscription" ? t("renews") : undefined,
         value: showCents(repeat.cents),
       })),
   };

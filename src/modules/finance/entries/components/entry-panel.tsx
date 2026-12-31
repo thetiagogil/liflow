@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { Button } from "@/shared/components/button";
 import { ConfirmButton } from "@/shared/components/confirm-button";
 import { PageHeader } from "@/shared/components/page-header";
 import { deleteEntry } from "../actions/entries";
@@ -29,24 +30,36 @@ export function EntryPanel({ entry, choices, listHref }: EntryPanelProps) {
     if (isAbove) window.scrollTo(0, 0);
   }, []);
 
+  const deleteButton = (
+    <ConfirmButton
+      title={t("deleteTitle")}
+      detail={t("deleteDetail")}
+      onConfirm={() => deleteEntry(entry.id)}
+    >
+      {t("delete")}
+    </ConfirmButton>
+  );
+
   return (
     <div
       ref={panel}
-      className="@3xl:sticky @3xl:top-5 @3xl:max-h-[calc(100dvh-2.5rem)] @3xl:self-start @3xl:overflow-y-auto @3xl:rounded-lg @3xl:bg-card @3xl:p-5"
+      className="@3xl:sticky @3xl:top-5 @3xl:max-h-[calc(100dvh-2.5rem)] @3xl:self-start @3xl:overflow-y-auto @3xl:rounded-lg @3xl:bg-card @3xl:p-6"
     >
-      <PageHeader
-        back={{ label: t("all"), href: listHref }}
-        title={t("edit")}
-        actions={
-          <ConfirmButton
-            title={t("deleteTitle")}
-            detail={t("deleteDetail")}
-            onConfirm={() => deleteEntry(entry.id)}
-          >
-            {t("delete")}
-          </ConfirmButton>
-        }
-      />
+      {/* Alone, it is a page. Beside the list, it is a part of one. */}
+      <div className="@3xl:hidden">
+        <PageHeader
+          back={{ label: t("all"), href: listHref }}
+          title={t("edit")}
+          actions={deleteButton}
+        />
+      </div>
+      <div className="mb-5 hidden items-center gap-2 @3xl:flex">
+        <h2 className="grow text-lg font-semibold">{t("edit")}</h2>
+        {deleteButton}
+        <Button look="plain" icon="close" iconOnly href={listHref}>
+          {t("all")}
+        </Button>
+      </div>
       <EntryForm
         {...{ entry, choices }}
         onSaved={() => router.push(listHref)}

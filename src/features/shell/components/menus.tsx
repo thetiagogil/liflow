@@ -2,13 +2,18 @@
 
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useState, type ReactNode } from "react";
+import { useState, type ComponentProps, type ReactNode } from "react";
+import { Dialog } from "@/shared/components/dialog";
 import { Icon } from "@/shared/components/icon";
 import { MenuLink, MenuList } from "@/shared/components/menu-link";
 import { PersonMenu } from "@/shared/components/person-menu";
 import { AddButton } from "./add-window";
 import { commonPages } from "../domain/common-pages";
-import { findCurrentPage, type MenuModule } from "../domain/current-page";
+import {
+  findCurrentPage,
+  splitPages,
+  type MenuModule,
+} from "../domain/current-page";
 
 type MenusProps = {
   modules: MenuModule[];
@@ -39,58 +44,33 @@ export function Menus({
   if (open && open.name !== lastName) setLastName(open.name);
   const shown = open ?? modules.find(({ name }) => name === lastName);
 
-  const commonLinks = (layout: "row" | "bar") => (
-    <>
-      <MenuLink
-        href="/"
-        icon="home"
-        layout={layout}
-        current={address === "/" ? "page" : undefined}
-      >
-        {t("shell.home")}
-      </MenuLink>
-      {commonPages.map(({ name, icon, href }) => (
-        <MenuLink
-          key={href}
-          href={href}
-          icon={icon}
-          layout={layout}
-          current={
-            address === href
-              ? "page"
-              : address.startsWith(`${href}/`)
-                ? "true"
-                : undefined
-          }
-        >
-          {t(name)}
-        </MenuLink>
-      ))}
-    </>
-  );
-  const moduleLinks = (layout: "row" | "bar") =>
-    modules.map((module) => (
-      <MenuLink
-        key={module.name}
-        href={module.pages[0].href}
-        icon={module.icon}
-        layout={layout}
-      >
-        {t(module.name)}
-      </MenuLink>
-    ));
-  const pageLinks = (layout: "row" | "bar") =>
-    shown?.pages.map((page) => (
-      <MenuLink
-        key={page.href}
-        href={page.href}
-        icon={page.icon}
-        layout={layout}
-        current={page.href === current?.page.href ? "page" : undefined}
-      >
-        {t(page.name)}
-      </MenuLink>
-    ));
+  const commonLinks = [
+    { name: "shell.home" as const, icon: "home" as const, href: "/" },
+    ...commonPages,
+  ].map(({ name, icon, href }) => ({
+    href,
+    icon,
+    children: t(name),
+    current:
+      address === href
+        ? ("page" as const)
+        : href !== "/" && address.startsWith(`${href}/`)
+          ? ("true" as const)
+          : undefined,
+  }));
+  const moduleLinks = modules.map((module) => ({
+    href: module.pages[0].href,
+    icon: module.icon,
+    children: t(module.name),
+  }));
+  const { inBar, inMore } = splitPages(shown?.pages ?? []);
+  const pageLinks = (pages: MenuModule["pages"][number][]) =>
+    pages.map((page) => ({
+      href: page.href,
+      icon: page.icon,
+      children: t(page.name),
+      current: page.href === current?.page.href ? ("page" as const) : undefined,
+    }));
   const personMenu = (showName: boolean) => (
     <PersonMenu
       name={personName}
@@ -107,33 +87,33 @@ export function Menus({
     <div
       data-open-module={open?.colour}
       // Windows open outside this, and stay above all of it.
-      className="isolate flex min-h-dvh flex-col bg-canvas transition-colors duration-300 md:flex-row"
+      className="isolate flex min-h-dvh flex-col bg-surface md:flex-row md:bg-canvas md:transition-colors md:duration-300"
     >
       {/* Its first line is as high as the title of the page. */}
-      <header className="sticky top-0 hidden h-dvh w-59 shrink-0 flex-col gap-2 overflow-x-hidden overflow-y-auto px-3.5 pt-7.5 pb-2.5 *:shrink-0 md:flex">
-        <div className="-mx-3.5 grid grow content-start">
+      <header className="sticky top-0 hidden h-dvh w-57 shrink-0 flex-col gap-2 overflow-x-hidden overflow-y-auto px-3 pt-3 pb-3 *:shrink-0 md:flex">
+        <div className="-mx-3 grid grow content-start">
           <MenuPane isOpen={!open} side="start">
-            <div className="px-3.5 pb-1">
-              <p className="flex min-h-11 items-center px-3 text-lg font-semibold text-accent">
+            <div className="px-3 pb-1">
+              <p className="flex min-h-11 items-center px-4 text-xl font-semibold text-accent">
                 {t("app.name")}
               </p>
               <nav aria-label={t("shell.mainMenu")} className="mt-2">
                 <MenuList layout="row">
-                  {commonLinks("row")}
-                  <li className="px-3 pt-4 pb-1 text-sm text-muted">
+                  <Links layout="row" links={commonLinks} />
+                  <li className="px-4 pt-4 pb-1 text-sm text-muted">
                     {t("shell.modules")}
                   </li>
-                  {moduleLinks("row")}
+                  <Links layout="row" links={moduleLinks} />
                 </MenuList>
               </nav>
             </div>
           </MenuPane>
           <MenuPane isOpen={Boolean(open)} side="end">
             {shown && (
-              <div data-module={shown.colour} className="px-3.5 pb-1">
+              <div data-module={shown.colour} className="px-3 pb-1">
                 <Link
                   href="/"
-                  className="flex min-h-11 items-center gap-3 rounded-md px-3 text-sm font-medium text-muted transition-colors hover:bg-surface/60"
+                  className="flex min-h-11 items-center gap-3 rounded-lg px-4 text-sm font-medium text-muted transition-colors hover:bg-surface/60"
                 >
                   <Icon name="back" />
                   <span>
@@ -141,39 +121,36 @@ export function Menus({
                     {t("app.name")}
                   </span>
                 </Link>
-                <p className="mt-2 flex min-h-11 items-center gap-3 px-3 text-lg font-semibold text-module">
-                  {/* In the middle of the column of icons below. */}
-                  <span className="-mx-1.5 flex size-8 items-center justify-center rounded-md bg-module text-surface">
-                    <Icon name={shown.icon} />
-                  </span>
+                <p className="flex min-h-11 items-center px-4 text-xl font-semibold text-module">
                   {t(shown.name)}
                 </p>
                 <nav aria-label={t(shown.name)} className="mt-2">
-                  <MenuList layout="row">{pageLinks("row")}</MenuList>
+                  <MenuList layout="row">
+                    <Links layout="row" links={pageLinks(shown.pages)} />
+                  </MenuList>
                 </nav>
               </div>
             )}
           </MenuPane>
         </div>
-        <AddButton look="outline" icon="plus" wide>
+        <AddButton icon="plus" wide>
           {t("shell.add")}
         </AddButton>
         {personMenu(true)}
       </header>
 
-      <header className="flex items-center justify-between gap-3 px-5 py-1.5 md:hidden">
+      <header className="flex items-center justify-between gap-3 bg-accent px-6 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 text-surface md:hidden">
         {open ? (
           <Link
             href="/"
-            data-module={open.colour}
-            className="-ml-1.5 flex min-h-11 items-center gap-1.5 text-lg font-semibold text-module"
+            className="-ml-1.5 flex min-h-11 items-center gap-1.5 text-lg font-semibold"
           >
             <Icon name="back" />
             <span className="sr-only">{t("shell.back")}</span>
             {t(open.name)}
           </Link>
         ) : (
-          <p className="text-lg font-semibold text-accent">{t("app.name")}</p>
+          <p className="text-lg font-semibold">{t("app.name")}</p>
         )}
         {personMenu(false)}
       </header>
@@ -182,23 +159,99 @@ export function Menus({
 
       <nav
         aria-label={open ? t(open.name) : t("shell.mainMenu")}
-        className="sticky bottom-0 z-10 flex items-center gap-1.5 border-t border-line bg-surface px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] md:hidden"
+        className="sticky bottom-0 z-10 border-t border-line bg-surface px-[8px] pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
       >
-        <div className="grid min-w-0 flex-1 items-center overflow-hidden">
+        <div className="grid items-center overflow-hidden">
           <MenuPane isOpen={!open} side="start">
-            <MenuList layout="bar">
-              {commonLinks("bar")}
-              {moduleLinks("bar")}
-            </MenuList>
+            <Bar
+              links={commonLinks}
+              more={{
+                name: t("shell.modules"),
+                links: moduleLinks,
+              }}
+            />
           </MenuPane>
           <MenuPane isOpen={Boolean(open)} side="end">
-            <MenuList layout="bar">{pageLinks("bar")}</MenuList>
+            <Bar
+              links={pageLinks(inBar)}
+              more={{ name: t("shell.more"), links: pageLinks(inMore) }}
+            />
           </MenuPane>
         </div>
-        <AddButton icon="plus" iconOnly>
-          {t("shell.add")}
-        </AddButton>
+        {/* In the middle, between the places. */}
+        <div className="absolute top-1/2 left-1/2 -translate-1/2">
+          <AddButton icon="plus" iconOnly size="round">
+            {t("shell.add")}
+          </AddButton>
+        </div>
       </nav>
+    </div>
+  );
+}
+
+type PlaceLink = Omit<ComponentProps<typeof MenuLink>, "layout">;
+
+function Links({
+  links,
+  layout,
+}: {
+  links: PlaceLink[];
+  layout: "row" | "bar";
+}) {
+  return links.map((link) => (
+    <MenuLink key={link.href ?? link.icon} {...link} layout={layout} />
+  ));
+}
+
+/**
+ * The places of a phone, on both sides of the round button. What has no room
+ * is in a window, which the last place opens.
+ */
+function Bar({
+  links,
+  more,
+}: {
+  links: PlaceLink[];
+  more: { name: string; links: PlaceLink[] };
+}) {
+  const [open, setOpen] = useState(false);
+  const all: PlaceLink[] =
+    more.links.length > 0
+      ? [
+          ...links,
+          {
+            icon: "more",
+            children: more.name,
+            onOpen: () => setOpen(true),
+            current: more.links.some(({ current }) => current)
+              ? "true"
+              : undefined,
+          },
+        ]
+      : links;
+  const half = Math.ceil(all.length / 2);
+
+  return (
+    // The gap is as wide as the button, also with large text.
+    <div className="flex items-center gap-[64px]">
+      <MenuList layout="bar">
+        <Links layout="bar" links={all.slice(0, half)} />
+      </MenuList>
+      <MenuList layout="bar">
+        <Links layout="bar" links={all.slice(half)} />
+      </MenuList>
+      <Dialog title={more.name} open={open} onOpenChange={setOpen}>
+        <MenuList layout="window">
+          {more.links.map((link) => (
+            <MenuLink
+              key={link.href}
+              {...link}
+              layout="window"
+              onOpen={() => setOpen(false)}
+            />
+          ))}
+        </MenuList>
+      </Dialog>
     </div>
   );
 }

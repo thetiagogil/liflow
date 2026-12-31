@@ -34,7 +34,7 @@ export function CheckboxField({
       />
       <span
         aria-hidden="true"
-        className={`flex size-6 shrink-0 items-center justify-center rounded-md border ${checked ? "border-accent bg-accent text-surface" : "border-edge"}`}
+        className={`flex size-7 shrink-0 items-center justify-center rounded-sm border-2 ${checked ? "border-accent bg-accent text-surface" : "border-edge"}`}
       >
         {checked && <Icon name="check" />}
       </span>

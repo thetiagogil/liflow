@@ -30,7 +30,7 @@ test("adds, changes and deletes an expense, and every total follows", async ({
     .insert({ name: "Banco", kind: "bank", starting_cents: 10000 })
     .throwOnError();
   await page.goto("/");
-  await expect(page.getByText("As despesas de hoje")).toBeVisible();
+  await expect(page.getByText("Despesas de hoje")).toBeVisible();
 
   await page.getByRole("button", { name: "Registar" }).click();
   const window = page.getByRole("dialog");
@@ -40,7 +40,7 @@ test("adds, changes and deletes an expense, and every total follows", async ({
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(window).toHaveCount(0);
 
-  await expect(page.getByText("As despesas de hoje")).toHaveCount(0);
+  await expect(page.getByText("Despesas de hoje")).toHaveCount(0);
   const logged = page.getByRole("listitem").filter({ hasText: "Almoço" });
   await expect(logged).toContainText("-18,60 €");
   await expect(logged).toContainText("Restaurantes, Banco");
@@ -91,7 +91,7 @@ test("an income offers its own categories, and the day still asks", async ({
   await window.getByLabel("Valor").fill("1000");
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(page.getByText("+1 000,00 €")).toBeVisible();
-  await expect(page.getByText("As despesas de hoje")).toBeVisible();
+  await expect(page.getByText("Despesas de hoje")).toBeVisible();
 });
 
 test("a day with nothing spent is kept", async ({ page, person }) => {
@@ -100,11 +100,12 @@ test("a day with nothing spent is kept", async ({ page, person }) => {
     .insert({ name: "Banco", kind: "bank" })
     .throwOnError();
   await page.goto("/");
+  await page.getByRole("button", { name: /^Despesas de hoje/ }).click();
   await page.getByRole("button", { name: "Hoje não gastei nada" }).click();
   await expect(page.getByText("Sem despesas hoje")).toBeVisible();
   await page.reload();
   await expect(page.getByText("Sem despesas hoje")).toBeVisible();
-  await expect(page.getByText("As despesas de hoje")).toHaveCount(0);
+  await expect(page.getByText("Despesas de hoje")).toHaveCount(0);
 });
 
 test("adds, renames and hides a category", async ({ page, person }) => {

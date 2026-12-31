@@ -19,7 +19,7 @@ export function TracksButton({ tracks }: TracksButtonProps) {
 
   return (
     <>
-      <Button look="outline" onClick={() => setOpen(true)}>
+      <Button look="soft" onClick={() => setOpen(true)}>
         {t("change")}
       </Button>
       <Dialog title={t("title")} open={open} onOpenChange={setOpen}>

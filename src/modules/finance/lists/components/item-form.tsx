@@ -103,7 +103,7 @@ export function ItemForm({ list, people, item, onSaved }: ItemFormProps) {
       {item && (
         <div className="flex flex-wrap gap-3">
           {item.entryId && (
-            <Button look="outline" href={`/finance/entries/${item.entryId}`}>
+            <Button look="soft" href={`/finance/entries/${item.entryId}`}>
               {t("openEntry")}
             </Button>
           )}

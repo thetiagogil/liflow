@@ -26,11 +26,11 @@ export function PersonMenu({
   return (
     <Menu.Root>
       <Menu.Trigger
-        className={`flex min-h-11 min-w-11 cursor-pointer items-center gap-3 rounded-md transition-colors hover:bg-surface/60 data-popup-open:bg-surface/60 ${showName ? "w-full px-3 py-1" : "-mr-1.5 justify-center"}`}
+        className={`flex min-h-11 min-w-11 cursor-pointer items-center gap-3 transition-colors ${showName ? "w-full rounded-lg px-4 py-1 hover:bg-surface/60 data-popup-open:bg-surface/60" : "justify-center rounded-full bg-surface/12 text-surface hover:bg-accent-strong"}`}
       >
         <span
           aria-hidden="true"
-          className={`flex size-8 shrink-0 items-center justify-center rounded-full bg-surface text-sm font-semibold text-accent ${showName ? "-mx-1.5" : ""}`}
+          className={`flex size-8 shrink-0 items-center justify-center rounded-full font-medium ${showName ? "-mx-1.5 bg-surface text-sm text-accent" : ""}`}
         >
           {Array.from(name)[0]?.toUpperCase()}
         </span>
@@ -46,7 +46,7 @@ export function PersonMenu({
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner sideOffset={6} align="start" collisionPadding={12}>
-          <Menu.Popup className="min-w-40 rounded-md border border-edge bg-surface p-1">
+          <Menu.Popup className="min-w-40 rounded-md bg-surface p-1.5 shadow-lg">
             {items.map((item) => (
               <Menu.Item
                 key={item.label}

@@ -1,7 +1,8 @@
 import { findBadBoxes, findProblems, tabTo } from "./checks";
 import { expect, test } from "./person";
 
-const green = "rgb(27, 112, 72)";
+const green = "rgb(10, 116, 56)";
+const white = "rgb(255, 255, 255)";
 const pages = [
   "/",
   "/calendar",
@@ -38,23 +39,29 @@ test("Início shows the day, and says when there is nothing yet", async ({
 
 test("finance opens from Início with its own menu and colour", async ({
   page,
-}) => {
+}, { project }) => {
+  const isPhone = project.name === "phone";
   await page.getByRole("main").getByRole("link", { name: "Finanças" }).click();
   await expect(page).toHaveURL("/finance");
   await expect(page.getByRole("heading", { name: "Resumo" })).toBeVisible();
 
   const menu = page.getByRole("navigation", { name: "Finanças" });
-  await expect(menu.getByRole("link")).toHaveText([
-    "Resumo",
-    "Movimentos",
-    "Listas",
-    "Contas",
-    "Plano",
-  ]);
+  await expect(menu.getByRole("link")).toHaveText(
+    isPhone
+      ? ["Resumo", "Movimentos", "Contas"]
+      : ["Resumo", "Movimentos", "Listas", "Contas", "Plano"],
+  );
   await expect(menu.locator("[aria-current=page]")).toHaveText("Resumo");
 
   const name = page.getByRole("banner").getByText("Finanças");
-  await expect(name.filter({ visible: true })).toHaveCSS("color", green);
+  await expect(name.filter({ visible: true })).toHaveCSS(
+    "color",
+    isPhone ? white : green,
+  );
+  await expect(page.locator("[data-page-top]")).toHaveCSS(
+    "background-color",
+    green,
+  );
 
   // The menu of finance takes the place of the main one.
   const mainMenu = page.getByRole("navigation", { name: "Menu principal" });
@@ -63,13 +70,11 @@ test("finance opens from Início with its own menu and colour", async ({
   await page.getByRole("link", { name: "Voltar ao Início" }).click();
   await expect(page).toHaveURL("/");
   await expect(menu).toHaveCount(0);
-  await expect(mainMenu.getByRole("link")).toHaveText([
-    "Início",
-    "Calendário",
-    "Objetivos",
-    "Finanças",
-    "Corpo",
-  ]);
+  await expect(mainMenu.getByRole("link")).toHaveText(
+    isPhone
+      ? ["Início", "Calendário", "Objetivos"]
+      : ["Início", "Calendário", "Objetivos", "Finanças", "Corpo"],
+  );
 
   // The page stays where it is when the menu changes.
   const { x, y, width } = (await page.getByRole("main").boundingBox())!;
@@ -80,6 +85,25 @@ test("finance opens from Início with its own menu and colour", async ({
   });
 });
 
+test("the bar of a phone keeps the other pages one tap away", async ({ page }, {
+  project,
+}) => {
+  test.skip(project.name !== "phone");
+  const window = page.getByRole("dialog");
+  await page.getByRole("button", { name: "Módulos" }).click();
+  await expect(window.getByRole("link")).toHaveText(["Finanças", "Corpo"]);
+  expect(await findProblems(page)).toEqual([]);
+  await window.getByRole("link", { name: "Finanças" }).click();
+  await expect(page).toHaveURL("/finance");
+  await expect(window).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Mais" }).click();
+  await expect(window.getByRole("link")).toHaveText(["Listas", "Plano"]);
+  await window.getByRole("link", { name: "Plano" }).click();
+  await expect(page).toHaveURL("/finance/plan");
+  await expect(window).toHaveCount(0);
+});
+
 test("the pages use all the width, and start at the same height", async ({
   page,
 }) => {
@@ -87,11 +111,8 @@ test("the pages use all the width, and start at the same height", async ({
   for (const address of ["/calendar", "/goals", "/finance", "/finance/lists"]) {
     await page.goto(address);
     const main = page.getByRole("main");
-    const card = main
-      .locator("section, table, .border-dashed")
-      .filter({ visible: true })
-      .first();
-    const box = (await card.boundingBox())!;
+    const top = page.locator("[data-page-top]");
+    const box = (await top.locator("+ *").boundingBox())!;
     const { left, right } = await main.evaluate((element) => {
       const { paddingLeft, paddingRight } = getComputedStyle(element);
       const box = element.getBoundingClientRect();
@@ -102,7 +123,7 @@ test("the pages use all the width, and start at the same height", async ({
     });
     expect(box.x).toBeCloseTo(left, 0);
     expect(box.x + box.width).toBeCloseTo(right, 0);
-    places.push(Math.round(box.y));
+    places.push(Math.round((await top.boundingBox())!.y));
   }
   expect(new Set(places).size).toBe(1);
 });

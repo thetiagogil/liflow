@@ -15,7 +15,8 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     display: "standalone",
     // The white of the page, as in globals.css.
     background_color: "#ffffff",
-    theme_color: "#ffffff",
+    // The blue at the top of the first page.
+    theme_color: "#1b57d6",
     // The drawing is far from the edges, so a phone may cut them round.
     icons: [192, 512].flatMap((size) =>
       (["any", "maskable"] as const).map((purpose) => ({

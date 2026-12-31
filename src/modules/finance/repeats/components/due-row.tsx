@@ -39,21 +39,13 @@ export function DueRow({ repeat, accounts, startsOpen }: DueRowProps) {
   return (
     <>
       <ListRow
-        mark="todo"
         title={repeat.name}
         detail={t("dueOn", { day: showDay(repeat.nextDay) })}
         value={showCents(repeat.cents)}
         action={
-          <>
-            <form action={skipRepeat.bind(null, repeat.id, repeat.nextDay)}>
-              <Button type="submit" look="plain">
-                {t("skip")}
-              </Button>
-            </form>
-            <Button look="outline" onClick={() => setOpen(true)}>
-              {t("confirm")}
-            </Button>
-          </>
+          <Button look="soft" onClick={() => setOpen(true)}>
+            {t("confirm")}
+          </Button>
         }
       />
       <Dialog
@@ -62,6 +54,15 @@ export function DueRow({ repeat, accounts, startsOpen }: DueRowProps) {
         onOpenChange={(next) => (next ? setOpen(true) : close())}
       >
         <ConfirmForm {...{ repeat, accounts }} onSaved={close} />
+        <form
+          action={skipRepeat.bind(null, repeat.id, repeat.nextDay)}
+          onSubmit={close}
+          className="mt-3"
+        >
+          <Button type="submit" look="plain" size="large" wide>
+            {t("skip")}
+          </Button>
+        </form>
       </Dialog>
     </>
   );

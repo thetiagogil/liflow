@@ -84,7 +84,7 @@ test("Início asks after 7 days, and opens the check", async ({
     .throwOnError();
 
   await page.goto("/");
-  await expect(page.getByText("Faltam 2 registos hoje")).toBeVisible();
+  await expect(page.getByText("Faltam 2 registos")).toBeVisible();
   await expect(page.getByText("Saldo: Banco")).toBeVisible();
   await page.addStyleTag({ content: "html { font-size: 200% }" });
   expect(await findBadBoxes(page, 44)).toEqual([]);
@@ -95,6 +95,6 @@ test("Início asks after 7 days, and opens the check", async ({
   await window.getByRole("button", { name: "Confirmar", exact: true }).click();
   await expect(window).toHaveCount(0);
   await page.goto("/");
-  await expect(page.getByText("Falta 1 registo hoje")).toBeVisible();
+  await expect(page.getByText("Falta 1 registo")).toBeVisible();
   await expect(page.getByText("Saldo: Banco")).toHaveCount(0);
 });

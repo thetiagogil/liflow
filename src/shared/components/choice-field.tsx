@@ -7,23 +7,42 @@ type ChoiceFieldProps = {
   options: { value: string; label: string }[];
   value: string;
   onValueChange: (value: string) => void;
+  /** Shows these words first, and each choice as a circle at the end. */
+  beside?: string;
 };
 
-/** One choice of two or three, all in sight. */
+/** One choice of two to five, all in sight. */
 export function ChoiceField({
   label,
   name,
   options,
   value,
   onValueChange,
+  beside,
 }: ChoiceFieldProps) {
   return (
-    <fieldset className="flex gap-1 rounded-md bg-soft p-1">
+    <fieldset
+      className={
+        beside
+          ? "flex min-h-14 flex-wrap items-center justify-end gap-1 py-1"
+          : "flex gap-1 rounded-lg bg-soft p-1"
+      }
+    >
       <legend className="sr-only">{label}</legend>
+      {beside && (
+        <span aria-hidden="true" className="mr-auto">
+          {beside}
+        </span>
+      )}
       {options.map((option) => (
         <label
           key={option.value}
-          className="relative flex min-h-11 min-w-0 flex-1 cursor-pointer items-center justify-center rounded-md px-2 py-1 text-center text-sm font-semibold wrap-anywhere text-muted has-checked:bg-surface has-checked:text-accent has-focus-visible:outline-2 has-focus-visible:outline-accent"
+          className={[
+            "relative flex min-h-11 cursor-pointer items-center justify-center text-center font-medium has-focus-visible:outline-2 has-focus-visible:outline-accent",
+            beside
+              ? "size-11 rounded-full bg-canvas text-accent transition-colors has-checked:bg-accent has-checked:text-surface"
+              : "min-w-0 flex-1 rounded-lg px-2 py-1 text-sm wrap-anywhere text-muted has-checked:bg-surface has-checked:text-accent",
+          ].join(" ")}
         >
           <input
             type="radio"

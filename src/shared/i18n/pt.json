@@ -19,17 +19,19 @@
       "detail": "Não conseguimos mostrar esta página. O que já guardaste está seguro.",
       "retry": "Tentar outra vez"
     },
-    "addTo": "Onde queres adicionar"
+    "addTo": "Onde queres adicionar",
+    "more": "Mais"
   },
   "home": {
     "title": {
-      "toLog": "{count, plural, one {Falta # registo} other {Faltam # registos}} hoje",
+      "toLog": "{count, plural, one {Falta # registo} other {Faltam # registos}}",
       "allLogged": "Está tudo registado",
       "nothing": "Ainda não há nada para registar"
     },
     "toLog": "Por registar",
     "logged": "Registado hoje",
     "next": "A seguir",
+    "modules": "Módulos",
     "empty": {
       "title": "O teu dia aparece aqui",
       "detail": "O que falta registar, o que já registaste hoje e o que vem a seguir."
@@ -40,15 +42,16 @@
     "summary": {
       "title": "Resumo",
       "spent": "Gasto",
+      "spentIn": "Gasto em {month}",
       "received": "Recebido",
       "byCategory": "Gasto por categoria",
       "investments": "Investimentos",
       "gained": "Ganho no mês",
-      "free": "Livre este mês",
+      "free": "Livre em {month}",
       "expected": "Conta com {amount} por receber",
-      "perDay": "Por dia, até dia {day}",
+      "perDay": "{amount} por dia, até dia {day}",
       "before": "{month}: {last}{count, plural, one {} other {, média de # meses: {average}}}",
-      "byDay": "Gasto ao longo do mês",
+      "limit": "Limite: {amount}",
       "dayAmount": "{day}: {amount}",
       "untilDay": "Até aqui: {amount}",
       "chooseDay": "Dia do mês"
@@ -57,7 +60,7 @@
       "title": "Contas",
       "none": "Ainda sem contas.",
       "total": "no total das tuas contas",
-      "allTogether": "No total das tuas contas",
+      "allTogether": "No total",
       "lastEntries": "Últimos movimentos",
       "noEntries": "Ainda sem movimentos.",
       "emptyTitle": "Ainda sem contas",
@@ -95,17 +98,16 @@
       "gained": "Ganho desde o início"
     },
     "home": {
-      "expenses": "As despesas de hoje",
+      "expenses": "Despesas de hoje",
       "log": "Registar",
       "nothingSpent": "Hoje não gastei nada",
       "quietDay": "Sem despesas hoje",
       "spent": "gastos em {month}",
       "balance": "Saldo: {account}",
+      "checked": "Confirmado há {count, plural, one {# dia} other {# dias}}",
       "neverChecked": "Ainda não foi confirmado.",
       "check": "Confirmar",
-      "free": "livre este mês",
-      "freePerDay": "livre este mês, {amount} por dia",
-      "expected": "Conta com {amount} por receber"
+      "free": "livre este mês"
     },
     "entries": {
       "title": "Movimentos",
@@ -393,13 +395,12 @@
       "deleteTitle": "Apagar do plano?",
       "deleteDetail": "Os movimentos que já confirmaste ficam.",
       "due": "Por confirmar",
-      "dueToday": "Previsto para hoje.",
       "dueOn": "Previsto: {day}.",
       "wentOut": "Já saiu da conta?",
       "cameIn": "Já entrou na conta?",
       "confirm": "Confirmar",
       "skip": "Saltar desta vez",
-      "renews": "Renova: {day}",
+      "renews": "Renova",
       "outMonth": "Sai por mês",
       "outYear": "Sai por ano",
       "inMonth": "Entra por mês",
@@ -425,8 +426,8 @@
       "delete": "Apagar",
       "deleteTitle": "Apagar o limite?",
       "deleteDetail": "Os movimentos ficam iguais.",
-      "left": "de {limit}, sobram {amount}",
-      "over": "de {limit}, {amount} a mais",
+      "left": "sobram {amount}",
+      "over": "{amount} acima do limite",
       "problems": {
         "amount": "Escreve um valor acima de zero, como 150.",
         "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
@@ -470,12 +471,16 @@
       }
     },
     "day": {
-      "weight": "Peso do dia",
+      "night": "Ao acordar",
+      "weight": "Peso",
       "wrongWeight": "Escreve um peso em quilos, como 78,1.",
       "bedAt": "Deitaste-te",
       "wokeAt": "Acordaste",
       "rested": "Descanso, de 1 a 5",
-      "eaten": "O que comeste",
+      "rest": "Descanso",
+      "eaten": "Escrever",
+      "weigh": "Pesar",
+      "slept": "Dormiste {time}",
       "status": {
         "saving": "A guardar",
         "saved": "Guardado",
@@ -541,7 +546,6 @@
       "startedWith": "Começaste com {weight}",
       "dayWeight": "{day}: {weight}",
       "sinceStart": "{change} desde o início",
-      "everyDay": "Todos os dias",
       "weeks": "Média de cada semana",
       "thanBefore": "{change} que antes",
       "chooseDay": "Dia",
@@ -575,7 +579,7 @@
     "home": {
       "notYet": "Ainda por começar.",
       "nothing": "Ainda sem registos esta semana.",
-      "toLog": "Como vai o teu corpo hoje",
+      "toLog": "Como vai o teu corpo",
       "log": "Registar",
       "meals": "{count, plural, one {# refeição} other {# refeições}}",
       "weight": "peso médio desta semana",

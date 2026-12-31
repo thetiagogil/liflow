@@ -60,14 +60,13 @@ export function HealthPage({
     <div>
       <PageHeader
         title={t("health.title")}
+        detail={showWeek(monday)}
         actions={
           <>
-            <p className="text-muted">{showWeek(monday)}</p>
             <WeekButtons page="/body/health" day={day} today={today} />
           </>
         }
-      />
-      <div className="flex flex-col gap-4">
+      >
         {(sleep || rest || tracks.includes("pains")) && (
           <Figures>
             {tracks.includes("sleep") && sleep && (
@@ -93,13 +92,15 @@ export function HealthPage({
             )}
           </Figures>
         )}
+      </PageHeader>
+      <div className="flex flex-col gap-8">
         {tracks.includes("sleep") && (
           <Card title={t("health.nights")}>
             <NightsChart monday={monday} nights={nights} />
           </Card>
         )}
         {lists.length > 0 && (
-          <div className="grid gap-4 *:min-w-0 @3xl:auto-cols-fr @3xl:grid-flow-col">
+          <div className="grid gap-x-16 gap-y-8 *:min-w-0 @3xl:auto-cols-fr @3xl:grid-flow-col">
             {lists.map(({ track, records }) => (
               <Card key={track} title={t(`tracks.${track}`)}>
                 {records.length > 0 ? (

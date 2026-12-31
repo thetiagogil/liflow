@@ -27,9 +27,7 @@ test("a payment is confirmed on its day, and only once", async ({ page }) => {
   for (const tab of [page, other]) {
     await tab.goto("/");
     await expect(tab.getByText("Ginásio, 29,90 €")).toBeVisible();
-    await expect(
-      tab.getByText("Previsto para hoje. Já saiu da conta?"),
-    ).toBeVisible();
+    await expect(tab.getByText("Já saiu da conta?")).toBeVisible();
     await tab.getByRole("link", { name: "Confirmar" }).click();
     await expect(tab.getByRole("dialog")).toBeVisible();
   }
@@ -89,7 +87,7 @@ test("skipping saves nothing, and the next days show on Início", async ({
     .filter({ has: page.getByRole("heading", { name: "A seguir" }) });
   if (project.name === "phone") {
     await expect(next.getByRole("listitem")).toHaveCount(2);
-    await expect(next.getByText("Renova: ")).toBeVisible();
+    await expect(next.getByText("Renova")).toBeVisible();
   } else {
     // Two weeks from today, with everything the calendar has in them.
     await expect(next.getByRole("listitem")).toHaveCount(14);
@@ -100,6 +98,7 @@ test("skipping saves nothing, and the next days show on Início", async ({
     ]);
   }
 
+  await page.getByRole("button", { name: /^Renda, 10,00 €/ }).click();
   await page.getByRole("button", { name: "Saltar desta vez" }).click();
   await expect(page.getByText("Renda, 10,00 €")).toHaveCount(0);
   await page.goto("/finance/entries");

@@ -6,14 +6,14 @@ import { Card } from "@/shared/components/card";
 import { PageHeader } from "@/shared/components/page-header";
 import { WeekButtons } from "@/shared/components/week-buttons";
 import { WeekDays } from "@/shared/components/week-days";
-import { showDay } from "@/shared/utils/date";
+import { showShortDay } from "@/shared/utils/date";
 import type { SaveStatus } from "@/shared/utils/use-auto-save";
 import type { Track } from "../../agreement/domain/agreement";
 import { AddRecord } from "../../records/components/add-record";
 import { RecordRow } from "../../records/components/record-row";
 import { recordKinds } from "../../records/domain/record";
 import type { BodyDay } from "../domain/day";
-import { MealsCard, NightCard, WeightCard } from "./day-fields";
+import { MealsCard, NightFields, WeightField } from "./day-fields";
 
 type DayPageProps = {
   /** Such as "2026-12-30". */
@@ -47,43 +47,38 @@ export function DayPage({ today, day, logged, done, tracks }: DayPageProps) {
   return (
     <div>
       <PageHeader
-        title={showDay(day)}
-        actions={
-          <>
-            <p
-              role="status"
-              // After the buttons on a phone and before them on a computer, so
-              // they never move. Its room on a phone is there from the start.
-              className={`order-last min-w-40 @3xl:order-first @3xl:min-w-0 @3xl:empty:absolute ${status === "failed" ? "text-danger" : "text-muted"}`}
-            >
-              {status && t(`day.status.${status}`)}
-            </p>
-            <WeekButtons page="/body" day={day} today={today} />
-          </>
+        // The week below says which day of it this is.
+        title={showShortDay(day)}
+        detail={
+          <p
+            role="status"
+            // Its room is there from the start, so nothing moves.
+            className={`min-h-6 ${status === "failed" ? "font-medium text-surface" : ""}`}
+          >
+            {status && t(`day.status.${status}`)}
+          </p>
         }
-      />
-      <WeekDays page="/body" day={day} today={today} done={done} />
+        actions={<WeekButtons page="/body" day={day} today={today} />}
+      >
+        <WeekDays page="/body" day={day} today={today} done={done} />
+      </PageHeader>
       {/* One column for each group that this person logs. */}
-      <div className="mt-4 grid gap-4 *:min-w-0 @3xl:auto-cols-fr @3xl:grid-flow-col">
+      <div className="flex flex-col gap-x-10 gap-y-8 *:min-w-0 @3xl:flex-row @3xl:*:flex-1 @3xl:*:first:flex-[1.25] @3xl:*:nth-2:flex-[1.1]">
         {(has("weight") || has("sleep")) && (
-          <div className="flex flex-col gap-4 *:last:grow">
+          <Card title={t("day.night")} quiet>
             {has("weight") && (
-              <WeightCard
+              <WeightField
                 {...part}
                 weight={logged.weight}
                 before={logged.weightBefore}
               />
             )}
-            {has("sleep") && <NightCard {...part} night={logged.night} />}
-          </div>
+            {has("sleep") && <NightFields {...part} night={logged.night} />}
+          </Card>
         )}
-        {has("food") && (
-          <div className="grid *:min-w-0">
-            <MealsCard {...part} meals={logged.meals} />
-          </div>
-        )}
+        {has("food") && <MealsCard {...part} meals={logged.meals} />}
         {kinds.length > 0 && (
-          <div className="flex flex-col gap-4 *:last:grow">
+          <div className="flex flex-col gap-8">
             {kinds.map((kind) => (
               <Card key={kind} title={t(`tracks.${kind}`)}>
                 {logged[kind].length > 0 && (
@@ -93,7 +88,7 @@ export function DayPage({ today, day, logged, done, tracks }: DayPageProps) {
                     ))}
                   </ul>
                 )}
-                <AddRecord kind={kind} day={day} look="outline" wide />
+                <AddRecord kind={kind} day={day} look="soft" wide />
               </Card>
             ))}
           </div>

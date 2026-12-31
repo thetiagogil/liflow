@@ -47,54 +47,48 @@ export function AccountPage({
             {check}
           </>
         }
-      />
-      <div className="grid gap-4">
-        <Figures>
-          <Figure
-            name={t(isInvestment ? "worth" : "balance")}
-            value={showCents(account.balanceCents)}
-            detail={
-              account.checkedOn
-                ? t(isInvestment ? "valuedOn" : "checkedOn", {
-                    day: showDay(account.checkedOn),
-                  })
-                : undefined
-            }
-          />
-          {isInvestment && (
-            <>
-              <Figure
-                name={t("putIn")}
-                value={showCents(account.balanceCents - gainedCents)}
+        answer={{
+          name: t(isInvestment ? "worth" : "balance"),
+          value: showCents(account.balanceCents),
+          detail: account.checkedOn
+            ? t(isInvestment ? "valuedOn" : "checkedOn", {
+                day: showDay(account.checkedOn),
+              })
+            : undefined,
+        }}
+        keepsTitle
+      >
+        {isInvestment && (
+          <Figures>
+            <Figure
+              name={t("putIn")}
+              value={showCents(account.balanceCents - gainedCents)}
+            />
+            <Figure name={t("gained")} value={showChange(gainedCents)} />
+          </Figures>
+        )}
+      </PageHeader>
+      <Card
+        title={t("lastEntries")}
+        href={
+          entries.length > 0 ? entriesHref({ account: account.id }) : undefined
+        }
+      >
+        {entries.length > 0 ? (
+          <ul className="@container">
+            {entries.map((entry) => (
+              <EntryRow
+                key={entry.id}
+                entry={entry}
+                day={describeDay(entry.day, showDay(entry.day), tEntries)}
+                href={`/finance/entries/${entry.id}`}
               />
-              <Figure name={t("gained")} value={showChange(gainedCents)} />
-            </>
-          )}
-        </Figures>
-        <Card
-          title={t("lastEntries")}
-          href={
-            entries.length > 0
-              ? entriesHref({ account: account.id })
-              : undefined
-          }
-        >
-          {entries.length > 0 ? (
-            <ul className="@container">
-              {entries.map((entry) => (
-                <EntryRow
-                  key={entry.id}
-                  entry={entry}
-                  day={describeDay(entry.day, showDay(entry.day), tEntries)}
-                  href={`/finance/entries/${entry.id}`}
-                />
-              ))}
-            </ul>
-          ) : (
-            <p className="text-muted">{t("noEntries")}</p>
-          )}
-        </Card>
-      </div>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-muted">{t("noEntries")}</p>
+        )}
+      </Card>
     </div>
   );
 }

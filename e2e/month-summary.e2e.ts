@@ -56,18 +56,18 @@ test("a month has the same numbers as Movimentos and compares with before", asyn
   await expect(page.getByRole("link", { name: "Mês seguinte" })).toHaveCount(0);
 
   await page.getByRole("link", { name: "Mês anterior" }).click();
-  await expect(
-    page.getByText(`${showMonth(last)} ${last.slice(0, 4)}`, { exact: true }),
-  ).toBeVisible();
+  await expect(page.getByRole("term").first()).toHaveText(
+    `Gasto em ${showMonth(last).toLowerCase()}`,
+  );
   await expect(page.locator("dd").first()).toHaveText("80,00 €");
   await expect(main).toContainText(`${showMonth(before)}: 10,00 €`);
   // Accounts and debts are the ones of today, so a past month has none.
-  await expect(page.getByText("no total das tuas contas")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Contas" })).toHaveCount(0);
 
   const chart = page.getByRole("slider", { name: "Dia do mês" });
   await expect(chart).toHaveAttribute(
     "aria-valuetext",
-    /: 60,00\s€\. Até aqui: 80,00\s€$/,
+    /: 0,00\s€\. Até aqui: 80,00\s€$/,
   );
   await tabTo(page, "Dia do mês");
   await page.keyboard.press("Home");
@@ -91,7 +91,7 @@ test("a month has the same numbers as Movimentos and compares with before", asyn
 
   // A month to come has nothing to say yet.
   await page.goto("/finance?month=2099-01");
-  await expect(
-    page.getByText(`${showMonth(now)} ${now.slice(0, 4)}`, { exact: true }),
-  ).toBeVisible();
+  await expect(page.getByRole("term").first()).toContainText(
+    showMonth(now).toLowerCase(),
+  );
 });

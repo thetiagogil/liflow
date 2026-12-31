@@ -42,30 +42,37 @@ export function EntrySearch({
   }
 
   return (
-    <div className="flex flex-wrap items-end gap-3">
+    <div className="flex items-center gap-3 @3xl:max-w-xl">
       <form
         role="search"
-        className="flex min-w-0 flex-1 basis-60 items-end gap-3"
+        className="min-w-0 flex-1"
         onSubmit={(event) => {
           event.preventDefault();
           search(event.currentTarget, others);
         }}
       >
-        <div className="min-w-0 flex-1">
-          <TextField
-            label={t("search")}
-            name="words"
-            type="search"
-            autoComplete="off"
-            maxLength={100}
-            defaultValue={words}
-          />
-        </div>
-        <Button type="submit" look="soft" icon="search" iconOnly>
-          {t("search")}
-        </Button>
+        <TextField
+          label={t("search")}
+          hideLabel
+          placeholder={t("search")}
+          button={
+            <Button type="submit" look="plain" icon="search" iconOnly>
+              {t("search")}
+            </Button>
+          }
+          name="words"
+          type="search"
+          autoComplete="off"
+          maxLength={100}
+          defaultValue={words}
+        />
       </form>
-      <Button look="outline" onClick={() => setOpen(true)}>
+      <Button
+        look={count > 0 ? "main" : "soft"}
+        icon="filter"
+        iconOnly
+        onClick={() => setOpen(true)}
+      >
         {t("filters", { count })}
       </Button>
       <Dialog

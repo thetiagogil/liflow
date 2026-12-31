@@ -1,5 +1,9 @@
+import type { Viewport } from "next";
 import { AgreementPage } from "@/modules/body/agreement/components/agreement-page";
 import { readAgreement } from "@/modules/body/agreement/server/agreement";
+
+/** The top of a phone, in the teal of this module. */
+export const viewport: Viewport = { themeColor: "#087080" };
 
 /** No page of the body module opens before the person agrees. */
 export default async function BodyLayout({ children }: LayoutProps<"/body">) {

@@ -58,21 +58,22 @@ export function WeightPage({ today, weights }: WeightPageProps) {
 
   return (
     <div>
-      <PageHeader title={t("weight.title")} />
-      <div className="grid gap-4 *:min-w-0 @3xl:grid-cols-3">
-        <div className="@3xl:col-span-3">
+      <PageHeader
+        title={t("weight.title")}
+        answer={{
+          name: last.day === today ? t("today") : showShortDay(last.day),
+          value: showKilos(last.grams),
+          detail:
+            before &&
+            t("weight.dayWeight", {
+              day: showShortDay(before.day),
+              weight: showKilos(before.grams),
+            }),
+        }}
+        chart={before && <WeightChart weights={weights} />}
+      >
+        {(thisWeek || before) && (
           <Figures>
-            <Figure
-              name={last.day === today ? t("today") : showShortDay(last.day)}
-              value={showKilos(last.grams)}
-              detail={
-                before &&
-                t("weight.dayWeight", {
-                  day: showShortDay(before.day),
-                  weight: showKilos(before.grams),
-                })
-              }
-            />
             {thisWeek && (
               <Figure
                 name={t("weight.thisWeek")}
@@ -93,37 +94,28 @@ export function WeightPage({ today, weights }: WeightPageProps) {
               />
             )}
           </Figures>
-        </div>
-        {before && (
-          <div className="grid *:min-w-0 @3xl:col-span-2">
-            <Card title={t("weight.everyDay")}>
-              <WeightChart weights={weights} />
-            </Card>
-          </div>
         )}
-        <div className="grid *:min-w-0 @3xl:nth-2:col-span-3">
-          <Card title={t("weight.weeks")}>
-            <ul>
-              {weeks.slice(0, weeksInList).map(({ monday, grams }, index) => {
-                const older = weeks[index + 1];
-                return (
-                  <ListRow
-                    key={monday}
-                    title={showWeek(monday)}
-                    detail={
-                      older &&
-                      t("weight.thanBefore", {
-                        change: showKilosChange(grams - older.grams),
-                      })
-                    }
-                    value={showKilos(grams)}
-                  />
-                );
-              })}
-            </ul>
-          </Card>
-        </div>
-      </div>
+      </PageHeader>
+      <Card title={t("weight.weeks")}>
+        <ul className="grid gap-x-16 @3xl:grid-cols-2">
+          {weeks.slice(0, weeksInList).map(({ monday, grams }, index) => {
+            const older = weeks[index + 1];
+            return (
+              <ListRow
+                key={monday}
+                title={showWeek(monday)}
+                detail={
+                  older &&
+                  t("weight.thanBefore", {
+                    change: showKilosChange(grams - older.grams),
+                  })
+                }
+                value={showKilos(grams)}
+              />
+            );
+          })}
+        </ul>
+      </Card>
     </div>
   );
 }

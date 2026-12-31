@@ -28,9 +28,9 @@ export function FoodPage({ today, day, meals }: FoodPageProps) {
     <div>
       <PageHeader
         title={t("food.title")}
+        detail={showWeek(monday)}
         actions={
           <>
-            <p className="text-muted">{showWeek(monday)}</p>
             <WeekButtons page="/body/food" day={day} today={today} />
           </>
         }

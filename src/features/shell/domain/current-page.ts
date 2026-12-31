@@ -16,3 +16,16 @@ export function findCurrentPage(modules: MenuModule[], address: string) {
 
   return matches[0];
 }
+
+/** How many places a phone has beside its round button. */
+const placesInBar = 4;
+
+/** The pages in the bar of a phone, and the others when they don't all fit. */
+export function splitPages(pages: MenuModule["pages"][number][]) {
+  if (pages.length <= placesInBar) return { inBar: pages, inMore: [] };
+
+  return {
+    inBar: pages.filter(({ inMore }) => !inMore),
+    inMore: pages.filter(({ inMore }) => inMore),
+  };
+}

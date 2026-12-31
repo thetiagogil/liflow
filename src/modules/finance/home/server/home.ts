@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import type { ModuleHome } from "@/shared/module";
-import { monthStart, showDay, showMonth, today } from "@/shared/utils/date";
+import { daysBetween, monthStart, showMonth, today } from "@/shared/utils/date";
 import { showCents } from "@/shared/utils/money";
 import { readAccounts } from "../../accounts/server/accounts";
 import { isCheckDue } from "../../balance-checks/domain/due";
@@ -44,7 +44,7 @@ export async function loadHome(): Promise<ModuleHome> {
     .map(({ id, name, checkedOn }) => ({
       title: t("home.balance", { account: name }),
       detail: checkedOn
-        ? t("accounts.checkedOn", { day: showDay(checkedOn) })
+        ? t("home.checked", { count: daysBetween(checkedOn, day) })
         : t("home.neverChecked"),
       action: {
         label: t("home.check"),
@@ -75,18 +75,7 @@ export async function loadHome(): Promise<ModuleHome> {
         : logged,
     next: repeats.next,
     line: free
-      ? {
-          value: showCents(free.cents),
-          detail: [
-            free.perDayCents > 0
-              ? t("home.freePerDay", { amount: showCents(free.perDayCents) })
-              : t("home.free"),
-            free.expectedCents > 0 &&
-              t("home.expected", { amount: showCents(free.expectedCents) }),
-          ]
-            .filter(Boolean)
-            .join(". "),
-        }
+      ? { value: showCents(free.cents), detail: t("home.free") }
       : {
           value: showCents(month.spentCents),
           detail: t("home.spent", { month: showMonth(day).toLowerCase() }),
