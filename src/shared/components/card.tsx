@@ -12,7 +12,7 @@ type CardProps = {
   href?: string;
   /** Makes the whole block open that page. For one with no other buttons. */
   opensWhole?: boolean;
-  /** Buttons for the whole block: at the end of it, or below on a phone. */
+  /** Buttons for the whole block, at the end of it. */
   actions?: ReactNode;
   children: ReactNode;
 };
@@ -53,9 +53,12 @@ export function Card({
   );
 
   return actions ? (
-    <section className="relative flex min-w-0 flex-col gap-x-8 gap-y-3 @3xl:flex-row @3xl:items-center @3xl:justify-between">
-      <div className="min-w-0">{content}</div>
-      <div className="flex shrink-0 flex-wrap gap-3">{actions}</div>
+    // With large text, the buttons go to a line of their own.
+    <section className="relative flex min-w-0 flex-wrap items-center gap-x-4 gap-y-3">
+      <div className="min-w-0 flex-1 basis-36">{content}</div>
+      <div className="ml-auto flex max-w-full shrink-0 flex-wrap gap-3">
+        {actions}
+      </div>
     </section>
   ) : (
     <section className="relative min-w-0">{content}</section>
