@@ -1,4 +1,4 @@
-import { addDays, today } from "@/shared/utils/date";
+import { addDays, findWeekday, today, weekdays } from "@/shared/utils/date";
 import { findBadBoxes, findProblems } from "./checks";
 import { expect, test } from "./person";
 
@@ -30,7 +30,7 @@ test("nothing opens before the person agrees, and it can be taken back", async (
   expect(await findProblems(page)).toEqual([]);
 
   await yes.check();
-  await page.getByLabel("Comida").uncheck();
+  await page.getByRole("checkbox", { name: "Comida" }).uncheck();
   await page.getByRole("button", { name: "Continuar" }).click();
   await expect(page.getByRole("heading", { name: "Peso" })).toBeVisible();
   await expect(menu.getByRole("link")).toHaveText([
@@ -52,7 +52,7 @@ test("nothing opens before the person agrees, and it can be taken back", async (
   await page.goto("/account");
   await page.getByRole("button", { name: "Escolher o que registo" }).click();
   const window = page.getByRole("dialog");
-  await window.getByLabel("Comida").check();
+  await window.getByRole("checkbox", { name: "Comida" }).check();
   expect(await findProblems(page)).toEqual([]);
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(window).toHaveCount(0);
@@ -116,9 +116,69 @@ test("a day is saved while it is filled in", async ({ page, person, home }) => {
   await page.getByRole("main").getByRole("link", { name: "Hoje" }).click();
   await expect(page.getByLabel("Peso", { exact: true })).toHaveValue("78,1");
 
+  // The weight and the night are there, and the lunch was deleted.
   await page.goto("/");
-  await expect(page.getByText("Registo do Corpo")).toHaveCount(0);
+  const toLog = page
+    .getByRole("listitem")
+    .filter({ hasText: "Registo do Corpo" });
+  await expect(toLog).toContainText("Comida");
+  await expect(toLog).not.toContainText("Sono");
+  await person.database
+    .from("meals")
+    .insert({ day: today(), meal: "lunch", eaten: "Sopa" })
+    .throwOnError();
+  await page.reload();
+  await expect(toLog).toHaveCount(0);
   await expect(page.getByText("peso médio desta semana")).toBeVisible();
+});
+
+test("Início asks only on the days the person chose", async ({
+  page,
+  person,
+  home,
+}) => {
+  void home;
+  const { database } = person;
+  await database.from("health_agreements").insert(agreement).throwOnError();
+  const weekday = findWeekday(today());
+  const other = weekdays.find((one) => one !== weekday)!;
+  const toLog = page
+    .getByRole("listitem")
+    .filter({ hasText: "Registo do Corpo" });
+
+  await page.goto("/account");
+  await page.getByRole("button", { name: "Escolher o que registo" }).click();
+  const window = page.getByRole("dialog");
+  const choose = (track: string, often: string) =>
+    window.getByLabel(`Frequência: ${track}`).selectOption(often);
+  const days = (track: string) =>
+    window.getByRole("checkbox", { name: new RegExp(`^${track}, `) });
+  await choose("Treinos", "Alguns dias");
+  await days("Treinos").nth(weekdays.indexOf(weekday)).check();
+  await choose("Peso", "Quando acontece");
+  await choose("Comida", "Quando acontece");
+  await choose("Sono", "Quando acontece");
+  await choose("Sono", "Alguns dias");
+  await days("Sono").nth(weekdays.indexOf(other)).check();
+  expect(await findProblems(page)).toEqual([]);
+  await window.getByRole("button", { name: "Guardar" }).click();
+  await expect(window).toHaveCount(0);
+  const { data } = await database.from("health_agreements").select().single();
+  expect(data!.ask_on.toSorted()).toEqual([
+    `sleep-${other}`,
+    `workouts-${weekday}`,
+  ]);
+
+  await page.goto("/");
+  await expect(toLog).toContainText("Treinos");
+  await expect(toLog).not.toContainText("Sono");
+  await database
+    .from("workouts")
+    .insert({ day: today(), name: "Corrida", minutes: 30 })
+    .throwOnError();
+  await page.reload();
+  await expect(page.getByText("Corrida")).toBeVisible();
+  await expect(toLog).toHaveCount(0);
 });
 
 test("a workout is added, changed and deleted", async ({

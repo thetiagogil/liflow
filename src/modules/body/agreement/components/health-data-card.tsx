@@ -22,7 +22,10 @@ export async function HealthDataCard() {
       <div className="mt-3 flex flex-wrap gap-3">
         {agreement ? (
           <>
-            <TracksButton tracks={agreement.tracks} />
+            <TracksButton
+              tracks={agreement.tracks}
+              askDays={agreement.askDays}
+            />
             <ConfirmButton
               title={t("takeBackTitle")}
               detail={t("takeBackDetail")}

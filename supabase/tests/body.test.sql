@@ -2,7 +2,7 @@
 begin;
 
 create extension if not exists pgtap with schema extensions;
-select plan(24);
+select plan(26);
 
 insert into auth.users (id, email) values
   ('aaaaaaaa-0000-0000-0000-000000000000', 'first@example.com'),
@@ -37,6 +37,14 @@ select throws_ok(
 select lives_ok(
   $$ update public.health_agreements set tracks = '{weight,sleep,food,workouts,pains,medicines}' $$,
   'but what they track does'
+);
+select throws_ok(
+  $$ update public.health_agreements set ask_on = '{weight-someday}' $$,
+  '23514', null, 'a day to ask on is a day of the week'
+);
+select lives_ok(
+  $$ update public.health_agreements set ask_on = '{weight-mon,workouts-sun}' $$,
+  'and each thing has its own'
 );
 
 insert into public.weights (day, grams) values ('2027-01-01', 78000);

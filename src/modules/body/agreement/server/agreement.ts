@@ -6,23 +6,27 @@ import {
   type Agreement,
   type Track,
 } from "../domain/agreement";
+import { readAskDays, type AskDays } from "../domain/ask-days";
 
 /** What the person agreed to, or null before that. Read once per request. */
-export const readAgreement = cache(async (): Promise<Agreement | null> => {
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("health_agreements")
-    .select("agreed_at, tracks")
-    .maybeSingle();
-  if (error) throw error;
+export const readAgreement = cache(
+  async (): Promise<(Agreement & { askDays: AskDays }) | null> => {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+      .from("health_agreements")
+      .select("agreed_at, tracks, ask_on")
+      .maybeSingle();
+    if (error) throw error;
 
-  return (
-    data && {
-      agreedOn: today(new Date(data.agreed_at)),
-      tracks: data.tracks as Track[],
-    }
-  );
-});
+    return (
+      data && {
+        agreedOn: today(new Date(data.agreed_at)),
+        tracks: data.tracks as Track[],
+        askDays: readAskDays(data.ask_on),
+      }
+    );
+  },
+);
 
 export async function readTracks(): Promise<Track[]> {
   return (await readAgreement())?.tracks ?? [];

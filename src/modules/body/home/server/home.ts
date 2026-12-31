@@ -1,6 +1,8 @@
-import { getTranslations } from "next-intl/server";
+import { getFormatter, getTranslations } from "next-intl/server";
 import type { HomeItem, ModuleHome } from "@/shared/module";
 import { today, weekStart } from "@/shared/utils/date";
+import type { Track } from "../../agreement/domain/agreement";
+import { findDue } from "../../agreement/domain/ask-days";
 import { readAgreement } from "../../agreement/server/agreement";
 import { mealNames } from "../../day/domain/day";
 import { countSleep } from "../../day/domain/night";
@@ -13,14 +15,15 @@ import { readWeights } from "../../weight/server/weights";
 /** What the body module gives to Início. */
 export async function loadHome(): Promise<ModuleHome> {
   const day = today();
-  const [t, agreement] = await Promise.all([
+  const [t, format, agreement] = await Promise.all([
     getTranslations("body"),
+    getFormatter(),
     readAgreement(),
   ]);
   const nothing = { toLog: [], logged: [], next: [] };
   if (!agreement) return { ...nothing, line: { empty: t("home.notYet") } };
 
-  const { tracks } = agreement;
+  const { tracks, askDays } = agreement;
   const [logged, weights, workouts] = await Promise.all([
     readDay(day),
     readWeights(day, 7),
@@ -59,6 +62,25 @@ export async function loadHome(): Promise<ModuleHome> {
     })),
   ].filter((item) => item !== undefined && item !== false);
 
+  const has: Record<Track, boolean> = {
+    weight: Boolean(logged.weight),
+    sleep: Boolean(logged.night),
+    food: eaten > 0,
+    workouts: logged.workouts.length > 0,
+    pains: logged.pains.length > 0,
+    medicines: logged.medicines.length > 0,
+  };
+  const due = findDue({
+    day,
+    tracks,
+    askDays,
+    logged: tracks.filter((track) => has[track]),
+  });
+  // One line for all: "Peso, sono e comida".
+  const names = due.map((track, index) =>
+    index === 0 ? t(`tracks.${track}`) : t(`tracks.${track}`).toLowerCase(),
+  );
+
   const week = averageWeeks(weights).find(
     ({ monday }) => monday === weekStart(day),
   );
@@ -66,11 +88,12 @@ export async function loadHome(): Promise<ModuleHome> {
   return {
     ...nothing,
     toLog:
-      items.length > 0
+      due.length === 0
         ? []
         : [
             {
               title: t("home.toLog"),
+              detail: format.list(names),
               action: { label: t("home.log"), href: "/body" },
             },
           ],
