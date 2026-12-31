@@ -13,14 +13,10 @@ export async function HealthDataCard() {
   const agreement = await readAgreement();
 
   return (
-    <Card title={t("data")}>
-      <p className="text-muted">
-        {agreement
-          ? t("agreedOn", { day: showDay(agreement.agreedOn).toLowerCase() })
-          : t("notYet")}
-      </p>
-      <div className="mt-3 flex flex-wrap gap-3">
-        {agreement ? (
+    <Card
+      title={t("data")}
+      actions={
+        agreement ? (
           <>
             <TracksButton
               tracks={agreement.tracks}
@@ -38,8 +34,14 @@ export async function HealthDataCard() {
           <Button look="soft" href="/body">
             {t("open")}
           </Button>
-        )}
-      </div>
+        )
+      }
+    >
+      <p className="text-muted">
+        {agreement
+          ? t("agreedOn", { day: showDay(agreement.agreedOn).toLowerCase() })
+          : t("notYet")}
+      </p>
     </Card>
   );
 }

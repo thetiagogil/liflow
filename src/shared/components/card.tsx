@@ -12,6 +12,8 @@ type CardProps = {
   href?: string;
   /** Makes the whole block open that page. For one with no other buttons. */
   opensWhole?: boolean;
+  /** Buttons for the whole block: at the end of it, or below on a phone. */
+  actions?: ReactNode;
   children: ReactNode;
 };
 
@@ -22,10 +24,11 @@ export function Card({
   value,
   href,
   opensWhole = false,
+  actions,
   children,
 }: CardProps) {
-  return (
-    <section className="relative min-w-0">
+  const content = (
+    <>
       <h2
         className={`-mt-2 flex flex-wrap items-baseline justify-between gap-x-4 ${quiet ? "@max-3xl:sr-only" : ""}`}
       >
@@ -46,6 +49,15 @@ export function Card({
         {value && <span className="whitespace-nowrap text-muted">{value}</span>}
       </h2>
       {children}
+    </>
+  );
+
+  return actions ? (
+    <section className="relative flex min-w-0 flex-col gap-x-8 gap-y-3 @3xl:flex-row @3xl:items-center @3xl:justify-between">
+      <div className="min-w-0">{content}</div>
+      <div className="flex shrink-0 flex-wrap gap-3">{actions}</div>
     </section>
+  ) : (
+    <section className="relative min-w-0">{content}</section>
   );
 }

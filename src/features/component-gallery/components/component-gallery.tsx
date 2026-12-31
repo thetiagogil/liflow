@@ -223,6 +223,12 @@ export function ComponentGallery() {
               <ListRow title="Um nome muito comprido que passa para a linha de baixo" />
             </ul>
           </Card>
+          <Card
+            title="Os teus dados"
+            actions={<Button look="soft">Exportar</Button>}
+          >
+            <p className="text-muted">Exporta uma cópia de tudo.</p>
+          </Card>
           <Card title="Finanças">
             <ul>
               <ListRow
