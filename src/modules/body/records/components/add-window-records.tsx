@@ -45,7 +45,7 @@ export function AddWindowRecords({ kinds }: AddWindowRecordsProps) {
       {chosen && (
         <RecordForm key={chosen} kind={chosen} day={day} onSaved={close} />
       )}
-      <Button look="outline" wide href="/body" onClick={close}>
+      <Button look="soft" wide href="/body" onClick={close}>
         {t("goToDay")}
       </Button>
     </div>

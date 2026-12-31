@@ -1,7 +1,6 @@
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { addDays, weekdays, weekStart } from "../utils/date";
-import { Icon } from "./icon";
 
 type WeekDaysProps = {
   /** The page they open, such as "/body". */
@@ -14,47 +13,47 @@ type WeekDaysProps = {
   done: string[];
 };
 
-/** The seven days of a week in a line. Each opens the page on that day. */
+/**
+ * The seven days of a week in a line, for the coloured top of a page. Each
+ * opens the page on that day.
+ */
 export function WeekDays({ page, day, today, done }: WeekDaysProps) {
   const t = useTranslations();
   const box =
-    "flex min-h-16 flex-col items-center justify-center rounded-md py-1 text-sm";
+    "flex min-w-11 flex-col items-center gap-1 rounded-md text-sm text-canvas";
+  const circle =
+    "flex size-11 items-center justify-center rounded-full text-base font-medium transition-colors";
 
   return (
-    // One line, or more with large text.
-    <ol className="grid grid-cols-[repeat(auto-fit,minmax(2.25rem,1fr))] gap-1 rounded-lg bg-card p-2 @3xl:gap-2">
+    // One line, or more with large text. The circles start and end on the edges.
+    <ol className="flex flex-wrap justify-between gap-y-2 @3xl:justify-start @3xl:gap-x-6">
       {weekdays.map((name, index) => {
         const date = addDays(weekStart(day), index);
         const isDone = done.includes(date);
         const isOpen = date === day;
-        const content = (
-          <>
-            <span>{t(`calendar.weekdays.${name}.short`)}</span>
-            <span className="text-base font-semibold">
-              {Number(date.slice(8))}
-            </span>
-            <span className={`h-5 ${isOpen ? "" : "text-green"}`}>
-              {isDone && (
-                <>
-                  <Icon name="check" />
-                  <span className="sr-only">{t("weeks.done")}</span>
-                </>
-              )}
-            </span>
-          </>
-        );
+        const word = t(`calendar.weekdays.${name}.short`);
+        const number = Number(date.slice(8));
 
         return (
-          <li key={date} className="min-w-0">
+          <li key={date}>
             {date > today ? (
-              <span className={`${box} text-muted`}>{content}</span>
+              <span className={box}>
+                {word}
+                <span className={circle}>{number}</span>
+              </span>
             ) : (
               <Link
                 href={date === today ? page : `${page}?day=${date}`}
                 aria-current={isOpen ? "date" : undefined}
-                className={`${box} transition-colors ${isOpen ? "bg-accent text-surface" : "hover:bg-soft"}`}
+                className={box}
               >
-                {content}
+                {word}
+                <span
+                  className={`${circle} ${isOpen ? "bg-surface text-accent" : `text-surface hover:bg-accent-strong ${isDone ? "bg-surface/12" : ""}`}`}
+                >
+                  {number}
+                </span>
+                {isDone && <span className="sr-only">{t("weeks.done")}</span>}
               </Link>
             )}
           </li>

@@ -27,11 +27,11 @@ export function MonthButtons({
 
   return (
     <>
-      <Button look="outline" icon="back" iconOnly href={address(-1)}>
+      <Button look="soft" icon="back" iconOnly href={address(-1)}>
         {t("before")}
       </Button>
       {!(onlyPast && isNow) && (
-        <Button look="outline" icon="forward" iconOnly href={address(1)}>
+        <Button look="soft" icon="forward" iconOnly href={address(1)}>
           {t("after")}
         </Button>
       )}

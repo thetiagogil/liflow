@@ -12,7 +12,7 @@ type PageMessageProps = {
 export function PageMessage({ title, detail, action }: PageMessageProps) {
   return (
     <div className="flex min-h-[70dvh] flex-col items-center justify-center px-5 text-center">
-      <h1 className="text-xl font-medium">{title}</h1>
+      <h1 className="text-xl font-semibold">{title}</h1>
       <p className="mt-2 mb-6 max-w-xs text-muted">{detail}</p>
       {action}
     </div>

@@ -44,8 +44,9 @@ test("says there is no connection, and comes back with it", async ({
   await page.goto("/finance");
   await expect(title).toBeVisible();
   const retry = page.getByRole("link", { name: "Tentar outra vez" });
-  await expect(retry).toHaveCSS("background-color", "rgb(31, 95, 168)");
+  await expect(retry).toHaveCSS("background-color", "rgb(27, 87, 214)");
   await retry.click();
+  await expect(page).toHaveURL("/");
   await expect(title).toBeVisible();
 
   await context.setOffline(false);

@@ -27,9 +27,14 @@ type PartProps = {
 /** Half a weight, such as "7", waits until it is one. */
 const isWeight = (text: string) => !text.trim() || parseGrams(text) !== null;
 
-type WeightCardProps = PartProps & { weight?: Weight; before?: Weight };
+type WeightFieldProps = PartProps & { weight?: Weight; before?: Weight };
 
-export function WeightCard({ day, weight, before, onStatus }: WeightCardProps) {
+export function WeightField({
+  day,
+  weight,
+  before,
+  onStatus,
+}: WeightFieldProps) {
   const t = useTranslations("body");
   const [isWrong, setIsWrong] = useState(false);
   const { value, change, saveNow } = useAutoSave(
@@ -42,31 +47,31 @@ export function WeightCard({ day, weight, before, onStatus }: WeightCardProps) {
   );
 
   return (
-    <Card title={t("tracks.weight")}>
-      <TextField
-        label={t("day.weight")}
-        suffix="kg"
-        inputMode="decimal"
-        autoComplete="off"
-        value={value}
-        onValueChange={(text) => {
-          setIsWrong(false);
-          change(text);
-        }}
-        onBlur={() => {
-          setIsWrong(!isWeight(value));
-          saveNow();
-        }}
-        error={isWrong ? t("day.wrongWeight") : undefined}
-        hint={
-          before &&
-          t("weight.dayWeight", {
-            day: showShortDay(before.day),
-            weight: showKilos(before.grams),
-          })
-        }
-      />
-    </Card>
+    <TextField
+      label={t("day.weight")}
+      layout="beside"
+      placeholder={t("day.weigh")}
+      suffix="kg"
+      inputMode="decimal"
+      autoComplete="off"
+      value={value}
+      onValueChange={(text) => {
+        setIsWrong(false);
+        change(text);
+      }}
+      onBlur={() => {
+        setIsWrong(!isWeight(value));
+        saveNow();
+      }}
+      error={isWrong ? t("day.wrongWeight") : undefined}
+      hint={
+        before &&
+        t("weight.dayWeight", {
+          day: showShortDay(before.day),
+          weight: showKilos(before.grams),
+        })
+      }
+    />
   );
 }
 
@@ -75,7 +80,7 @@ const restedChoices = ["1", "2", "3", "4", "5"].map((value) => ({
   label: value,
 }));
 
-export function NightCard({
+export function NightFields({
   day,
   night,
   onStatus,
@@ -92,45 +97,41 @@ export function NightCard({
   const minutes = countSleep(value);
 
   return (
-    <Card
-      title={t("tracks.sleep")}
-      value={minutes === null ? undefined : showMinutes(minutes)}
-    >
-      <div className="flex flex-col gap-4">
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-3">
-          <TextField
-            label={t("day.bedAt")}
-            type="time"
-            value={value.bedAt}
-            onValueChange={(bedAt) => change({ ...value, bedAt })}
-            onBlur={() => saveNow()}
-          />
-          <TextField
-            label={t("day.wokeAt")}
-            type="time"
-            value={value.wokeAt}
-            onValueChange={(wokeAt) => change({ ...value, wokeAt })}
-            onBlur={() => saveNow()}
-          />
-        </div>
-        <div>
-          <p aria-hidden="true" className="mb-1.5 text-sm font-semibold">
-            {t("day.rested")}
-          </p>
-          <ChoiceField
-            label={t("day.rested")}
-            name="rested"
-            options={restedChoices}
-            value={value.rested}
-            onValueChange={(rested) => {
-              const next = { ...value, rested };
-              change(next);
-              saveNow(next);
-            }}
-          />
-        </div>
-      </div>
-    </Card>
+    <>
+      <TextField
+        label={t("day.bedAt")}
+        layout="beside"
+        type="time"
+        value={value.bedAt}
+        onValueChange={(bedAt) => change({ ...value, bedAt })}
+        onBlur={() => saveNow()}
+      />
+      <TextField
+        label={t("day.wokeAt")}
+        layout="beside"
+        type="time"
+        value={value.wokeAt}
+        onValueChange={(wokeAt) => change({ ...value, wokeAt })}
+        onBlur={() => saveNow()}
+        hint={
+          minutes === null
+            ? undefined
+            : t("day.slept", { time: showMinutes(minutes) })
+        }
+      />
+      <ChoiceField
+        label={t("day.rested")}
+        beside={t("day.rest")}
+        name="rested"
+        options={restedChoices}
+        value={value.rested}
+        onValueChange={(rested) => {
+          const next = { ...value, rested };
+          change(next);
+          saveNow(next);
+        }}
+      />
+    </>
   );
 }
 
@@ -139,11 +140,9 @@ export function MealsCard({ meals, ...part }: PartProps & { meals: Meals }) {
 
   return (
     <Card title={t("tracks.food")}>
-      <div className="flex flex-col gap-4">
-        {mealNames.map((name) => (
-          <MealField key={name} {...part} name={name} first={meals[name]} />
-        ))}
-      </div>
+      {mealNames.map((name) => (
+        <MealField key={name} {...part} name={name} first={meals[name]} />
+      ))}
     </Card>
   );
 }
@@ -163,6 +162,8 @@ function MealField({
   return (
     <TextField
       label={t(`meals.${name}`)}
+      layout="beside"
+      grows
       placeholder={t("day.eaten")}
       autoComplete="off"
       maxLength={200}

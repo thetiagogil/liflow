@@ -11,10 +11,10 @@ const home: ModuleHome = {
     },
   ],
   logged: [{ title: "Almoço", detail: "Restaurantes", value: "9,80 €" }],
-  next: [{ title: "Renda", detail: "sexta, 1 jan", value: "350,00 €" }],
+  next: [{ title: "Renda", day: "2027-01-01", value: "350,00 €" }],
   line: {
     value: "212,60 €",
-    detail: "livres até dia 31, ou 106,30 € por dia",
+    detail: "livre este mês",
   },
 };
 

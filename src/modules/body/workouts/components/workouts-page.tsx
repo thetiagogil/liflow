@@ -31,17 +31,12 @@ export function WorkoutsPage({ today, workouts }: WorkoutsPageProps) {
   const thisWeek = findWeek(monday);
   const lastWeek = findWeek(addDays(monday, -7));
   const ranking = rankWorkouts(workouts);
-  const header = (
-    <PageHeader
-      title={t("workouts.title")}
-      actions={<AddRecord kind="workouts" day={today} />}
-    />
-  );
+  const actions = <AddRecord kind="workouts" day={today} />;
 
   if (workouts.length === 0) {
     return (
       <div>
-        {header}
+        <PageHeader title={t("workouts.title")} actions={actions} />
         <EmptyMessage
           boxed
           title={t("workouts.emptyTitle")}
@@ -53,25 +48,24 @@ export function WorkoutsPage({ today, workouts }: WorkoutsPageProps) {
 
   return (
     <div>
-      {header}
-      <div className="grid gap-4 *:min-w-0 @3xl:grid-cols-3">
-        <div className="@3xl:col-span-3">
-          <Figures>
-            <Figure
-              name={t("workouts.thisWeek")}
-              value={String(thisWeek.length)}
-              detail={t("lastWeek", { value: String(lastWeek.length) })}
-            />
-            <Figure
-              name={t("workouts.timeThisWeek")}
-              value={showMinutes(sumMinutes(thisWeek))}
-              detail={t("lastWeek", {
-                value: showMinutes(sumMinutes(lastWeek)),
-              })}
-            />
-          </Figures>
-        </div>
-        <div className="flex flex-col gap-4 *:last:grow @3xl:col-span-2">
+      <PageHeader title={t("workouts.title")} actions={actions}>
+        <Figures>
+          <Figure
+            name={t("workouts.thisWeek")}
+            value={String(thisWeek.length)}
+            detail={t("lastWeek", { value: String(lastWeek.length) })}
+          />
+          <Figure
+            name={t("workouts.timeThisWeek")}
+            value={showMinutes(sumMinutes(thisWeek))}
+            detail={t("lastWeek", {
+              value: showMinutes(sumMinutes(lastWeek)),
+            })}
+          />
+        </Figures>
+      </PageHeader>
+      <div className="grid gap-x-16 gap-y-8 *:min-w-0 @3xl:grid-cols-[1.35fr_1fr]">
+        <div className="flex flex-col gap-6">
           {weeks.map((week) => (
             <Card
               key={week.monday}
@@ -86,24 +80,22 @@ export function WorkoutsPage({ today, workouts }: WorkoutsPageProps) {
             </Card>
           ))}
         </div>
-        <div className="grid *:min-w-0">
-          <Card title={t("workouts.most")}>
-            <ul>
-              {ranking.slice(0, kindsInList).map(({ name, count, minutes }) => (
-                <ListRow
-                  key={name}
-                  title={name}
-                  // The time is here, so every line is as wide as the others.
-                  detail={t("workouts.countAndTime", {
-                    count,
-                    time: showMinutes(minutes),
-                  })}
-                  progress={minutes / ranking[0]!.minutes}
-                />
-              ))}
-            </ul>
-          </Card>
-        </div>
+        <Card title={t("workouts.most")}>
+          <ul>
+            {ranking.slice(0, kindsInList).map(({ name, count, minutes }) => (
+              <ListRow
+                key={name}
+                title={name}
+                // The time is here, so every line is as wide as the others.
+                detail={t("workouts.countAndTime", {
+                  count,
+                  time: showMinutes(minutes),
+                })}
+                progress={minutes / ranking[0]!.minutes}
+              />
+            ))}
+          </ul>
+        </Card>
       </div>
     </div>
   );

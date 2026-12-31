@@ -26,9 +26,9 @@ export function NightsChart({ monday, nights }: NightsChartProps) {
         return (
           <li
             key={name}
-            className="flex min-w-0 flex-col items-center gap-1 text-center text-xs text-muted"
+            className="flex min-w-0 flex-col items-center gap-1 text-center text-sm text-muted"
           >
-            <span className="flex grow items-end font-semibold text-ink">
+            <span className="flex grow items-end font-medium text-ink">
               {slept === null ? (
                 <>
                   <span aria-hidden="true">–</span>
@@ -38,12 +38,9 @@ export function NightsChart({ monday, nights }: NightsChartProps) {
                 showMinutes(slept)
               )}
             </span>
-            <span
-              aria-hidden="true"
-              className="flex h-24 w-full items-end border-b border-edge"
-            >
+            <span aria-hidden="true" className="flex h-24 w-full items-end">
               <span
-                className="w-full rounded-t-md bg-body"
+                className="mx-auto w-full max-w-12 rounded-md bg-body"
                 style={{ height: `${((slept ?? 0) / longest) * 100}%` }}
               />
             </span>

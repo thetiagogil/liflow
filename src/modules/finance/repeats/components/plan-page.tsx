@@ -42,8 +42,18 @@ export function PlanPage({
       <PageHeader
         title={t("title")}
         actions={hasAccount && <AddRepeat choices={choices} />}
-      />
-      <div className="grid gap-4">
+      >
+        {repeats.length > 0 && (
+          <Figures>
+            <Figure name={t("outMonth")} value={showCents(out.monthCents)} />
+            <Figure name={t("outYear")} value={showCents(out.yearCents)} />
+            {back.yearCents > 0 && (
+              <Figure name={t("inMonth")} value={showCents(back.monthCents)} />
+            )}
+          </Figures>
+        )}
+      </PageHeader>
+      <div className="grid gap-8 *:min-w-0">
         {repeats.length === 0 && (
           <EmptyMessage
             boxed
@@ -70,15 +80,6 @@ export function PlanPage({
               ))}
             </ul>
           </Card>
-        )}
-        {repeats.length > 0 && (
-          <Figures>
-            <Figure name={t("outMonth")} value={showCents(out.monthCents)} />
-            <Figure name={t("outYear")} value={showCents(out.yearCents)} />
-            {back.yearCents > 0 && (
-              <Figure name={t("inMonth")} value={showCents(back.monthCents)} />
-            )}
-          </Figures>
         )}
         <CardGrid>
           {repeatTypes.map((type) => {

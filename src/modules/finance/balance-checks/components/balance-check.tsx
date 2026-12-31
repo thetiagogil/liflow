@@ -111,10 +111,10 @@ function CheckForm({
         onCentsChange={onRealChange}
       />
       <div role="status">
-        {difference === 0 && <p className="font-semibold">{t("right")}</p>}
+        {difference === 0 && <p className="font-medium">{t("right")}</p>}
         {isMissing && (
           <>
-            <p className="font-semibold">
+            <p className="font-medium">
               {t("missing", { amount: showCents(Math.abs(difference)) })}
             </p>
             <p className="text-muted">

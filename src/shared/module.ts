@@ -12,6 +12,8 @@ type ModulePage = {
   name: TextName;
   icon: IconName;
   href: string;
+  /** On a phone with no room for all, it goes in the window "Mais". */
+  inMore?: true;
 };
 
 /** One line in a list on Início. The texts are already translated. */
@@ -36,7 +38,8 @@ type HomeTask = {
 export type ModuleHome = {
   toLog: HomeTask[];
   logged: HomeItem[];
-  next: HomeItem[];
+  /** The day is such as "2026-12-30". */
+  next: (HomeItem & { day: string })[];
   /** The module's own line: a number and what it means, or why it's empty. */
   line: { value: string; detail: string } | { empty: string };
 };

@@ -8,6 +8,7 @@ import { MonthButtons } from "@/shared/components/month-buttons";
 import { WeekButtons } from "@/shared/components/week-buttons";
 import { WeekDays } from "@/shared/components/week-days";
 import { FormError } from "@/shared/components/form-error";
+import { LineChart } from "@/shared/components/line-chart";
 import { ListRow } from "@/shared/components/list-row";
 import { MenuLink, MenuList } from "@/shared/components/menu-link";
 import { PageHeader } from "@/shared/components/page-header";
@@ -99,8 +100,7 @@ export function ComponentGallery() {
           <Button>Guardar</Button>
           <Button look="soft">Editar</Button>
           <Button look="plain">Cancelar</Button>
-          <Button look="outline">Confirmar</Button>
-          <Button look="outline" href="/components">
+          <Button look="soft" href="/components">
             Abrir página
           </Button>
           <Button icon="plus">Adicionar</Button>
@@ -122,6 +122,13 @@ export function ComponentGallery() {
           <TextField label="Nome" hint="Só tu vês este nome." />
           <TextField label="Nome" error="Escreve um nome." />
           <TextField label="Nome" defaultValue="Dinheiro" disabled />
+          <TextField label="Almoço" layout="beside" placeholder="Escrever" />
+          <TextField
+            label="Jantar"
+            layout="beside"
+            grows
+            defaultValue="Sopa, arroz de peixe e uma maçã"
+          />
           <TextField
             label="Palavra-passe"
             link={
@@ -141,13 +148,53 @@ export function ComponentGallery() {
         <ChoiceExample />
       </Group>
 
-      <Group title="Page header">
-        <PageHeader
-          title="Conta à ordem"
-          detail="Banco"
-          back={{ label: "Todas as contas", href: "/components" }}
-          actions={<Button look="soft">Editar</Button>}
-        />
+      <Group title="Page header, figure, week days and line chart">
+        <div className="px-6 pt-6 md:px-9">
+          <PageHeader
+            title="Conta à ordem"
+            detail="Banco"
+            back={{ label: "Todas as contas", href: "/components" }}
+            answer={{ name: "Saldo", value: "250,90 €" }}
+            keepsTitle
+            actions={
+              <>
+                <Button look="soft">Editar</Button>
+                <Button>Confirmar</Button>
+                <Button look="plain">Hoje</Button>
+              </>
+            }
+            chart={
+              <LineChart
+                label="Dia do mês"
+                points={[0, 10, 60, 80, 100].map((up, day) => ({
+                  across: day * 25,
+                  up,
+                  name: `Dia ${day + 1}`,
+                  detail: `Até aqui: ${up},00 €`,
+                }))}
+              />
+            }
+          >
+            <Figures>
+              <Figure name="Gasto" value="250,00 €" more="Novembro: 210,00 €" />
+              <Figure
+                name="Recebido"
+                value="1 000,00 €"
+                detail="Novembro: 900,00 €"
+              />
+            </Figures>
+          </PageHeader>
+        </div>
+        <div className="px-6 pt-6 md:px-9">
+          <PageHeader title="Quarta, 30 de dezembro">
+            <WeekDays
+              page="/body"
+              day="2026-12-29"
+              today="2026-12-30"
+              done={["2026-12-28"]}
+            />
+          </PageHeader>
+        </div>
       </Group>
 
       <Group title="Money field">
@@ -175,7 +222,7 @@ export function ComponentGallery() {
               <ListRow title="Um nome muito comprido que passa para a linha de baixo" />
             </ul>
           </Card>
-          <Card title="Finanças" tone="finance">
+          <Card title="Finanças">
             <ul>
               <ListRow
                 title="Almoço"
@@ -189,7 +236,7 @@ export function ComponentGallery() {
                 title="Ginásio"
                 mark="todo"
                 action={
-                  <Button look="outline" href="/components">
+                  <Button look="soft" href="/components">
                     Registar
                   </Button>
                 }
@@ -197,9 +244,23 @@ export function ComponentGallery() {
               <ListRow title="Listas" detail="3 abertas" href="/components" />
             </ul>
           </Card>
-          <Card title="Corpo" tone="body" filled href="/components" opensWhole>
-            <p className="text-xl font-semibold">3 de 4</p>
-            <p className="text-sm">treinos esta semana</p>
+          <Card title="Casa" href="/components" opensWhole>
+            <ul>
+              <ListRow title="20%" progress={0.2} />
+              <ListRow
+                title="Compras"
+                detail="4,90 € acima do limite"
+                isWrong
+                value="34,90 €"
+              />
+              <ListRow
+                module="finance"
+                picture={<Tile icon="wallet" colour="module" />}
+                title="Finanças"
+                detail="livre este mês"
+                value="250,90 €"
+              />
+            </ul>
           </Card>
         </CardGrid>
       </Group>
@@ -235,25 +296,6 @@ export function ComponentGallery() {
           <WeekButtons page="/body" day="2026-12-15" today="2026-12-30" />
         </div>
       </Group>
-      <Group title="Week days">
-        <WeekDays
-          page="/body"
-          day="2026-12-29"
-          today="2026-12-30"
-          done={["2026-12-28"]}
-        />
-      </Group>
-      <Group title="Figure">
-        <Figures>
-          <Figure name="Gasto" value="250,00 €" />
-          <Figure
-            name="Recebido"
-            value="1 000,00 €"
-            detail="Novembro: 900,00 €"
-          />
-        </Figures>
-      </Group>
-
       <Group title="Menu list and menu link">
         <div className="grid items-start gap-8 md:grid-cols-2">
           <div className="rounded-lg bg-canvas p-3.5">

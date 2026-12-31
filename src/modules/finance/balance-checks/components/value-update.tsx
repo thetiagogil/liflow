@@ -46,7 +46,7 @@ function ValueForm({ account }: { account: Account }) {
         hint={t("last", { amount: showCents(account.balanceCents) })}
         onCentsChange={setWorth}
       />
-      <p role="status" className="font-semibold empty:hidden">
+      <p role="status" className="font-medium empty:hidden">
         {change > 0 && t("gain", { amount })}
         {change < 0 && t("loss", { amount })}
       </p>

@@ -7,7 +7,12 @@ import { ListRow } from "@/shared/components/list-row";
 import { MonthButtons } from "@/shared/components/month-buttons";
 import { PageHeader } from "@/shared/components/page-header";
 import { Tile } from "@/shared/components/tile";
-import { addMonths, monthStart, showMonth } from "@/shared/utils/date";
+import {
+  addMonths,
+  monthEnd,
+  monthStart,
+  showMonth,
+} from "@/shared/utils/date";
 import { showCents, showChange } from "@/shared/utils/money";
 import { AccountList } from "../../accounts/components/account-list";
 import { sumBalances } from "../../accounts/domain/account";
@@ -17,7 +22,9 @@ import { DebtsCard } from "../../splits/components/debts-card";
 import type { FreeMoney } from "../../budgets/domain/free";
 import { compareWithLimits, type Budget } from "../../budgets/domain/limits";
 import type { Before, Month } from "../domain/month";
+import { entriesHref, noCategory } from "../../entries/domain/filters";
 import { DaysChart } from "./days-chart";
+import { SpentRow } from "./spent-row";
 
 type SummaryPageProps = {
   /** Such as "2026-12-30". */
@@ -88,105 +95,114 @@ export function SummaryPage({
     );
   }
 
+  // The year only when it is not this one.
+  const name = showMonth(start).toLowerCase();
+  const monthName =
+    start.slice(0, 4) === today.slice(0, 4)
+      ? name
+      : `${name} ${start.slice(0, 4)}`;
+  const answer = free
+    ? {
+        name: t("summary.free", { month: monthName }),
+        value: showCents(free.cents),
+        detail: [
+          free.perDayCents > 0 &&
+            free.lastDay !== today &&
+            t("summary.perDay", {
+              amount: showCents(free.perDayCents),
+              day: Number(free.lastDay.slice(8)),
+            }),
+          free.expectedCents > 0 &&
+            t("summary.expected", { amount: showCents(free.expectedCents) }),
+        ]
+          .filter(Boolean)
+          .join(". "),
+      }
+    : {
+        name: t("summary.spentIn", { month: monthName }),
+        value: showCents(month.spentCents),
+        detail: compare(month.spentBefore),
+      };
+
   return (
     <div>
       <PageHeader
         title={t("summary.title")}
+        answer={answer}
         actions={
-          <>
-            <p className="text-muted">
-              {showMonth(start)} {start.slice(0, 4)}
-            </p>
-            <MonthButtons
-              page="/finance"
-              month={start}
-              today={today}
-              onlyPast
-            />
-          </>
+          <MonthButtons page="/finance" month={start} today={today} onlyPast />
         }
-      />
-      <div className="grid gap-4 @3xl:grid-cols-3">
-        <div className="@3xl:col-span-3">
-          <Figures>
-            {free && (
-              <Figure
-                name={t("summary.free")}
-                value={showCents(free.cents)}
-                detail={
-                  free.expectedCents > 0
-                    ? t("summary.expected", {
-                        amount: showCents(free.expectedCents),
-                      })
-                    : undefined
-                }
-              />
-            )}
-            {free && free.perDayCents > 0 && (
-              <Figure
-                name={t("summary.perDay", {
-                  day: Number(free.lastDay.slice(8)),
-                })}
-                value={showCents(free.perDayCents)}
-              />
-            )}
+        chart={
+          month.spentCents > 0 && (
+            <DaysChart
+              key={start}
+              month={start}
+              days={days}
+              until={isNow ? Number(today.slice(8)) : days.length}
+            />
+          )
+        }
+      >
+        <Figures>
+          {free && (
             <Figure
               name={t("summary.spent")}
               value={showCents(month.spentCents)}
-              detail={compare(month.spentBefore)}
+              more={compare(month.spentBefore)}
             />
-            <Figure
-              name={t("summary.received")}
-              value={showCents(month.receivedCents)}
-              detail={compare(month.receivedBefore)}
-            />
-          </Figures>
-        </div>
-        {/* On a computer, the month is on the left and today on the right. */}
-        <div className="flex min-w-0 flex-col gap-4 *:last:grow @3xl:col-span-2 @3xl:only-of-type:col-span-3">
-          {month.spentCents > 0 && (
-            <Card title={t("summary.byDay")}>
-              <DaysChart
-                key={start}
-                month={start}
-                days={days}
-                until={isNow ? Number(today.slice(8)) : days.length}
-              />
-            </Card>
           )}
-          {spent.length > 0 && (
-            <Card title={t("summary.byCategory")}>
-              <ul className="grid items-start gap-x-8 @3xl:grid-cols-2 @3xl:*:border-t-0">
-                {spent.map(({ id, name, cents, limitCents, before }) => (
-                  <ListRow
-                    key={id}
-                    fromTop
-                    picture={<Tile {...findLook(name)} />}
-                    title={name ?? t("entries.noCategory")}
-                    detail={[
-                      limitCents !== null &&
-                        t(
+          <Figure
+            name={t("summary.received")}
+            value={showCents(month.receivedCents)}
+            more={compare(month.receivedBefore)}
+          />
+        </Figures>
+      </PageHeader>
+      {/* On a computer, the month is on the left and today on the right. */}
+      <div className="grid gap-x-16 gap-y-8 *:min-w-0 @3xl:grid-cols-[1.35fr_1fr]">
+        {spent.length > 0 && (
+          <Card title={t("summary.byCategory")}>
+            <ul>
+              {spent.map(({ id, name, cents, limitCents, before }) => (
+                <SpentRow
+                  key={id}
+                  picture={<Tile {...findLook(name)} />}
+                  title={name ?? t("entries.noCategory")}
+                  detail={
+                    limitCents === null
+                      ? undefined
+                      : t(
                           cents > limitCents ? "budgets.over" : "budgets.left",
-                          {
-                            limit: showCents(limitCents),
-                            amount: showCents(Math.abs(limitCents - cents)),
-                          },
-                        ),
-                      compare(before),
-                    ]
-                      .filter(Boolean)
-                      .join(". ")}
-                    value={showCents(cents)}
-                    progress={
-                      limitCents === null ? undefined : cents / limitCents
-                    }
-                  />
-                ))}
-              </ul>
+                          { amount: showCents(Math.abs(limitCents - cents)) },
+                        )
+                  }
+                  isWrong={limitCents !== null && cents > limitCents}
+                  value={showCents(cents)}
+                  more={[
+                    limitCents !== null &&
+                      t("summary.limit", { amount: showCents(limitCents) }),
+                    compare(before),
+                  ].filter((line) => typeof line === "string")}
+                  href={entriesHref({
+                    category: id ?? noCategory,
+                    from: start,
+                    to: monthEnd(start),
+                  })}
+                />
+              ))}
+            </ul>
+          </Card>
+        )}
+        <div className="flex flex-col gap-8 empty:hidden @3xl:only:col-span-2">
+          {isNow && open.length > 0 && (
+            <Card
+              title={t("accounts.title")}
+              value={showCents(sumBalances(open))}
+              href="/finance/accounts"
+            >
+              <AccountList accounts={open} />
             </Card>
           )}
-        </div>
-        <div className="flex min-w-0 flex-col gap-4 *:last:grow empty:hidden">
           {isNow && <DebtsCard choices={choices} />}
           {investments.length > 0 && (
             <Card title={t("summary.investments")}>
@@ -202,15 +218,6 @@ export function SummaryPage({
                   value={showChange(gainedCents)}
                 />
               </ul>
-            </Card>
-          )}
-          {isNow && open.length > 0 && (
-            <Card title={t("accounts.title")} href="/finance/accounts">
-              <p className="text-xl font-semibold wrap-anywhere">
-                {showCents(sumBalances(open))}
-              </p>
-              <p className="mb-3 text-sm text-muted">{t("accounts.total")}</p>
-              <AccountList accounts={open} />
             </Card>
           )}
         </div>

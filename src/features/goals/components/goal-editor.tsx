@@ -29,7 +29,7 @@ export function GoalEditor({ modules, goal }: GoalEditorProps) {
   return (
     <>
       <Button
-        look={goal ? "outline" : "main"}
+        look={goal ? "soft" : "main"}
         icon={goal ? undefined : "plus"}
         onClick={() => setOpen(true)}
       >

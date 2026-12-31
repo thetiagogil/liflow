@@ -36,8 +36,8 @@ test("limits and what is left to spend follow the month", async ({
   // Nothing comes in this month, so there is no amount to divide.
   await page.goto("/finance");
   const main = page.getByRole("main");
-  await expect(main).toContainText("de 50,00 €, sobram 50,00 €");
-  await expect(page.getByText("Livre este mês")).toHaveCount(0);
+  await expect(main).toContainText("sobram 50,00 €");
+  await expect(page.getByText("Livre em")).toHaveCount(0);
 
   const day = today();
   const entry = {
@@ -77,10 +77,13 @@ test("limits and what is left to spend follow the month", async ({
   // 1000 in, 100 still to come in, 60 spent and 100 still to pay.
   await expect(page.locator("dd").first()).toHaveText("940,00 €");
   await expect(main).toContainText("Conta com 100,00 € por receber");
-  await expect(main).toContainText(
-    `Por dia, até dia ${Number(monthEnd(day).slice(8))}`,
-  );
-  await expect(main).toContainText("de 50,00 €, 10,00 € a mais");
+  // On the last day, that is the amount above it.
+  if (day !== monthEnd(day)) {
+    await expect(main).toContainText(
+      `por dia, até dia ${Number(monthEnd(day).slice(8))}`,
+    );
+  }
+  await expect(main).toContainText("10,00 € acima do limite");
   expect(await findProblems(page)).toEqual([]);
   await page.addStyleTag({ content: "html { font-size: 200% }" });
   expect(await findBadBoxes(page, 44)).toEqual([]);
@@ -88,7 +91,6 @@ test("limits and what is left to spend follow the month", async ({
   await page.goto("/");
   await expect(main).toContainText("940,00 €");
   await expect(main).toContainText("livre este mês");
-  await expect(main).toContainText("Conta com 100,00 € por receber");
 
   await page.goto("/finance/plan");
   await page.getByRole("button", { name: /^Restaurantes/ }).click();

@@ -30,7 +30,7 @@ export function OneLine({ choices, past, onRead }: OneLineProps) {
 
   return (
     <form
-      className="mb-6 flex flex-col gap-3 border-b border-line pb-6"
+      className="mb-6 flex flex-col gap-3"
       onSubmit={(event) => {
         event.preventDefault();
         if (read) onRead(read, []);
@@ -59,7 +59,7 @@ export function OneLine({ choices, past, onRead }: OneLineProps) {
             {t("fill")}
           </Button>
           {names.length > 0 && read.kind === "expense" && (
-            <Button look="outline" onClick={() => onRead(read, read.personIds)}>
+            <Button look="soft" onClick={() => onRead(read, read.personIds)}>
               {t("split", { names: names.join(", ") })}
             </Button>
           )}

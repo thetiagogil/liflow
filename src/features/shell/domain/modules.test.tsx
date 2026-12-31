@@ -34,7 +34,7 @@ const garden: AppModule = {
       { title: "Regar", action: { label: "Registar", href: "/garden/plants" } },
     ],
     logged: [{ title: "Podar", detail: "Roseira" }],
-    next: [{ title: "Semear", detail: "sexta, 1 jan", value: "3 vasos" }],
+    next: [{ title: "Semear", day: "2027-01-01", value: "3 vasos" }],
     line: { value: "7 plantas", detail: "todas regadas" },
   }),
   loadDates: async () => [
@@ -153,12 +153,12 @@ test("a new module gets its lists and its line on Início", async () => {
   );
 
   expect(text).toContain("|Quarta, 30 de dezembro");
-  expect(text).toContain("|Falta 1 registo hoje|");
+  expect(text).toContain("|Falta 1 registo|");
   expect(text).toContain("|Por registar|Regar|Registar|");
   expect(text).toContain("|Registado hoje|Podar|Roseira|");
   expect(text).toContain("|Finanças|Ainda sem contas.|");
-  expect(text).toContain("|Jardim|7 plantas|todas regadas|");
-  expect(text).toContain("|A seguir|Semear|sexta, 1 jan|3 vasos|");
+  expect(text).toContain("|Jardim|todas regadas|7 plantas|");
+  expect(text).toContain("|A seguir|1 de janeiro|sex|1|Semear|3 vasos|");
   expect(text).not.toContain("O teu dia aparece aqui");
   expect(html).toContain('href="/garden"');
 });

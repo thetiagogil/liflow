@@ -5,15 +5,17 @@ import Link from "next/link";
 import { Icon, type IconName } from "./icon";
 
 const looks = {
-  main: "bg-accent text-surface hover:bg-accent-strong",
-  soft: "bg-soft text-accent hover:bg-line",
-  plain: "text-accent hover:bg-soft",
-  outline: "border border-edge bg-surface text-accent hover:bg-soft",
+  main: "bg-accent text-surface hover:bg-accent-strong on-colour:bg-surface on-colour:text-accent on-colour:hover:bg-canvas",
+  soft: "bg-canvas text-accent hover:bg-accent hover:text-surface on-colour:bg-surface/12 on-colour:text-surface on-colour:hover:bg-accent-strong",
+  plain:
+    "text-accent hover:bg-canvas on-colour:text-surface on-colour:hover:bg-surface/12",
 };
 
 const sizes = {
-  medium: "min-h-11 rounded-md text-base",
-  large: "min-h-14 rounded-md text-base",
+  medium: "min-h-11 text-base",
+  large: "min-h-14 text-base",
+  /** For the one button of a phone's bar. The same size with large text. */
+  round: "min-h-[58px] text-base [&_svg]:size-[26px]",
 };
 
 type ButtonProps = {
@@ -49,7 +51,7 @@ export function Button({
 }: ButtonProps) {
   const name = iconOnly ? children : undefined;
   const className = [
-    "inline-flex max-w-full shrink-0 cursor-pointer items-center justify-center gap-2 text-center font-semibold transition-colors",
+    "inline-flex max-w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full text-center font-medium transition duration-150 active:scale-95",
     "data-disabled:cursor-not-allowed data-disabled:bg-line data-disabled:text-muted",
     looks[look],
     sizes[size],

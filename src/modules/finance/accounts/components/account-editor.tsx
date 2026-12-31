@@ -20,7 +20,7 @@ export function AccountEditor({ account }: { account?: Account }) {
   return (
     <>
       <Button
-        look={account ? "outline" : "main"}
+        look={account ? "soft" : "main"}
         icon={account ? undefined : "plus"}
         onClick={() => setOpen(true)}
       >

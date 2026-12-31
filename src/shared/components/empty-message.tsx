@@ -6,7 +6,7 @@ type EmptyMessageProps = {
   detail: string;
   /** A button that does it. */
   action?: ReactNode;
-  /** Draws a dashed box around it, to hold the place of a list. */
+  /** Draws a soft box around it, to hold the place of a list. */
   boxed?: boolean;
 };
 
@@ -19,9 +19,9 @@ export function EmptyMessage({
 }: EmptyMessageProps) {
   return (
     <div
-      className={`flex flex-col items-center gap-1 px-5 py-10 text-center ${boxed ? "rounded-lg border border-dashed border-edge" : ""}`}
+      className={`flex flex-col items-center gap-1 px-5 py-10 text-center ${boxed ? "rounded-lg bg-card" : ""}`}
     >
-      <p className="text-lg font-medium">{title}</p>
+      <p className="text-lg font-semibold">{title}</p>
       <p className="max-w-xs text-muted">{detail}</p>
       {action && <div className="mt-4">{action}</div>}
     </div>

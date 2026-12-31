@@ -22,7 +22,7 @@ export function ListEditor({ list }: { list?: List }) {
   return (
     <>
       <Button
-        look={list ? "outline" : "main"}
+        look={list ? "soft" : "main"}
         icon={list ? undefined : "plus"}
         onClick={() => setOpen(true)}
       >

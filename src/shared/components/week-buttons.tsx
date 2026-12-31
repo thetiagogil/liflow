@@ -20,7 +20,7 @@ export function WeekButtons({ page, day, today }: WeekButtonsProps) {
   return (
     <>
       <Button
-        look="outline"
+        look="soft"
         icon="back"
         iconOnly
         href={`${page}?day=${addDays(day, -7)}`}
@@ -29,7 +29,7 @@ export function WeekButtons({ page, day, today }: WeekButtonsProps) {
       </Button>
       {!isNow && (
         <Button
-          look="outline"
+          look="soft"
           icon="forward"
           iconOnly
           href={next < today ? `${page}?day=${next}` : page}
@@ -37,7 +37,8 @@ export function WeekButtons({ page, day, today }: WeekButtonsProps) {
           {t("after")}
         </Button>
       )}
-      {day !== today && (
+      {/* On its own week, today is already in sight. */}
+      {!isNow && (
         <Button look="plain" href={page}>
           {t("now")}
         </Button>

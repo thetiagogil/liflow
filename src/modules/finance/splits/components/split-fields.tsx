@@ -102,7 +102,7 @@ export function SplitFields({
       {isOn && (
         <>
           <fieldset>
-            <legend className="mb-1 text-sm font-semibold">{t("with")}</legend>
+            <legend className="mb-1 text-sm font-medium">{t("with")}</legend>
             <div className="flex flex-wrap gap-x-6">
               {visible.map(({ id, name }) => (
                 <CheckboxField
@@ -175,7 +175,7 @@ export function SplitFields({
               <div role="status">
                 {cents !== null && (
                   <>
-                    <p className="font-semibold">
+                    <p className="font-medium">
                       {parts
                         ? t("own", { amount: showCents(parts.ownCents) })
                         : t("wrong")}

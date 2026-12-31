@@ -9,6 +9,7 @@ const paths = {
   checklist: "M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 17h7",
   close: "M6 6l12 12M18 6L6 18",
   down: "M6 9l6 6 6-6",
+  filter: "M5 7h14M8 12h8M10.5 17h3",
   forward: "M9 5l7 7-7 7",
   food: "M7 4v16M4 4v5a3 3 0 0 0 6 0V4M17 4c-3 2-3 7 0 9v7",
   goal: "M6 21V4M6 5h11l-2.5 4 2.5 4H6",
@@ -27,6 +28,7 @@ const paths = {
   weight:
     "M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM7 12a5 5 0 0 1 10 0zM12 12l2-2.5",
   health: "M4 12h4l2-6 4 12 2-6h4",
+  more: "M5 11.6v.8M4.6 12h.8M12 11.6v.8M11.6 12h.8M19 11.6v.8M18.6 12h.8",
   pill: "M10 5l9 9a3.5 3.5 0 0 1-5 5l-9-9a3.5 3.5 0 0 1 5-5zM14.5 9.5l-5 5",
   workout: "M7 6v12M4 9v6M17 6v12M20 9v6M7 12h10",
   wallet:
@@ -43,7 +45,7 @@ export function Icon({ name }: { name: IconName }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="2.4"
       strokeLinecap="round"
       strokeLinejoin="round"
       className="size-5 shrink-0"
