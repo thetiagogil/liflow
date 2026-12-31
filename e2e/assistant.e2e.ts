@@ -128,7 +128,7 @@ test("an assistant does only what the person allows, until it is disconnected", 
   expect(await use(key, "add_logs", { logs: [later] })).toMatchObject({
     isError: true,
   });
-  await page.goto("/body");
+  await page.goto("/fitness");
   await expect(page.getByLabel("Almoço", { exact: true })).toHaveValue(
     "Arroz e peixe",
   );

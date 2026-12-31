@@ -212,7 +212,7 @@ from (values
 
 -- The last days of Ana's body, up to yesterday. Rui has not agreed yet.
 insert into public.health_agreements (owner_id, text_version, tracks) values
-  ('00000000-0000-0000-0000-000000000001', 2, '{weight,sleep,food,workouts,pains,medicines}');
+  ('00000000-0000-0000-0000-000000000001', 3, '{weight,sleep,food,workouts,pains,medicines}');
 insert into public.weights (owner_id, day, grams)
 select '00000000-0000-0000-0000-000000000001', current_date - days_ago, grams
 from (values
@@ -257,3 +257,14 @@ from (values
 insert into public.plan_ticks (owner_id, item_id, day)
 select '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000503', current_date - days_ago
 from generate_series(0, 4) as days_ago;
+insert into public.appointments (owner_id, day, starts_at, name, place, note)
+select '00000000-0000-0000-0000-000000000001', current_date + days, starts_at::time, name, place, note
+from (values
+  (6, '10:30', 'Dentista', 'Clínica do bairro', ''), (33, null, 'Análises', '', 'Em jejum'),
+  (-172, '10:00', 'Dentista', 'Clínica do bairro', 'Limpeza'), (-95, '16:15', 'Médico de família', 'Centro de saúde', ''),
+  (-355, '09:30', 'Dentista', 'Clínica do bairro', '')
+) as appointments (days, starts_at, name, place, note);
+insert into public.vaccines (owner_id, day, name, next_on, note)
+select '00000000-0000-0000-0000-000000000001', current_date - days_ago, name, current_date + next_in, note
+from (values (75, 'Gripe', 290, ''), (1200, 'Tétano', 2450, 'Reforço'), (440, 'Gripe', -75, ''))
+  as vaccines (days_ago, name, next_in, note);

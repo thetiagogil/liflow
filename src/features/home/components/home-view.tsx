@@ -33,7 +33,9 @@ export function HomeView({ today, blocks, dates }: HomeViewProps) {
   const done = plan.filter(({ isDone }) => isDone).length;
   const toLog = blocks.flatMap(({ home }) => home.toLog);
   const logged = blocks.flatMap(({ home }) => home.logged);
-  const next = blocks.flatMap(({ home }) => home.next);
+  const next = blocks
+    .flatMap(({ home }) => home.next)
+    .toSorted((a, b) => a.day.localeCompare(b.day));
   const title = chooseTitle({
     toLog: toLog.length,
     logged: logged.length,

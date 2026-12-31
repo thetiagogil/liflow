@@ -5,7 +5,7 @@ import { expect, test, vi } from "vitest";
 import { CalendarPage } from "@/features/calendar/components/calendar-page";
 import { readDates } from "@/features/calendar/server/dates";
 import { HomeView } from "@/features/home/components/home-view";
-import { body } from "@/modules/body/module";
+import { fitness, health } from "@/modules/body/module";
 import { finance } from "@/modules/finance/module";
 import { defaultLocale, timeZone } from "@/shared/i18n/config";
 import messages from "@/shared/i18n/pt.json";
@@ -23,7 +23,7 @@ vi.mock("@/features/goals/server/goals", () => ({
 /** What one more module would have in its own file. It is never shipped. */
 const garden: AppModule = {
   name: "garden.name" as TextName,
-  colour: "body",
+  colour: "fitness",
   icon: "summary",
   pages: [
     { name: "garden.today" as TextName, icon: "summary", href: "/garden" },
@@ -86,7 +86,7 @@ function renderMenus(address: string) {
 }
 
 test("the modules have only the pages that work", () => {
-  expect(modules).toEqual([finance, body]);
+  expect(modules).toEqual([finance, fitness, health]);
   expect(finance.pages.map(({ href }) => href)).toEqual([
     "/finance",
     "/finance/entries",
@@ -94,13 +94,18 @@ test("the modules have only the pages that work", () => {
     "/finance/accounts",
     "/finance/plan",
   ]);
-  expect(body.pages.map(({ href }) => href)).toEqual([
-    "/body",
-    "/body/plan",
-    "/body/weight",
-    "/body/food",
-    "/body/workouts",
-    "/body/health",
+  expect(fitness.pages.map(({ href }) => href)).toEqual([
+    "/fitness",
+    "/fitness/plan",
+    "/fitness/weight",
+    "/fitness/food",
+    "/fitness/workouts",
+  ]);
+  expect(health.pages.map(({ href }) => href)).toEqual([
+    "/health",
+    "/health/wellbeing",
+    "/health/appointments",
+    "/health/vaccines",
   ]);
 });
 
@@ -136,7 +141,7 @@ test("a new module gets its place in the menus", () => {
   expect(renderMenus("/").text).toContain("Jardim");
 
   const inside = renderMenus("/garden/plants");
-  expect(inside.html).toContain('data-module="body"');
+  expect(inside.html).toContain('data-module="fitness"');
   expect(inside.text).toContain("Plantas");
   expect(inside.text).not.toContain("Resumo");
 });
@@ -189,6 +194,6 @@ test("the dates of a new module show in the calendar", async () => {
   expect(text).toContain("|Terça, 5 de janeiro");
   expect(text).toContain("|Colher|");
   expect(html).toContain('href="#d2027-01-05"');
-  expect(html).toContain('data-module="body"');
+  expect(html).toContain('data-module="fitness"');
   expect(html).toContain('href="/garden/plants"');
 });

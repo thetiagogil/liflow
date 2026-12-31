@@ -7,26 +7,31 @@ import { Button } from "@/shared/components/button";
 import { ChoiceField } from "@/shared/components/choice-field";
 import { useCloseDialog } from "@/shared/components/dialog";
 import { readDayName, today } from "@/shared/utils/date";
+import { CareForm } from "../../care/components/care-form";
+import { careKinds, type CareKind } from "../../care/domain/care";
 import type { RecordKind } from "../domain/record";
 import { RecordForm } from "./record-form";
 
+type AddKind = RecordKind | CareKind;
+
 type AddWindowRecordsProps = {
-  /** The ones this person logs. */
-  kinds: RecordKind[];
+  /** The first page of the module. */
+  page: "/fitness" | "/health";
+  /** What this person can add. */
+  kinds: AddKind[];
 };
 
 /**
- * What the body module puts in the add window of the app. Weight, sleep and
+ * What one of the two modules puts in the add window of the app. Weight, sleep and
  * food are not added: they are filled in on the page of the day.
  */
-export function AddWindowRecords({ kinds }: AddWindowRecordsProps) {
+export function AddWindowRecords({ page, kinds }: AddWindowRecordsProps) {
   const t = useTranslations("body");
   const close = useCloseDialog();
   const [chosen, setChosen] = useState(kinds[0]);
   const openDay = useSearchParams().get("day");
   // On the page of an earlier day, that is the day to add to.
-  const day =
-    usePathname() === "/body" ? readDayName(openDay, today()) : today();
+  const day = usePathname() === page ? readDayName(openDay, today()) : today();
 
   return (
     <div className="flex flex-col gap-5">
@@ -36,18 +41,27 @@ export function AddWindowRecords({ kinds }: AddWindowRecordsProps) {
           name="what"
           options={kinds.map((kind) => ({
             value: kind,
-            label: t(`records.${kind}.one`),
+            label: isCare(kind)
+              ? t(`care.${kind}.one`)
+              : t(`records.${kind}.one`),
           }))}
           value={chosen}
-          onValueChange={(value) => setChosen(value as RecordKind)}
+          onValueChange={(value) => setChosen(value as AddKind)}
         />
       )}
-      {chosen && (
-        <RecordForm key={chosen} kind={chosen} day={day} onSaved={close} />
-      )}
-      <Button look="soft" wide href="/body" onClick={close}>
+      {chosen &&
+        (isCare(chosen) ? (
+          <CareForm key={chosen} kind={chosen} onSaved={close} />
+        ) : (
+          <RecordForm key={chosen} kind={chosen} day={day} onSaved={close} />
+        ))}
+      <Button look="soft" wide href={page} onClick={close}>
         {t("goToDay")}
       </Button>
     </div>
   );
+}
+
+function isCare(kind: AddKind): kind is CareKind {
+  return careKinds.some((one) => one === kind);
 }

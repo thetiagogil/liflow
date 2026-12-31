@@ -2,7 +2,9 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { Button } from "@/shared/components/button";
 import { Card } from "@/shared/components/card";
+import { EmptyMessage } from "@/shared/components/empty-message";
 import { PageHeader } from "@/shared/components/page-header";
 import { WeekButtons } from "@/shared/components/week-buttons";
 import { WeekDays } from "@/shared/components/week-days";
@@ -23,14 +25,24 @@ type DayPageProps = {
   logged: BodyDay;
   /** The days of this week that have something. */
   done: string[];
+  /** What this person logs in the open module. */
   tracks: Track[];
+  /** The first page of that module. */
+  page: "/fitness" | "/health";
 };
 
 /** One field that failed matters more than the others that were saved. */
 const worstFirst = ["failed", "saving", "saved"] as const;
 
 /** Hoje: what do I log for this day? The fields save by themselves. */
-export function DayPage({ today, day, logged, done, tracks }: DayPageProps) {
+export function DayPage({
+  today,
+  day,
+  logged,
+  done,
+  tracks,
+  page,
+}: DayPageProps) {
   const t = useTranslations("body");
   const [statuses, setStatuses] = useState<Record<string, SaveStatus>>({});
   const status = worstFirst.find((one) =>
@@ -58,10 +70,18 @@ export function DayPage({ today, day, logged, done, tracks }: DayPageProps) {
             {status && t(`day.status.${status}`)}
           </p>
         }
-        actions={<WeekButtons page="/body" day={day} today={today} />}
+        actions={<WeekButtons {...{ page, day, today }} />}
       >
-        <WeekDays page="/body" day={day} today={today} done={done} />
+        <WeekDays {...{ page, day, today, done }} />
       </PageHeader>
+      {tracks.length === 0 && (
+        <EmptyMessage
+          boxed
+          title={t("day.emptyTitle")}
+          detail={t("day.emptyDetail")}
+          action={<Button href="/account">{t("day.choose")}</Button>}
+        />
+      )}
       {/* One column for each group that this person logs. */}
       <div className="flex flex-col gap-x-10 gap-y-8 *:min-w-0 @3xl:flex-row @3xl:*:flex-1 @3xl:*:first:flex-[1.25] @3xl:*:nth-2:flex-[1.1]">
         {(has("weight") || has("sleep")) && (

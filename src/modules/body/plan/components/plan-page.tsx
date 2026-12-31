@@ -44,13 +44,13 @@ export function PlanPage({
         title={t("title")}
         actions={
           <>
-            <WeekButtons page="/body/plan" {...{ day, today }} />
+            <WeekButtons page="/fitness/plan" {...{ day, today }} />
             <AddPlanItem logsWorkouts={logsWorkouts} />
           </>
         }
       >
         <WeekDays
-          page="/body/plan"
+          page="/fitness/plan"
           {...{ day, today }}
           done={plan.ticks.map((tick) => tick.day)}
         />

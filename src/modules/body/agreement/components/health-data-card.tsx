@@ -17,7 +17,7 @@ export async function HealthDataCard() {
         agreement ? (
           <ManageButton tracks={agreement.tracks} askDays={agreement.askDays} />
         ) : (
-          <Button look="soft" href="/body">
+          <Button look="soft" href="/fitness">
             {t("open")}
           </Button>
         )

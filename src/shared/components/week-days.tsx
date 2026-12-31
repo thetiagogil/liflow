@@ -3,7 +3,7 @@ import Link from "next/link";
 import { addDays, weekdays, weekStart } from "../utils/date";
 
 type WeekDaysProps = {
-  /** The page they open, such as "/body". */
+  /** The page they open, such as "/fitness". */
   page: string;
   /** The day that is open. */
   day: string;

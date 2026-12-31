@@ -13,7 +13,7 @@ test("something is planned, ticked on Início and logged", async ({
   void home;
   const { database } = person;
   await database.from("health_agreements").insert(agreement).throwOnError();
-  await page.goto("/body/plan");
+  await page.goto("/fitness/plan");
   await expect(page.getByText("Ainda sem plano")).toBeVisible();
 
   const window = page.getByRole("dialog");
@@ -99,7 +99,7 @@ test("changing the plan keeps the days before as they were", async ({
     .insert({ item_id: walk!.id, day: before })
     .throwOnError();
 
-  await page.goto("/body/plan");
+  await page.goto("/fitness/plan");
   const window = page.getByRole("dialog");
   await page.getByRole("button", { name: /^Caminhada/ }).click();
   await window.getByLabel("Atividade").last().fill("Corrida");
@@ -107,7 +107,7 @@ test("changing the plan keeps the days before as they were", async ({
   await expect(window).toHaveCount(0);
   await expect(page.getByRole("checkbox", { name: "Corrida" })).toBeVisible();
 
-  await page.goto(`/body/plan?day=${before}`);
+  await page.goto(`/fitness/plan?day=${before}`);
   await expect(page.getByRole("checkbox", { name: "Caminhada" })).toBeChecked();
   await expect(page.getByRole("checkbox", { name: "Corrida" })).toHaveCount(0);
 
@@ -130,9 +130,9 @@ test("who agreed to the text without the plan is asked again", async ({
   const agreements = person.database.from("health_agreements");
   await agreements.insert({ ...agreement, text_version: 1 }).throwOnError();
 
-  await page.goto("/body");
+  await page.goto("/fitness");
   await expect(page.getByLabel("Peso", { exact: true })).toBeVisible();
-  await page.goto("/body/plan");
+  await page.goto("/fitness/plan");
   await expect(page.getByText("O consentimento foi atualizado")).toBeVisible();
   await page.getByRole("button", { name: "Continuar" }).click();
   await expect(page.getByRole("main").getByRole("alert")).toContainText(
@@ -143,7 +143,7 @@ test("who agreed to the text without the plan is asked again", async ({
   await page.getByRole("button", { name: "Continuar" }).click();
   await expect(page.getByText("Ainda sem plano")).toBeVisible();
   const { data } = await agreements.select().single();
-  expect(data).toMatchObject({ text_version: 2, tracks });
+  expect(data).toMatchObject({ text_version: 3, tracks });
 });
 
 test("the plan has room for a finger and for large text", async ({
@@ -168,8 +168,8 @@ test("the plan has room for a finger and for large text", async ({
 
   for (const address of [
     "/",
-    "/body/plan",
-    `/body/plan?day=${addDays(today(), -7)}`,
+    "/fitness/plan",
+    `/fitness/plan?day=${addDays(today(), -7)}`,
   ]) {
     await page.goto(address);
     expect(await findProblems(page), address).toEqual([]);

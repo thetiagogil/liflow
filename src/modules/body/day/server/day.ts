@@ -1,4 +1,5 @@
 import { createClient } from "@/platform/supabase/server";
+import type { Track } from "../../agreement/domain/agreement";
 import {
   readMedicines,
   readPains,
@@ -72,24 +73,29 @@ export async function readDay(day: string): Promise<BodyDay> {
   };
 }
 
-const tables = [
-  "weights",
-  "nights",
-  "meals",
-  "workouts",
-  "pains",
-  "medicines",
-] as const;
+const tables = {
+  weight: "weights",
+  sleep: "nights",
+  food: "meals",
+  workouts: "workouts",
+  pains: "pains",
+  medicines: "medicines",
+} as const satisfies Record<Track, string>;
 
-/** The days between two that have something logged. */
+/** The days between two that have one of these logged. */
 export async function readLoggedDays(
   from: string,
   to: string,
+  tracks: Track[],
 ): Promise<string[]> {
   const supabase = await createClient();
   const answers = await Promise.all(
-    tables.map((table) =>
-      supabase.from(table).select("day").gte("day", from).lte("day", to),
+    tracks.map((track) =>
+      supabase
+        .from(tables[track])
+        .select("day")
+        .gte("day", from)
+        .lte("day", to),
     ),
   );
   const days = answers.flatMap(({ data, error }) => {

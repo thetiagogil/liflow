@@ -30,7 +30,8 @@
 
   /* One colour per module, for its lines and titles. */
   --color-finance: #0a7438;
-  --color-body: #087080;
+  --color-fitness: #087080;
+  --color-health: #7447d1;
   /* For small pictures and shares of a whole. See `Tile`. */
   --color-violet: #7447d1;
   --color-green: #1a8045;
@@ -97,12 +98,20 @@
     --color-canvas: #d6f4df;
   }
 
-  [data-module="body"],
-  body:has([data-open-module="body"]) {
-    --color-module: var(--color-body);
-    --color-accent: var(--color-body);
+  [data-module="fitness"],
+  body:has([data-open-module="fitness"]) {
+    --color-module: var(--color-fitness);
+    --color-accent: var(--color-fitness);
     --color-accent-strong: #065a67;
     --color-canvas: #d3f2f4;
+  }
+
+  [data-module="health"],
+  body:has([data-open-module="health"]) {
+    --color-module: var(--color-health);
+    --color-accent: var(--color-health);
+    --color-accent-strong: #5c33b3;
+    --color-canvas: #ebe3ff;
   }
 
   :focus-visible {

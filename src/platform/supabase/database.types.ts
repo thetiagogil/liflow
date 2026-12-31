@@ -40,6 +40,48 @@ export type Database = {
         };
         Relationships: [];
       };
+      appointments: {
+        Row: {
+          created_at: string;
+          day: string;
+          id: string;
+          name: string;
+          note: string;
+          owner_id: string;
+          place: string;
+          starts_at: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          day: string;
+          id?: string;
+          name: string;
+          note?: string;
+          owner_id?: string;
+          place?: string;
+          starts_at?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          day?: string;
+          id?: string;
+          name?: string;
+          note?: string;
+          owner_id?: string;
+          place?: string;
+          starts_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "appointments_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "health_agreements";
+            referencedColumns: ["owner_id"];
+          },
+        ];
+      };
       assistant_keys: {
         Row: {
           agreed_at: string;
@@ -846,6 +888,45 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "people";
             referencedColumns: ["owner_id", "id"];
+          },
+        ];
+      };
+      vaccines: {
+        Row: {
+          created_at: string;
+          day: string;
+          id: string;
+          name: string;
+          next_on: string | null;
+          note: string;
+          owner_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          day: string;
+          id?: string;
+          name: string;
+          next_on?: string | null;
+          note?: string;
+          owner_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          day?: string;
+          id?: string;
+          name?: string;
+          next_on?: string | null;
+          note?: string;
+          owner_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "vaccines_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "health_agreements";
+            referencedColumns: ["owner_id"];
           },
         ];
       };
