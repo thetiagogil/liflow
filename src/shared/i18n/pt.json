@@ -949,5 +949,15 @@
   },
   "tick": {
     "failed": "Não foi possível guardar. Tenta novamente."
+  },
+  "modules": {
+    "title": "Módulos",
+    "choose": "Os módulos que usas",
+    "detail": "Um módulo desligado deixa de aparecer na app. Os dados são mantidos, e pelo menos um fica ligado.",
+    "about": {
+      "finance": "Movimentos, contas, listas e orçamentos",
+      "fitness": "Peso, comida, treinos e plano semanal",
+      "health": "Sono, dores, medicação, consultas e vacinas"
+    }
   }
 }

@@ -1306,6 +1306,10 @@ export type Database = {
           spent_cents: number;
         }[];
       };
+      turn_module: {
+        Args: { in_module: string; in_on: boolean };
+        Returns: undefined;
+      };
       write_body_logs: {
         Args: { in_action: string; in_key: string; in_logs: Json };
         Returns: Json;

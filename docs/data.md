@@ -12,7 +12,7 @@ Everything is on Supabase. There is no database on the phone.
 
 | Table               | One row is                                                                                                                                                                              |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `profiles`          | How the app is set up for a person                                                                                                                                                      |
+| `profiles`          | How the app is set up for a person, with the modules they use. One that is off is hidden, and keeps its data                                                                            |
 | `accounts`          | A place a person keeps money in, with what it had at the start. It is archived, never deleted                                                                                           |
 | `categories`        | What money was spent on or where it came from. Everyone starts with ten. It is hidden, never deleted                                                                                    |
 | `entries`           | Money that came in, went out or moved between two accounts, and what an investment won or lost: kind, cents, day, account, the other account, category and note                         |

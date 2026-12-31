@@ -78,6 +78,7 @@ export function Menus({
       showName={showName}
       items={[
         { label: t("account.title"), href: "/account" },
+        { label: t("modules.title"), href: "/modules" },
         { label: t("auth.logOut"), onSelect: onLogOut },
       ]}
     />
