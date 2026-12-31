@@ -11,6 +11,8 @@ type CheckboxFieldProps = {
   value?: string;
   checked: boolean;
   onCheckedChange: (checked: boolean) => void;
+  /** Shows these few letters in a circle, for several side by side. */
+  circle?: string;
 };
 
 /** Something that is on or off. */
@@ -21,9 +23,12 @@ export function CheckboxField({
   value,
   checked,
   onCheckedChange,
+  circle,
 }: CheckboxFieldProps) {
   return (
-    <label className="relative flex min-h-11 min-w-11 cursor-pointer items-center gap-3 rounded-md has-focus-visible:outline-2 has-focus-visible:outline-accent">
+    <label
+      className={`relative flex min-h-11 min-w-11 cursor-pointer items-center has-focus-visible:outline-2 has-focus-visible:outline-accent ${circle ? "size-11 justify-center rounded-full bg-canvas text-sm font-medium text-accent transition-colors has-checked:bg-accent has-checked:text-surface" : "gap-3 rounded-md"}`}
+    >
       <input
         type="checkbox"
         name={name}
@@ -32,13 +37,19 @@ export function CheckboxField({
         onChange={(event) => onCheckedChange(event.target.checked)}
         className="absolute inset-0 cursor-pointer opacity-0"
       />
-      <span
-        aria-hidden="true"
-        className={`flex size-7 shrink-0 items-center justify-center rounded-sm border-2 ${checked ? "border-accent bg-accent text-surface" : "border-edge"}`}
-      >
-        {checked && <Icon name="check" />}
+      {circle ? (
+        <span aria-hidden="true">{circle}</span>
+      ) : (
+        <span
+          aria-hidden="true"
+          className={`flex size-7 shrink-0 items-center justify-center rounded-sm border-2 ${checked ? "border-accent bg-accent text-surface" : "border-edge"}`}
+        >
+          {checked && <Icon name="check" />}
+        </span>
+      )}
+      <span className={hideLabel || circle ? "sr-only" : undefined}>
+        {label}
       </span>
-      <span className={hideLabel ? "sr-only" : undefined}>{label}</span>
     </label>
   );
 }

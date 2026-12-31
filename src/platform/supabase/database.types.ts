@@ -298,6 +298,7 @@ export type Database = {
       health_agreements: {
         Row: {
           agreed_at: string;
+          ask_on: string[];
           owner_id: string;
           text_version: number;
           tracks: string[];
@@ -305,12 +306,14 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           agreed_at?: string;
+          ask_on?: string[];
           owner_id?: string;
           text_version: number;
           tracks: string[];
         };
         Update: {
           agreed_at?: string;
+          ask_on?: string[];
           owner_id?: string;
           text_version?: number;
           tracks?: string[];

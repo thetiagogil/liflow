@@ -11,6 +11,7 @@ import { PageHeader } from "@/shared/components/page-header";
 import { useSave } from "@/shared/utils/use-save";
 import { agree } from "../actions/agreement";
 import { trackNames } from "../domain/agreement";
+import { firstAskDays } from "../domain/ask-days";
 import { TrackFields } from "./track-fields";
 
 /** What the body module shows until the person agrees to keep health data. */
@@ -43,7 +44,7 @@ export function AgreementPage() {
           </div>
         </Card>
         <Card title={t("tracks.title")}>
-          <TrackFields first={trackNames} />
+          <TrackFields first={trackNames} askDays={firstAskDays} />
         </Card>
       </CardGrid>
     </form>

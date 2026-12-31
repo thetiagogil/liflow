@@ -26,6 +26,13 @@ export function ChoiceExample() {
         checked={isHidden}
         onCheckedChange={setIsHidden}
       />
+      <CheckboxField
+        label="Segunda"
+        circle="seg"
+        name="isMonday"
+        checked={isHidden}
+        onCheckedChange={setIsHidden}
+      />
     </div>
   );
 }

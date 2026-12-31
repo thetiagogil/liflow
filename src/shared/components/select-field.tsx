@@ -22,6 +22,7 @@ export function SelectField({
   return (
     <FieldFrame {...frame}>
       <FieldBox
+        layout={frame.layout}
         room="pr-10"
         value={value}
         required={required}

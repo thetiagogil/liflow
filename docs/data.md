@@ -26,7 +26,7 @@ Everything is on Supabase. There is no database on the phone.
 | `budgets`           | The most a person wants to spend in a category each month                                                                                                       |
 | `goals`             | What a person saves for, with an amount and a date. It belongs to the whole app or to one module                                                                |
 | `goal_moves`        | Money set aside for a goal, or taken back. No account changes                                                                                                   |
-| `health_agreements` | The yes of a person to keep their health data: the day, which text they read, and what they want to log                                                         |
+| `health_agreements` | The yes of a person to keep their health data: the day, which text they read, what they want to log, and on which days                                          |
 | `weights`           | What a person weighed on a day, in grams                                                                                                                        |
 | `nights`            | A night, on the day the person woke up: the two hours, and how rested from 1 to 5                                                                               |
 | `meals`             | What was eaten at one meal of a day                                                                                                                             |
@@ -55,6 +55,7 @@ Everything in the body module is health data, so it has its own agreement.
 3. Taking it back, on the page Conta, deletes the agreement, and all the health data goes with it.
 4. When what they agree to changes, the text in `pt.json` changes together with `textVersion` in `src/modules/body/agreement/domain/agreement.ts`.
 5. Each person chooses what they log. What they turn off is hidden, not deleted.
+6. Each thing has its own days of the week, or none. Início asks for it only on those, until it is logged. A day that passed is not asked again.
 
 ## Database commands
 

@@ -56,7 +56,7 @@ Each page answers one question. What doesn't answer it goes on another page.
 | `TextField`     | One line of text, or more when it grows, with its label, hint, error and a small link. The label is above it, or beside it for a page that is filled in little by little                  |
 | `SelectField`   | One choice from a list                                                                                                                                                                    |
 | `ChoiceField`   | One choice of two to five, all in sight, as a line of words or as circles beside the label                                                                                                |
-| `CheckboxField` | Something on or off, or one of a list where several can be on                                                                                                                             |
+| `CheckboxField` | Something on or off, or one of a list where several can be on. A few letters in a circle when they stand side by side                                                                     |
 | `MoneyField`    | An amount in euros. Reads `18,60` and gives 1860 cents                                                                                                                                    |
 | `FormError`     | What went wrong with a whole form, above its button                                                                                                                                       |
 | `TextLink`      | A link in words that opens a page                                                                                                                                                         |
