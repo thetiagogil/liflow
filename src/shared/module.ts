@@ -34,8 +34,20 @@ type HomeTask = {
   skip?: { label: string; run: () => Promise<void> };
 };
 
+/** Something planned for today, which is ticked right there. */
+type HomePlanItem = {
+  id: string;
+  title: string;
+  detail?: string;
+  isDone: boolean;
+  /** A server action. It gives whether it was saved. */
+  tick: (isDone: boolean) => Promise<boolean>;
+};
+
 /** What a module gives to Início. */
 export type ModuleHome = {
+  /** What the person planned for today, done or not. */
+  plan?: HomePlanItem[];
   toLog: HomeTask[];
   logged: HomeItem[];
   /** The day is such as "2026-12-30". */

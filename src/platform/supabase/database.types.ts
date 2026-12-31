@@ -621,6 +621,95 @@ export type Database = {
         };
         Relationships: [];
       };
+      plan_items: {
+        Row: {
+          created_at: string;
+          days: string[];
+          ends_on: string | null;
+          id: string;
+          minutes: number | null;
+          owner_id: string;
+          starts_on: string;
+          title: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          days: string[];
+          ends_on?: string | null;
+          id?: string;
+          minutes?: number | null;
+          owner_id?: string;
+          starts_on: string;
+          title: string;
+        };
+        Update: {
+          created_at?: string;
+          days?: string[];
+          ends_on?: string | null;
+          id?: string;
+          minutes?: number | null;
+          owner_id?: string;
+          starts_on?: string;
+          title?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "plan_items_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "health_agreements";
+            referencedColumns: ["owner_id"];
+          },
+        ];
+      };
+      plan_ticks: {
+        Row: {
+          day: string;
+          item_id: string;
+          owner_id: string;
+          ticked_at: string;
+          workout_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          day: string;
+          item_id: string;
+          owner_id?: string;
+          ticked_at?: string;
+          workout_id?: string | null;
+        };
+        Update: {
+          day?: string;
+          item_id?: string;
+          owner_id?: string;
+          ticked_at?: string;
+          workout_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "plan_ticks_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "health_agreements";
+            referencedColumns: ["owner_id"];
+          },
+          {
+            foreignKeyName: "plan_ticks_owner_id_item_id_fkey";
+            columns: ["owner_id", "item_id"];
+            isOneToOne: false;
+            referencedRelation: "plan_items";
+            referencedColumns: ["owner_id", "id"];
+          },
+          {
+            foreignKeyName: "plan_ticks_workout_id_fkey";
+            columns: ["workout_id"];
+            isOneToOne: false;
+            referencedRelation: "workouts";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       profiles: {
         Row: {
           created_at: string;
@@ -950,6 +1039,7 @@ export type Database = {
           tracks: string[];
         }[];
       };
+      end_plan_item: { Args: { in_id: string }; Returns: undefined };
       export_account: { Args: Record<PropertyKey, never>; Returns: Json };
       find_entries: {
         Args: {
@@ -1004,6 +1094,10 @@ export type Database = {
         Args: { first_day: string; in_key: string; last_day: string };
         Returns: Json;
       };
+      renew_health_agreement: {
+        Args: { in_version: number };
+        Returns: undefined;
+      };
       repeat_dates: {
         Args: { every: string; last_day: string; starts_on: string };
         Returns: string[];
@@ -1026,8 +1120,21 @@ export type Database = {
         };
         Returns: string;
       };
+      save_plan_item: {
+        Args: {
+          in_days: string[];
+          in_id: string;
+          in_minutes: number;
+          in_title: string;
+        };
+        Returns: undefined;
+      };
       skip_repeat: {
         Args: { due_on: string; in_repeat: string };
+        Returns: undefined;
+      };
+      tick_plan_item: {
+        Args: { in_day: string; in_done: boolean; in_id: string };
         Returns: undefined;
       };
       total_entries: {

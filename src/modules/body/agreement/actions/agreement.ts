@@ -31,6 +31,20 @@ export async function agree(form: FormData): Promise<AgreementProblem | null> {
   return null;
 }
 
+/** Keeps the yes to a newer text. What the person logs stays the same. */
+export async function renew(form: FormData): Promise<AgreementProblem | null> {
+  if (form.get("agree") !== "on") return "agree";
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("renew_health_agreement", {
+    in_version: textVersion,
+  });
+  if (error) return "unavailable";
+
+  revalidatePath("/", "layout");
+  return null;
+}
+
 /** Changes what the person logs, and on which days. What they logged before stays. */
 export async function saveTracks(
   form: FormData,

@@ -1,7 +1,5 @@
-import { findWeekday, weekdays } from "@/shared/utils/date";
+import { findWeekday, weekdays, type Weekday } from "@/shared/utils/date";
 import { trackNames, type Track } from "./agreement";
-
-type Weekday = (typeof weekdays)[number];
 
 /** On which days Início asks for each thing. None is only when it happens. */
 export type AskDays = Record<Track, Weekday[]>;

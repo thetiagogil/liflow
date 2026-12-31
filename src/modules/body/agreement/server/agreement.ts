@@ -14,13 +14,14 @@ export const readAgreement = cache(
     const supabase = await createClient();
     const { data, error } = await supabase
       .from("health_agreements")
-      .select("agreed_at, tracks, ask_on")
+      .select("agreed_at, text_version, tracks, ask_on")
       .maybeSingle();
     if (error) throw error;
 
     return (
       data && {
         agreedOn: today(new Date(data.agreed_at)),
+        textVersion: data.text_version,
         tracks: data.tracks as Track[],
         askDays: readAskDays(data.ask_on),
       }

@@ -4,6 +4,8 @@ import { Icon } from "./icon";
 
 type CheckboxFieldProps = {
   label: string;
+  /** More about it, below the label. */
+  detail?: string;
   /** Keeps the label only for screen readers, when a row says it already. */
   hideLabel?: boolean;
   name: string;
@@ -20,6 +22,7 @@ type CheckboxFieldProps = {
 /** Something that is on or off. */
 export function CheckboxField({
   label,
+  detail,
   hideLabel = false,
   name,
   value,
@@ -51,8 +54,11 @@ export function CheckboxField({
           {checked && <Icon name="check" />}
         </span>
       )}
-      <span className={hideLabel || circle ? "sr-only" : undefined}>
+      <span
+        className={hideLabel || circle ? "sr-only" : "min-w-0 wrap-anywhere"}
+      >
         {label}
+        {detail && <span className="block text-sm text-muted">{detail}</span>}
       </span>
     </label>
   );

@@ -3,7 +3,7 @@ import { findBadBoxes, findProblems } from "./checks";
 import { expect, test } from "./person";
 
 const tracks = ["weight", "sleep", "food", "workouts", "pains", "medicines"];
-const agreement = { text_version: 1, tracks };
+const agreement = { text_version: 2, tracks };
 
 test("nothing opens before the person agrees, and it can be taken back", async ({
   page,
@@ -33,15 +33,12 @@ test("nothing opens before the person agrees, and it can be taken back", async (
   await page.getByRole("checkbox", { name: "Comida" }).uncheck();
   await page.getByRole("button", { name: "Continuar" }).click();
   await expect(page.getByRole("heading", { name: "Peso" })).toBeVisible();
-  await expect(menu.getByRole("link")).toHaveText([
-    "Hoje",
-    "Peso",
-    "Treinos",
-    "Saúde",
-  ]);
+  // On a phone, some of the others are in the window "Mais".
+  await expect(menu.getByRole("link", { name: "Peso" })).toBeVisible();
+  await expect(menu.getByRole("link", { name: "Comida" })).toHaveCount(0);
   const { data } = await agreements.select().single().throwOnError();
   expect(data).toMatchObject({
-    text_version: 1,
+    text_version: 2,
     tracks: tracks.filter((track) => track !== "food"),
   });
 

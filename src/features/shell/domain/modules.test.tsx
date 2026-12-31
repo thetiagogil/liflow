@@ -96,6 +96,7 @@ test("the modules have only the pages that work", () => {
   ]);
   expect(body.pages.map(({ href }) => href)).toEqual([
     "/body",
+    "/body/plan",
     "/body/weight",
     "/body/food",
     "/body/workouts",

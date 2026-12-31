@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { CheckboxField } from "@/shared/components/checkbox-field";
 import { SelectField } from "@/shared/components/select-field";
+import { WeekdaysField } from "@/shared/components/weekdays-field";
 import { weekdays } from "@/shared/utils/date";
 import { trackNames, type Track } from "../domain/agreement";
 import { firstAskDays, nameAskDay, type AskDays } from "../domain/ask-days";
@@ -89,24 +90,14 @@ function AskFields({ track, first }: { track: Track; first: AskDays[Track] }) {
           />
         ))}
       {chosen === "someDays" && (
-        <div className="flex w-full flex-wrap justify-between gap-y-2 pt-1 pb-3">
-          {weekdays.map((weekday) => (
-            <CheckboxField
-              key={weekday}
-              name="askOn"
-              value={nameAskDay(track, weekday)}
-              label={`${t(`body.tracks.${track}`)}, ${t(`calendar.weekdays.${weekday}.long`)}`}
-              circle={t(`calendar.weekdays.${weekday}.short`)}
-              checked={some.includes(weekday)}
-              onCheckedChange={(isOn) =>
-                setSome(
-                  isOn
-                    ? [...some, weekday]
-                    : some.filter((other) => other !== weekday),
-                )
-              }
-            />
-          ))}
+        <div className="w-full pt-1 pb-3">
+          <WeekdaysField
+            label={t(`body.tracks.${track}`)}
+            name="askOn"
+            nameValue={(weekday) => nameAskDay(track, weekday)}
+            chosen={some}
+            onChosenChange={setSome}
+          />
         </div>
       )}
     </>
