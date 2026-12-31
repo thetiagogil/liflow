@@ -7,7 +7,9 @@ import { expect, test } from "./person";
 
 async function save(page: Page, name: string) {
   const download = page.waitForEvent("download");
-  await page.getByRole("link", { name }).click();
+  const window = page.getByRole("dialog");
+  await window.getByText(name, { exact: true }).click();
+  await window.getByRole("link", { name: "Exportar" }).click();
   const file = await download;
 
   return {
@@ -45,19 +47,22 @@ test("a person takes everything out and deletes the account", async ({
   await expect(page.getByRole("main")).toContainText(person.email);
   expect(await findProblems(page)).toEqual([]);
 
-  const all = await save(page, "Exportar tudo");
+  await page.getByRole("button", { name: "Exportar" }).click();
+  expect(await findProblems(page)).toEqual([]);
+  const all = await save(page, "Todos os dados");
   expect(all.name).toBe(`liflow-${today()}.json`);
   const everything = JSON.parse(all.text);
   expect(everything.accounts).toHaveLength(1);
   expect(everything.entries[0]).toMatchObject({ cents: 1860, note: "Almoço" });
   expect(everything.categories).toHaveLength(10);
 
-  const table = await save(page, "Movimentos em CSV");
+  const table = await save(page, "Movimentos");
   expect(table.name).toBe(`liflow-movimentos-${today()}.csv`);
   expect(table.text).toContain(
     `${today()};Despesa;18,60;18,60;Banco;;;;Almoço\r\n`,
   );
 
+  await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Apagar conta" }).click();
   const window = page.getByRole("dialog");
   const word = window.getByLabel("Introduz APAGAR para confirmar");

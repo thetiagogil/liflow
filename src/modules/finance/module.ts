@@ -26,6 +26,12 @@ export const finance: AppModule = {
   ],
   loadHome,
   loadDates,
-  files: [{ name: "finance.entries.csv.name", href: "/finance/entries/csv" }],
+  files: [
+    {
+      name: "finance.entries.csv.name",
+      detail: "finance.entries.csv.detail",
+      href: "/finance/entries/csv",
+    },
+  ],
   AddContent: AddEntryContent,
 };

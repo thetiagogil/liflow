@@ -172,7 +172,8 @@
       "trip": "Viagem",
       "noTrip": "Nenhuma",
       "csv": {
-        "name": "Movimentos em CSV",
+        "name": "Movimentos",
+        "detail": "Todos os movimentos das Finanças, num ficheiro CSV que abre no Excel e no Numbers.",
         "ownShare": "A tua parte",
         "toAccount": "Para a conta",
         "person": "Pessoa"
@@ -442,7 +443,7 @@
     "save": "Guardar",
     "tracks": {
       "title": "O que queres registar e quando",
-      "change": "Escolher o que registo",
+      "change": "Gerir",
       "detail": "O Início só mostra cada registo nos dias escolhidos. O que retirares deixa de aparecer. Os registos anteriores são mantidos.",
       "when": "Frequência: {track}",
       "daily": "Todos os dias",
@@ -784,8 +785,11 @@
   "account": {
     "title": "Conta",
     "export": "Os teus dados",
-    "exportDetail": "Exporta uma cópia de todos os teus dados. O CSV abre no Excel e no Numbers.",
-    "exportAll": "Exportar tudo",
+    "exportDetail": "Exporta uma cópia dos teus dados.",
+    "exportStart": "Exportar",
+    "exportTitle": "Exportar dados",
+    "exportAll": "Todos os dados",
+    "exportAllDetail": "Uma cópia completa dos teus dados, num ficheiro JSON.",
     "delete": "Apagar conta",
     "deleteDetail": "Apaga o teu acesso e todos os teus dados.",
     "deleteTitle": "Apagar a conta?",

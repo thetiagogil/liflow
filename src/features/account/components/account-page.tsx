@@ -1,11 +1,11 @@
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import { Button } from "@/shared/components/button";
 import { Card } from "@/shared/components/card";
 import { CardGrid } from "@/shared/components/card-grid";
 import { PageHeader } from "@/shared/components/page-header";
 import type { AppModule } from "@/shared/module";
 import { DeleteAccount } from "./delete-account";
+import { ExportButton } from "./export-button";
 
 type AccountPageProps = {
   email: string;
@@ -25,18 +25,7 @@ export function AccountPage({ email, files, children }: AccountPageProps) {
       <CardGrid layout="one">
         <Card
           title={t("account.export")}
-          actions={
-            <>
-              <Button look="soft" href="/account/export" download>
-                {t("account.exportAll")}
-              </Button>
-              {files.map(({ name, href }) => (
-                <Button key={href} look="soft" href={href} download>
-                  {t(name)}
-                </Button>
-              ))}
-            </>
-          }
+          actions={<ExportButton files={files} />}
         >
           <p className="text-muted">{t("account.exportDetail")}</p>
         </Card>

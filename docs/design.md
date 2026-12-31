@@ -51,7 +51,7 @@ Each page answers one question. What doesn't answer it goes on another page.
 
 | Component       | Its job                                                                                                                                                                                   |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Button`        | Does something. Looks: main, soft, plain, which turn white on a coloured top. Sizes: medium (44 px), large (56 px), round (58 px, for the + of a phone). With an address, it opens a page |
+| `Button`        | Does something. Looks: main, soft, plain, and red, for what deletes for good. Sizes: medium (44 px), large (56 px), round (58 px, for the + of a phone). With an address, it opens a page |
 | `ConfirmButton` | Does what can't be undone, after asking in a window                                                                                                                                       |
 | `TextField`     | One line of text, or more when it grows, with its label, hint, error and a small link. The label is above it, or beside it for a page filled in little by little. Can be read-only        |
 | `SelectField`   | One choice from a list                                                                                                                                                                    |
@@ -78,7 +78,7 @@ Each page answers one question. What doesn't answer it goes on another page.
 | `MenuList`      | Holds every `MenuLink` of a menu, with a shape that slides to the open one                                                                                                                |
 | `MenuLink`      | One place in a menu: a row, in the bar of a phone, or in the window of what has no room in the bar                                                                                        |
 | `PersonMenu`    | The round initial of the person, which opens a small menu                                                                                                                                 |
-| `Icon`          | A small picture beside words                                                                                                                                                              |
+| `Icon`          | A small picture beside words, or the sign of another company                                                                                                                              |
 
 To see them all in every state, run `npm run dev` and open http://localhost:3000/components after logging in. That page doesn't exist online.
 

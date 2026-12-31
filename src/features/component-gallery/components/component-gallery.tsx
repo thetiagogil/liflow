@@ -99,6 +99,7 @@ export function ComponentGallery() {
         <div className="flex flex-wrap items-center gap-3">
           <Button>Guardar</Button>
           <Button look="soft">Editar</Button>
+          <Button look="danger">Apagar conta</Button>
           <Button look="plain">Cancelar</Button>
           <Button look="soft" href="/components">
             Abrir página

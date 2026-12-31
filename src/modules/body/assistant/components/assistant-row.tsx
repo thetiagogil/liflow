@@ -31,7 +31,7 @@ export function AssistantRow({ may }: { may: Ability[] | null }) {
   return (
     <>
       <ListRow
-        picture={<Tile icon="chat" colour="orange" />}
+        picture={<Tile icon="claude" colour="claude" />}
         title={t("name")}
         detail={
           may
