@@ -15,7 +15,7 @@ test("nothing opens before the person agrees, and it can be taken back", async (
 
   await page.goto("/body/weight");
   await expect(
-    page.getByRole("heading", { name: "Antes de usares o Corpo" }),
+    page.getByRole("heading", { name: "Antes de começar" }),
   ).toBeVisible();
   const menu = page.getByRole("navigation", { name: "Corpo" });
   await expect(menu.getByRole("link")).toHaveText(["Hoje"]);
@@ -24,7 +24,7 @@ test("nothing opens before the person agrees, and it can be taken back", async (
 
   await page.getByRole("button", { name: "Continuar" }).click();
   await expect(page.getByRole("main").getByRole("alert")).toContainText(
-    "tens de concordar",
+    "é necessário o teu consentimento",
   );
   expect((await agreements.select()).data).toEqual([]);
   expect(await findProblems(page)).toEqual([]);
@@ -57,10 +57,12 @@ test("nothing opens before the person agrees, and it can be taken back", async (
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(window).toHaveCount(0);
 
-  await page.getByRole("button", { name: "Deixar de concordar" }).click();
-  await expect(window).toContainText("nada volta");
-  await window.getByRole("button", { name: "Deixar de concordar" }).click();
-  await expect(page.getByText("Ainda não concordaste")).toBeVisible();
+  await page.getByRole("button", { name: "Retirar consentimento" }).click();
+  await expect(window).toContainText("apagados definitivamente");
+  await window.getByRole("button", { name: "Retirar consentimento" }).click();
+  await expect(
+    page.getByText("Ainda não deste o teu consentimento"),
+  ).toBeVisible();
   expect((await agreements.select()).data).toEqual([]);
   expect((await person.database.from("weights").select()).data).toEqual([]);
 });
@@ -72,13 +74,13 @@ test("a day is saved while it is filled in", async ({ page, person, home }) => {
     .insert(agreement)
     .throwOnError();
   await page.goto("/");
-  await expect(page.getByText("Como vai o teu corpo")).toBeVisible();
+  await expect(page.getByText("Registo do Corpo")).toBeVisible();
 
   await page.goto("/body");
   const saved = page.getByRole("status").getByText("Guardado", { exact: true });
   await page.getByLabel("Peso", { exact: true }).fill("7");
   await page.getByLabel("Almoço", { exact: true }).fill("Sopa");
-  await expect(page.getByText("Escreve um peso em quilos")).toBeVisible();
+  await expect(page.getByText("Introduz um peso em quilos")).toBeVisible();
   await expect(saved).toBeVisible();
   await page.getByLabel("Peso", { exact: true }).fill("78,1");
   await page.getByLabel("Deitaste-te").fill("23:30");
@@ -115,7 +117,7 @@ test("a day is saved while it is filled in", async ({ page, person, home }) => {
   await expect(page.getByLabel("Peso", { exact: true })).toHaveValue("78,1");
 
   await page.goto("/");
-  await expect(page.getByText("Como vai o teu corpo")).toHaveCount(0);
+  await expect(page.getByText("Registo do Corpo")).toHaveCount(0);
   await expect(page.getByText("peso médio desta semana")).toBeVisible();
 });
 
@@ -141,7 +143,7 @@ test("a workout is added, changed and deleted", async ({
   await window.getByLabel("Treino").last().fill("Corrida");
   await window.getByLabel("Duração").fill("muito");
   await window.getByRole("button", { name: "Guardar" }).click();
-  await expect(window.getByRole("alert")).toContainText("Escreve os minutos");
+  await expect(window.getByRole("alert")).toContainText("Introduz os minutos");
   expect(await findProblems(page)).toEqual([]);
   await window.getByLabel("Duração").fill("35");
   await page.keyboard.press("Enter");
@@ -179,11 +181,11 @@ test("a pain and a medicine show on the day and on Saúde", async ({
 
   await page.getByRole("button", { name: "Adicionar dor" }).click();
   await window.getByLabel("Onde").fill("Costas");
-  await window.getByLabel("Quanto dói").selectOption("3");
+  await window.getByLabel("Intensidade").selectOption("3");
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(window).toHaveCount(0);
   await page.getByRole("button", { name: "Adicionar medicação" }).click();
-  await window.getByLabel("O que tomaste").fill("Vitamina D");
+  await window.getByLabel("Medicamento").fill("Vitamina D");
   await window.getByLabel("Hora").fill("09:00");
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(window).toHaveCount(0);
@@ -294,14 +296,14 @@ test("what fails to save says so until it is saved", async ({
   );
   await lunch.fill("Arroz");
   await lunch.blur();
-  await expect(status).toHaveText("Não ficou guardado");
+  await expect(status).toHaveText("Não foi guardado");
   await dinner.fill("Sopa");
   await dinner.blur();
   await expect(async () => {
     const { data } = await person.database.from("meals").select();
     expect(data).toMatchObject([{ meal: "dinner" }]);
   }).toPass();
-  await expect(status).toHaveText("Não ficou guardado");
+  await expect(status).toHaveText("Não foi guardado");
 
   // It is tried again by itself.
   await expect(status).toHaveText("Guardado", { timeout: 10_000 });

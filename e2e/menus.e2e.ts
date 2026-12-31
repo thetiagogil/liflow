@@ -24,11 +24,11 @@ test("Início shows the day, and says when there is nothing yet", async ({
   page,
 }) => {
   await expect(
-    page.getByRole("heading", { name: "Ainda não há nada para registar" }),
+    page.getByRole("heading", { name: "Nada para registar" }),
   ).toBeVisible();
   await expect(page.getByText("O teu dia aparece aqui")).toBeVisible();
   await expect(page.getByText("Ainda sem contas.")).toBeVisible();
-  await expect(page.getByText("Ainda por começar.")).toBeVisible();
+  await expect(page.getByText("Por configurar.")).toBeVisible();
   await expect(
     page.getByText(/^\p{Lu}\p{Ll}+, \d+ de \p{Ll}+$/u),
   ).toBeVisible();
@@ -145,7 +145,9 @@ test("the menus work with the keyboard alone", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(page.getByRole("menuitem", { name: "Conta" })).toBeFocused();
   await page.keyboard.press("ArrowDown");
-  await expect(page.getByRole("menuitem", { name: "Sair" })).toBeFocused();
+  await expect(
+    page.getByRole("menuitem", { name: "Terminar sessão" }),
+  ).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL("/login");
 });
@@ -156,7 +158,10 @@ for (const address of pages) {
     expect(await findProblems(page)).toEqual([]);
 
     await page.getByRole("button", { name: "Conta de test-" }).click();
-    await expect(page.getByRole("menuitem")).toHaveText(["Conta", "Sair"]);
+    await expect(page.getByRole("menuitem")).toHaveText([
+      "Conta",
+      "Terminar sessão",
+    ]);
     // An open menu floats outside the parts of the page, which is right.
     expect(await findProblems(page, ["region"])).toEqual([]);
   });

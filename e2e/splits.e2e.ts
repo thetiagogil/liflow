@@ -50,7 +50,7 @@ test("splits an expense with a new person, who then pays back", async ({
   await expect(page.getByRole("dialog")).toContainText("Rui pagou-te");
   await expect(window.getByLabel("Valor")).toHaveValue("5,00");
   await window.getByRole("button", { name: "Guardar" }).click();
-  await expect(page.getByText("Está tudo acertado.")).toBeVisible();
+  await expect(page.getByText("Sem dívidas por acertar.")).toBeVisible();
   await expect(page.locator("dd").nth(1)).toHaveText("0,00 €");
   await expect(page.getByRole("link", { name: /^Banco/ })).toContainText(
     "94,99 €",
@@ -70,9 +70,11 @@ test("when someone else paid, only your share counts", async ({
   await expect(window.getByLabel("Conta")).toHaveCount(0);
   await window.getByLabel("Como dividir").selectOption("Percentagens");
   await window.getByLabel("Rui").last().fill("120");
-  await expect(window.getByRole("status")).toContainText("não batem certo");
+  await expect(window.getByRole("status")).toContainText(
+    "não corresponde ao valor",
+  );
   await window.getByRole("button", { name: "Guardar" }).click();
-  await expect(window.getByRole("alert")).toContainText("Vê a divisão");
+  await expect(window.getByRole("alert")).toContainText("Verifica a divisão");
   await window.getByLabel("Rui").last().fill("60");
   await expect(window.getByText("A tua parte: 12,00 €")).toBeVisible();
   await page.addStyleTag({ content: "html { font-size: 200% }" });
@@ -105,14 +107,14 @@ test("when someone else paid, only your share counts", async ({
 test("renames and hides a person", async ({ page, person }) => {
   await person.database.from("people").insert({ name: "Rui" }).throwOnError();
   await page.goto("/finance");
-  await page.getByRole("link", { name: "Quem deve o quê" }).click();
+  await page.getByRole("link", { name: "Dívidas" }).click();
   await page.getByRole("button", { name: "Rui" }).click();
   const window = page.getByRole("dialog");
   await window.getByLabel("Nome").fill("Vizinho");
-  await window.getByLabel("Esconder").check();
+  await window.getByLabel("Ocultar").check();
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(
-    page.getByRole("button", { name: /Vizinho.*Escondida/ }),
+    page.getByRole("button", { name: /Vizinho.*Oculta/ }),
   ).toBeVisible();
 
   await openAdd(page, "/finance");

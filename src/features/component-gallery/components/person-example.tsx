@@ -2,7 +2,7 @@
 
 import { PersonMenu } from "@/shared/components/person-menu";
 
-const items = [{ label: "Sair", onSelect: () => {} }];
+const items = [{ label: "Terminar sessão", onSelect: () => {} }];
 
 export function PersonExample() {
   return (

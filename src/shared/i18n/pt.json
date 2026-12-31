@@ -11,13 +11,13 @@
     "person": "Conta de {name}",
     "add": "Adicionar",
     "missing": {
-      "title": "Esta página não existe",
-      "detail": "O endereço pode estar errado, ou o que estava aqui foi apagado."
+      "title": "Página não encontrada",
+      "detail": "O endereço pode estar errado ou o conteúdo pode ter sido apagado."
     },
     "error": {
-      "title": "Algo correu mal",
-      "detail": "Não conseguimos mostrar esta página. O que já guardaste está seguro.",
-      "retry": "Tentar outra vez"
+      "title": "Ocorreu um erro",
+      "detail": "Não foi possível mostrar esta página. Os dados que guardaste estão seguros.",
+      "retry": "Tentar novamente"
     },
     "addTo": "Onde queres adicionar",
     "more": "Mais"
@@ -25,8 +25,8 @@
   "home": {
     "title": {
       "toLog": "{count, plural, one {Falta # registo} other {Faltam # registos}}",
-      "allLogged": "Está tudo registado",
-      "nothing": "Ainda não há nada para registar"
+      "allLogged": "Tudo registado",
+      "nothing": "Nada para registar"
     },
     "toLog": "Por registar",
     "logged": "Registado hoje",
@@ -64,7 +64,7 @@
       "lastEntries": "Últimos movimentos",
       "noEntries": "Ainda sem movimentos.",
       "emptyTitle": "Ainda sem contas",
-      "emptyDetail": "Junta o banco, a carteira ou o cartão refeição, com o que têm agora.",
+      "emptyDetail": "Adiciona o banco, a carteira ou o cartão refeição, com o saldo atual.",
       "goToAccounts": "Ir para Contas",
       "add": "Adicionar conta",
       "edit": "Editar conta",
@@ -82,25 +82,25 @@
         "investment": "Investimento"
       },
       "starting": "Saldo inicial",
-      "startingHint": "O que a conta tinha antes do primeiro movimento aqui.",
+      "startingHint": "O saldo da conta antes do primeiro movimento registado.",
       "balance": "Saldo",
       "save": "Guardar",
       "problems": {
-        "name": "Escreve um nome, até 60 letras.",
-        "amount": "Escreve um valor, como 18,60.",
-        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
+        "name": "Introduz um nome, até 60 caracteres.",
+        "amount": "Introduz um valor, por exemplo 18,60.",
+        "unavailable": "Não foi possível guardar. Tenta novamente mais tarde."
       },
-      "firstOne": "Para registar um movimento, junta primeiro uma conta.",
+      "firstOne": "Para registar um movimento, adiciona primeiro uma conta.",
       "checkedOn": "Confirmado: {day}",
       "valuedOn": "Atualizado: {day}",
       "worth": "Valor atual",
-      "putIn": "Posto aqui",
+      "putIn": "Total investido",
       "gained": "Ganho desde o início"
     },
     "home": {
       "expenses": "Despesas de hoje",
       "log": "Registar",
-      "nothingSpent": "Hoje não gastei nada",
+      "nothingSpent": "Sem despesas hoje",
       "quietDay": "Sem despesas hoje",
       "spent": "gastos em {month}",
       "balance": "Saldo: {account}",
@@ -119,7 +119,7 @@
       "edit": "Editar movimento",
       "delete": "Apagar",
       "deleteTitle": "Apagar este movimento?",
-      "deleteDetail": "O saldo da conta muda, e não dá para voltar atrás.",
+      "deleteDetail": "O saldo da conta será atualizado. Não é possível anular esta ação.",
       "amount": "Valor",
       "kind": "Tipo",
       "kinds": {
@@ -138,12 +138,12 @@
       "note": "Nota",
       "save": "Guardar",
       "problems": {
-        "amount": "Escreve um valor acima de zero, como 18,60.",
+        "amount": "Introduz um valor acima de zero, por exemplo 18,60.",
         "day": "Escolhe uma data.",
-        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco.",
+        "unavailable": "Não foi possível guardar. Tenta novamente mais tarde.",
         "sameAccount": "Escolhe duas contas diferentes.",
-        "split": "Vê a divisão: as partes não batem certo com o valor.",
-        "alreadyBought": "Isto já tem uma despesa.",
+        "split": "Verifica a divisão: a soma das partes não corresponde ao valor.",
+        "alreadyBought": "Este artigo já tem uma despesa.",
         "inList": "Este movimento é de uma lista, por isso tem de ser uma despesa."
       },
       "from": "De",
@@ -165,8 +165,8 @@
         "gained": "Ganhos e perdas: {amount}"
       },
       "clear": "Limpar",
-      "noneTitle": "Nada encontrado",
-      "noneDetail": "Tenta outras palavras ou menos filtros.",
+      "noneTitle": "Sem resultados",
+      "noneDetail": "Experimenta outras palavras ou menos filtros.",
       "paidBy": "{name} pagou",
       "partOf": "a tua parte de {amount}",
       "trip": "Viagem",
@@ -182,8 +182,8 @@
       "title": "Categorias",
       "add": "Adicionar categoria",
       "edit": "Editar categoria",
-      "hidden": "Escondida",
-      "hide": "Esconder nos novos movimentos",
+      "hidden": "Oculta",
+      "hide": "Ocultar nos novos movimentos",
       "name": "Nome",
       "kind": "Tipo",
       "kinds": {
@@ -196,33 +196,33 @@
       },
       "save": "Guardar",
       "problems": {
-        "name": "Escreve um nome, até 40 letras.",
-        "sameName": "Já tens uma categoria com este nome.",
-        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
+        "name": "Introduz um nome, até 40 caracteres.",
+        "sameName": "Já existe uma categoria com este nome.",
+        "unavailable": "Não foi possível guardar. Tenta novamente mais tarde."
       }
     },
     "balanceCheck": {
       "title": "Confirmar saldo",
-      "real": "Quanto tem agora: {account}",
-      "inApp": "Aqui tem {amount}.",
-      "right": "Bate certo.",
+      "real": "Saldo real: {account}",
+      "inApp": "Saldo no Liflow: {amount}.",
+      "right": "O saldo está correto.",
       "missing": "{amount} por registar",
-      "cameIn": "A conta tem mais do que está aqui.",
-      "wentOut": "A conta tem menos do que está aqui.",
+      "cameIn": "O saldo real é superior ao registado.",
+      "wentOut": "O saldo real é inferior ao registado.",
       "confirm": "Confirmar",
-      "addMissing": "Adicionar o que falta",
+      "addMissing": "Adicionar movimento em falta",
       "saveUntracked": "Guardar a diferença sem detalhe",
       "untracked": "Sem detalhe",
       "problems": {
-        "amount": "Escreve um valor, como 18,60.",
-        "changed": "O saldo mudou entretanto. Vê a diferença outra vez.",
-        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
+        "amount": "Introduz um valor, por exemplo 18,60.",
+        "changed": "O saldo mudou entretanto. Verifica novamente a diferença.",
+        "unavailable": "Não foi possível guardar. Tenta novamente mais tarde."
       }
     },
     "valueUpdate": {
       "title": "Atualizar valor",
-      "worth": "Quanto vale agora?",
-      "last": "Da última vez valia {amount}.",
+      "worth": "Valor atual",
+      "last": "Valor anterior: {amount}.",
       "gain": "Ganho de {amount}",
       "loss": "Perda de {amount}",
       "save": "Guardar"
@@ -241,42 +241,42 @@
       },
       "own": "A tua parte: {amount}",
       "other": "{name}: {amount}",
-      "wrong": "As partes não batem certo com o valor."
+      "wrong": "A soma das partes não corresponde ao valor."
     },
     "debts": {
-      "title": "Quem deve o quê",
+      "title": "Dívidas",
       "owesYou": "deve-te {amount}",
       "youOwe": "a quem deves {amount}",
       "settle": "Acertar",
-      "settled": "Está tudo acertado.",
+      "settled": "Sem dívidas por acertar.",
       "theyPaid": "{name} pagou-te",
       "youPaid": "Pagaste a {name}",
-      "inTrip": "Quem deve o quê nesta viagem"
+      "inTrip": "Dívidas desta viagem"
     },
     "people": {
       "title": "Pessoas",
       "sharedWith": "Com quem divides",
       "add": "Adicionar pessoa",
       "another": "Outra pessoa",
-      "join": "Juntar",
+      "join": "Adicionar",
       "edit": "Editar pessoa",
       "name": "Nome",
-      "hidden": "Escondida",
-      "hide": "Esconder nas novas divisões",
+      "hidden": "Oculta",
+      "hide": "Ocultar nas novas divisões",
       "save": "Guardar",
       "emptyTitle": "Ainda sem pessoas",
-      "emptyDetail": "Junta o nome de quem divide despesas contigo.",
+      "emptyDetail": "Adiciona as pessoas com quem divides despesas.",
       "problems": {
-        "name": "Escreve um nome, até 40 letras.",
-        "sameName": "Já tens alguém com este nome.",
-        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
+        "name": "Introduz um nome, até 40 caracteres.",
+        "sameName": "Já existe uma pessoa com este nome.",
+        "unavailable": "Não foi possível guardar. Tenta novamente mais tarde."
       }
     },
     "oneLine": {
-      "label": "Escreve numa linha",
+      "label": "Registo rápido",
       "example": "18,60 jantar com a Ana",
-      "understood": "Percebi: {what}",
-      "noAmount": "Falta o valor, como 18,60.",
+      "understood": "Reconhecido: {what}",
+      "noAmount": "Falta o valor, por exemplo 18,60.",
       "fill": "Preencher",
       "split": "Dividir com {names}"
     },
@@ -300,36 +300,36 @@
       "save": "Guardar",
       "delete": "Apagar",
       "deleteTitle": "Apagar a lista?",
-      "deleteDetail": "Os movimentos ficam. O resto da lista não volta.",
+      "deleteDetail": "Os movimentos são mantidos. O resto da lista é apagado definitivamente.",
       "empty": "vazia",
       "others": "{count, plural, one {e mais 1} other {e mais #}}",
       "left": "{count, plural, =0 {tudo feito} one {falta 1} other {faltam #}}",
       "emptyTitle": "Ainda sem listas",
-      "emptyDetail": "Junta o que queres comprar ou fazer, os presentes deste ano ou uma viagem.",
+      "emptyDetail": "Adiciona o que queres comprar ou fazer, os presentes deste ano ou uma viagem.",
       "planned": "Previsto",
       "real": "Gasto",
       "items": "Na lista",
       "noItemsTitle": "A lista está vazia",
       "noItemsDetail": {
-        "general": "Junta a primeira coisa que queres comprar ou fazer.",
-        "gifts": "Junta o primeiro presente e para quem é."
+        "general": "Adiciona o primeiro artigo ou tarefa.",
+        "gifts": "Adiciona o primeiro presente e a pessoa a quem se destina."
       },
       "addItem": {
-        "general": "Juntar à lista",
-        "gifts": "Juntar presente"
+        "general": "Adicionar à lista",
+        "gifts": "Adicionar presente"
       },
       "editItem": "Editar",
-      "itemName": "O quê",
+      "itemName": "Descrição",
       "for": "Para quem",
       "choosePerson": "Escolhe uma pessoa",
       "plannedCost": "Custo previsto (opcional)",
-      "realCost": "Quanto custou (opcional)",
+      "realCost": "Custo real (opcional)",
       "tick": "{name}, feito",
       "tickGift": "{name}, comprado",
       "wasPlanned": "previsto {amount}",
       "openEntry": "Ver o movimento",
       "deleteItemTitle": "Apagar da lista?",
-      "deleteItemDetail": "Se já tem um movimento, o movimento fica.",
+      "deleteItemDetail": "Se tiver um movimento associado, o movimento é mantido.",
       "bought": "Comprado: {name}",
       "way": "Como registar",
       "ways": {
@@ -337,17 +337,17 @@
         "old": "Já registada",
         "none": "Só marcar"
       },
-      "whichEntry": "Qual foi o movimento",
+      "whichEntry": "Movimento associado",
       "expense": "Despesa",
       "notAnEntry": "Não cria nenhum movimento.",
       "problems": {
-        "name": "Escreve um nome, até 60 letras.",
-        "sameYear": "Já tens uma lista de presentes desse ano.",
-        "itemName": "Escreve o que é, até 100 letras.",
-        "amount": "Escreve um valor, como 18,60.",
-        "alreadyBought": "Isto já tem uma despesa.",
-        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco.",
-        "days": "Escolhe os dias. O último não pode ser antes do primeiro."
+        "name": "Introduz um nome, até 60 caracteres.",
+        "sameYear": "Já existe uma lista de presentes desse ano.",
+        "itemName": "Introduz uma descrição, até 100 caracteres.",
+        "amount": "Introduz um valor, por exemplo 18,60.",
+        "alreadyBought": "Este artigo já tem uma despesa.",
+        "unavailable": "Não foi possível guardar. Tenta novamente mais tarde.",
+        "days": "Escolhe as datas. A última não pode ser anterior à primeira."
       },
       "firstDay": "Primeiro dia",
       "lastDay": "Último dia",
@@ -358,17 +358,17 @@
       "own": "A tua parte",
       "full": "Total com os outros",
       "budget": "Orçamento",
-      "left": "Ainda livre",
+      "left": "Disponível",
       "over": "Acima do orçamento",
       "entries": "Movimentos da viagem",
-      "add": "Juntar despesa",
+      "add": "Adicionar despesa",
       "emptyTitle": "Ainda sem despesas",
-      "emptyDetail": "Junta uma aqui, ou escolhe a viagem ao adicionar uma despesa."
+      "emptyDetail": "Adiciona uma aqui, ou escolhe a viagem ao registar uma despesa."
     },
     "plan": {
       "title": "Plano",
       "add": "Adicionar pagamento",
-      "addTitle": "O que se repete",
+      "addTitle": "Novo movimento recorrente",
       "editTitle": "Editar",
       "type": "Tipo",
       "types": {
@@ -393,44 +393,44 @@
       "save": "Guardar",
       "delete": "Apagar",
       "deleteTitle": "Apagar do plano?",
-      "deleteDetail": "Os movimentos que já confirmaste ficam.",
+      "deleteDetail": "Os movimentos já confirmados são mantidos.",
       "due": "Por confirmar",
       "dueOn": "Previsto: {day}.",
       "wentOut": "Já saiu da conta?",
       "cameIn": "Já entrou na conta?",
       "confirm": "Confirmar",
-      "skip": "Saltar desta vez",
+      "skip": "Ignorar desta vez",
       "renews": "Renova",
       "outMonth": "Sai por mês",
       "outYear": "Sai por ano",
       "inMonth": "Entra por mês",
-      "emptyTitle": "Ainda nada se repete",
-      "emptyDetail": "Junta as subscrições, as contas fixas e o ordenado. A app pergunta por eles no dia certo.",
-      "firstAccount": "Primeiro, junta uma conta de onde sai o dinheiro.",
+      "emptyTitle": "Ainda sem movimentos recorrentes",
+      "emptyDetail": "Adiciona as subscrições, as contas fixas e o ordenado. O Liflow pede a confirmação na data certa.",
+      "firstAccount": "Adiciona primeiro a conta de onde sai o dinheiro.",
       "goToAccounts": "Ir para as contas",
       "problems": {
-        "name": "Escreve um nome, até 60 letras.",
-        "amount": "Escreve um valor acima de zero, como 18,60.",
+        "name": "Introduz um nome, até 60 caracteres.",
+        "amount": "Introduz um valor acima de zero, por exemplo 18,60.",
         "day": "Escolhe uma data.",
         "alreadyDone": "Este pagamento já foi confirmado.",
-        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
+        "unavailable": "Não foi possível guardar. Tenta novamente mais tarde."
       }
     },
     "budgets": {
-      "title": "Limites por mês",
-      "none": "Escolhe quanto queres gastar, no máximo, em cada categoria.",
+      "title": "Limites mensais",
+      "none": "Define um limite de gastos para cada categoria.",
       "add": "Adicionar limite",
       "category": "Categoria",
-      "amount": "Limite por mês",
+      "amount": "Limite mensal",
       "save": "Guardar",
       "delete": "Apagar",
       "deleteTitle": "Apagar o limite?",
-      "deleteDetail": "Os movimentos ficam iguais.",
+      "deleteDetail": "Os movimentos não são alterados.",
       "left": "sobram {amount}",
       "over": "{amount} acima do limite",
       "problems": {
-        "amount": "Escreve um valor acima de zero, como 150.",
-        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
+        "amount": "Introduz um valor acima de zero, por exemplo 150.",
+        "unavailable": "Não foi possível guardar. Tenta novamente mais tarde."
       }
     }
   },
@@ -443,7 +443,7 @@
     "tracks": {
       "title": "O que queres registar",
       "change": "Escolher o que registo",
-      "detail": "O que tirares deixa de aparecer. O que já registaste fica guardado.",
+      "detail": "O que retirares deixa de aparecer. Os registos anteriores são mantidos.",
       "weight": "Peso",
       "sleep": "Sono",
       "food": "Comida",
@@ -452,28 +452,28 @@
       "medicines": "Medicação"
     },
     "agreement": {
-      "title": "Antes de usares o Corpo",
+      "title": "Antes de começar",
       "data": "Os teus dados de saúde",
-      "what": "O Corpo guarda o que registares sobre o teu peso, sono, comida, treinos, dores e medicação. São dados de saúde, por isso precisamos que concordes primeiro.",
-      "rights": "Servem só para te mostrar o teu progresso, e nenhum outro utilizador os vê. Podes levá-los contigo ou deixar de concordar na página Conta. O resto do Liflow funciona sem isto.",
+      "what": "O Corpo guarda o que registares sobre o teu peso, sono, comida, treinos, dores e medicação. São dados de saúde, por isso é necessário o teu consentimento.",
+      "rights": "Servem apenas para mostrar o teu progresso, e nenhum outro utilizador os vê. Podes exportá-los ou retirar o consentimento na página Conta. O resto do Liflow funciona sem estes dados.",
       "agree": "Concordo que o Liflow guarde os meus dados de saúde",
       "start": "Continuar",
-      "agreedOn": "Concordaste que o Liflow os guarde: {day}.",
-      "notYet": "Ainda não concordaste que o Liflow os guarde, por isso não há nenhuns.",
+      "agreedOn": "Consentimento dado: {day}.",
+      "notYet": "Ainda não deste o teu consentimento, por isso não existem dados guardados.",
       "open": "Abrir o Corpo",
-      "takeBack": "Deixar de concordar",
-      "takeBackTitle": "Deixar de concordar?",
-      "takeBackDetail": "Tudo o que registaste no Corpo é apagado, e nada volta. Se quiseres uma cópia, exporta primeiro.",
+      "takeBack": "Retirar consentimento",
+      "takeBackTitle": "Retirar o consentimento?",
+      "takeBackDetail": "Todos os registos do Corpo são apagados definitivamente. Se quiseres uma cópia, exporta-a primeiro.",
       "problems": {
-        "agree": "Para usares o Corpo, tens de concordar.",
-        "tracks": "Escolhe pelo menos uma coisa para registar.",
-        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
+        "agree": "Para usar o Corpo, é necessário o teu consentimento.",
+        "tracks": "Escolhe pelo menos uma opção.",
+        "unavailable": "Não foi possível guardar. Tenta novamente mais tarde."
       }
     },
     "day": {
       "night": "Ao acordar",
       "weight": "Peso",
-      "wrongWeight": "Escreve um peso em quilos, como 78,1.",
+      "wrongWeight": "Introduz um peso em quilos, por exemplo 78,1.",
       "bedAt": "Deitaste-te",
       "wokeAt": "Acordaste",
       "rested": "Descanso, de 1 a 5",
@@ -484,7 +484,7 @@
       "status": {
         "saving": "A guardar",
         "saved": "Guardado",
-        "failed": "Não ficou guardado"
+        "failed": "Não foi guardado"
       }
     },
     "meals": {
@@ -496,7 +496,7 @@
     "records": {
       "what": "O que queres adicionar",
       "minutes": "Duração",
-      "score": "Quanto dói, de 0 a 10",
+      "score": "Intensidade, de 0 a 10",
       "choose": "Escolhe",
       "scoreOf": "{score} de 10",
       "time": "Hora",
@@ -505,14 +505,14 @@
       "save": "Guardar",
       "delete": "Apagar",
       "deleteTitle": "Apagar este registo?",
-      "deleteDetail": "Desaparece deste dia e das contas da semana.",
+      "deleteDetail": "O registo é retirado deste dia e dos totais da semana.",
       "workouts": {
         "one": "Treino",
         "add": "Adicionar treino",
         "edit": "Editar treino",
         "name": "Treino",
         "example": "Corrida, ginásio, natação",
-        "noteHint": "Se quiseres, os exercícios."
+        "noteHint": "Exercícios (opcional)."
       },
       "pains": {
         "one": "Dor",
@@ -520,23 +520,23 @@
         "edit": "Editar dor",
         "name": "Onde",
         "example": "Costas, joelho, cabeça",
-        "noteHint": "Se quiseres, quando começou ou depois de quê."
+        "noteHint": "Quando começou ou a causa (opcional)."
       },
       "medicines": {
         "one": "Medicação",
         "add": "Adicionar medicação",
         "edit": "Editar medicação",
-        "name": "O que tomaste",
+        "name": "Medicamento",
         "example": "Vitamina D",
-        "noteHint": "Se quiseres, para que foi."
+        "noteHint": "Motivo (opcional)."
       },
       "problems": {
-        "name": "Escreve um nome, até 60 letras.",
-        "minutes": "Escreve os minutos, como 45.",
+        "name": "Introduz um nome, até 60 caracteres.",
+        "minutes": "Introduz os minutos, por exemplo 45.",
         "score": "Escolhe de 0 a 10.",
         "time": "Escolhe uma hora.",
         "day": "Escolhe um dia, até hoje.",
-        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
+        "unavailable": "Não foi possível guardar. Tenta novamente mais tarde."
       }
     },
     "weight": {
@@ -550,7 +550,7 @@
       "thanBefore": "{change} que antes",
       "chooseDay": "Dia",
       "emptyTitle": "Ainda sem peso",
-      "emptyDetail": "Regista o primeiro, e aqui aparece como vai mudando."
+      "emptyDetail": "Adiciona o primeiro registo para acompanhar a evolução."
     },
     "food": {
       "title": "Comida",
@@ -560,10 +560,10 @@
       "title": "Treinos",
       "thisWeek": "Treinos esta semana",
       "timeThisWeek": "Tempo esta semana",
-      "most": "O que mais fazes",
+      "most": "Mais frequentes",
       "countAndTime": "{count, plural, one {# treino} other {# treinos}}, {time}",
       "emptyTitle": "Ainda sem treinos",
-      "emptyDetail": "Junta o primeiro, por exemplo uma caminhada de 30 minutos."
+      "emptyDetail": "Adiciona o primeiro, por exemplo uma caminhada de 30 minutos."
     },
     "health": {
       "title": "Saúde",
@@ -577,9 +577,9 @@
       "weekBefore": "Semana anterior: {value}"
     },
     "home": {
-      "notYet": "Ainda por começar.",
+      "notYet": "Por configurar.",
       "nothing": "Ainda sem registos esta semana.",
-      "toLog": "Como vai o teu corpo",
+      "toLog": "Registo do Corpo",
       "log": "Registar",
       "meals": "{count, plural, one {# refeição} other {# refeições}}",
       "weight": "peso médio desta semana",
@@ -587,53 +587,53 @@
     }
   },
   "offline": {
-    "title": "Estás sem ligação",
-    "detail": "O Liflow precisa de internet. Tenta outra vez quando a tiveres.",
-    "retry": "Tentar outra vez"
+    "title": "Sem ligação à Internet",
+    "detail": "O Liflow precisa de Internet. Tenta novamente quando tiveres ligação.",
+    "retry": "Tentar novamente"
   },
   "dialog": {
     "close": "Fechar"
   },
   "moneyField": {
-    "invalid": "Escreve um valor, como 18,60."
+    "invalid": "Introduz um valor, por exemplo 18,60."
   },
   "auth": {
     "login": {
-      "title": "Entra na tua conta",
-      "email": "Email",
+      "title": "Iniciar sessão",
+      "email": "E-mail",
       "password": "Palavra-passe",
-      "submit": "Entrar",
-      "forgot": "Esqueceste-te?",
+      "submit": "Iniciar sessão",
+      "forgot": "Esqueceste-te da palavra-passe?",
       "example": "Entrar como",
       "noExample": "Escolhe um exemplo",
       "everything": "{name}, com tudo preenchido",
       "nothing": "{name}, sem nada ainda"
     },
     "forgotPassword": {
-      "title": "Nova palavra-passe",
-      "intro": "Escreve o teu email. Enviamos-te um link para escolheres outra.",
-      "submit": "Enviar link",
-      "sentTitle": "Vê o teu email",
-      "sent": "Se houver uma conta com este email, o link chega daqui a pouco.",
-      "back": "Voltar a entrar",
-      "email": "Email"
+      "title": "Repor palavra-passe",
+      "intro": "Introduz o teu e-mail para receberes uma ligação de reposição.",
+      "submit": "Enviar ligação",
+      "sentTitle": "Verifica o teu e-mail",
+      "sent": "Se existir uma conta com este e-mail, a ligação chega dentro de minutos.",
+      "back": "Voltar ao início de sessão",
+      "email": "E-mail"
     },
     "newPassword": {
       "title": "Nova palavra-passe",
       "password": "Palavra-passe",
       "hint": "Pelo menos {count} caracteres.",
-      "submit": "Guardar e entrar",
-      "askAgain": "Pedir outro link"
+      "submit": "Guardar e iniciar sessão",
+      "askAgain": "Pedir outra ligação"
     },
-    "logOut": "Sair",
+    "logOut": "Terminar sessão",
     "problems": {
-      "wrongLogin": "O email ou a palavra-passe não estão certos.",
-      "wrongEmail": "Este email não parece estar certo.",
-      "tooManyTries": "Foram muitas tentativas seguidas. Espera um pouco e tenta outra vez.",
-      "shortPassword": "Esta palavra-passe é curta. Usa pelo menos {count} caracteres.",
-      "samePassword": "Esta já é a tua palavra-passe. Escolhe outra.",
-      "oldLink": "Este link já não funciona. Pede outro.",
-      "unavailable": "Não conseguimos ligar-nos agora. Tenta outra vez daqui a pouco."
+      "wrongLogin": "O e-mail ou a palavra-passe estão incorretos.",
+      "wrongEmail": "Introduz um e-mail válido.",
+      "tooManyTries": "Demasiadas tentativas. Aguarda um pouco e tenta novamente.",
+      "shortPassword": "A palavra-passe é demasiado curta. Usa pelo menos {count} caracteres.",
+      "samePassword": "A nova palavra-passe tem de ser diferente da atual.",
+      "oldLink": "Esta ligação expirou. Pede outra.",
+      "unavailable": "Não foi possível estabelecer ligação. Tenta novamente mais tarde."
     }
   },
   "goals": {
@@ -642,45 +642,45 @@
     "add": "Novo objetivo",
     "edit": "Editar",
     "editTitle": "Editar objetivo",
-    "name": "Para quê",
-    "target": "Objetivo",
-    "day": "Até quando",
+    "name": "Nome",
+    "target": "Valor a atingir",
+    "day": "Data limite",
     "module": "Área",
     "noModule": "Toda a app",
     "save": "Guardar",
     "delete": "Apagar",
     "deleteTitle": "Apagar o objetivo?",
-    "deleteDetail": "O que puseste de lado para ele também é apagado. As contas ficam iguais.",
+    "deleteDetail": "O valor poupado para este objetivo também é apagado. As contas não são alteradas.",
     "of": "de {amount}",
     "until": "Até {day}",
     "states": {
       "going": "{amount} por mês",
-      "reached": "conseguido",
-      "late": "a data passou, faltam {amount}"
+      "reached": "atingido",
+      "late": "prazo ultrapassado, faltam {amount}"
     },
     "forecast": "Com {amount} por mês",
-    "progress": "Como vai",
-    "saved": "De lado",
-    "perMonth": "Precisa, por mês",
+    "progress": "Progresso",
+    "saved": "Poupado",
+    "perMonth": "Necessário por mês",
     "percent": "{percent}%",
     "ways": {
-      "aside": "Pôr de lado",
-      "back": "Tirar"
+      "aside": "Poupar",
+      "back": "Retirar"
     },
     "amount": "Valor",
-    "noAccount": "Só marca o dinheiro. As contas não mudam.",
+    "noAccount": "Regista apenas a poupança. O saldo das contas não muda.",
     "moveDay": "Data",
     "moves": "Histórico",
-    "setAside": "Posto de lado",
-    "tookBack": "Tirado",
+    "setAside": "Poupado",
+    "tookBack": "Retirado",
     "emptyTitle": "Ainda sem objetivos",
-    "emptyDetail": "Junta o primeiro, por exemplo a entrada para uma casa.",
+    "emptyDetail": "Adiciona o primeiro, por exemplo a entrada para uma casa.",
     "problems": {
-      "name": "Escreve um nome, até 60 letras.",
-      "amount": "Escreve um valor acima de zero, como 50.",
+      "name": "Introduz um nome, até 60 caracteres.",
+      "amount": "Introduz um valor acima de zero, por exemplo 50.",
       "day": "Escolhe uma data.",
-      "tooMuch": "Não tens tanto de lado neste objetivo.",
-      "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
+      "tooMuch": "O valor é superior ao que tens poupado neste objetivo.",
+      "unavailable": "Não foi possível guardar. Tenta novamente mais tarde."
     }
   },
   "calendar": {
@@ -717,7 +717,7 @@
     },
     "dayLabel": "{day}, {count, plural, one {1 coisa} other {# coisas}}",
     "emptyTitle": "Nada marcado neste mês",
-    "emptyDetail": "Aqui aparecem os pagamentos que se repetem, as listas, as viagens e os objetivos."
+    "emptyDetail": "Aqui aparecem os movimentos recorrentes, as listas, as viagens e os objetivos."
   },
   "months": {
     "before": "Mês anterior",
@@ -733,18 +733,18 @@
   "account": {
     "title": "Conta",
     "export": "Os teus dados",
-    "exportDetail": "Guarda uma cópia de tudo o que tens aqui. O CSV abre no Excel e no Numbers.",
+    "exportDetail": "Exporta uma cópia de todos os teus dados. O CSV abre no Excel e no Numbers.",
     "exportAll": "Exportar tudo",
     "delete": "Apagar conta",
-    "deleteDetail": "Apaga o teu acesso e tudo o que registaste.",
+    "deleteDetail": "Apaga o teu acesso e todos os teus dados.",
     "deleteTitle": "Apagar a conta?",
-    "deleteWarning": "Tudo desaparece de vez, e nada volta. Se quiseres uma cópia, exporta primeiro.",
+    "deleteWarning": "Todos os dados são apagados definitivamente. Se quiseres uma cópia, exporta-a primeiro.",
     "word": "APAGAR",
-    "typeWord": "Escreve {word} para confirmar",
-    "deleteForever": "Apagar para sempre",
+    "typeWord": "Introduz {word} para confirmar",
+    "deleteForever": "Apagar definitivamente",
     "problems": {
       "word": "Para apagar a conta, escreve {word}.",
-      "unavailable": "Não conseguimos apagar a conta. Tenta outra vez daqui a pouco."
+      "unavailable": "Não foi possível apagar a conta. Tenta novamente mais tarde."
     }
   }
 }

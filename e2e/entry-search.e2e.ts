@@ -60,7 +60,7 @@ test("finds movements by words and filters, with their total", async ({
 
   await words.fill("nada disto");
   await words.press("Enter");
-  await expect(page.getByText("Nada encontrado")).toBeVisible();
+  await expect(page.getByText("Sem resultados")).toBeVisible();
   await page.getByRole("link", { name: "Limpar" }).click();
   await expect(words).toHaveValue("");
   await expect(page.getByRole("link", { name: /^Livro/ })).toBeVisible();

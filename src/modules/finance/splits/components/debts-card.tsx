@@ -11,7 +11,7 @@ type DebtsCardProps = {
   trip?: { id: string; debts: Map<string, number> };
 };
 
-/** "Quem deve o quê": everyone with something to settle. */
+/** "Dívidas": everyone with something to settle. */
 export function DebtsCard({ choices, trip }: DebtsCardProps) {
   const t = useTranslations("finance.debts");
   const people = trip

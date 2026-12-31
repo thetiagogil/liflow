@@ -84,4 +84,4 @@ To see them all in every state, run `npm run dev` and open http://localhost:3000
 
 ## Texts
 
-European Portuguese, short and plain, speaking to one person as "tu".
+European Portuguese, short and plain, speaking to one person as "tu". Neutral and professional: buttons name the action ("Adicionar", "Guardar"), instructions use "Introduz" and "Adiciona", and errors say what failed and what to do. The app never speaks as a person ("Percebi", "Não conseguimos").

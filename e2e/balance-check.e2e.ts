@@ -16,7 +16,7 @@ test("finds what is missing, adds it, and saves the rest without detail", async 
   await page.getByRole("link", { name: /^Banco/ }).click();
   await page.getByRole("button", { name: "Confirmar saldo" }).click();
   const window = page.getByRole("dialog");
-  const real = window.getByLabel("Quanto tem agora: Banco");
+  const real = window.getByLabel("Saldo real: Banco");
   await expect(real).toBeFocused();
   await page.keyboard.type("500");
   await expect(window.getByRole("status")).toContainText(
@@ -60,8 +60,8 @@ test("a balance below zero can be right", async ({ page, person }) => {
   await page.getByRole("link", { name: /^Banco/ }).click();
   await page.getByRole("button", { name: "Confirmar saldo" }).click();
   const window = page.getByRole("dialog");
-  await window.getByLabel(/^Quanto tem/).fill("-12,5");
-  await expect(window.getByText("Bate certo.")).toBeVisible();
+  await window.getByLabel(/^Saldo real/).fill("-12,5");
+  await expect(window.getByText("O saldo está correto.")).toBeVisible();
   await window.getByRole("button", { name: "Confirmar", exact: true }).click();
   await expect(page.getByText(/^Confirmado: /)).toBeVisible();
 });
@@ -91,7 +91,7 @@ test("Início asks after 7 days, and opens the check", async ({
 
   await page.getByRole("link", { name: "Confirmar" }).click();
   const window = page.getByRole("dialog");
-  await window.getByLabel(/^Quanto tem/).fill("630");
+  await window.getByLabel(/^Saldo real/).fill("630");
   await window.getByRole("button", { name: "Confirmar", exact: true }).click();
   await expect(window).toHaveCount(0);
   await page.goto("/");

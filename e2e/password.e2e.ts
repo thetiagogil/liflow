@@ -35,13 +35,15 @@ test("changes a forgotten password, also from another browser", async ({
   const password = `new-${since.getTime()}`;
 
   await page.goto("/login");
-  await page.getByRole("link", { name: "Esqueceste-te?" }).click();
+  await page
+    .getByRole("link", { name: "Esqueceste-te da palavra-passe?" })
+    .click();
   // Both pages have an email field, so wait for the second one.
   await expect(page).toHaveURL("/forgot-password");
-  await page.getByLabel("Email").fill(person.email);
-  await page.getByRole("button", { name: "Enviar link" }).click();
+  await page.getByLabel("E-mail").fill(person.email);
+  await page.getByRole("button", { name: "Enviar ligação" }).click();
   await expect(
-    page.getByRole("heading", { name: "Vê o teu email" }),
+    page.getByRole("heading", { name: "Verifica o teu e-mail" }),
   ).toBeVisible();
 
   // On a phone, the email opens outside the installed app.
@@ -50,16 +52,22 @@ test("changes a forgotten password, also from another browser", async ({
   const otherPage = await other.newPage();
   await otherPage.goto(link);
   await otherPage.getByLabel("Palavra-passe").fill("short");
-  await otherPage.getByRole("button", { name: "Guardar e entrar" }).click();
-  await expect(otherPage.getByText("Esta palavra-passe é curta")).toBeVisible();
+  await otherPage
+    .getByRole("button", { name: "Guardar e iniciar sessão" })
+    .click();
+  await expect(
+    otherPage.getByText("A palavra-passe é demasiado curta"),
+  ).toBeVisible();
 
   await otherPage.getByLabel("Palavra-passe").fill(password);
-  await otherPage.getByRole("button", { name: "Guardar e entrar" }).click();
+  await otherPage
+    .getByRole("button", { name: "Guardar e iniciar sessão" })
+    .click();
   await expect(otherPage).toHaveURL("/");
 
   // The link works once.
   await otherPage.goto(link);
-  await expect(otherPage.getByText("Este link já não funciona")).toBeVisible();
+  await expect(otherPage.getByText("Esta ligação expirou")).toBeVisible();
   await other.close();
 
   await logIn(page, person.email, password);
@@ -68,9 +76,9 @@ test("changes a forgotten password, also from another browser", async ({
 
 test("does not tell who has an account", async ({ page }) => {
   await page.goto("/forgot-password");
-  await page.getByLabel("Email").fill("nobody@example.com");
-  await page.getByRole("button", { name: "Enviar link" }).click();
+  await page.getByLabel("E-mail").fill("nobody@example.com");
+  await page.getByRole("button", { name: "Enviar ligação" }).click();
   await expect(
-    page.getByRole("heading", { name: "Vê o teu email" }),
+    page.getByRole("heading", { name: "Verifica o teu e-mail" }),
   ).toBeVisible();
 });

@@ -6,6 +6,6 @@ test("the last error page speaks Portuguese without the rest of the app", () => 
   const html = renderToStaticMarkup(<GlobalError retry={() => {}} />);
 
   expect(html).toContain('lang="pt-PT"');
-  expect(html).toContain("Algo correu mal");
-  expect(html).toContain("Tentar outra vez");
+  expect(html).toContain("Ocorreu um erro");
+  expect(html).toContain("Tentar novamente");
 });

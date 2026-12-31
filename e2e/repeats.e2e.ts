@@ -12,7 +12,9 @@ test.beforeEach(async ({ home, person }) => {
 
 test("a payment is confirmed on its day, and only once", async ({ page }) => {
   await page.goto("/finance/plan");
-  await expect(page.getByText("Ainda nada se repete")).toBeVisible();
+  await expect(
+    page.getByText("Ainda sem movimentos recorrentes"),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Adicionar pagamento" }).click();
   const window = page.getByRole("dialog");
   await window.getByLabel("Nome").fill("Ginásio");
@@ -47,7 +49,7 @@ test("a payment is confirmed on its day, and only once", async ({ page }) => {
     "-31,00 €",
   );
   await page.goto("/");
-  await expect(page.getByText("Está tudo registado")).toBeVisible();
+  await expect(page.getByText("Tudo registado")).toBeVisible();
   await expect(page.getByRole("link", { name: "Confirmar" })).toHaveCount(0);
 });
 
@@ -99,7 +101,7 @@ test("skipping saves nothing, and the next days show on Início", async ({
   }
 
   await page.getByRole("button", { name: /^Renda, 10,00 €/ }).click();
-  await page.getByRole("button", { name: "Saltar desta vez" }).click();
+  await page.getByRole("button", { name: "Ignorar desta vez" }).click();
   await expect(page.getByText("Renda, 10,00 €")).toHaveCount(0);
   await page.goto("/finance/entries");
   await expect(page.getByText("Ainda sem movimentos")).toBeVisible();

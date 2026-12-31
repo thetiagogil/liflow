@@ -22,7 +22,7 @@ test("a trip shows its cost against the budget and who owes what", async ({
   await window.getByLabel("Primeiro dia").fill("2027-01-22");
   await window.getByLabel("Último dia").fill("2027-01-19");
   await window.getByRole("button", { name: "Guardar" }).click();
-  await expect(window.getByRole("alert")).toContainText("Escolhe os dias");
+  await expect(window.getByRole("alert")).toContainText("Escolhe as datas");
   await window.getByLabel("Primeiro dia").fill("2027-01-19");
   await window.getByLabel("Último dia").fill("2027-01-22");
   await window.getByLabel("Orçamento").fill("50");
@@ -33,7 +33,7 @@ test("a trip shows its cost against the budget and who owes what", async ({
   await expect(page.getByText("Ainda sem despesas")).toBeVisible();
 
   // One from the trip.
-  await page.getByRole("button", { name: "Juntar despesa" }).click();
+  await page.getByRole("button", { name: "Adicionar despesa" }).click();
   await expect(window.getByLabel("Viagem")).toHaveValue(/.+/);
   await window.getByLabel("Valor").fill("120");
   await window.getByLabel("Dividir com alguém").check();
@@ -67,7 +67,7 @@ test("a trip shows its cost against the budget and who owes what", async ({
   await page.getByRole("button", { name: "Acertar" }).click();
   await window.getByLabel("Valor").fill("60");
   await window.getByRole("button", { name: "Guardar" }).click();
-  await expect(page.getByText("Está tudo acertado.")).toBeVisible();
+  await expect(page.getByText("Sem dívidas por acertar.")).toBeVisible();
   await expect(page.locator("dd").first()).toHaveText("65,00 €");
   await expect(
     page.getByRole("link", { name: /^Acerto recebido/ }),
@@ -134,5 +134,5 @@ test("a debt settled on Resumo is settled in its trip too", async ({
   await expect(window).toHaveCount(0);
 
   await page.goto(`/finance/lists/${trip.id}`);
-  await expect(page.getByText("Está tudo acertado.")).toBeVisible();
+  await expect(page.getByText("Sem dívidas por acertar.")).toBeVisible();
 });

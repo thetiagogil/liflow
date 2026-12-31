@@ -48,8 +48,8 @@ test("a gift that is bought is in Movimentos once", async ({
     ["Livro", "20"],
     ["Cachecol", "15"],
   ] as const) {
-    await page.getByRole("button", { name: "Juntar presente" }).click();
-    await window.getByLabel("O quê").fill(name);
+    await page.getByRole("button", { name: "Adicionar presente" }).click();
+    await window.getByLabel("Descrição").fill(name);
     if (name === "Livro") {
       await window.getByLabel("Nome").fill("Rui");
       await page.keyboard.press("Enter");
@@ -77,7 +77,7 @@ test("a gift that is bought is in Movimentos once", async ({
   // An expense that was already there.
   await page.getByLabel("Cachecol, comprado").click();
   await window.getByText("Já registada").click();
-  await expect(window.getByLabel("Qual foi o movimento").locator("option"))
+  await expect(window.getByLabel("Movimento associado").locator("option"))
     // The one of the book is taken.
     .toHaveCount(1);
   await window.getByRole("button", { name: "Guardar" }).click();
@@ -96,8 +96,8 @@ test("a list for the house is ticked, changed and deleted", async ({
   page,
 }) => {
   const window = await addList(page, "Casa nova");
-  await page.getByRole("button", { name: "Juntar à lista" }).click();
-  await window.getByLabel("O quê").fill("Tapete");
+  await page.getByRole("button", { name: "Adicionar à lista" }).click();
+  await window.getByLabel("Descrição").fill("Tapete");
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(window).toHaveCount(0);
 
@@ -113,7 +113,7 @@ test("a list for the house is ticked, changed and deleted", async ({
   await expect(tick).toBeChecked();
 
   await page.getByRole("button", { name: /^Tapete/ }).click();
-  await window.getByLabel("Quanto custou").fill("39,9");
+  await window.getByLabel("Custo real").fill("39,9");
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(page.locator("dd").last()).toHaveText("39,90 €");
   expect(await findProblems(page)).toEqual([]);

@@ -52,7 +52,7 @@ test("logs in, stays in after closing the browser, and logs out", async ({
   await expect(again).toHaveURL("/");
 
   await again.getByRole("button", { name: "Conta de Ana" }).click();
-  await again.getByRole("menuitem", { name: "Sair" }).click();
+  await again.getByRole("menuitem", { name: "Terminar sessão" }).click();
   await expect(again).toHaveURL("/login");
   await again.goto("/");
   await expect(again).toHaveURL("/login");
@@ -63,9 +63,9 @@ test("says when the email or the password is wrong", async ({ page }) => {
   for (const email of ["ana@example.com", "nobody@example.com"]) {
     await logIn(page, email, "not-the-password");
     await expect(
-      page.getByText("O email ou a palavra-passe não estão certos."),
+      page.getByText("O e-mail ou a palavra-passe estão incorretos."),
     ).toBeVisible();
-    await expect(page.getByLabel("Email")).toHaveValue(email);
+    await expect(page.getByLabel("E-mail")).toHaveValue(email);
   }
 });
 
@@ -96,7 +96,9 @@ test("renews an old session by itself", async ({ page, context }) => {
 
 test("the built app knows nothing of the example people", async ({ page }) => {
   const answer = await page.goto("/login");
-  await expect(page.getByRole("button", { name: "Entrar" })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Iniciar sessão" }),
+  ).toBeVisible();
   await expect(page.getByRole("combobox")).toHaveCount(0);
 
   // Everything a browser can get: the page itself, and each file it may read.

@@ -26,7 +26,7 @@ test("limits and what is left to spend follow the month", async ({
   await page.getByRole("button", { name: "Adicionar limite" }).click();
   const window = page.getByRole("dialog");
   await window.getByLabel("Categoria").selectOption("Restaurantes");
-  await window.getByLabel("Limite por mês").fill("50");
+  await window.getByLabel("Limite mensal").fill("50");
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(
     page.getByRole("button", { name: /^Restaurantes/ }),
@@ -94,7 +94,7 @@ test("limits and what is left to spend follow the month", async ({
 
   await page.goto("/finance/plan");
   await page.getByRole("button", { name: /^Restaurantes/ }).click();
-  await window.getByLabel("Limite por mês").fill("80");
+  await window.getByLabel("Limite mensal").fill("80");
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(
     page.getByRole("button", { name: /^Restaurantes/ }),

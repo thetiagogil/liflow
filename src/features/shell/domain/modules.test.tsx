@@ -172,7 +172,7 @@ test("Início holds the place of the lists while there is nothing", () => {
     />,
   );
 
-  expect(text).toContain("|Ainda não há nada para registar|");
+  expect(text).toContain("|Nada para registar|");
   expect(text).toContain("|Por registar|O teu dia aparece aqui|");
   expect(text).not.toContain("Registado hoje");
   expect(text).not.toContain("A seguir");

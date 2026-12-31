@@ -17,7 +17,7 @@ test("an address that does not exist leads back to Início", async ({
     const answer = await page.goto(address);
     expect(answer?.status(), address).toBe(404);
     await expect(
-      page.getByRole("heading", { name: "Esta página não existe" }),
+      page.getByRole("heading", { name: "Página não encontrada" }),
     ).toBeVisible();
   }
 
@@ -65,11 +65,11 @@ test("a page that breaks says so, and can be tried again", async ({
   });
   await page.goto("/body");
   await expect(
-    page.getByRole("heading", { name: "Algo correu mal" }),
+    page.getByRole("heading", { name: "Ocorreu um erro" }),
   ).toBeVisible();
   expect(await findProblems(page)).toEqual([]);
 
   await page.evaluate(() => (window as unknown as { mend(): void }).mend());
-  await page.getByRole("button", { name: "Tentar outra vez" }).click();
+  await page.getByRole("button", { name: "Tentar novamente" }).click();
   await expect(page.getByText("78,1 kg")).toBeVisible();
 });
