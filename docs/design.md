@@ -52,7 +52,7 @@ Each page answers one question. What doesn't answer it goes on another page.
 | Component       | Its job                                                                                                                                                                                   |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Button`        | Does something. Looks: main, soft, plain, and red, for what deletes for good. Sizes: medium (44 px), large (56 px), round (58 px, for the + of a phone). With an address, it opens a page |
-| `ConfirmButton` | Does what can't be undone, after asking in a window                                                                                                                                       |
+| `ConfirmButton` | Does what can't be undone, after a red yes in a window                                                                                                                                    |
 | `TextField`     | One line of text, or more when it grows, with its label, hint, error and a small link. The label is above it, or beside it for a page filled in little by little. Can be read-only        |
 | `SelectField`   | One choice from a list                                                                                                                                                                    |
 | `ChoiceField`   | One choice of two to five, all in sight, as a line of words or as circles beside the label                                                                                                |

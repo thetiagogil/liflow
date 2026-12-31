@@ -12,7 +12,7 @@ type ConfirmButtonProps = {
   onConfirm: () => Promise<void>;
 };
 
-/** A button for what can't be undone. It asks first. */
+/** A button for what can't be undone. It asks first, and the yes is red. */
 export function ConfirmButton({
   children,
   title,
@@ -30,6 +30,7 @@ export function ConfirmButton({
       <Dialog title={title} open={open} onOpenChange={setOpen}>
         <p className="mb-6 text-muted">{detail}</p>
         <Button
+          look="danger"
           size="large"
           wide
           disabled={isPending}
