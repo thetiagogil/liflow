@@ -295,6 +295,28 @@ export type Database = {
         };
         Relationships: [];
       };
+      health_agreements: {
+        Row: {
+          agreed_at: string;
+          owner_id: string;
+          text_version: number;
+          tracks: string[];
+        };
+        ComputedFields: never;
+        Insert: {
+          agreed_at?: string;
+          owner_id?: string;
+          text_version: number;
+          tracks: string[];
+        };
+        Update: {
+          agreed_at?: string;
+          owner_id?: string;
+          text_version?: number;
+          tracks?: string[];
+        };
+        Relationships: [];
+      };
       list_items: {
         Row: {
           created_at: string;
@@ -396,6 +418,147 @@ export type Database = {
           year?: number | null;
         };
         Relationships: [];
+      };
+      meals: {
+        Row: {
+          day: string;
+          eaten: string;
+          meal: string;
+          owner_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          day: string;
+          eaten: string;
+          meal: string;
+          owner_id?: string;
+        };
+        Update: {
+          day?: string;
+          eaten?: string;
+          meal?: string;
+          owner_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "meals_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "health_agreements";
+            referencedColumns: ["owner_id"];
+          },
+        ];
+      };
+      medicines: {
+        Row: {
+          created_at: string;
+          day: string;
+          id: string;
+          name: string;
+          note: string;
+          owner_id: string;
+          taken_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          day: string;
+          id?: string;
+          name: string;
+          note?: string;
+          owner_id?: string;
+          taken_at: string;
+        };
+        Update: {
+          created_at?: string;
+          day?: string;
+          id?: string;
+          name?: string;
+          note?: string;
+          owner_id?: string;
+          taken_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "medicines_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "health_agreements";
+            referencedColumns: ["owner_id"];
+          },
+        ];
+      };
+      nights: {
+        Row: {
+          bed_at: string | null;
+          day: string;
+          owner_id: string;
+          rested: number | null;
+          woke_at: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          bed_at?: string | null;
+          day: string;
+          owner_id?: string;
+          rested?: number | null;
+          woke_at?: string | null;
+        };
+        Update: {
+          bed_at?: string | null;
+          day?: string;
+          owner_id?: string;
+          rested?: number | null;
+          woke_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "nights_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "health_agreements";
+            referencedColumns: ["owner_id"];
+          },
+        ];
+      };
+      pains: {
+        Row: {
+          created_at: string;
+          day: string;
+          id: string;
+          name: string;
+          note: string;
+          owner_id: string;
+          score: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          day: string;
+          id?: string;
+          name: string;
+          note?: string;
+          owner_id?: string;
+          score: number;
+        };
+        Update: {
+          created_at?: string;
+          day?: string;
+          id?: string;
+          name?: string;
+          note?: string;
+          owner_id?: string;
+          score?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "pains_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "health_agreements";
+            referencedColumns: ["owner_id"];
+          },
+        ];
       };
       people: {
         Row: {
@@ -558,6 +721,72 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "people";
             referencedColumns: ["owner_id", "id"];
+          },
+        ];
+      };
+      weights: {
+        Row: {
+          day: string;
+          grams: number;
+          owner_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          day: string;
+          grams: number;
+          owner_id?: string;
+        };
+        Update: {
+          day?: string;
+          grams?: number;
+          owner_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "weights_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "health_agreements";
+            referencedColumns: ["owner_id"];
+          },
+        ];
+      };
+      workouts: {
+        Row: {
+          created_at: string;
+          day: string;
+          id: string;
+          minutes: number;
+          name: string;
+          note: string;
+          owner_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          day: string;
+          id?: string;
+          minutes: number;
+          name: string;
+          note?: string;
+          owner_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          day?: string;
+          id?: string;
+          minutes?: number;
+          name?: string;
+          note?: string;
+          owner_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "workouts_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "health_agreements";
+            referencedColumns: ["owner_id"];
           },
         ];
       };

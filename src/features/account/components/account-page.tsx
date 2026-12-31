@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 import { Button } from "@/shared/components/button";
 import { Card } from "@/shared/components/card";
 import { CardGrid } from "@/shared/components/card-grid";
@@ -10,10 +11,12 @@ type AccountPageProps = {
   email: string;
   /** What each module gives as a file of its own. */
   files: NonNullable<AppModule["files"]>;
+  /** The cards of the modules. */
+  children?: ReactNode;
 };
 
 /** Conta: what is mine here, and how do I take it with me? */
-export function AccountPage({ email, files }: AccountPageProps) {
+export function AccountPage({ email, files, children }: AccountPageProps) {
   const t = useTranslations();
 
   return (
@@ -36,6 +39,7 @@ export function AccountPage({ email, files }: AccountPageProps) {
             ))}
           </div>
         </Card>
+        {children}
         <Card title={t("account.delete")}>
           <p className="text-muted">{t("account.deleteDetail")}</p>
           <div className="mt-3">

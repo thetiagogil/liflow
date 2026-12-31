@@ -7,6 +7,10 @@ export default async function AccountRoute() {
     <AccountPage
       email={await readEmail()}
       files={modules.flatMap(({ files }) => files ?? [])}
-    />
+    >
+      {modules.map(
+        ({ name, AccountCard }) => AccountCard && <AccountCard key={name} />,
+      )}
+    </AccountPage>
   );
 }

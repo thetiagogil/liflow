@@ -37,6 +37,13 @@ begin
   insert into public.budgets (owner_id, category_id, cents) values (who, category, 100);
   insert into public.goals (owner_id, name, target_cents, target_on) values (who, 'House', 100, '2030-01-01') returning id into goal;
   insert into public.goal_moves (owner_id, goal_id, cents, moved_on) values (who, goal, 10, '2026-12-01');
+  insert into public.health_agreements (owner_id, text_version, tracks) values (who, 1, '{weight}');
+  insert into public.weights (owner_id, day, grams) values (who, '2026-12-01', 70000);
+  insert into public.nights (owner_id, day, rested) values (who, '2026-12-01', 3);
+  insert into public.meals (owner_id, day, meal, eaten) values (who, '2026-12-01', 'lunch', 'Soup');
+  insert into public.workouts (owner_id, day, name, minutes) values (who, '2026-12-01', 'Run', 30);
+  insert into public.pains (owner_id, day, name, score) values (who, '2026-12-01', 'Back', 2);
+  insert into public.medicines (owner_id, day, name, taken_at) values (who, '2026-12-01', 'Vitamin', '09:00');
 end;
 $$;
 select pg_temp.fill('aaaaaaaa-0000-0000-0000-000000000000');

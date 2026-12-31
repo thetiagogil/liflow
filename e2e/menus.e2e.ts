@@ -14,6 +14,7 @@ const pages = [
   "/finance/lists",
   "/finance/plan",
   "/finance/people",
+  "/body",
 ];
 
 test.beforeEach(({ home }) => home);
@@ -26,6 +27,7 @@ test("Início shows the day, and says when there is nothing yet", async ({
   ).toBeVisible();
   await expect(page.getByText("O teu dia aparece aqui")).toBeVisible();
   await expect(page.getByText("Ainda sem contas.")).toBeVisible();
+  await expect(page.getByText("Ainda por começar.")).toBeVisible();
   await expect(
     page.getByText(/^\p{Lu}\p{Ll}+, \d+ de \p{Ll}+$/u),
   ).toBeVisible();
@@ -66,6 +68,7 @@ test("finance opens from Início with its own menu and colour", async ({
     "Calendário",
     "Objetivos",
     "Finanças",
+    "Corpo",
   ]);
 
   // The page stays where it is when the menu changes.

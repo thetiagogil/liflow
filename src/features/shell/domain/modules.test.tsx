@@ -5,11 +5,13 @@ import { expect, test, vi } from "vitest";
 import { CalendarPage } from "@/features/calendar/components/calendar-page";
 import { readDates } from "@/features/calendar/server/dates";
 import { HomeView } from "@/features/home/components/home-view";
+import { body } from "@/modules/body/module";
 import { finance } from "@/modules/finance/module";
 import { defaultLocale, timeZone } from "@/shared/i18n/config";
 import messages from "@/shared/i18n/pt.json";
 import type { AppModule, ModuleHome, TextName } from "@/shared/module";
 import { Menus } from "../components/menus";
+import { readMenu } from "../server/menu";
 import { findCurrentPage } from "./current-page";
 import { modules } from "./modules";
 
@@ -18,7 +20,7 @@ vi.mock("@/features/goals/server/goals", () => ({
   readGoalDates: async () => [],
 }));
 
-/** What a second module would have in its own file. It is never shipped. */
+/** What one more module would have in its own file. It is never shipped. */
 const garden: AppModule = {
   name: "garden.name" as TextName,
   colour: "body",
@@ -83,14 +85,21 @@ function renderMenus(address: string) {
   );
 }
 
-test("finance is the only module, with only the pages that work", () => {
-  expect(modules).toEqual([finance]);
+test("the modules have only the pages that work", () => {
+  expect(modules).toEqual([finance, body]);
   expect(finance.pages.map(({ href }) => href)).toEqual([
     "/finance",
     "/finance/entries",
     "/finance/lists",
     "/finance/accounts",
     "/finance/plan",
+  ]);
+  expect(body.pages.map(({ href }) => href)).toEqual([
+    "/body",
+    "/body/weight",
+    "/body/food",
+    "/body/workouts",
+    "/body/health",
   ]);
 });
 
@@ -113,7 +122,15 @@ test.each([
   expect(findCurrentPage(withGarden, address)?.page.href).toBe(page);
 });
 
-test("a second module gets its place in the menus", () => {
+test("a page that a person turned off is not in the menu", async () => {
+  const [menu] = await readMenu([
+    { ...garden, readHiddenPages: async () => ["/garden/plants"] },
+  ]);
+
+  expect(menu!.pages.map(({ href }) => href)).toEqual(["/garden"]);
+});
+
+test("a new module gets its place in the menus", () => {
   expect(renderMenus("/").html).toContain('href="/garden"');
   expect(renderMenus("/").text).toContain("Jardim");
 
@@ -123,7 +140,7 @@ test("a second module gets its place in the menus", () => {
   expect(inside.text).not.toContain("Resumo");
 });
 
-test("a second module gets its lists and its line on Início", async () => {
+test("a new module gets its lists and its line on Início", async () => {
   const { html, text } = render(
     <HomeView
       today="2026-12-30"
@@ -161,7 +178,7 @@ test("Início holds the place of the lists while there is nothing", () => {
   expect(text).not.toContain("A seguir");
 });
 
-test("the dates of a second module show in the calendar", async () => {
+test("the dates of a new module show in the calendar", async () => {
   const items = await readDates([garden], "2027-01-01", "2027-01-31");
   const { html, text } = render(
     <CalendarPage today="2026-12-30" month="2027-01-01" items={items} />,

@@ -7,6 +7,8 @@ type CheckboxFieldProps = {
   /** Keeps the label only for screen readers, when a row says it already. */
   hideLabel?: boolean;
   name: string;
+  /** What the form sends when it is on, for boxes that share a name. */
+  value?: string;
   checked: boolean;
   onCheckedChange: (checked: boolean) => void;
 };
@@ -16,6 +18,7 @@ export function CheckboxField({
   label,
   hideLabel = false,
   name,
+  value,
   checked,
   onCheckedChange,
 }: CheckboxFieldProps) {
@@ -24,6 +27,7 @@ export function CheckboxField({
       <input
         type="checkbox"
         name={name}
+        value={value}
         checked={checked}
         onChange={(event) => onCheckedChange(event.target.checked)}
         className="absolute inset-0 cursor-pointer opacity-0"

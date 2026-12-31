@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
-import { addDays, showShortDay } from "@/shared/utils/date";
-import { findOnDay, findWeekday, type CalendarItem } from "../domain/month";
+import { addDays, findWeekday, showShortDay } from "@/shared/utils/date";
+import { findOnDay, type CalendarItem } from "../domain/month";
 import { DayItem } from "./day-item";
 
 type TwoWeeksProps = {

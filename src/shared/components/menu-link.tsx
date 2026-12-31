@@ -10,7 +10,7 @@ const layouts = {
   bar: {
     // With large text, it takes more lines.
     list: "flex flex-wrap items-center gap-0.5 [--marker:var(--color-canvas)]",
-    link: "min-h-13 flex-col justify-center gap-0.5 px-1 py-1 text-xs",
+    link: "min-h-13 flex-col justify-center gap-0.5 px-0.5 py-1 text-xs",
   },
 };
 

@@ -1,6 +1,6 @@
 # Design
 
-Calm, modern and clear: a white page on a softly coloured frame, with its content in light cards and blue as the main colour. Inside a module, its own colour takes the place of the blue, also in buttons and windows. Finanças is green. The login pages are a white card on light grey on a computer. Every page is designed for phone and computer.
+Calm, modern and clear: a white page on a softly coloured frame, with its content in light cards and blue as the main colour. Inside a module, its own colour takes the place of the blue, also in buttons and windows. Finanças is green and Corpo is teal. The login pages are a white card on light grey on a computer. Every page is designed for phone and computer.
 
 ## Pages
 
@@ -29,6 +29,11 @@ Each page answers one question. What doesn't answer it goes on another page.
 | Finanças: Plano      | What repeats, and what are my limits?                        |
 | Calendário           | What about the other days?                                   |
 | Objetivos            | How are my goals and habits going?                           |
+| Corpo: Hoje          | What do I log for this day?                                  |
+| Corpo: Peso          | How is my weight going?                                      |
+| Corpo: Comida        | What have I been eating?                                     |
+| Corpo: Treinos       | How much am I training?                                      |
+| Corpo: Saúde         | How have I been feeling?                                     |
 | The person's menu    | Account, modules on and off, and export                      |
 
 ## Components
@@ -43,8 +48,8 @@ Each page answers one question. What doesn't answer it goes on another page.
 | `ConfirmButton` | Does what can't be undone, after asking in a window                                                                                                                                                                |
 | `TextField`     | One line of text, with its label, hint, error and a small link                                                                                                                                                     |
 | `SelectField`   | One choice from a list                                                                                                                                                                                             |
-| `ChoiceField`   | One choice of two or three, all in sight                                                                                                                                                                           |
-| `CheckboxField` | Something on or off                                                                                                                                                                                                |
+| `ChoiceField`   | One choice of two to five, all in sight                                                                                                                                                                            |
+| `CheckboxField` | Something on or off, or one of a list where several can be on                                                                                                                                                      |
 | `MoneyField`    | An amount in euros. Reads `18,60` and gives 1860 cents                                                                                                                                                             |
 | `FormError`     | What went wrong with a whole form, above its button                                                                                                                                                                |
 | `TextLink`      | A link in words that opens a page                                                                                                                                                                                  |
@@ -57,6 +62,8 @@ Each page answers one question. What doesn't answer it goes on another page.
 | `Tile`          | A small picture on its own colour, to tell things apart                                                                                                                                                            |
 | `ShareBar`      | How big each part of a whole is, in colours                                                                                                                                                                        |
 | `MonthButtons`  | Go to the month before, the one after, or this one                                                                                                                                                                 |
+| `WeekButtons`   | Go to the week before, the one after, or back to today                                                                                                                                                             |
+| `WeekDays`      | The seven days of a week in a line, with a check on the ones that have something                                                                                                                                   |
 | `Dialog`        | A window over the page: from the bottom on a phone, centred on a computer                                                                                                                                          |
 | `EmptyMessage`  | What a page or list shows while it has nothing in it, with or without a dashed box                                                                                                                                 |
 | `PageMessage`   | What a whole page says when it is missing, broken or offline                                                                                                                                                       |

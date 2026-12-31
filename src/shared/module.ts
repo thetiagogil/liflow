@@ -58,6 +58,8 @@ export type AppModule = {
   icon: IconName;
   /** Only pages that work. The first one opens with the module. */
   pages: [ModulePage, ...ModulePage[]];
+  /** The addresses of pages this person turned off. Never the first one. */
+  readHiddenPages?: () => Promise<string[]>;
   loadHome: () => Promise<ModuleHome>;
   /** What it has between two days, for the calendar. */
   loadDates?: (firstDay: string, lastDay: string) => Promise<DatedItem[]>;
@@ -65,4 +67,6 @@ export type AppModule = {
   files?: { name: TextName; href: string }[];
   /** What it puts in the add window, which opens from every page. */
   AddContent?: () => Promise<ReactNode>;
+  /** A card of its own on the page Conta. */
+  AccountCard?: () => Promise<ReactNode>;
 };

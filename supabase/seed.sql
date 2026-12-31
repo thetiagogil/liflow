@@ -209,3 +209,39 @@ from (values
   (150000, (date_trunc('month', current_date) - interval '10 days')::date),
   (10000, date_trunc('month', current_date)::date)
 ) as moves (cents, day);
+
+-- The last days of Ana's body, up to yesterday. Rui has not agreed yet.
+insert into public.health_agreements (owner_id, text_version, tracks) values
+  ('00000000-0000-0000-0000-000000000001', 1, '{weight,sleep,food,workouts,pains,medicines}');
+insert into public.weights (owner_id, day, grams)
+select '00000000-0000-0000-0000-000000000001', current_date - days_ago, grams
+from (values
+  (14, 79400), (13, 79100), (12, 79300), (11, 78900), (10, 78800), (9, 79000), (8, 78600),
+  (7, 78700), (6, 78400), (5, 78500), (4, 78200), (3, 78300), (2, 78100), (1, 78000)
+) as weights (days_ago, grams);
+insert into public.nights (owner_id, day, bed_at, woke_at, rested)
+select '00000000-0000-0000-0000-000000000001', current_date - days_ago, bed_at::time, woke_at::time, rested
+from (values
+  (9, '23:50', '06:40', 3), (8, '23:10', '06:30', 3), (7, '00:15', '07:00', 2), (6, '23:20', '07:10', 4),
+  (4, '23:45', '06:30', 3), (3, '23:15', '06:30', 4), (2, '23:40', '06:40', 4), (1, '23:30', '07:00', 4)
+) as nights (days_ago, bed_at, woke_at, rested);
+insert into public.meals (owner_id, day, meal, eaten)
+select '00000000-0000-0000-0000-000000000001', current_date - days_ago, meal, eaten
+from (values
+  (1, 'breakfast', 'Papas de aveia com banana'), (1, 'lunch', 'Frango grelhado, arroz e salada'),
+  (1, 'snack', 'Iogurte e uma maçã'),
+  (2, 'breakfast', 'Torradas com queijo'), (2, 'lunch', 'Massa com atum'), (2, 'dinner', 'Sopa de legumes e ovo'),
+  (3, 'breakfast', 'Iogurte com granola'), (3, 'lunch', 'Bacalhau com batatas'), (3, 'dinner', 'Omelete de cogumelos')
+) as meals (days_ago, meal, eaten);
+insert into public.workouts (owner_id, day, name, minutes, note)
+select '00000000-0000-0000-0000-000000000001', current_date - days_ago, name, minutes, note
+from (values
+  (1, 'Caminhada', 30, 'À hora de almoço'), (2, 'Ginásio', 60, 'Pernas'), (3, 'Corrida', 35, ''),
+  (4, 'Natação', 50, ''), (8, 'Ginásio', 60, 'Costas'), (11, 'Corrida', 35, '')
+) as workouts (days_ago, name, minutes, note);
+insert into public.pains (owner_id, day, name, score, note) values
+  ('00000000-0000-0000-0000-000000000001', current_date - 1, 'Costas', 3, 'Depois de estar sentado'),
+  ('00000000-0000-0000-0000-000000000001', current_date - 3, 'Joelho direito', 4, 'Depois da corrida');
+insert into public.medicines (owner_id, day, name, taken_at) values
+  ('00000000-0000-0000-0000-000000000001', current_date - 1, 'Vitamina D', '09:00'),
+  ('00000000-0000-0000-0000-000000000001', current_date - 3, 'Vitamina D', '09:10');

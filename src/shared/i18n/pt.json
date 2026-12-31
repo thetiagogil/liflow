@@ -18,7 +18,8 @@
       "title": "Algo correu mal",
       "detail": "Não conseguimos mostrar esta página. O que já guardaste está seguro.",
       "retry": "Tentar outra vez"
-    }
+    },
+    "addTo": "Onde queres adicionar"
   },
   "home": {
     "title": {
@@ -429,6 +430,155 @@
       }
     }
   },
+  "body": {
+    "name": "Corpo",
+    "today": "Hoje",
+    "goToDay": "Abrir o dia de hoje",
+    "lastWeek": "Semana passada: {value}",
+    "save": "Guardar",
+    "tracks": {
+      "title": "O que queres registar",
+      "change": "Escolher o que registo",
+      "detail": "O que tirares deixa de aparecer. O que já registaste fica guardado.",
+      "weight": "Peso",
+      "sleep": "Sono",
+      "food": "Comida",
+      "workouts": "Treinos",
+      "pains": "Dores",
+      "medicines": "Medicação"
+    },
+    "agreement": {
+      "title": "Antes de usares o Corpo",
+      "data": "Os teus dados de saúde",
+      "what": "O Corpo guarda o que registares sobre o teu peso, sono, comida, treinos, dores e medicação. São dados de saúde, por isso precisamos que concordes primeiro.",
+      "rights": "Servem só para te mostrar o teu progresso, e nenhum outro utilizador os vê. Podes levá-los contigo ou deixar de concordar na página Conta. O resto do Liflow funciona sem isto.",
+      "agree": "Concordo que o Liflow guarde os meus dados de saúde",
+      "start": "Continuar",
+      "agreedOn": "Concordaste que o Liflow os guarde: {day}.",
+      "notYet": "Ainda não concordaste que o Liflow os guarde, por isso não há nenhuns.",
+      "open": "Abrir o Corpo",
+      "takeBack": "Deixar de concordar",
+      "takeBackTitle": "Deixar de concordar?",
+      "takeBackDetail": "Tudo o que registaste no Corpo é apagado, e nada volta. Se quiseres uma cópia, exporta primeiro.",
+      "problems": {
+        "agree": "Para usares o Corpo, tens de concordar.",
+        "tracks": "Escolhe pelo menos uma coisa para registar.",
+        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
+      }
+    },
+    "day": {
+      "weight": "Peso do dia",
+      "wrongWeight": "Escreve um peso em quilos, como 78,1.",
+      "bedAt": "Deitaste-te",
+      "wokeAt": "Acordaste",
+      "rested": "Descanso, de 1 a 5",
+      "eaten": "O que comeste",
+      "status": {
+        "saving": "A guardar",
+        "saved": "Guardado",
+        "failed": "Não ficou guardado"
+      }
+    },
+    "meals": {
+      "breakfast": "Pequeno-almoço",
+      "lunch": "Almoço",
+      "snack": "Lanche",
+      "dinner": "Jantar"
+    },
+    "records": {
+      "what": "O que queres adicionar",
+      "minutes": "Duração",
+      "score": "Quanto dói, de 0 a 10",
+      "choose": "Escolhe",
+      "scoreOf": "{score} de 10",
+      "time": "Hora",
+      "note": "Nota",
+      "day": "Dia",
+      "save": "Guardar",
+      "delete": "Apagar",
+      "deleteTitle": "Apagar este registo?",
+      "deleteDetail": "Desaparece deste dia e das contas da semana.",
+      "workouts": {
+        "one": "Treino",
+        "add": "Adicionar treino",
+        "edit": "Editar treino",
+        "name": "Treino",
+        "example": "Corrida, ginásio, natação",
+        "noteHint": "Se quiseres, os exercícios."
+      },
+      "pains": {
+        "one": "Dor",
+        "add": "Adicionar dor",
+        "edit": "Editar dor",
+        "name": "Onde",
+        "example": "Costas, joelho, cabeça",
+        "noteHint": "Se quiseres, quando começou ou depois de quê."
+      },
+      "medicines": {
+        "one": "Medicação",
+        "add": "Adicionar medicação",
+        "edit": "Editar medicação",
+        "name": "O que tomaste",
+        "example": "Vitamina D",
+        "noteHint": "Se quiseres, para que foi."
+      },
+      "problems": {
+        "name": "Escreve um nome, até 60 letras.",
+        "minutes": "Escreve os minutos, como 45.",
+        "score": "Escolhe de 0 a 10.",
+        "time": "Escolhe uma hora.",
+        "day": "Escolhe um dia, até hoje.",
+        "unavailable": "Não conseguimos guardar. Tenta outra vez daqui a pouco."
+      }
+    },
+    "weight": {
+      "title": "Peso",
+      "thisWeek": "Média desta semana",
+      "since": "Desde {day}",
+      "startedWith": "Começaste com {weight}",
+      "dayWeight": "{day}: {weight}",
+      "sinceStart": "{change} desde o início",
+      "everyDay": "Todos os dias",
+      "weeks": "Média de cada semana",
+      "thanBefore": "{change} que antes",
+      "chooseDay": "Dia",
+      "emptyTitle": "Ainda sem peso",
+      "emptyDetail": "Regista o primeiro, e aqui aparece como vai mudando."
+    },
+    "food": {
+      "title": "Comida",
+      "nothing": "Nada registado."
+    },
+    "workouts": {
+      "title": "Treinos",
+      "thisWeek": "Treinos esta semana",
+      "timeThisWeek": "Tempo esta semana",
+      "most": "O que mais fazes",
+      "countAndTime": "{count, plural, one {# treino} other {# treinos}}, {time}",
+      "emptyTitle": "Ainda sem treinos",
+      "emptyDetail": "Junta o primeiro, por exemplo uma caminhada de 30 minutos."
+    },
+    "health": {
+      "title": "Saúde",
+      "sleep": "Sono por noite",
+      "rest": "Descanso",
+      "restOf": "{rest} de 5",
+      "painDays": "Dias com dores",
+      "nights": "Horas de sono",
+      "noNight": "Sem registo",
+      "nothing": "Nada registado nesta semana.",
+      "weekBefore": "Semana anterior: {value}"
+    },
+    "home": {
+      "notYet": "Ainda por começar.",
+      "nothing": "Ainda sem registos esta semana.",
+      "toLog": "Como vai o teu corpo hoje",
+      "log": "Registar",
+      "meals": "{count, plural, one {# refeição} other {# refeições}}",
+      "weight": "peso médio desta semana",
+      "workouts": "{count, plural, one {treino esta semana} other {treinos esta semana}}"
+    }
+  },
   "offline": {
     "title": "Estás sem ligação",
     "detail": "O Liflow precisa de internet. Tenta outra vez quando a tiveres.",
@@ -566,6 +716,12 @@
     "before": "Mês anterior",
     "after": "Mês seguinte",
     "now": "Este mês"
+  },
+  "weeks": {
+    "before": "Semana anterior",
+    "after": "Semana seguinte",
+    "now": "Hoje",
+    "done": "com registos"
   },
   "account": {
     "title": "Conta",
