@@ -6,10 +6,11 @@ import { Figure, Figures } from "@/shared/components/figure";
 import { ListRow } from "@/shared/components/list-row";
 import { PageHeader } from "@/shared/components/page-header";
 import { showDay, showPeriod } from "@/shared/utils/date";
-import { showCents, showChange } from "@/shared/utils/money";
 import { deleteGoal } from "../actions/goals";
+import { showAmount, showMove } from "../domain/amount";
 import { measureGoal, type Goal, type GoalMove } from "../domain/goal";
 import type { Areas } from "./area-field";
+import { FinishRow } from "./finish-row";
 import { GoalEditor } from "./goal-editor";
 import { MoveButton } from "./move-button";
 
@@ -21,10 +22,11 @@ type GoalPageProps = {
   modules: Areas;
 };
 
-/** One goal: how far it is, and the money set aside for it. */
+/** One goal: how far it is, and the what was added to it. */
 export function GoalPage({ today, goal, moves, modules }: GoalPageProps) {
   const t = useTranslations();
-  const { ratio, state, perMonthCents } = measureGoal(goal, today);
+  const counted = goal.kind === "money" ? "money" : "number";
+  const { ratio, state, perMonth } = measureGoal(goal, today);
   const area = modules.find(({ colour }) => colour === goal.module);
 
   return (
@@ -45,60 +47,85 @@ export function GoalPage({ today, goal, moves, modules }: GoalPageProps) {
             <GoalEditor {...{ modules, goal }} />
             <ConfirmButton
               title={t("goals.deleteTitle")}
-              detail={t("goals.deleteDetail")}
+              detail={t(
+                goal.kind === "money"
+                  ? "goals.deleteDetail"
+                  : "goals.deleteOther",
+              )}
               onConfirm={deleteGoal.bind(null, goal.id)}
             >
               {t("goals.delete")}
             </ConfirmButton>
           </>
         }
-        answer={{ name: t("goals.saved"), value: showCents(goal.savedCents) }}
+        answer={
+          goal.kind === "done"
+            ? undefined
+            : {
+                name: t(`goals.counts.${counted}.reached`),
+                value: showAmount(goal, goal.reached),
+              }
+        }
         keepsTitle
       >
-        <Figures>
-          <Figure
-            name={t("goals.target")}
-            value={showCents(goal.targetCents)}
-          />
-          {state === "going" && (
+        {goal.kind !== "done" && (
+          <Figures>
             <Figure
-              name={t("goals.perMonth")}
-              value={showCents(perMonthCents)}
+              name={t(
+                goal.kind === "money" ? "goals.target" : "goals.targetNumber",
+              )}
+              value={showAmount(goal, goal.target)}
             />
-          )}
-        </Figures>
+            {state === "going" && (
+              <Figure
+                name={t("goals.perMonth")}
+                value={showAmount(goal, perMonth)}
+              />
+            )}
+          </Figures>
+        )}
       </PageHeader>
       <CardGrid>
         <Card title={t("goals.progress")}>
-          <ul>
-            <ListRow
-              title={t("goals.percent", {
-                percent: Math.floor(ratio * 100),
-              })}
-              detail={
-                state === "going"
-                  ? undefined
-                  : t(`goals.states.${state}`, {
-                      amount: showCents(perMonthCents),
-                    })
-              }
-              progress={ratio}
-            />
-          </ul>
-          <div className="mt-3 flex flex-wrap gap-3">
-            <MoveButton goalId={goal.id} way="aside" />
-            {goal.savedCents > 0 && <MoveButton goalId={goal.id} way="back" />}
-          </div>
+          {goal.kind === "done" ? (
+            <ul>
+              <FinishRow goal={goal} />
+            </ul>
+          ) : (
+            <>
+              <ul>
+                <ListRow
+                  title={t("goals.percent", {
+                    percent: Math.floor(ratio * 100),
+                  })}
+                  detail={
+                    state === "going"
+                      ? undefined
+                      : t(`goals.states.${state}`, {
+                          amount: showAmount(goal, perMonth),
+                        })
+                  }
+                  progress={ratio}
+                />
+              </ul>
+              <div className="mt-3 flex flex-wrap gap-3">
+                <MoveButton goal={goal} way="aside" />
+                {goal.reached > 0 && <MoveButton goal={goal} way="back" />}
+              </div>
+            </>
+          )}
         </Card>
-        {moves.length > 0 && (
+        {goal.kind !== "done" && moves.length > 0 && (
           <Card title={t("goals.moves")}>
             <ul>
-              {moves.map(({ id, cents, day }) => (
+              {moves.map(({ id, amount, day }) => (
                 <ListRow
                   key={id}
-                  title={t(cents > 0 ? "goals.setAside" : "goals.tookBack")}
+                  title={t(
+                    `goals.counts.${counted}.${amount > 0 ? "added" : "removed"}`,
+                  )}
                   detail={showDay(day)}
-                  value={showChange(cents)}
+                  value={showMove(goal, amount)}
                 />
               ))}
             </ul>

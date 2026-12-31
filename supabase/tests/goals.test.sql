@@ -2,7 +2,7 @@
 begin;
 
 create extension if not exists pgtap with schema extensions;
-select plan(15);
+select plan(22);
 
 insert into auth.users (id, email) values
   ('aaaaaaaa-0000-0000-0000-000000000000', 'first@example.com'),
@@ -45,6 +45,41 @@ select results_eq(
 select throws_ok(
   $$ insert into public.goals (name, target_cents, target_on, module) values ('Run', 100, '2027-01-01', 'other') $$,
   '23514', null, 'a goal belongs to a module of the app, or to none'
+);
+select throws_ok(
+  $$ insert into public.goals (name, kind, target_cents, target_on) values ('Read', 'number', 1200, '2027-12-31') $$,
+  '23514', null, 'a number says what it counts'
+);
+select throws_ok(
+  $$ insert into public.goals (name, kind, target_cents, target_on) values ('Marathon', 'done', 200, '2027-12-31') $$,
+  '23514', null, 'a goal that is only done or not has no other amount'
+);
+reset role;
+insert into public.goals (id, owner_id, name, kind, unit, target_cents, target_on) values
+  ('aaaaaaaa-0000-0000-0000-0000000000b2', 'aaaaaaaa-0000-0000-0000-000000000000', 'Read', 'number', 'books', 1200, '2027-12-31'),
+  ('aaaaaaaa-0000-0000-0000-0000000000b3', 'aaaaaaaa-0000-0000-0000-000000000000', 'Marathon', 'done', '', 100, '2027-12-31');
+set local role authenticated;
+select lives_ok(
+  $$ insert into public.goal_moves (goal_id, cents, moved_on) values
+     ('aaaaaaaa-0000-0000-0000-0000000000b2', 300, '2026-12-05'), ('aaaaaaaa-0000-0000-0000-0000000000b3', 100, '2026-12-05') $$,
+  'books and a marathon can be added'
+);
+select throws_ok(
+  $$ insert into public.goal_moves (goal_id, cents, moved_on)
+     values ('aaaaaaaa-0000-0000-0000-0000000000b3', 100, '2026-12-06') $$,
+  '23514', null, 'nothing is done twice'
+);
+select lives_ok(
+  $$ insert into public.goal_moves (goal_id, cents, moved_on)
+     values ('aaaaaaaa-0000-0000-0000-0000000000b3', -100, '2026-12-06') $$,
+  'but it can be opened again'
+);
+select results_eq(
+  $$ select cents from public.monthly_set_aside where month = '2026-12-01' $$,
+  $$ values (7500::bigint) $$, 'books are not money set aside'
+);
+select throws_ok(
+  $$ update public.goals set kind = 'money' $$, '42501', null, 'what a goal counts never changes'
 );
 select throws_ok(
   $$ update public.goal_moves set cents = 1 $$, '42501', null, 'the history never changes'

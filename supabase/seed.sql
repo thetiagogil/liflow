@@ -276,3 +276,11 @@ select '00000000-0000-0000-0000-000000000001', id::uuid, current_date - days_ago
 from (values
   ('00000000-0000-4000-8005-000000000001', 2), ('00000000-0000-4000-8005-000000000002', 1)
 ) as habits (id, first_day), generate_series(first_day, 27, first_day) as days_ago;
+insert into public.goals (id, owner_id, name, kind, unit, target_cents, target_on) values
+  ('00000000-0000-4000-8004-000000000002', '00000000-0000-0000-0000-000000000001', 'Ler mais', 'number', 'livros', 1200,
+   current_date + 330),
+  ('00000000-0000-4000-8004-000000000003', '00000000-0000-0000-0000-000000000001', 'Correr 10 km sem parar', 'done', '', 100,
+   current_date + 120);
+insert into public.goal_moves (owner_id, goal_id, cents, moved_on) values
+  ('00000000-0000-0000-0000-000000000001', '00000000-0000-4000-8004-000000000002', 200, current_date - 9),
+  ('00000000-0000-0000-0000-000000000001', '00000000-0000-4000-8004-000000000002', 100, current_date - 2);

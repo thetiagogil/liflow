@@ -10,36 +10,36 @@ Everything is on Supabase. There is no database on the phone.
 - The same file says who may read and change the table. Every table shows a row only to its owner, with a test where a second user tries to get in.
 - Changes are built and tested on the local database first, with made-up data. Then the same files go to the online project.
 
-| Table               | One row is                                                                                                                                                      |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `profiles`          | How the app is set up for a person                                                                                                                              |
-| `accounts`          | A place a person keeps money in, with what it had at the start. It is archived, never deleted                                                                   |
-| `categories`        | What money was spent on or where it came from. Everyone starts with ten. It is hidden, never deleted                                                            |
-| `entries`           | Money that came in, went out or moved between two accounts, and what an investment won or lost: kind, cents, day, account, the other account, category and note |
-| `quiet_days`        | A day the person said they spent nothing                                                                                                                        |
-| `balance_checks`    | A day an account was compared with the real one, and what was missing                                                                                           |
-| `people`            | A name someone shares with. They have no login. It is hidden, never deleted                                                                                     |
-| `splits`            | The part of an expense that belongs to another person. What is left is yours                                                                                    |
-| `lists`             | A list of things with a name, the gifts of a year, or a trip with its days and budget. Expenses point to their trip                                             |
-| `list_items`        | One thing in a list: who it is for, the planned cost, and what it cost, which is its expense or an amount written by hand                                       |
-| `repeats`           | A payment or income that comes back: amount, account, category, how often and its next date. It saves nothing by itself                                         |
-| `budgets`           | The most a person wants to spend in a category each month                                                                                                       |
-| `goals`             | What a person saves for, with an amount and a date. It belongs to the whole app or to one module                                                                |
-| `goal_moves`        | Money set aside for a goal, or taken back. No account changes                                                                                                   |
-| `habits`            | What a person wants to do some times every week, on any day. It belongs to the whole app or to one module                                                       |
-| `habit_ticks`       | A day a habit was done                                                                                                                                          |
-| `health_agreements` | The yes of a person to keep their health data: the day, which text they read, what they want to log, and on which days                                          |
-| `weights`           | What a person weighed on a day, in grams                                                                                                                        |
-| `nights`            | A night, on the day the person woke up: the two hours, and how rested from 1 to 5                                                                               |
-| `meals`             | What was eaten at one meal of a day                                                                                                                             |
-| `workouts`          | Something trained on a day, with its minutes                                                                                                                    |
-| `pains`             | Where it hurt on a day, from 0 to 10                                                                                                                            |
-| `medicines`         | Something taken on a day, with its hour. It is a record, never advice                                                                                           |
-| `plan_items`        | Something a person wants to do every week: the days, the minutes when it is a workout, and from when until when it counts                                       |
-| `plan_ticks`        | Something of the plan that was done on a day, with the workout it logged                                                                                        |
-| `appointments`      | A visit to a doctor, a dentist or a lab, still to come or past: the day, the hour, who it is with and where                                                     |
-| `vaccines`          | A vaccine that was taken on a day, and when the next dose is due                                                                                                |
-| `assistant_keys`    | The key that lets an assistant use the health data of a person: its fingerprint, the day they agreed, which text they read, and what it may do besides reading  |
+| Table               | One row is                                                                                                                                                                              |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `profiles`          | How the app is set up for a person                                                                                                                                                      |
+| `accounts`          | A place a person keeps money in, with what it had at the start. It is archived, never deleted                                                                                           |
+| `categories`        | What money was spent on or where it came from. Everyone starts with ten. It is hidden, never deleted                                                                                    |
+| `entries`           | Money that came in, went out or moved between two accounts, and what an investment won or lost: kind, cents, day, account, the other account, category and note                         |
+| `quiet_days`        | A day the person said they spent nothing                                                                                                                                                |
+| `balance_checks`    | A day an account was compared with the real one, and what was missing                                                                                                                   |
+| `people`            | A name someone shares with. They have no login. It is hidden, never deleted                                                                                                             |
+| `splits`            | The part of an expense that belongs to another person. What is left is yours                                                                                                            |
+| `lists`             | A list of things with a name, the gifts of a year, or a trip with its days and budget. Expenses point to their trip                                                                     |
+| `list_items`        | One thing in a list: who it is for, the planned cost, and what it cost, which is its expense or an amount written by hand                                                               |
+| `repeats`           | A payment or income that comes back: amount, account, category, how often and its next date. It saves nothing by itself                                                                 |
+| `budgets`           | The most a person wants to spend in a category each month                                                                                                                               |
+| `goals`             | Something to reach by a date: money, a number of something, or only done or not. Its amounts are in hundredths, which are cents for money. It belongs to the whole app or to one module |
+| `goal_moves`        | What was added to a goal, or taken back. For money, no account changes                                                                                                                  |
+| `habits`            | What a person wants to do some times every week, on any day. It belongs to the whole app or to one module                                                                               |
+| `habit_ticks`       | A day a habit was done                                                                                                                                                                  |
+| `health_agreements` | The yes of a person to keep their health data: the day, which text they read, what they want to log, and on which days                                                                  |
+| `weights`           | What a person weighed on a day, in grams                                                                                                                                                |
+| `nights`            | A night, on the day the person woke up: the two hours, and how rested from 1 to 5                                                                                                       |
+| `meals`             | What was eaten at one meal of a day                                                                                                                                                     |
+| `workouts`          | Something trained on a day, with its minutes                                                                                                                                            |
+| `pains`             | Where it hurt on a day, from 0 to 10                                                                                                                                                    |
+| `medicines`         | Something taken on a day, with its hour. It is a record, never advice                                                                                                                   |
+| `plan_items`        | Something a person wants to do every week: the days, the minutes when it is a workout, and from when until when it counts                                                               |
+| `plan_ticks`        | Something of the plan that was done on a day, with the workout it logged                                                                                                                |
+| `appointments`      | A visit to a doctor, a dentist or a lab, still to come or past: the day, the hour, who it is with and where                                                                             |
+| `vaccines`          | A vaccine that was taken on a day, and when the next dose is due                                                                                                                        |
+| `assistant_keys`    | The key that lets an assistant use the health data of a person: its fingerprint, the day they agreed, which text they read, and what it may do besides reading                          |
 
 The view `habit_weeks` counts the days of each habit in each week, from Monday to Sunday. Two views add up the entries, so no total is ever stored: `account_balances` (what each account has today) and `monthly_totals` (each month, by kind and category). Two functions search them: `find_entries` gives the rows that match, and `total_entries` their count and sums. The view `person_balances` has what each person owes. `trip_totals` and `trip_balances` have the same for each trip: what it cost, your share and in full, and who owes what in it. An entry is always saved with its split by the function `save_entry`. What is bought from a list is saved with its expense by `buy_list_item`, so it never counts twice. `confirm_repeat` saves the entry of a repeat and moves it to its next date, and `skip_repeat` only moves it. `coming_repeats` gives every date still to come.
 
