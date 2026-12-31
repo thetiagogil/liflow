@@ -27,6 +27,8 @@ type ButtonProps = {
   size?: keyof typeof sizes;
   icon?: IconName;
   iconOnly?: boolean;
+  /** Which one it is, when several have the same words. For screen readers. */
+  about?: string;
   /** Fills the width of its place. */
   wide?: boolean;
   type?: "button" | "submit";
@@ -44,6 +46,7 @@ export function Button({
   size = "medium",
   icon,
   iconOnly = false,
+  about,
   wide = false,
   type = "button",
   disabled,
@@ -51,7 +54,8 @@ export function Button({
   href,
   download = false,
 }: ButtonProps) {
-  const name = iconOnly ? children : undefined;
+  const title = iconOnly ? children : undefined;
+  const name = about ? `${children}: ${about}` : title;
   const className = [
     "inline-flex max-w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full text-center font-medium transition duration-150 active:scale-95",
     "data-disabled:cursor-not-allowed data-disabled:bg-line data-disabled:text-muted",
@@ -82,7 +86,7 @@ export function Button({
         href={href}
         onClick={onClick}
         aria-label={name}
-        title={name}
+        title={title}
         className={className}
       >
         {content}
@@ -96,7 +100,7 @@ export function Button({
       disabled={disabled}
       onClick={onClick}
       aria-label={name}
-      title={name}
+      title={title}
       className={className}
     >
       {content}

@@ -33,7 +33,7 @@ export function CheckboxField({
 }: CheckboxFieldProps) {
   return (
     <label
-      className={`relative flex min-h-11 min-w-11 items-center ${disabled ? "text-muted" : "cursor-pointer"} has-focus-visible:outline-2 has-focus-visible:outline-accent ${circle ? "size-11 justify-center rounded-full bg-canvas text-sm font-medium text-accent transition-colors has-checked:bg-accent has-checked:text-surface" : "gap-3 rounded-md"}`}
+      className={`relative flex min-h-11 min-w-11 items-center ${disabled ? "text-muted" : "cursor-pointer"} has-focus-visible:outline-2 has-focus-visible:outline-accent ${circle ? `size-11 justify-center rounded-full text-sm font-medium transition-colors ${disabled ? "bg-soft" : "bg-canvas text-accent"} has-checked:bg-accent has-checked:text-surface` : "gap-3 rounded-md"}`}
     >
       <input
         type="checkbox"

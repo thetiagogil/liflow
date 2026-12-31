@@ -5,18 +5,14 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/platform/supabase/server";
 import { parseCents } from "@/shared/utils/money";
+import { areaValue } from "../domain/area";
 
 const amount = z.string().transform((text) => parseCents(text) ?? 0);
 
 const goalForm = z.object({
   id: z.uuid().optional(),
   name: z.string().trim().min(1).max(60),
-  module: z
-    .union([
-      z.enum(["finance", "fitness", "health"]),
-      z.literal("").transform(() => null),
-    ])
-    .default(null),
+  module: areaValue,
   target: amount,
   day: z.iso.date(),
 });

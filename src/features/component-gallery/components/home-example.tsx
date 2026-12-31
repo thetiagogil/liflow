@@ -32,6 +32,7 @@ const dates = [
 export function HomeExample() {
   return (
     <HomeView
+      habits={[]}
       today="2026-12-30"
       blocks={[{ module: finance, home }]}
       dates={dates}
