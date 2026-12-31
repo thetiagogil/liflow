@@ -1,0 +1,267 @@
+import { addDays, today } from "@/shared/utils/date";
+import { findBadBoxes, findProblems } from "./checks";
+import { expect, test } from "./person";
+
+const tracks = ["weight", "sleep", "food", "workouts", "pains", "medicines"];
+const agreement = { text_version: 1, tracks };
+
+test("nothing opens before the person agrees, and it can be taken back", async ({
+  page,
+  person,
+  home,
+}) => {
+  void home;
+  const agreements = person.database.from("health_agreements");
+
+  await page.goto("/body/weight");
+  await expect(
+    page.getByRole("heading", { name: "Antes de usares o Corpo" }),
+  ).toBeVisible();
+  const menu = page.getByRole("navigation", { name: "Corpo" });
+  await expect(menu.getByRole("link")).toHaveText(["Hoje"]);
+  const yes = page.getByLabel(/^Concordo/);
+  await expect(yes).not.toBeChecked();
+
+  await page.getByRole("button", { name: "Continuar" }).click();
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(
+    "tens de concordar",
+  );
+  expect((await agreements.select()).data).toEqual([]);
+  expect(await findProblems(page)).toEqual([]);
+
+  await yes.check();
+  await page.getByLabel("Comida").uncheck();
+  await page.getByRole("button", { name: "Continuar" }).click();
+  await expect(page.getByRole("heading", { name: "Peso" })).toBeVisible();
+  await expect(menu.getByRole("link")).toHaveText([
+    "Hoje",
+    "Peso",
+    "Treinos",
+    "Saúde",
+  ]);
+  const { data } = await agreements.select().single().throwOnError();
+  expect(data).toMatchObject({
+    text_version: 1,
+    tracks: tracks.filter((track) => track !== "food"),
+  });
+
+  await person.database
+    .from("weights")
+    .insert({ day: today(), grams: 78100 })
+    .throwOnError();
+  await page.goto("/account");
+  await page.getByRole("button", { name: "Escolher o que registo" }).click();
+  const window = page.getByRole("dialog");
+  await window.getByLabel("Comida").check();
+  expect(await findProblems(page)).toEqual([]);
+  await window.getByRole("button", { name: "Guardar" }).click();
+  await expect(window).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Deixar de concordar" }).click();
+  await expect(window).toContainText("nada volta");
+  await window.getByRole("button", { name: "Deixar de concordar" }).click();
+  await expect(page.getByText("Ainda não concordaste")).toBeVisible();
+  expect((await agreements.select()).data).toEqual([]);
+  expect((await person.database.from("weights").select()).data).toEqual([]);
+});
+
+test("a day is saved while it is filled in", async ({ page, person, home }) => {
+  void home;
+  await person.database
+    .from("health_agreements")
+    .insert(agreement)
+    .throwOnError();
+  await page.goto("/");
+  await expect(page.getByText("Como vai o teu corpo hoje")).toBeVisible();
+
+  await page.goto("/body");
+  const saved = page.getByRole("status").getByText("Guardado", { exact: true });
+  await page.getByLabel("Peso do dia").fill("7");
+  await page.getByLabel("Almoço", { exact: true }).fill("Sopa");
+  await expect(page.getByText("Escreve um peso em quilos")).toBeVisible();
+  await expect(saved).toBeVisible();
+  await page.getByLabel("Peso do dia").fill("78,1");
+  await page.getByLabel("Deitaste-te").fill("23:30");
+  await page.getByLabel("Acordaste").fill("07:00");
+  await expect(page.getByText("7 h 30 min")).toBeVisible();
+  await page.getByText("4", { exact: true }).last().click();
+  await expect(async () => {
+    const { data: weight } = await person.database.from("weights").select();
+    const { data: night } = await person.database.from("nights").select();
+    const { data: meal } = await person.database.from("meals").select();
+    expect(weight).toMatchObject([{ day: today(), grams: 78100 }]);
+    expect(night).toMatchObject([
+      { day: today(), bed_at: "23:30:00", woke_at: "07:00:00", rested: 4 },
+    ]);
+    expect(meal).toMatchObject([{ meal: "lunch", eaten: "Sopa" }]);
+  }).toPass();
+  await expect(saved).toBeVisible();
+  expect(await findProblems(page)).toEqual([]);
+
+  await page.reload();
+  await expect(page.getByLabel("Peso do dia")).toHaveValue("78,1");
+  await expect(page.getByLabel("Almoço", { exact: true })).toHaveValue("Sopa");
+  await page.getByLabel("Almoço", { exact: true }).fill("");
+  await expect(async () => {
+    const { data } = await person.database.from("meals").select();
+    expect(data).toEqual([]);
+  }).toPass();
+
+  // Another day has its own fields.
+  await page.getByRole("link", { name: "Semana anterior" }).click();
+  await expect(page).toHaveURL(`/body?day=${addDays(today(), -7)}`);
+  await expect(page.getByLabel("Peso do dia")).toHaveValue("");
+  await page.getByRole("main").getByRole("link", { name: "Hoje" }).click();
+  await expect(page.getByLabel("Peso do dia")).toHaveValue("78,1");
+
+  await page.goto("/");
+  await expect(page.getByText("Como vai o teu corpo hoje")).toHaveCount(0);
+  await expect(page.getByText("peso médio desta semana")).toBeVisible();
+});
+
+test("a workout is added, changed and deleted", async ({
+  page,
+  person,
+  home,
+}) => {
+  void home;
+  await person.database
+    .from("health_agreements")
+    .insert(agreement)
+    .throwOnError();
+
+  // From the window of the whole app, which starts on the open module.
+  await page.goto("/body/workouts");
+  await expect(page.getByText("Ainda sem treinos")).toBeVisible();
+  await page
+    .getByRole("button", { name: "Adicionar", exact: true })
+    .filter({ visible: true })
+    .click();
+  const window = page.getByRole("dialog");
+  await window.getByLabel("Treino").last().fill("Corrida");
+  await window.getByLabel("Duração").fill("muito");
+  await window.getByRole("button", { name: "Guardar" }).click();
+  await expect(window.getByRole("alert")).toContainText("Escreve os minutos");
+  expect(await findProblems(page)).toEqual([]);
+  await window.getByLabel("Duração").fill("35");
+  await page.keyboard.press("Enter");
+  await expect(window).toHaveCount(0);
+
+  await page.getByRole("button", { name: /^Corrida/ }).click();
+  await window.getByLabel("Duração").fill("90");
+  await window.getByRole("button", { name: "Guardar" }).click();
+  await expect(window).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^Corrida/ })).toContainText(
+    "1 h 30 min",
+  );
+
+  await page.getByRole("button", { name: /^Corrida/ }).click();
+  await window.getByRole("button", { name: "Apagar" }).click();
+  await page
+    .getByRole("dialog", { name: "Apagar este registo?" })
+    .getByRole("button", { name: "Apagar" })
+    .click();
+  await expect(page.getByText("Ainda sem treinos")).toBeVisible();
+});
+
+test("a pain and a medicine show on the day and on Saúde", async ({
+  page,
+  person,
+  home,
+}) => {
+  void home;
+  await person.database
+    .from("health_agreements")
+    .insert(agreement)
+    .throwOnError();
+  await page.goto("/body");
+  const window = page.getByRole("dialog");
+
+  await page.getByRole("button", { name: "Adicionar dor" }).click();
+  await window.getByLabel("Onde").fill("Costas");
+  await window.getByLabel("Quanto dói").selectOption("3");
+  await window.getByRole("button", { name: "Guardar" }).click();
+  await expect(window).toHaveCount(0);
+  await page.getByRole("button", { name: "Adicionar medicação" }).click();
+  await window.getByLabel("O que tomaste").fill("Vitamina D");
+  await window.getByLabel("Hora").fill("09:00");
+  await window.getByRole("button", { name: "Guardar" }).click();
+  await expect(window).toHaveCount(0);
+
+  await page.goto("/body/health");
+  await expect(page.getByRole("button", { name: /^Costas/ })).toContainText(
+    "3 de 10",
+  );
+  await expect(page.getByRole("button", { name: /^Vitamina D/ })).toContainText(
+    "09:00",
+  );
+});
+
+test("every page has room for a finger and for large text", async ({
+  page,
+  person,
+  home,
+}) => {
+  void home;
+  const { database } = person;
+  await database.from("health_agreements").insert(agreement).throwOnError();
+  const days = [0, -1, -7, -8].map((count) => addDays(today(), count));
+  const all = { note: "Depois de estar sentado muito tempo" };
+  await Promise.all([
+    database
+      .from("weights")
+      .insert(days.map((day, index) => ({ day, grams: 78000 + index * 300 })))
+      .throwOnError(),
+    database
+      .from("nights")
+      .insert(
+        days.map((day) => ({
+          day,
+          bed_at: "23:15",
+          woke_at: "06:50",
+          rested: 3,
+        })),
+      )
+      .throwOnError(),
+    database
+      .from("meals")
+      .insert(days.map((day) => ({ day, meal: "lunch", eaten: "Arroz" })))
+      .throwOnError(),
+    database
+      .from("workouts")
+      .insert(
+        days.map((day) => ({ ...all, day, name: "Corrida", minutes: 95 })),
+      )
+      .throwOnError(),
+    database
+      .from("pains")
+      .insert(days.map((day) => ({ ...all, day, name: "Costas", score: 10 })))
+      .throwOnError(),
+    database
+      .from("medicines")
+      .insert(
+        days.map((day) => ({
+          ...all,
+          day,
+          name: "Vitamina D",
+          taken_at: "09:00",
+        })),
+      )
+      .throwOnError(),
+  ]);
+
+  for (const address of [
+    "/body",
+    "/body/weight",
+    "/body/food",
+    "/body/workouts",
+    "/body/health",
+    "/account",
+  ]) {
+    await page.goto(address);
+    expect(await findProblems(page), address).toEqual([]);
+    expect(await findBadBoxes(page, 44), address).toEqual([]);
+    await page.addStyleTag({ content: "html { font-size: 200% }" });
+    expect(await findBadBoxes(page, 44), address).toEqual([]);
+  }
+});

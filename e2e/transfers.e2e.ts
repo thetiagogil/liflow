@@ -69,5 +69,9 @@ test("with one account, there is nothing to transfer", async ({
     .throwOnError();
   await page.goto("/");
   await page.getByRole("button", { name: "Registar" }).click();
-  await expect(page.getByRole("dialog").getByRole("radio")).toHaveCount(2);
+  const window = page.getByRole("dialog");
+  await expect(window.getByRole("radio", { name: "Despesa" })).toBeVisible();
+  await expect(
+    window.getByRole("radio", { name: "Transferência" }),
+  ).toHaveCount(0);
 });

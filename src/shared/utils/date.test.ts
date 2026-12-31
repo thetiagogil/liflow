@@ -5,11 +5,14 @@ import {
   daysBetween,
   monthEnd,
   monthStart,
+  readDayName,
   readMonthName,
   showDay,
   showMonth,
   showPeriod,
+  showWeek,
   today,
+  weekStart,
 } from "./date";
 
 test("a day starts at midnight in Portugal, also in summer", () => {
@@ -62,4 +65,30 @@ test.each([
 test("adds months over a year", () => {
   expect(addMonths("2026-12-01", 1)).toBe("2027-01-01");
   expect(addMonths("2027-02-01", -6)).toBe("2026-08-01");
+});
+
+test.each([
+  ["2026-12-28", "2026-12-28"],
+  ["2026-12-30", "2026-12-28"],
+  ["2027-01-03", "2026-12-28"],
+  ["2027-01-04", "2027-01-04"],
+])("the week of %s starts on %s", (day, monday) => {
+  expect(weekStart(day)).toBe(monday);
+});
+
+test("shows a week in words, without the year", () => {
+  expect(showWeek("2027-01-14")).toBe("11–17 de janeiro");
+  expect(showWeek("2027-01-01").replace(/\s/g, " ")).toBe(
+    "28 de dezembro – 3 de janeiro",
+  );
+});
+
+test.each([
+  ["2026-12-14", "2026-12-14"],
+  ["2027-01-14", "2026-12-30"],
+  ["2026-02-30", "2026-12-30"],
+  ["ontem", "2026-12-30"],
+  [undefined, "2026-12-30"],
+])("the address day %s opens %s", (text, day) => {
+  expect(readDayName(text, "2026-12-30")).toBe(day);
 });

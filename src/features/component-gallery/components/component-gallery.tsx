@@ -5,6 +5,8 @@ import { CardGrid } from "@/shared/components/card-grid";
 import { EmptyMessage } from "@/shared/components/empty-message";
 import { Figure, Figures } from "@/shared/components/figure";
 import { MonthButtons } from "@/shared/components/month-buttons";
+import { WeekButtons } from "@/shared/components/week-buttons";
+import { WeekDays } from "@/shared/components/week-days";
 import { FormError } from "@/shared/components/form-error";
 import { ListRow } from "@/shared/components/list-row";
 import { MenuLink, MenuList } from "@/shared/components/menu-link";
@@ -227,6 +229,19 @@ export function ComponentGallery() {
         <div className="flex flex-wrap gap-3">
           <MonthButtons page="/finance" month="2026-11-01" today="2026-12-30" />
         </div>
+      </Group>
+      <Group title="Week buttons">
+        <div className="flex flex-wrap gap-3">
+          <WeekButtons page="/body" day="2026-12-15" today="2026-12-30" />
+        </div>
+      </Group>
+      <Group title="Week days">
+        <WeekDays
+          page="/body"
+          day="2026-12-29"
+          today="2026-12-30"
+          done={["2026-12-28"]}
+        />
       </Group>
       <Group title="Figure">
         <Figures>

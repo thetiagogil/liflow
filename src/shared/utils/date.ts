@@ -49,6 +49,37 @@ export function addDays(day: string, days: number): string {
     .slice(0, 10);
 }
 
+export const weekdays = [
+  "mon",
+  "tue",
+  "wed",
+  "thu",
+  "fri",
+  "sat",
+  "sun",
+] as const;
+
+export function findWeekday(day: string) {
+  // Sunday is 0, and it is the last day of the week here.
+  return weekdays[(new Date(day).getUTCDay() + 6) % 7]!;
+}
+
+/** The Monday of the week of this day. */
+export function weekStart(day: string): string {
+  return addDays(day, -weekdays.indexOf(findWeekday(day)));
+}
+
+/** The day in an address such as "2027-01-14". Never one still to come. */
+export function readDayName(text: unknown, today: string): string {
+  const isDay =
+    typeof text === "string" &&
+    /^20\d\d-\d\d-\d\d$/.test(text) &&
+    !Number.isNaN(Date.parse(text)) &&
+    addDays(text, 0) === text;
+
+  return isDay && text < today ? text : today;
+}
+
 /** The first day of the month of this day. */
 export function monthStart(day: string): string {
   return `${day.slice(0, 8)}01`;
@@ -86,6 +117,17 @@ export function showDay(day: string, thisYear = today().slice(0, 4)): string {
 /** Two days become "19–22 de janeiro de 2027". */
 export function showPeriod(from: string, to: string): string {
   return period.formatRange(new Date(from), new Date(to));
+}
+
+/** The week of a day becomes "11–17 de janeiro". */
+export function showWeek(day: string): string {
+  const monday = weekStart(day);
+  const sunday = addDays(monday, 6);
+
+  // A range that crosses into another year always shows both years.
+  return monday.slice(0, 4) === sunday.slice(0, 4)
+    ? shortDay.formatRange(new Date(monday), new Date(sunday))
+    : `${showShortDay(monday)} – ${showShortDay(sunday)}`;
 }
 
 /** "2026-12-30" becomes "30 de dezembro". */

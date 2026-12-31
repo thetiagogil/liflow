@@ -4,14 +4,14 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { logOut } from "@/features/auth/actions/session";
 import { findCurrentPage, type MenuModule } from "../domain/current-page";
-import { AddWindow } from "./add-window";
+import { AddWindow, type AddContent } from "./add-window";
 import { Menus } from "./menus";
 
 type AppShellProps = {
   modules: MenuModule[];
   personName: string;
   /** What the add window has in it. */
-  addContent: ReactNode;
+  addContent: AddContent[];
   children: ReactNode;
 };
 
@@ -25,11 +25,11 @@ export function AppShell({
   const address = usePathname();
   // Pages of the same place in the menu, such as a list and one thing in it,
   // don't come in again.
-  const place =
-    findCurrentPage(modules, address)?.page.href ?? address.split("/")[1];
+  const current = findCurrentPage(modules, address);
+  const place = current?.page.href ?? address.split("/")[1];
 
   return (
-    <AddWindow content={addContent}>
+    <AddWindow contents={addContent} openModule={current?.module.name}>
       <Menus
         modules={modules}
         address={address}

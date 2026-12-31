@@ -2,13 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { showMonth, showShortDay } from "@/shared/utils/date";
-import {
-  findOnDay,
-  listWeeks,
-  weekdays,
-  type CalendarItem,
-} from "../domain/month";
+import { showMonth, showShortDay, weekdays } from "@/shared/utils/date";
+import { findOnDay, listWeeks, type CalendarItem } from "../domain/month";
 import { DayItem } from "./day-item";
 
 type MonthTableProps = {
