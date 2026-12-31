@@ -1,34 +1,21 @@
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { Card } from "@/shared/components/card";
-import { showDay } from "@/shared/utils/date";
 import { readAgreement } from "../../agreement/server/agreement";
 import { readConnection } from "../server/connection";
-import { AssistantButtons } from "./assistant-buttons";
+import { AssistantRow } from "./assistant-row";
 
-/** On the page Conta: the assistant that can use the health data, if any. */
+/** On the page Conta: what can use the health data from outside the app. */
 export async function AssistantCard() {
   // Without health data, there is nothing to share.
   if (!(await readAgreement())) return null;
   const t = await getTranslations("body.assistant");
-  const format = await getFormatter();
   const connection = await readConnection();
 
   return (
     <Card title={t("title")}>
-      <p className="text-muted">
-        {connection
-          ? t("connectedOn", {
-              day: showDay(connection.agreedOn).toLowerCase(),
-              may: format.list([
-                t("can.read"),
-                ...connection.may.map((ability) => t(`can.${ability}`)),
-              ]),
-            })
-          : t("what")}
-      </p>
-      <div className="mt-3 flex flex-wrap gap-3">
-        <AssistantButtons may={connection?.may ?? null} />
-      </div>
+      <ul>
+        <AssistantRow may={connection?.may ?? null} />
+      </ul>
     </Card>
   );
 }

@@ -11,6 +11,8 @@ type CheckboxFieldProps = {
   value?: string;
   checked: boolean;
   onCheckedChange: (checked: boolean) => void;
+  /** Can't be changed, such as something that is always on. */
+  disabled?: boolean;
   /** Shows these few letters in a circle, for several side by side. */
   circle?: string;
 };
@@ -23,26 +25,28 @@ export function CheckboxField({
   value,
   checked,
   onCheckedChange,
+  disabled = false,
   circle,
 }: CheckboxFieldProps) {
   return (
     <label
-      className={`relative flex min-h-11 min-w-11 cursor-pointer items-center has-focus-visible:outline-2 has-focus-visible:outline-accent ${circle ? "size-11 justify-center rounded-full bg-canvas text-sm font-medium text-accent transition-colors has-checked:bg-accent has-checked:text-surface" : "gap-3 rounded-md"}`}
+      className={`relative flex min-h-11 min-w-11 items-center ${disabled ? "text-muted" : "cursor-pointer"} has-focus-visible:outline-2 has-focus-visible:outline-accent ${circle ? "size-11 justify-center rounded-full bg-canvas text-sm font-medium text-accent transition-colors has-checked:bg-accent has-checked:text-surface" : "gap-3 rounded-md"}`}
     >
       <input
         type="checkbox"
         name={name}
         value={value}
         checked={checked}
+        disabled={disabled}
         onChange={(event) => onCheckedChange(event.target.checked)}
-        className="absolute inset-0 cursor-pointer opacity-0"
+        className="absolute inset-0 cursor-[inherit] opacity-0"
       />
       {circle ? (
         <span aria-hidden="true">{circle}</span>
       ) : (
         <span
           aria-hidden="true"
-          className={`flex size-7 shrink-0 items-center justify-center rounded-sm border-2 ${checked ? "border-accent bg-accent text-surface" : "border-edge"}`}
+          className={`flex size-7 shrink-0 items-center justify-center rounded-sm border-2 ${disabled ? "border-line bg-line" : checked ? "border-accent bg-accent text-surface" : "border-edge"}`}
         >
           {checked && <Icon name="check" />}
         </span>

@@ -51,7 +51,7 @@ test("an assistant does only what the person allows, until it is disconnected", 
   const card = page
     .getByRole("main")
     .locator("section")
-    .filter({ hasText: "Assistente" });
+    .filter({ hasText: "Conectores" });
   await page.goto("/account");
   await expect(page.getByText("Ainda não deste")).toBeVisible();
   await expect(card).toHaveCount(0);
@@ -65,18 +65,22 @@ test("an assistant does only what the person allows, until it is disconnected", 
     .insert({ day: today(), grams: 78100 })
     .throwOnError();
   await page.reload();
-  await card.getByRole("button", { name: "Ligar assistente" }).click();
+  await card.getByRole("button", { name: "Conectar" }).click();
   const window = page.getByRole("dialog");
-  await expect(window.getByRole("checkbox", { checked: true })).toHaveCount(0);
-  await window.getByRole("button", { name: "Criar chave" }).click();
+  // Reading is part of it, and nothing else is chosen for the person.
+  await expect(
+    window.getByRole("checkbox", { checked: true, disabled: false }),
+  ).toHaveCount(0);
+  await expect(window.getByLabel(/^Consultar registos/)).toBeDisabled();
+  await window.getByRole("button", { name: "Continuar" }).click();
   await expect(window.getByRole("alert")).toContainText(
-    "é necessário o teu consentimento",
+    "é necessária a tua autorização",
   );
   expect(await findProblems(page)).toEqual([]);
 
   await window.getByLabel("Adicionar registos").check();
-  await window.getByLabel(/^Concordo/).check();
-  await window.getByRole("button", { name: "Criar chave" }).click();
+  await window.getByLabel(/^Autorizo/).check();
+  await window.getByRole("button", { name: "Continuar" }).click();
   await expect(window.getByLabel("Endereço", { exact: true })).toHaveValue(
     `${test.info().project.use.baseURL}/mcp`,
   );
@@ -90,9 +94,9 @@ test("an assistant does only what the person allows, until it is disconnected", 
   expect(await findProblems(page)).toEqual([]);
 
   // Closed, it is gone for good.
-  await window.getByRole("button", { name: "Fechar" }).click();
+  await window.getByRole("button", { name: "Concluir" }).click();
   await expect(window).toHaveCount(0);
-  await expect(card).toContainText("Pode consultar e adicionar.");
+  await expect(card).toContainText("Conectado. Pode consultar e adicionar.");
   expect(await findBadBoxes(page, 44)).toEqual([]);
   const { data } = await database.from("assistant_keys").select().single();
   expect(JSON.stringify(data)).not.toContain(key);
@@ -131,7 +135,7 @@ test("an assistant does only what the person allows, until it is disconnected", 
 
   // The same key does more after the person allows it.
   await page.goto("/account");
-  await card.getByRole("button", { name: "Escolher o que pode fazer" }).click();
+  await card.getByRole("button", { name: "Gerir" }).click();
   await expect(window.getByLabel("Adicionar registos")).toBeChecked();
   await window.getByLabel("Alterar registos").check();
   await window.getByLabel("Apagar registos").check();
@@ -146,11 +150,14 @@ test("an assistant does only what the person allows, until it is disconnected", 
   await use(key, "delete_logs", { logs: [lunch] });
   expect((await database.from("meals").select()).data).toEqual([]);
 
-  await card.getByRole("button", { name: "Desligar" }).click();
-  await window.getByRole("button", { name: "Desligar" }).click();
-  await expect(
-    card.getByRole("button", { name: "Ligar assistente" }),
-  ).toBeVisible();
+  await card.getByRole("button", { name: "Gerir" }).click();
+  await window.getByRole("button", { name: "Desconectar" }).click();
+  await page
+    .getByRole("dialog", { name: "Desconectar o Claude?" })
+    .getByRole("button", { name: "Desconectar" })
+    .click();
+  await expect(window).toHaveCount(0);
+  await expect(card.getByRole("button", { name: "Conectar" })).toBeVisible();
   expect((await ask(key, "tools/list")).status).toBe(401);
   expect((await database.from("weights").select()).data).toHaveLength(1);
 });

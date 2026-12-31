@@ -27,11 +27,12 @@ export function ConnectForm({ onConnected }: ConnectFormProps) {
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">
-      <div className="flex flex-col gap-3">
-        <p>{t("share")}</p>
-        <p className="text-muted">{t("leaves")}</p>
-      </div>
       <AbilityFields first={[]} />
+      <div className="flex flex-col gap-1">
+        <h3 className="font-medium">{t("shared")}</h3>
+        <p className="text-muted">{t("sharedDetail")}</p>
+        <p className="text-muted">{t("kept")}</p>
+      </div>
       <CheckboxField
         name="agree"
         label={t("agree")}
@@ -40,7 +41,7 @@ export function ConnectForm({ onConnected }: ConnectFormProps) {
       />
       <FormError>{problem ? t(`problems.${problem}`) : undefined}</FormError>
       <Button type="submit" size="large" wide disabled={isPending}>
-        {t("create")}
+        {t("continue")}
       </Button>
     </form>
   );
