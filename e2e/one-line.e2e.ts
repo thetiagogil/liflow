@@ -39,14 +39,14 @@ test("one line fills in the form, and Enter saves it", async ({
     .filter({ visible: true });
   await add.click();
   const window = page.getByRole("dialog");
-  await expect(window.getByLabel("Escreve numa linha")).toBeFocused();
+  await expect(window.getByLabel("Registo rápido")).toBeFocused();
   await page.keyboard.type("jantar com a Ana");
   await expect(window.getByRole("status").first()).toContainText(
     "Falta o valor",
   );
   await page.keyboard.type(" 18,60");
   await expect(window.getByRole("status").first()).toHaveText(
-    "Percebi: 18,60 €, Jantar com a Ana, Restaurantes",
+    "Reconhecido: 18,60 €, Jantar com a Ana, Restaurantes",
   );
   expect(await findProblems(page)).toEqual([]);
 
@@ -63,7 +63,7 @@ test("one line fills in the form, and Enter saves it", async ({
 
   // The split is only an offer.
   await add.click();
-  await expect(window.getByLabel("Escreve numa linha")).toBeFocused();
+  await expect(window.getByLabel("Registo rápido")).toBeFocused();
   await page.keyboard.type("20 jantar com a Ana");
   await page.addStyleTag({ content: "html { font-size: 200% }" });
   expect(

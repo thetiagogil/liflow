@@ -62,7 +62,7 @@ test("adds, changes and deletes an expense, and every total follows", async ({
   await page.goto("/finance/entries");
   await page.getByRole("link", { name: /^Almoço/ }).click();
   await page.getByRole("button", { name: "Apagar" }).click();
-  await expect(window).toContainText("não dá para voltar atrás");
+  await expect(window).toContainText("Não é possível anular");
   await window.getByRole("button", { name: "Apagar" }).click();
   await expect(page).toHaveURL("/finance/entries");
   await expect(page.getByText("Ainda sem movimentos")).toBeVisible();
@@ -101,7 +101,7 @@ test("a day with nothing spent is kept", async ({ page, person }) => {
     .throwOnError();
   await page.goto("/");
   await page.getByRole("button", { name: /^Despesas de hoje/ }).click();
-  await page.getByRole("button", { name: "Hoje não gastei nada" }).click();
+  await page.getByRole("button", { name: "Sem despesas hoje" }).click();
   await expect(page.getByText("Sem despesas hoje")).toBeVisible();
   await page.reload();
   await expect(page.getByText("Sem despesas hoje")).toBeVisible();
@@ -119,17 +119,17 @@ test("adds, renames and hides a category", async ({ page, person }) => {
   const window = page.getByRole("dialog");
   await window.getByLabel("Nome").fill("Lazer");
   await window.getByRole("button", { name: "Guardar" }).click();
-  await expect(window.getByRole("alert")).toContainText("Já tens");
+  await expect(window.getByRole("alert")).toContainText("Já existe");
   await window.getByLabel("Nome").fill("Animais");
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(window).toHaveCount(0);
 
   await page.getByRole("button", { name: "Animais" }).click();
   await window.getByLabel("Nome").fill("Gato");
-  await window.getByLabel("Esconder").check();
+  await window.getByLabel("Ocultar").check();
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(
-    page.getByRole("button", { name: /Gato.*Escondida/ }),
+    page.getByRole("button", { name: /Gato.*Oculta/ }),
   ).toBeVisible();
 
   await addButton(page).click();
@@ -163,7 +163,7 @@ test("adding works with the keyboard, large text and a screen reader", async ({
   await tabTo(page, "Adicionar");
   await page.keyboard.press("Enter");
   const window = page.getByRole("dialog");
-  await expect(window.getByLabel("Escreve numa linha")).toBeFocused();
+  await expect(window.getByLabel("Registo rápido")).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(window.getByLabel("Valor")).toBeFocused();
   expect(await findProblems(page)).toEqual([]);

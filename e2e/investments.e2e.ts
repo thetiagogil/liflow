@@ -18,7 +18,7 @@ test("the value of an investment is apart from spent and received", async ({
   ).toHaveCount(0);
   await page.getByRole("button", { name: "Atualizar valor" }).click();
   const window = page.getByRole("dialog");
-  await expect(window.getByLabel("Quanto vale agora?")).toBeFocused();
+  await expect(window.getByLabel("Valor atual")).toBeFocused();
   await page.keyboard.type("512,5");
   await expect(window.getByRole("status")).toHaveText("Ganho de 12,50 €");
   expect(await findProblems(page)).toEqual([]);

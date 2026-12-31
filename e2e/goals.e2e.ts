@@ -29,9 +29,9 @@ test("money set aside for a goal is no longer free", async ({
   await expect(page.getByText("Ainda sem objetivos")).toBeVisible();
   await page.getByRole("button", { name: "Novo objetivo" }).click();
   const window = page.getByRole("dialog");
-  await window.getByLabel("Para quê").fill("Casa");
-  await window.getByLabel("Objetivo", { exact: true }).fill("1000");
-  await window.getByLabel("Até quando").fill("2099-12-31");
+  await window.getByLabel("Nome").fill("Casa");
+  await window.getByLabel("Valor a atingir", { exact: true }).fill("1000");
+  await window.getByLabel("Data limite").fill("2099-12-31");
   await window.getByLabel("Área").selectOption("Finanças");
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(window).toHaveCount(0);
@@ -40,7 +40,7 @@ test("money set aside for a goal is no longer free", async ({
     page.getByText("Até 31 de dezembro de 2099, Finanças"),
   ).toBeVisible();
 
-  await page.getByRole("button", { name: "Pôr de lado" }).click();
+  await page.getByRole("button", { name: "Poupar" }).click();
   await window.getByLabel("Valor").fill("250");
   expect(await findProblems(page)).toEqual([]);
   await page.keyboard.press("Enter");
@@ -48,10 +48,12 @@ test("money set aside for a goal is no longer free", async ({
   await expect(page.locator("dd").first()).toHaveText("250,00 €");
   await expect(page.getByText("25%")).toBeVisible();
 
-  await page.getByRole("button", { name: "Tirar" }).click();
+  await page.getByRole("button", { name: "Retirar" }).click();
   await window.getByLabel("Valor").fill("300");
   await window.getByRole("button", { name: "Guardar" }).click();
-  await expect(window.getByRole("alert")).toContainText("Não tens tanto");
+  await expect(window.getByRole("alert")).toContainText(
+    "superior ao que tens poupado",
+  );
   await window.getByLabel("Valor").fill("50");
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(window).toHaveCount(0);

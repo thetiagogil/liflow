@@ -120,7 +120,7 @@ export function ComponentGallery() {
         <div className="grid gap-5 md:grid-cols-2">
           <TextField label="Nome" placeholder="Conta principal" />
           <TextField label="Nome" hint="Só tu vês este nome." />
-          <TextField label="Nome" error="Escreve um nome." />
+          <TextField label="Nome" error="Introduz um nome." />
           <TextField label="Nome" defaultValue="Dinheiro" disabled />
           <TextField label="Almoço" layout="beside" placeholder="Escrever" />
           <TextField
@@ -133,7 +133,7 @@ export function ComponentGallery() {
             label="Palavra-passe"
             link={
               <TextLink size="small" href="/components">
-                Esqueceste-te?
+                Esqueceste-te da palavra-passe?
               </TextLink>
             }
           />
@@ -207,9 +207,9 @@ export function ComponentGallery() {
       </Group>
 
       <Group title="Form error and text link">
-        <FormError>O email ou a palavra-passe não estão certos.</FormError>
+        <FormError>O e-mail ou a palavra-passe estão incorretos.</FormError>
         <div>
-          <TextLink href="/components">Voltar a entrar</TextLink>
+          <TextLink href="/components">Voltar ao início de sessão</TextLink>
         </div>
       </Group>
 
@@ -352,7 +352,7 @@ export function ComponentGallery() {
 
       <Group title="Page message">
         <PageMessage
-          title="Esta página não existe"
+          title="Página não encontrada"
           detail="O endereço pode estar errado."
           action={<Button href="/components">Voltar</Button>}
         />

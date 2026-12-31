@@ -21,7 +21,7 @@ export function ChoiceExample() {
         onValueChange={setKind}
       />
       <CheckboxField
-        label="Esconder"
+        label="Ocultar"
         name="isHidden"
         checked={isHidden}
         onCheckedChange={setIsHidden}

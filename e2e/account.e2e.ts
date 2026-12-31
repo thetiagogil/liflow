@@ -60,10 +60,10 @@ test("a person takes everything out and deletes the account", async ({
 
   await page.getByRole("button", { name: "Apagar conta" }).click();
   const window = page.getByRole("dialog");
-  const word = window.getByLabel("Escreve APAGAR para confirmar");
+  const word = window.getByLabel("Introduz APAGAR para confirmar");
   await expect(word).toBeFocused();
   await word.fill("sim");
-  await window.getByRole("button", { name: "Apagar para sempre" }).click();
+  await window.getByRole("button", { name: "Apagar definitivamente" }).click();
   await expect(window.getByRole("alert")).toContainText("APAGAR");
   expect(await findProblems(page)).toEqual([]);
 

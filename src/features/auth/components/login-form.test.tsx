@@ -22,7 +22,7 @@ test("the example people are offered before the email, and nobody is chosen", ()
   ]);
 
   expect(html).toContain("Ana, com tudo preenchido");
-  expect(html.indexOf("Entrar como")).toBeLessThan(html.indexOf("Email"));
+  expect(html.indexOf("Entrar como")).toBeLessThan(html.indexOf("E-mail"));
   expect(html).toMatch(/<option value="" selected="">/);
 });
 
