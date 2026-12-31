@@ -1,5 +1,6 @@
 import { createClient } from "@/platform/supabase/server";
 import { monthEnd, monthStart } from "@/shared/utils/date";
+import type { ComingRepeat } from "../../repeats/domain/repeat";
 import { readComingRepeats } from "../../repeats/server/repeats";
 import type { Month } from "../../summary/domain/month";
 import { countFree } from "../domain/free";
@@ -30,12 +31,17 @@ export async function readFree(today: string, month: Month) {
   ]);
   if (setAside.error) throw setAside.error;
 
-  const comingCents = coming
-    .filter(({ repeat }) => repeat.type !== "income")
-    .reduce((sum, { repeat }) => sum + repeat.cents, 0);
+  const isIncome = ({ repeat }: ComingRepeat) => repeat.type === "income";
+  const addUp = (repeats: ComingRepeat[]) =>
+    repeats.reduce((sum, { repeat }) => sum + repeat.cents, 0);
 
   return countFree(
-    { ...month, comingCents, setAsideCents: setAside.data?.cents ?? 0 },
+    {
+      ...month,
+      expectedCents: addUp(coming.filter(isIncome)),
+      comingCents: addUp(coming.filter((one) => !isIncome(one))),
+      setAsideCents: setAside.data?.cents ?? 0,
+    },
     today,
     lastDay,
   );

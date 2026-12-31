@@ -77,10 +77,15 @@ export async function loadHome(): Promise<ModuleHome> {
     line: free
       ? {
           value: showCents(free.cents),
-          detail:
+          detail: [
             free.perDayCents > 0
               ? t("home.freePerDay", { amount: showCents(free.perDayCents) })
               : t("home.free"),
+            free.expectedCents > 0 &&
+              t("home.expected", { amount: showCents(free.expectedCents) }),
+          ]
+            .filter(Boolean)
+            .join(". "),
         }
       : {
           value: showCents(month.spentCents),

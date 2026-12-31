@@ -265,3 +265,136 @@ test("every page has room for a finger and for large text", async ({
     expect(await findBadBoxes(page, 44), address).toEqual([]);
   }
 });
+
+test("what fails to save says so until it is saved", async ({
+  page,
+  person,
+  home,
+}) => {
+  void home;
+  await person.database
+    .from("health_agreements")
+    .insert(agreement)
+    .throwOnError();
+  await page.reload();
+  await page
+    .getByRole("navigation")
+    .getByRole("link", { name: "Corpo" })
+    .filter({ visible: true })
+    .click();
+  await expect(page).toHaveURL("/body");
+  const status = page.getByRole("main").getByRole("status");
+  const lunch = page.getByLabel("Almoço", { exact: true });
+  const dinner = page.getByLabel("Jantar", { exact: true });
+  const arrow = page.getByRole("link", { name: "Semana anterior" });
+  const place = await arrow.boundingBox();
+
+  // Only the first save fails.
+  let tries = 0;
+  await page.route("**/body", (route) =>
+    route.request().method() === "POST" && ++tries === 1
+      ? route.abort()
+      : route.fallback(),
+  );
+  await lunch.fill("Arroz");
+  await lunch.blur();
+  await expect(status).toHaveText("Não ficou guardado");
+  await dinner.fill("Sopa");
+  await dinner.blur();
+  await expect(async () => {
+    const { data } = await person.database.from("meals").select();
+    expect(data).toMatchObject([{ meal: "dinner" }]);
+  }).toPass();
+  await expect(status).toHaveText("Não ficou guardado");
+
+  // It is tried again by itself.
+  await expect(status).toHaveText("Guardado", { timeout: 10_000 });
+  const { data } = await person.database.from("meals").select();
+  expect(data).toHaveLength(2);
+
+  // The page is scrolled, so only the side counts.
+  expect((await arrow.boundingBox())!.x).toBe(place!.x);
+
+  // Nothing is lost when the page is left before the pause ends.
+  await lunch.fill("Massa");
+  await page.goBack();
+  await expect(page).toHaveURL("/");
+  await expect(async () => {
+    const { data } = await person.database
+      .from("meals")
+      .select("eaten")
+      .eq("meal", "lunch");
+    expect(data).toEqual([{ eaten: "Massa" }]);
+  }).toPass();
+
+  // Closing the page asks first, and meanwhile it is saved.
+  await page.goForward();
+  await expect(lunch).toHaveValue("Massa");
+  await lunch.fill("Peixe");
+  const question = page.waitForEvent("dialog");
+  const closing = page.close({ runBeforeUnload: true });
+  await (await question).dismiss();
+  await closing;
+  await expect(status).toHaveText("Guardado");
+});
+
+test("a save that fails never wins over what was typed after it", async ({
+  page,
+  person,
+  home,
+}) => {
+  void home;
+  await person.database
+    .from("health_agreements")
+    .insert(agreement)
+    .throwOnError();
+  await page.goto("/body");
+  const lunch = page.getByLabel("Almoço", { exact: true });
+
+  // The first save fails only after more was typed.
+  let fail = () => {};
+  const isTyped = new Promise<void>((resolve) => (fail = resolve));
+  let tries = 0;
+  await page.route("**/body", async (route) => {
+    if (route.request().method() !== "POST" || ++tries > 1) {
+      return route.fallback();
+    }
+    await isTyped;
+    await route.abort();
+  });
+  const first = page.waitForRequest((request) => request.method() === "POST");
+  await lunch.fill("Arroz");
+  await lunch.blur();
+  await first;
+  await lunch.fill("Arroz e peixe");
+  fail();
+
+  await expect(async () => {
+    const { data } = await person.database.from("meals").select("eaten");
+    expect(data).toEqual([{ eaten: "Arroz e peixe" }]);
+  }).toPass({ timeout: 10_000 });
+});
+
+test("the add window starts with the day that is open", async ({
+  page,
+  person,
+  home,
+}) => {
+  void home;
+  await person.database
+    .from("health_agreements")
+    .insert(agreement)
+    .throwOnError();
+  const add = page
+    .getByRole("button", { name: "Adicionar", exact: true })
+    .filter({ visible: true });
+  const day = page.getByRole("dialog").getByLabel("Dia", { exact: true });
+  const before = addDays(today(), -3);
+
+  await page.goto(`/body?day=${before}`);
+  await add.click();
+  await expect(day).toHaveValue(before);
+  await page.goto("/body");
+  await add.click();
+  await expect(day).toHaveValue(today());
+});

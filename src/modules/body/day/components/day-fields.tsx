@@ -18,7 +18,11 @@ import { saveMeal, saveNight, saveWeight } from "../actions/day";
 import { mealNames, type MealName, type Meals } from "../domain/day";
 import { countSleep, emptyNight, type Night } from "../domain/night";
 
-type PartProps = { day: string; onStatus: (status: SaveStatus) => void };
+type PartProps = {
+  day: string;
+  /** Each field says how its own save went. */
+  onStatus: (field: string, status: SaveStatus) => void;
+};
 
 /** Half a weight, such as "7", waits until it is one. */
 const isWeight = (text: string) => !text.trim() || parseGrams(text) !== null;
@@ -30,7 +34,11 @@ export function WeightCard({ day, weight, before, onStatus }: WeightCardProps) {
   const [isWrong, setIsWrong] = useState(false);
   const { value, change, saveNow } = useAutoSave(
     weight ? gramsToText(weight.grams) : "",
-    { save: (text) => saveWeight(day, text), isRight: isWeight, onStatus },
+    {
+      save: (text) => saveWeight(day, text),
+      isRight: isWeight,
+      onStatus: (status) => onStatus("weight", status),
+    },
   );
 
   return (
@@ -79,7 +87,7 @@ export function NightCard({
     : emptyNight;
   const { value, change, saveNow } = useAutoSave<Night>(first, {
     save: (next) => saveNight(day, next),
-    onStatus,
+    onStatus: (status) => onStatus("night", status),
   });
   const minutes = countSleep(value);
 
@@ -149,7 +157,7 @@ function MealField({
   const t = useTranslations("body");
   const { value, change, saveNow } = useAutoSave(first, {
     save: (text) => saveMeal(day, name, text),
-    onStatus,
+    onStatus: (status) => onStatus(name, status),
   });
 
   return (

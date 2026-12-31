@@ -2,7 +2,7 @@
 begin;
 
 create extension if not exists pgtap with schema extensions;
-select plan(29);
+select plan(30);
 
 insert into auth.users (id, email) values
   ('aaaaaaaa-0000-0000-0000-000000000000', 'first@example.com'),
@@ -24,10 +24,10 @@ select is(
 );
 select lives_ok(
   $$ insert into public.entries (kind, cents, happened_on, account_id, category_id, note) values
-     ('expense', 1860, '2026-12-05', 'aaaaaaaa-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000002', 'Lunch'),
-     ('expense', 40, '2026-12-31', 'aaaaaaaa-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000002', ''),
-     ('income', 5000, '2026-12-31', 'aaaaaaaa-0000-0000-0000-000000000001', null, 'Gift'),
-     ('expense', 100, '2027-01-01', 'aaaaaaaa-0000-0000-0000-000000000001', null, 'January') $$,
+     ('expense', 1860, '2026-11-05', 'aaaaaaaa-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000002', 'Lunch'),
+     ('expense', 40, '2026-11-30', 'aaaaaaaa-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000002', ''),
+     ('income', 5000, '2026-11-30', 'aaaaaaaa-0000-0000-0000-000000000001', null, 'Gift'),
+     ('expense', 100, '2026-12-01', 'aaaaaaaa-0000-0000-0000-000000000001', null, 'December') $$,
   'people add entries'
 );
 select results_eq(
@@ -36,7 +36,7 @@ select results_eq(
   'the balance counts income and expenses, and only for its owner'
 );
 select results_eq(
-  $$ select kind, cents from public.monthly_totals where month = '2026-12-01' order by kind $$,
+  $$ select kind, cents from public.monthly_totals where month = '2026-11-01' order by kind $$,
   $$ values ('expense'::text, 1900::bigint), ('income', 5000) $$,
   'a month adds up its own days'
 );
@@ -58,6 +58,15 @@ select results_eq(
   $$ values (8860::bigint) $$,
   'the balance follows a delete'
 );
+insert into public.entries (kind, cents, happened_on, account_id, note)
+select 'expense', cents, (now() at time zone 'Europe/Lisbon')::date + days, 'aaaaaaaa-0000-0000-0000-000000000001', 'Near'
+from (values (60, 0), (700, 1)) as near (cents, days);
+select results_eq(
+  $$ select cents from public.account_balances $$,
+  $$ values (8800::bigint) $$,
+  'the balance counts today, and not tomorrow'
+);
+delete from public.entries where note = 'Near';
 select throws_ok(
   $$ insert into public.entries (kind, cents, happened_on, account_id)
      values ('expense', 0, '2026-12-05', 'aaaaaaaa-0000-0000-0000-000000000001') $$,

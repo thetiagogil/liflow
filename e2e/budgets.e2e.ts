@@ -33,7 +33,7 @@ test("limits and what is left to spend follow the month", async ({
   ).toContainText("50,00 €");
   expect(await findProblems(page)).toEqual([]);
 
-  // Nothing came in yet, so there is no amount to divide.
+  // Nothing comes in this month, so there is no amount to divide.
   await page.goto("/finance");
   const main = page.getByRole("main");
   await expect(main).toContainText("de 50,00 €, sobram 50,00 €");
@@ -74,8 +74,9 @@ test("limits and what is left to spend follow the month", async ({
     .throwOnError();
 
   await page.reload();
-  // 1000 in, 60 spent and 100 still to pay.
-  await expect(page.locator("dd").first()).toHaveText("840,00 €");
+  // 1000 in, 100 still to come in, 60 spent and 100 still to pay.
+  await expect(page.locator("dd").first()).toHaveText("940,00 €");
+  await expect(main).toContainText("Conta com 100,00 € por receber");
   await expect(main).toContainText(
     `Por dia, até dia ${Number(monthEnd(day).slice(8))}`,
   );
@@ -85,8 +86,9 @@ test("limits and what is left to spend follow the month", async ({
   expect(await findBadBoxes(page, 44)).toEqual([]);
 
   await page.goto("/");
-  await expect(main).toContainText("840,00 €");
+  await expect(main).toContainText("940,00 €");
   await expect(main).toContainText("livre este mês");
+  await expect(main).toContainText("Conta com 100,00 € por receber");
 
   await page.goto("/finance/plan");
   await page.getByRole("button", { name: /^Restaurantes/ }).click();
@@ -103,5 +105,38 @@ test("limits and what is left to spend follow the month", async ({
     .click();
   await expect(page.getByRole("button", { name: /^Restaurantes/ })).toHaveCount(
     0,
+  );
+});
+
+test("a planned salary counts before it comes in", async ({
+  page,
+  person,
+  home,
+}) => {
+  void home;
+  const { data: account } = await person.database
+    .from("accounts")
+    .insert({ name: "Banco", kind: "bank" })
+    .select("id")
+    .single()
+    .throwOnError();
+  const payday = monthEnd(today());
+  await person.database
+    .from("repeats")
+    .insert({
+      kind: "income",
+      name: "Ordenado",
+      cents: 135000,
+      account_id: account.id,
+      every: "month",
+      starts_on: payday,
+      next_on: payday,
+    })
+    .throwOnError();
+
+  await page.goto("/finance");
+  await expect(page.locator("dd").first()).toHaveText("1 350,00 €");
+  await expect(page.getByRole("main")).toContainText(
+    "Conta com 1 350,00 € por receber",
   );
 });
