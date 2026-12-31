@@ -116,7 +116,7 @@
     "entries": {
       "title": "Movimentos",
       "all": "Todos os movimentos",
-      "future": "O dia da vacina não pode ser depois de hoje.",
+      "future": "{day}, ainda fora do saldo",
       "emptyTitle": "Ainda sem movimentos",
       "emptyDetail": "Regista a primeira despesa ou receita no botão Adicionar.",
       "more": "Ver mais dias",
