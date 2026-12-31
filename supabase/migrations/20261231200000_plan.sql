@@ -87,6 +87,13 @@ begin
     if not found then
       raise exception 'This is not in the plan.' using errcode = 'P0002';
     end if;
+    -- What was done today is of the new plan, so the workout it logged is too,
+    -- but only with nothing changed.
+    update public.workouts set name = in_title, minutes = in_minutes
+    from public.plan_ticks
+    where item_id = in_id and plan_ticks.day = today and workouts.id = workout_id
+      and workouts.created_at = ticked_at and in_minutes is not null
+      and name = old.title and workouts.minutes = old.minutes and note = '';
     if old.starts_on >= today then
       update public.plan_items set title = in_title, days = in_days, minutes = in_minutes where id = in_id;
       return;

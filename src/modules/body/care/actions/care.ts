@@ -26,13 +26,14 @@ const careForm = z.discriminatedUnion("kind", [
     .object({
       ...base,
       kind: z.literal("vaccines"),
-      day: z.iso.date().refine((day) => day <= today()),
+      day: z.iso.date(),
       next: z.union([orNothing, z.iso.date()]),
     })
+    .refine(({ day }) => day <= today(), { path: ["future"] })
     .refine(({ day, next }) => !next || next > day, { path: ["next"] }),
 ]);
 
-const problems = ["name", "day", "time", "next"] as const;
+const problems = ["name", "day", "future", "time", "next"] as const;
 
 type CareProblem = (typeof problems)[number] | "unavailable";
 
