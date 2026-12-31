@@ -99,6 +99,7 @@ export function ComponentGallery() {
         <div className="flex flex-wrap items-center gap-3">
           <Button>Guardar</Button>
           <Button look="soft">Editar</Button>
+          <Button look="danger">Apagar conta</Button>
           <Button look="plain">Cancelar</Button>
           <Button look="soft" href="/components">
             Abrir página
@@ -122,6 +123,7 @@ export function ComponentGallery() {
           <TextField label="Nome" hint="Só tu vês este nome." />
           <TextField label="Nome" error="Introduz um nome." />
           <TextField label="Nome" defaultValue="Dinheiro" disabled />
+          <TextField label="Endereço" value="liflow.example" readOnly />
           <TextField label="Almoço" layout="beside" placeholder="Escrever" />
           <TextField
             label="Jantar"
@@ -221,6 +223,12 @@ export function ComponentGallery() {
               <ListRow title="Ginásio" detail="5 jan" value="25,00 €" />
               <ListRow title="Um nome muito comprido que passa para a linha de baixo" />
             </ul>
+          </Card>
+          <Card
+            title="Os teus dados"
+            actions={<Button look="soft">Exportar</Button>}
+          >
+            <p className="text-muted">Exporta uma cópia de tudo.</p>
           </Card>
           <Card title="Finanças">
             <ul>

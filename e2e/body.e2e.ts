@@ -50,16 +50,20 @@ test("nothing opens before the person agrees, and it can be taken back", async (
     .insert({ day: today(), grams: 78100 })
     .throwOnError();
   await page.goto("/account");
-  await page.getByRole("button", { name: "Escolher o que registo" }).click();
+  await page.getByRole("button", { name: "Gerir" }).first().click();
   const window = page.getByRole("dialog");
   await window.getByRole("checkbox", { name: "Comida" }).check();
   expect(await findProblems(page)).toEqual([]);
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(window).toHaveCount(0);
 
-  await page.getByRole("button", { name: "Retirar consentimento" }).click();
-  await expect(window).toContainText("apagados definitivamente");
+  await page.getByRole("button", { name: "Gerir" }).first().click();
   await window.getByRole("button", { name: "Retirar consentimento" }).click();
+  const question = page.getByRole("dialog", {
+    name: "Retirar o consentimento?",
+  });
+  await expect(question).toContainText("apagados definitivamente");
+  await question.getByRole("button", { name: "Retirar consentimento" }).click();
   await expect(
     page.getByText("Ainda não deste o teu consentimento"),
   ).toBeVisible();
@@ -147,7 +151,7 @@ test("Início asks only on the days the person chose", async ({
     .filter({ hasText: "Registo do Corpo" });
 
   await page.goto("/account");
-  await page.getByRole("button", { name: "Escolher o que registo" }).click();
+  await page.getByRole("button", { name: "Gerir" }).first().click();
   const window = page.getByRole("dialog");
   const choose = (track: string, often: string) =>
     window.getByLabel(`Frequência: ${track}`).selectOption(often);

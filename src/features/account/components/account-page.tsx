@@ -1,11 +1,11 @@
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import { Button } from "@/shared/components/button";
 import { Card } from "@/shared/components/card";
 import { CardGrid } from "@/shared/components/card-grid";
 import { PageHeader } from "@/shared/components/page-header";
 import type { AppModule } from "@/shared/module";
 import { DeleteAccount } from "./delete-account";
+import { ExportButton } from "./export-button";
 
 type AccountPageProps = {
   email: string;
@@ -22,26 +22,16 @@ export function AccountPage({ email, files, children }: AccountPageProps) {
   return (
     <div>
       <PageHeader title={t("account.title")} detail={email} />
-      <CardGrid>
-        <Card title={t("account.export")}>
+      <CardGrid layout="one">
+        <Card
+          title={t("account.export")}
+          actions={<ExportButton files={files} />}
+        >
           <p className="text-muted">{t("account.exportDetail")}</p>
-          <div className="mt-3 flex flex-wrap gap-3">
-            <Button look="soft" href="/account/export" download>
-              {t("account.exportAll")}
-            </Button>
-            {files.map(({ name, href }) => (
-              <Button key={href} look="soft" href={href} download>
-                {t(name)}
-              </Button>
-            ))}
-          </div>
         </Card>
         {children}
-        <Card title={t("account.delete")}>
+        <Card title={t("account.delete")} actions={<DeleteAccount />}>
           <p className="text-muted">{t("account.deleteDetail")}</p>
-          <div className="mt-3">
-            <DeleteAccount />
-          </div>
         </Card>
       </CardGrid>
     </div>

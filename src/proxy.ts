@@ -30,8 +30,9 @@ function redirect(to: string, request: NextRequest, response: NextResponse) {
 
 export const config = {
   // Everything but files: the ones that Next.js makes, such as styles, and the
-  // ones a phone reads to install the app.
+  // ones a phone reads to install the app. An assistant has a key and no
+  // session, so its address checks by itself.
   matcher: [
-    "/((?!_next/static|_next/image|manifest.webmanifest$|sw.js$|(?:apple-)?icon[^/]*$).*)",
+    "/((?!_next/static|_next/image|mcp$|manifest.webmanifest$|sw.js$|(?:apple-)?icon[^/]*$).*)",
   ],
 };

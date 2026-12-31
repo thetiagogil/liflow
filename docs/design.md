@@ -51,20 +51,20 @@ Each page answers one question. What doesn't answer it goes on another page.
 
 | Component       | Its job                                                                                                                                                                                   |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Button`        | Does something. Looks: main, soft, plain, which turn white on a coloured top. Sizes: medium (44 px), large (56 px), round (58 px, for the + of a phone). With an address, it opens a page |
-| `ConfirmButton` | Does what can't be undone, after asking in a window                                                                                                                                       |
-| `TextField`     | One line of text, or more when it grows, with its label, hint, error and a small link. The label is above it, or beside it for a page that is filled in little by little                  |
+| `Button`        | Does something. Looks: main, soft, plain, and red, for what deletes for good. Sizes: medium (44 px), large (56 px), round (58 px, for the + of a phone). With an address, it opens a page |
+| `ConfirmButton` | Does what can't be undone, after a red yes in a window                                                                                                                                    |
+| `TextField`     | One line of text, or more when it grows, with its label, hint, error and a small link. The label is above it, or beside it for a page filled in little by little. Can be read-only        |
 | `SelectField`   | One choice from a list                                                                                                                                                                    |
 | `ChoiceField`   | One choice of two to five, all in sight, as a line of words or as circles beside the label                                                                                                |
-| `CheckboxField` | Something on or off, or one of a list where several can be on. A few letters in a circle when they stand side by side                                                                     |
+| `CheckboxField` | Something on or off, or one of a list where several can be on. A few letters in a circle when they stand side by side. Grey when it can't be changed                                      |
 | `MoneyField`    | An amount in euros. Reads `18,60` and gives 1860 cents                                                                                                                                    |
 | `FormError`     | What went wrong with a whole form, above its button                                                                                                                                       |
-| `TextLink`      | A link in words that opens a page                                                                                                                                                         |
+| `TextLink`      | A link in words that opens a page, or another site in a new tab                                                                                                                           |
 | `PageHeader`    | The coloured top of a page: its title or its main number, its buttons, a way back to the page it is inside of, and room for figures, a week or a line                                     |
-| `Card`          | A block of a page: a title and its content, on white. The title can open a page, have a total across from it, or be only for screen readers on a phone                                    |
+| `Card`          | A block of a page: a title and its content. The title can open a page, have a total, or be only for screen readers on a phone. Its buttons are at the end                                 |
 | `ListRow`       | One line of a list. It can open a page or a window. Can have a circle for to do or done, a box to tick, a picture, columns, a line that fills up, a detail in red, and a button           |
 | `Figure`        | A number and what it means, on a coloured top. What to compare it with is below it, or in a window that it opens                                                                          |
-| `CardGrid`      | Blocks side by side: two, as many as fit, or rows in two columns                                                                                                                          |
+| `CardGrid`      | Blocks side by side: two, as many as fit, or rows in two columns. Or one below the other                                                                                                  |
 | `Figures`       | Holds every `Figure` of a page, side by side while they fit                                                                                                                               |
 | `Tile`          | A round picture on its own colour, to tell things apart                                                                                                                                   |
 | `ShareBar`      | How big each part of a whole is, in colours                                                                                                                                               |
@@ -78,7 +78,7 @@ Each page answers one question. What doesn't answer it goes on another page.
 | `MenuList`      | Holds every `MenuLink` of a menu, with a shape that slides to the open one                                                                                                                |
 | `MenuLink`      | One place in a menu: a row, in the bar of a phone, or in the window of what has no room in the bar                                                                                        |
 | `PersonMenu`    | The round initial of the person, which opens a small menu                                                                                                                                 |
-| `Icon`          | A small picture beside words                                                                                                                                                              |
+| `Icon`          | A small picture beside words, or the sign of another company                                                                                                                              |
 
 To see them all in every state, run `npm run dev` and open http://localhost:3000/components after logging in. That page doesn't exist online.
 

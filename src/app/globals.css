@@ -39,6 +39,8 @@
   --color-red: #d12f43;
   --color-teal: #0b7f8c;
   --color-steel: #3f6fd1;
+  /* The colour of Claude, for its sign. */
+  --color-claude: #d97757;
   /* The dot of a line, on a full colour. */
   --color-sun: #ffc93c;
   /* The colour of the module around it. Set below, by data-module. */

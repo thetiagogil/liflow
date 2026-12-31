@@ -16,7 +16,7 @@ export function DeleteAccount() {
 
   return (
     <>
-      <Button look="soft" onClick={() => setOpen(true)}>
+      <Button look="danger" onClick={() => setOpen(true)}>
         {t("delete")}
       </Button>
       <Dialog title={t("deleteTitle")} open={open} onOpenChange={setOpen}>
@@ -46,7 +46,13 @@ function DeleteForm() {
       <FormError>
         {problem ? t(`problems.${problem}`, { word: t("word") }) : undefined}
       </FormError>
-      <Button type="submit" size="large" wide disabled={isPending}>
+      <Button
+        type="submit"
+        look="danger"
+        size="large"
+        wide
+        disabled={isPending}
+      >
         {t("deleteForever")}
       </Button>
     </form>

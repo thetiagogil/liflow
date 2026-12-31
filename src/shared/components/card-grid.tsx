@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 
 const layouts = {
+  /** One below the other, also with room for more. */
+  one: "",
   /** Two in a line. The last one fills the line when it is alone in it. */
   two: "@3xl:grid-cols-2 @3xl:[&>:last-child:nth-child(odd)]:col-span-2",
   /** Two in a line, or single rows that follow each other on a phone. */

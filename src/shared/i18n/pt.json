@@ -172,7 +172,8 @@
       "trip": "Viagem",
       "noTrip": "Nenhuma",
       "csv": {
-        "name": "Movimentos em CSV",
+        "name": "Movimentos",
+        "detail": "Todos os movimentos das Finanças, num ficheiro CSV que abre no Excel e no Numbers.",
         "ownShare": "A tua parte",
         "toAccount": "Para a conta",
         "person": "Pessoa"
@@ -442,7 +443,7 @@
     "save": "Guardar",
     "tracks": {
       "title": "O que queres registar e quando",
-      "change": "Escolher o que registo",
+      "change": "Gerir",
       "detail": "O Início só mostra cada registo nos dias escolhidos. O que retirares deixa de aparecer. Os registos anteriores são mantidos.",
       "when": "Frequência: {track}",
       "daily": "Todos os dias",
@@ -471,6 +472,53 @@
       "problems": {
         "agree": "Para usar o Corpo, é necessário o teu consentimento.",
         "tracks": "Escolhe pelo menos uma opção.",
+        "unavailable": "Não foi possível guardar. Tenta novamente mais tarde."
+      }
+    },
+    "assistant": {
+      "title": "Conectores",
+      "name": "Claude",
+      "what": "Consultar e registar o Corpo nas conversas",
+      "connect": "Conectar",
+      "connectTitle": "Conectar ao Claude",
+      "connected": "Conectado. Pode {may}.",
+      "manage": "Gerir",
+      "may": "Permissões",
+      "abilities": {
+        "read": "Consultar registos (sempre incluído)",
+        "add": "Adicionar registos",
+        "change": "Alterar registos",
+        "delete": "Apagar registos"
+      },
+      "can": {
+        "read": "consultar",
+        "add": "adicionar",
+        "change": "alterar",
+        "delete": "apagar"
+      },
+      "shared": "Dados partilhados",
+      "sharedDetail": "Peso, sono, comida, treinos, dores e medicação, incluindo notas. As Finanças nunca são partilhadas.",
+      "kept": "Os dados consultados são enviados para o Claude e permanecem nas conversas, mesmo depois de desconectar.",
+      "agree": "Autorizo a partilha dos meus dados de saúde com o Claude",
+      "continue": "Continuar",
+      "stepsTitle": "Adicionar o Liflow ao Claude",
+      "steps": {
+        "open": "Nos conectores do Claude, seleciona Add e depois Add custom connector.",
+        "openLink": "Abrir conectores do Claude",
+        "address": "Cola o endereço do Liflow.",
+        "key": "Em Sign-in method, seleciona API key. Em Send as, Authorization: Bearer. Depois, cola a chave."
+      },
+      "address": "Endereço",
+      "key": "Chave",
+      "once": "A chave só é apresentada uma vez. Não a partilhes.",
+      "copy": "Copiar: {what}",
+      "copied": "Copiado: {what}",
+      "finish": "Concluir",
+      "disconnect": "Desconectar",
+      "disconnectTitle": "Desconectar o Claude?",
+      "disconnectDetail": "O Claude deixa de ter acesso de imediato. Os teus registos são mantidos.",
+      "problems": {
+        "agree": "Para continuar, é necessária a tua autorização.",
         "unavailable": "Não foi possível guardar. Tenta novamente mais tarde."
       }
     },
@@ -737,8 +785,11 @@
   "account": {
     "title": "Conta",
     "export": "Os teus dados",
-    "exportDetail": "Exporta uma cópia de todos os teus dados. O CSV abre no Excel e no Numbers.",
-    "exportAll": "Exportar tudo",
+    "exportDetail": "Exporta uma cópia dos teus dados.",
+    "exportStart": "Exportar",
+    "exportTitle": "Exportar dados",
+    "exportAll": "Todos os dados",
+    "exportAllDetail": "Uma cópia completa dos teus dados, num ficheiro JSON.",
     "delete": "Apagar conta",
     "deleteDetail": "Apaga o teu acesso e todos os teus dados.",
     "deleteTitle": "Apagar a conta?",

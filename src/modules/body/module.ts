@@ -1,5 +1,5 @@
 import type { AppModule } from "@/shared/module";
-import { HealthDataCard } from "./agreement/components/health-data-card";
+import { BodyAccountCards } from "./home/components/account-cards";
 import { readHiddenPages } from "./agreement/server/agreement";
 import { loadHome } from "./home/server/home";
 import { AddContent } from "./records/components/add-content";
@@ -28,5 +28,5 @@ export const body: AppModule = {
   readHiddenPages,
   loadHome,
   AddContent,
-  AccountCard: HealthDataCard,
+  AccountCard: BodyAccountCards,
 };

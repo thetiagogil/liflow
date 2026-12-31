@@ -12,6 +12,8 @@ type CardProps = {
   href?: string;
   /** Makes the whole block open that page. For one with no other buttons. */
   opensWhole?: boolean;
+  /** Buttons for the whole block, at the end of it. */
+  actions?: ReactNode;
   children: ReactNode;
 };
 
@@ -22,10 +24,11 @@ export function Card({
   value,
   href,
   opensWhole = false,
+  actions,
   children,
 }: CardProps) {
-  return (
-    <section className="relative min-w-0">
+  const content = (
+    <>
       <h2
         className={`-mt-2 flex flex-wrap items-baseline justify-between gap-x-4 ${quiet ? "@max-3xl:sr-only" : ""}`}
       >
@@ -46,6 +49,18 @@ export function Card({
         {value && <span className="whitespace-nowrap text-muted">{value}</span>}
       </h2>
       {children}
+    </>
+  );
+
+  return actions ? (
+    // With large text, the buttons go to a line of their own.
+    <section className="relative flex min-w-0 flex-wrap items-center gap-x-4 gap-y-3">
+      <div className="min-w-0 flex-1 basis-36">{content}</div>
+      <div className="ml-auto flex max-w-full shrink-0 flex-wrap gap-3">
+        {actions}
+      </div>
     </section>
+  ) : (
+    <section className="relative min-w-0">{content}</section>
   );
 }

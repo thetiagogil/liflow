@@ -7,6 +7,8 @@ import { Icon, type IconName } from "./icon";
 const looks = {
   main: "bg-accent text-surface hover:bg-accent-strong on-colour:bg-surface on-colour:text-accent on-colour:hover:bg-canvas",
   soft: "bg-canvas text-accent hover:bg-accent hover:text-surface on-colour:bg-surface/12 on-colour:text-surface on-colour:hover:bg-accent-strong",
+  /** For what deletes for good. */
+  danger: "bg-danger/10 text-danger hover:bg-danger hover:text-surface",
   plain:
     "text-accent hover:bg-canvas on-colour:text-surface on-colour:hover:bg-surface/12",
 };
