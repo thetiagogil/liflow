@@ -8,7 +8,7 @@ import { showCents, showChange } from "@/shared/utils/money";
 import type { Account } from "../../accounts/domain/account";
 import type { Category } from "../../categories/domain/category";
 import type { EntryChoices } from "../domain/choices";
-import { groupByDay, type Entry } from "../domain/entry";
+import { describeDay, groupByDay, type Entry } from "../domain/entry";
 import { entriesHref, entryHref, type EntryFilters } from "../domain/filters";
 import type { EntryTotals } from "../server/entries";
 import { EntryPanel } from "./entry-panel";
@@ -41,6 +41,7 @@ export function EntriesPage({
   open,
 }: EntriesPageProps) {
   const t = useTranslations("finance");
+  const tEntries = useTranslations("finance.entries");
 
   const isFiltered = Object.keys(filters).length > 0;
   const sums = [
@@ -106,7 +107,7 @@ export function EntriesPage({
           {groupByDay(entries, Boolean(moreHref)).map((group) => (
             <Card
               key={group.day}
-              title={showDay(group.day)}
+              title={describeDay(group.day, showDay(group.day), tEntries)}
               value={showChange(group.totalCents)}
             >
               <ul>

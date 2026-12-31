@@ -8,7 +8,11 @@ import { ShareBar } from "@/shared/components/share-bar";
 import { Tile } from "@/shared/components/tile";
 import { showShortDay } from "@/shared/utils/date";
 import { showCents } from "@/shared/utils/money";
-import { describeEntry, type Entry } from "../../entries/domain/entry";
+import {
+  describeDay,
+  describeEntry,
+  type Entry,
+} from "../../entries/domain/entry";
 import { accountLooks, sumBalances, type Account } from "../domain/account";
 import { AccountEditor } from "./account-editor";
 import { AccountList } from "./account-list";
@@ -100,7 +104,7 @@ function AccountCard({
             <ListRow
               key={entry.id}
               title={describeEntry(entry, tEntries).title}
-              detail={showShortDay(entry.day)}
+              detail={describeDay(entry.day, showShortDay(entry.day), tEntries)}
               value={describeEntry(entry, tEntries).value}
             />
           ))}

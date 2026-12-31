@@ -8,6 +8,7 @@ import {
   readEntries,
   readTotals,
 } from "@/modules/finance/entries/server/entries";
+import { today } from "@/shared/utils/date";
 
 export default async function FinanceAccountPage({
   params,
@@ -23,7 +24,8 @@ export default async function FinanceAccountPage({
 
   const filters = { account: id };
   const [{ gainedCents }, entries] = await Promise.all([
-    readTotals(filters),
+    // Until today, like the balance.
+    readTotals({ ...filters, to: today() }),
     readEntries({ limit: 10, filters }),
   ]);
 

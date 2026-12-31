@@ -1,5 +1,6 @@
 import { findBadBoxes, findProblems, tabTo } from "./checks";
 import { expect, test } from "./person";
+import { addDays, today } from "@/shared/utils/date";
 
 test.beforeEach(({ home }) => home);
 
@@ -84,4 +85,38 @@ test("the account pages work with the keyboard and large text", async ({
     await page.addStyleTag({ content: "html { font-size: 200% }" });
     expect(await findBadBoxes(page, 0)).toEqual([]);
   }
+});
+
+test("a movement with a later date waits for its day", async ({
+  page,
+  person,
+}) => {
+  const { data: account } = await person.database
+    .from("accounts")
+    .insert({ name: "Banco", kind: "bank", starting_cents: 100000 })
+    .select("id")
+    .single()
+    .throwOnError();
+  await person.database
+    .from("entries")
+    .insert({
+      kind: "expense",
+      cents: 90000,
+      happened_on: addDays(today(), 3),
+      account_id: account.id,
+      note: "Férias",
+    })
+    .throwOnError();
+
+  const main = page.getByRole("main");
+  for (const address of [
+    "/finance/accounts",
+    `/finance/accounts/${account.id}`,
+  ]) {
+    await page.goto(address);
+    await expect(main).toContainText("1 000,00 €");
+    await expect(main).toContainText("ainda fora do saldo");
+  }
+  await page.goto("/finance/entries");
+  await expect(main).toContainText("ainda fora do saldo");
 });

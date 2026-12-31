@@ -6,7 +6,7 @@ import { PageHeader } from "@/shared/components/page-header";
 import { showDay } from "@/shared/utils/date";
 import { showCents, showChange } from "@/shared/utils/money";
 import { EntryRow } from "../../entries/components/entry-row";
-import type { Entry } from "../../entries/domain/entry";
+import { describeDay, type Entry } from "../../entries/domain/entry";
 import { entriesHref } from "../../entries/domain/filters";
 import type { Account } from "../domain/account";
 import { AccountEditor } from "./account-editor";
@@ -30,6 +30,7 @@ export function AccountPage({
   entries,
 }: AccountPageProps) {
   const t = useTranslations("finance.accounts");
+  const tEntries = useTranslations("finance.entries");
   const kind = t(`kinds.${account.kind}`);
   const isInvestment = account.kind === "investment";
 
@@ -84,7 +85,7 @@ export function AccountPage({
                 <EntryRow
                   key={entry.id}
                   entry={entry}
-                  day={showDay(entry.day)}
+                  day={describeDay(entry.day, showDay(entry.day), tEntries)}
                   href={`/finance/entries/${entry.id}`}
                 />
               ))}

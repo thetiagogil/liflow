@@ -34,12 +34,12 @@ Everything is on Supabase. There is no database on the phone.
 | `pains`             | Where it hurt on a day, from 0 to 10                                                                                                                            |
 | `medicines`         | Something taken on a day, with its hour. It is a record, never advice                                                                                           |
 
-Two views add up the entries, so no total is ever stored: `account_balances` (what each account has now) and `monthly_totals` (each month, by kind and category). Two functions search them: `find_entries` gives the rows that match, and `total_entries` their count and sums. The view `person_balances` has what each person owes. `trip_totals` and `trip_balances` have the same for each trip: what it cost, your share and in full, and who owes what in it. An entry is always saved with its split by the function `save_entry`. What is bought from a list is saved with its expense by `buy_list_item`, so it never counts twice. `confirm_repeat` saves the entry of a repeat and moves it to its next date, and `skip_repeat` only moves it. `coming_repeats` gives every date still to come.
+Two views add up the entries, so no total is ever stored: `account_balances` (what each account has today) and `monthly_totals` (each month, by kind and category). Two functions search them: `find_entries` gives the rows that match, and `total_entries` their count and sums. The view `person_balances` has what each person owes. `trip_totals` and `trip_balances` have the same for each trip: what it cost, your share and in full, and who owes what in it. An entry is always saved with its split by the function `save_entry`. What is bought from a list is saved with its expense by `buy_list_item`, so it never counts twice. `confirm_repeat` saves the entry of a repeat and moves it to its next date, and `skip_repeat` only moves it. `coming_repeats` gives every date still to come.
 
 ## Money rules
 
 1. Money is stored in whole cents, never decimals.
-2. An account's balance uses the full amount paid. Spending uses only your share.
+2. An account's balance uses the full amount paid, and counts only until today. A movement with a later date waits for its day. Spending uses only your share.
 3. A payback clears a debt and is never income. If someone else paid, only your share counts and no account changes. It covers the debts of its own trip, then the oldest ones, and what is left counts for the next debt. When the two are even, everything before is settled. `open_debts` holds this rule.
 4. Transfers and investment gains or losses are never income or expense.
 5. When a split doesn't divide evenly, the extra cent is yours.

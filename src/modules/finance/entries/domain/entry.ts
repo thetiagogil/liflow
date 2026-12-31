@@ -1,4 +1,5 @@
 import type { useTranslations } from "next-intl";
+import { today } from "@/shared/utils/date";
 import { showCents, showChange } from "@/shared/utils/money";
 
 /** The kinds a person writes. */
@@ -89,6 +90,15 @@ export function describeEntry(
     ],
     value: showChange(signedCents(entry)),
   };
+}
+
+/** Says when a day is still to come, because the balances don't count it yet. */
+export function describeDay(
+  day: string,
+  text: string,
+  t: ReturnType<typeof useTranslations<"finance.entries">>,
+) {
+  return day > today() ? t("future", { day: text }) : text;
 }
 
 /**
