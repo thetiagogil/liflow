@@ -32,7 +32,7 @@ export function NightsChart({ monday, nights }: NightsChartProps) {
               {slept === null ? (
                 <>
                   <span aria-hidden="true">–</span>
-                  <span className="sr-only">{t("body.health.noNight")}</span>
+                  <span className="sr-only">{t("body.wellbeing.noNight")}</span>
                 </>
               ) : (
                 showMinutes(slept)
@@ -40,7 +40,7 @@ export function NightsChart({ monday, nights }: NightsChartProps) {
             </span>
             <span aria-hidden="true" className="flex h-24 w-full items-end">
               <span
-                className="mx-auto w-full max-w-12 rounded-md bg-body"
+                className="bg-body mx-auto w-full max-w-12 rounded-md"
                 style={{ height: `${((slept ?? 0) / longest) * 100}%` }}
               />
             </span>

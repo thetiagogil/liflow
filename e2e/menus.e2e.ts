@@ -15,7 +15,8 @@ const pages = [
   "/finance/lists",
   "/finance/plan",
   "/finance/people",
-  "/body",
+  "/fitness",
+  "/health",
 ];
 
 test.beforeEach(({ home }) => home);
@@ -28,7 +29,7 @@ test("Início shows the day, and says when there is nothing yet", async ({
   ).toBeVisible();
   await expect(page.getByText("O teu dia aparece aqui")).toBeVisible();
   await expect(page.getByText("Ainda sem contas.")).toBeVisible();
-  await expect(page.getByText("Por configurar.")).toBeVisible();
+  await expect(page.getByText("Por configurar.")).toHaveCount(2);
   await expect(
     page.getByText(/^\p{Lu}\p{Ll}+, \d+ de \p{Ll}+$/u),
   ).toBeVisible();
@@ -73,7 +74,7 @@ test("finance opens from Início with its own menu and colour", async ({
   await expect(mainMenu.getByRole("link")).toHaveText(
     isPhone
       ? ["Início", "Calendário", "Objetivos"]
-      : ["Início", "Calendário", "Objetivos", "Finanças", "Corpo"],
+      : ["Início", "Calendário", "Objetivos", "Finanças", "Fitness", "Saúde"],
   );
 
   // The page stays where it is when the menu changes.
@@ -91,7 +92,11 @@ test("the bar of a phone keeps the other pages one tap away", async ({ page }, {
   test.skip(project.name !== "phone");
   const window = page.getByRole("dialog");
   await page.getByRole("button", { name: "Módulos" }).click();
-  await expect(window.getByRole("link")).toHaveText(["Finanças", "Corpo"]);
+  await expect(window.getByRole("link")).toHaveText([
+    "Finanças",
+    "Fitness",
+    "Saúde",
+  ]);
   expect(await findProblems(page)).toEqual([]);
   await window.getByRole("link", { name: "Finanças" }).click();
   await expect(page).toHaveURL("/finance");

@@ -22,7 +22,7 @@ A folder is created only when it has something in it.
 | ------------------------------------------------ | ------------------------------- |
 | A page address                                   | `src/app`                       |
 | A finance feature                                | `src/modules/finance/<feature>` |
-| A body feature                                   | `src/modules/body/<feature>`    |
+| A fitness or health feature                      | `src/modules/body/<feature>`    |
 | A money rule several features use                | `src/modules/finance/shared`    |
 | The common space, or something for the whole app | `src/features/<feature>`        |
 | A connection to an outside service               | `src/platform`                  |

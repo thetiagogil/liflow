@@ -8,7 +8,7 @@ import { addDays, readDayName, today, weekStart } from "@/shared/utils/date";
 
 export default async function PlanRoute({
   searchParams,
-}: PageProps<"/body/plan">) {
+}: PageProps<"/fitness/plan">) {
   const agreement = await readAgreement();
   // The layout asks for the first yes.
   if (!agreement) return null;

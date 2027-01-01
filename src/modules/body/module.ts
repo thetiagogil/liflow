@@ -1,38 +1,66 @@
 import type { AppModule } from "@/shared/module";
-import { BodyAccountCards } from "./home/components/account-cards";
 import { readHiddenPages } from "./agreement/server/agreement";
-import { loadHome } from "./home/server/home";
-import { AddContent } from "./records/components/add-content";
+import { loadCareDates } from "./care/server/dates";
+import { BodyAccountCards } from "./home/components/account-cards";
+import { loadFitness, loadHealth } from "./home/server/home";
+import {
+  AddFitnessContent,
+  AddHealthContent,
+} from "./records/components/add-content";
 
-export const body: AppModule = {
-  name: "body.name",
-  colour: "body",
-  icon: "heart",
+/*
+ * Two modules of the app in one folder: they share the agreement to health
+ * data and what comes with it, and a module never imports another.
+ */
+
+export const fitness: AppModule = {
+  name: "body.fitness",
+  colour: "fitness",
+  icon: "workout",
   pages: [
-    { name: "body.today", icon: "calendar", href: "/body" },
+    { name: "body.today", icon: "calendar", href: "/fitness" },
     {
       name: "body.plan.title",
       icon: "checklist",
-      href: "/body/plan",
+      href: "/fitness/plan",
       inMore: true,
     },
-    { name: "body.weight.title", icon: "weight", href: "/body/weight" },
-    { name: "body.food.title", icon: "food", href: "/body/food" },
+    { name: "body.weight.title", icon: "weight", href: "/fitness/weight" },
+    { name: "body.food.title", icon: "food", href: "/fitness/food" },
     {
       name: "body.workouts.title",
       icon: "workout",
-      href: "/body/workouts",
-      inMore: true,
-    },
-    {
-      name: "body.health.title",
-      icon: "health",
-      href: "/body/health",
+      href: "/fitness/workouts",
       inMore: true,
     },
   ],
   readHiddenPages,
-  loadHome,
-  AddContent,
+  loadHome: loadFitness,
+  AddContent: AddFitnessContent,
+  // One card for the health data of the two.
   AccountCard: BodyAccountCards,
+};
+
+export const health: AppModule = {
+  name: "body.health",
+  colour: "health",
+  icon: "heart",
+  pages: [
+    { name: "body.today", icon: "calendar", href: "/health" },
+    { name: "body.wellbeing.title", icon: "health", href: "/health/wellbeing" },
+    {
+      name: "body.care.appointments.title",
+      icon: "clinic",
+      href: "/health/appointments",
+    },
+    {
+      name: "body.care.vaccines.title",
+      icon: "shield",
+      href: "/health/vaccines",
+    },
+  ],
+  readHiddenPages,
+  loadHome: loadHealth,
+  loadDates: loadCareDates,
+  AddContent: AddHealthContent,
 };

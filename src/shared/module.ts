@@ -6,7 +6,7 @@ import type { IconName } from "./components/icon";
 export type TextName = Parameters<ReturnType<typeof useTranslations<never>>>[0];
 
 /** Each one is defined in globals.css. */
-export type ModuleColour = "finance" | "body";
+export type ModuleColour = "finance" | "fitness" | "health";
 
 type ModulePage = {
   name: TextName;

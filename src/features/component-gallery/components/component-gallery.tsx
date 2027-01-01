@@ -40,7 +40,8 @@ const colours = [
   ["accent-strong", "bg-accent-strong"],
   ["danger", "bg-danger"],
   ["finance", "bg-finance"],
-  ["body", "bg-body"],
+  ["fitness", "bg-fitness"],
+  ["health", "bg-health"],
   ["violet", "bg-violet"],
   ["green", "bg-green"],
   ["orange", "bg-orange"],
@@ -192,7 +193,7 @@ export function ComponentGallery() {
         <div className="px-6 pt-6 md:px-9">
           <PageHeader title="Quarta, 30 de dezembro">
             <WeekDays
-              page="/body"
+              page="/fitness"
               day="2026-12-29"
               today="2026-12-30"
               done={["2026-12-28"]}
@@ -303,7 +304,7 @@ export function ComponentGallery() {
       </Group>
       <Group title="Week buttons">
         <div className="flex flex-wrap gap-3">
-          <WeekButtons page="/body" day="2026-12-15" today="2026-12-30" />
+          <WeekButtons page="/fitness" day="2026-12-15" today="2026-12-30" />
         </div>
       </Group>
       <Group title="Menu list and menu link">

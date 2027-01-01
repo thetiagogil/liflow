@@ -12,7 +12,10 @@ const goalForm = z.object({
   id: z.uuid().optional(),
   name: z.string().trim().min(1).max(60),
   module: z
-    .union([z.enum(["finance", "body"]), z.literal("").transform(() => null)])
+    .union([
+      z.enum(["finance", "fitness", "health"]),
+      z.literal("").transform(() => null),
+    ])
     .default(null),
   target: amount,
   day: z.iso.date(),

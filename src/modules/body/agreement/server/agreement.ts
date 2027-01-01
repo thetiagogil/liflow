@@ -2,6 +2,7 @@ import { cache } from "react";
 import { createClient } from "@/platform/supabase/server";
 import { today } from "@/shared/utils/date";
 import {
+  careTextVersion,
   findHiddenPages,
   type Agreement,
   type Track,
@@ -35,4 +36,9 @@ export async function readTracks(): Promise<Track[]> {
 
 export async function readHiddenPages() {
   return findHiddenPages(await readTracks());
+}
+
+/** Whether the text the person agreed to has appointments and vaccines. */
+export async function coversCare() {
+  return ((await readAgreement())?.textVersion ?? 0) >= careTextVersion;
 }

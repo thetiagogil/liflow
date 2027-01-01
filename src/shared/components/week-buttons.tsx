@@ -3,7 +3,7 @@ import { addDays, weekStart } from "../utils/date";
 import { Button } from "./button";
 
 type WeekButtonsProps = {
-  /** The page they are on, such as "/body". */
+  /** The page they are on, such as "/fitness". */
   page: string;
   /** The day on screen, or any day of its week. */
   day: string;

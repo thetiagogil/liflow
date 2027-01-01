@@ -1,15 +1,15 @@
 import { readTracks } from "@/modules/body/agreement/server/agreement";
 import { readNights } from "@/modules/body/day/server/day";
-import { HealthPage } from "@/modules/body/health/components/health-page";
+import { WellbeingPage } from "@/modules/body/wellbeing/components/wellbeing-page";
 import {
   readMedicines,
   readPains,
 } from "@/modules/body/records/server/records";
 import { addDays, readDayName, today, weekStart } from "@/shared/utils/date";
 
-export default async function HealthRoute({
+export default async function WellbeingRoute({
   searchParams,
-}: PageProps<"/body/health">) {
+}: PageProps<"/health/wellbeing">) {
   const now = today();
   const day = readDayName((await searchParams).day, now);
   const monday = weekStart(day);
@@ -24,6 +24,6 @@ export default async function HealthRoute({
   ]);
 
   return (
-    <HealthPage {...{ today: now, day, tracks, nights, pains, medicines }} />
+    <WellbeingPage {...{ today: now, day, tracks, nights, pains, medicines }} />
   );
 }

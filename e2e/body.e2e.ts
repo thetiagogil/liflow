@@ -3,7 +3,7 @@ import { findBadBoxes, findProblems } from "./checks";
 import { expect, test } from "./person";
 
 const tracks = ["weight", "sleep", "food", "workouts", "pains", "medicines"];
-const agreement = { text_version: 2, tracks };
+const agreement = { text_version: 3, tracks };
 
 test("nothing opens before the person agrees, and it can be taken back", async ({
   page,
@@ -13,11 +13,11 @@ test("nothing opens before the person agrees, and it can be taken back", async (
   void home;
   const agreements = person.database.from("health_agreements");
 
-  await page.goto("/body/weight");
+  await page.goto("/fitness/weight");
   await expect(
     page.getByRole("heading", { name: "Antes de começar" }),
   ).toBeVisible();
-  const menu = page.getByRole("navigation", { name: "Corpo" });
+  const menu = page.getByRole("navigation", { name: "Fitness" });
   await expect(menu.getByRole("link")).toHaveText(["Hoje"]);
   const yes = page.getByLabel(/^Concordo/);
   await expect(yes).not.toBeChecked();
@@ -38,7 +38,7 @@ test("nothing opens before the person agrees, and it can be taken back", async (
   await expect(menu.getByRole("link", { name: "Comida" })).toHaveCount(0);
   const { data } = await agreements.select().single().throwOnError();
   expect(data).toMatchObject({
-    text_version: 2,
+    text_version: 3,
     tracks: tracks.filter((track) => track !== "food"),
   });
 
@@ -75,27 +75,21 @@ test("a day is saved while it is filled in", async ({ page, person, home }) => {
     .insert(agreement)
     .throwOnError();
   await page.goto("/");
-  await expect(page.getByText("Registo do Corpo")).toBeVisible();
+  await expect(page.getByText("Registo de Fitness")).toBeVisible();
+  await expect(page.getByText("Registo de Saúde")).toBeVisible();
 
-  await page.goto("/body");
+  await page.goto("/fitness");
   const saved = page.getByRole("status").getByText("Guardado", { exact: true });
   await page.getByLabel("Peso", { exact: true }).fill("7");
   await page.getByLabel("Almoço", { exact: true }).fill("Sopa");
   await expect(page.getByText("Introduz um peso em quilos")).toBeVisible();
   await expect(saved).toBeVisible();
   await page.getByLabel("Peso", { exact: true }).fill("78,1");
-  await page.getByLabel("Deitaste-te").fill("23:30");
-  await page.getByLabel("Acordaste").fill("07:00");
-  await expect(page.getByText("7 h 30 min")).toBeVisible();
-  await page.getByRole("radio", { name: "4" }).check();
+  await expect(page.getByLabel("Deitaste-te")).toHaveCount(0);
   await expect(async () => {
     const { data: weight } = await person.database.from("weights").select();
-    const { data: night } = await person.database.from("nights").select();
     const { data: meal } = await person.database.from("meals").select();
     expect(weight).toMatchObject([{ day: today(), grams: 78100 }]);
-    expect(night).toMatchObject([
-      { day: today(), bed_at: "23:30:00", woke_at: "07:00:00", rested: 4 },
-    ]);
     expect(meal).toMatchObject([{ meal: "lunch", eaten: "Sopa" }]);
   }).toPass();
   await expect(saved).toBeVisible();
@@ -112,18 +106,34 @@ test("a day is saved while it is filled in", async ({ page, person, home }) => {
 
   // Another day has its own fields.
   await page.getByRole("link", { name: "Semana anterior" }).click();
-  await expect(page).toHaveURL(`/body?day=${addDays(today(), -7)}`);
+  await expect(page).toHaveURL(`/fitness?day=${addDays(today(), -7)}`);
   await expect(page.getByLabel("Peso", { exact: true })).toHaveValue("");
   await page.getByRole("main").getByRole("link", { name: "Hoje" }).click();
   await expect(page.getByLabel("Peso", { exact: true })).toHaveValue("78,1");
+
+  // The night is in the other module.
+  await page.goto("/health");
+  await expect(page.getByLabel("Peso", { exact: true })).toHaveCount(0);
+  await page.getByLabel("Deitaste-te").fill("23:30");
+  await page.getByLabel("Acordaste").fill("07:00");
+  await expect(page.getByText("7 h 30 min")).toBeVisible();
+  await page.getByRole("radio", { name: "4" }).check();
+  await expect(async () => {
+    const { data } = await person.database.from("nights").select();
+    expect(data).toMatchObject([
+      { day: today(), bed_at: "23:30:00", woke_at: "07:00:00", rested: 4 },
+    ]);
+  }).toPass();
+  await expect(saved).toBeVisible();
+  expect(await findProblems(page)).toEqual([]);
 
   // The weight and the night are there, and the lunch was deleted.
   await page.goto("/");
   const toLog = page
     .getByRole("listitem")
-    .filter({ hasText: "Registo do Corpo" });
+    .filter({ hasText: /Registo de (Fitness|Saúde)/ });
+  await expect(toLog).toHaveCount(1);
   await expect(toLog).toContainText("Comida");
-  await expect(toLog).not.toContainText("Sono");
   await person.database
     .from("meals")
     .insert({ day: today(), meal: "lunch", eaten: "Sopa" })
@@ -131,6 +141,7 @@ test("a day is saved while it is filled in", async ({ page, person, home }) => {
   await page.reload();
   await expect(toLog).toHaveCount(0);
   await expect(page.getByText("peso médio desta semana")).toBeVisible();
+  await expect(page.getByText("sono médio desta semana")).toBeVisible();
 });
 
 test("Início asks only on the days the person chose", async ({
@@ -145,7 +156,7 @@ test("Início asks only on the days the person chose", async ({
   const other = weekdays.find((one) => one !== weekday)!;
   const toLog = page
     .getByRole("listitem")
-    .filter({ hasText: "Registo do Corpo" });
+    .filter({ hasText: /Registo de (Fitness|Saúde)/ });
 
   await page.goto("/account");
   await page.getByRole("button", { name: "Gerir" }).first().click();
@@ -194,7 +205,7 @@ test("a workout is added, changed and deleted", async ({
     .throwOnError();
 
   // From the window of the whole app, which starts on the open module.
-  await page.goto("/body/workouts");
+  await page.goto("/fitness/workouts");
   await expect(page.getByText("Ainda sem treinos")).toBeVisible();
   await page
     .getByRole("button", { name: "Adicionar", exact: true })
@@ -227,7 +238,7 @@ test("a workout is added, changed and deleted", async ({
   await expect(page.getByText("Ainda sem treinos")).toBeVisible();
 });
 
-test("a pain and a medicine show on the day and on Saúde", async ({
+test("a pain and a medicine show on the day and on Bem-estar", async ({
   page,
   person,
   home,
@@ -237,7 +248,7 @@ test("a pain and a medicine show on the day and on Saúde", async ({
     .from("health_agreements")
     .insert(agreement)
     .throwOnError();
-  await page.goto("/body");
+  await page.goto("/health");
   const window = page.getByRole("dialog");
 
   await page.getByRole("button", { name: "Adicionar dor" }).click();
@@ -251,7 +262,7 @@ test("a pain and a medicine show on the day and on Saúde", async ({
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(window).toHaveCount(0);
 
-  await page.goto("/body/health");
+  await page.goto("/health/wellbeing");
   await expect(page.getByRole("button", { name: /^Costas/ })).toContainText(
     "3 de 10",
   );
@@ -314,11 +325,12 @@ test("every page has room for a finger and for large text", async ({
   ]);
 
   for (const address of [
-    "/body",
-    "/body/weight",
-    "/body/food",
-    "/body/workouts",
-    "/body/health",
+    "/fitness",
+    "/health",
+    "/fitness/weight",
+    "/fitness/food",
+    "/fitness/workouts",
+    "/health/wellbeing",
     "/account",
   ]) {
     await page.goto(address);
@@ -340,8 +352,8 @@ test("what fails to save says so until it is saved", async ({
     .insert(agreement)
     .throwOnError();
   await page.reload();
-  await page.getByRole("main").getByRole("link", { name: "Corpo" }).click();
-  await expect(page).toHaveURL("/body");
+  await page.getByRole("main").getByRole("link", { name: "Fitness" }).click();
+  await expect(page).toHaveURL("/fitness");
   const status = page.getByRole("main").getByRole("status");
   const lunch = page.getByLabel("Almoço", { exact: true });
   const dinner = page.getByLabel("Jantar", { exact: true });
@@ -350,7 +362,7 @@ test("what fails to save says so until it is saved", async ({
 
   // Only the first save fails.
   let tries = 0;
-  await page.route("**/body", (route) =>
+  await page.route("**/fitness", (route) =>
     route.request().method() === "POST" && ++tries === 1
       ? route.abort()
       : route.fallback(),
@@ -407,14 +419,14 @@ test("a save that fails never wins over what was typed after it", async ({
     .from("health_agreements")
     .insert(agreement)
     .throwOnError();
-  await page.goto("/body");
+  await page.goto("/fitness");
   const lunch = page.getByLabel("Almoço", { exact: true });
 
   // The first save fails only after more was typed.
   let fail = () => {};
   const isTyped = new Promise<void>((resolve) => (fail = resolve));
   let tries = 0;
-  await page.route("**/body", async (route) => {
+  await page.route("**/fitness", async (route) => {
     if (route.request().method() !== "POST" || ++tries > 1) {
       return route.fallback();
     }
@@ -450,10 +462,33 @@ test("the add window starts with the day that is open", async ({
   const day = page.getByRole("dialog").getByLabel("Dia", { exact: true });
   const before = addDays(today(), -3);
 
-  await page.goto(`/body?day=${before}`);
+  await page.goto(`/fitness?day=${before}`);
   await add.click();
   await expect(day).toHaveValue(before);
-  await page.goto("/body");
+  await page.goto("/fitness");
   await add.click();
   await expect(day).toHaveValue(today());
+});
+
+test("another module in the add window shows its own form", async ({
+  page,
+  person,
+  home,
+}) => {
+  void home;
+  await person.database
+    .from("health_agreements")
+    .insert(agreement)
+    .throwOnError();
+
+  await page.goto("/fitness");
+  await page
+    .getByRole("button", { name: "Adicionar", exact: true })
+    .filter({ visible: true })
+    .click();
+  const window = page.getByRole("dialog");
+  await expect(window.getByLabel("Duração")).toBeVisible();
+  await window.getByText("Saúde", { exact: true }).click();
+  await expect(window.getByLabel("Dor", { exact: true })).toBeChecked();
+  await expect(window.getByLabel("Duração")).toHaveCount(0);
 });

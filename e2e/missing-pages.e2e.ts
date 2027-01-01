@@ -63,7 +63,7 @@ test("a page that breaks says so, and can be tried again", async ({
       mend: () => Object.defineProperty(NumberFormat.prototype, "format", own),
     });
   });
-  await page.goto("/body");
+  await page.goto("/fitness");
   await expect(
     page.getByRole("heading", { name: "Ocorreu um erro" }),
   ).toBeVisible();

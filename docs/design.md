@@ -1,6 +1,6 @@
 # Design
 
-Simple, playful and clear: each page starts with a block of colour that holds its title or its one main number, and the rest is on white. Blue is the main colour. Inside a module, its own colour takes the place of the blue, also in buttons and windows. Finanças is green and Corpo is teal. Every page is designed for phone and computer.
+Simple, playful and clear: each page starts with a block of colour that holds its title or its one main number, and the rest is on white. Blue is the main colour. Inside a module, its own colour takes the place of the blue, also in buttons and windows. Finanças is green, Fitness is teal and Saúde is violet. Every page is designed for phone and computer.
 
 - **Curves:** buttons and fields are pills, pictures and days are circles, and blocks and windows have large round corners.
 - **Bold only for titles and big amounts:** buttons and amounts in a row are medium, and the rest is regular.
@@ -36,12 +36,15 @@ Each page answers one question. What doesn't answer it goes on another page.
 | Finanças: Plano      | What repeats, and what are my limits?                        |
 | Calendário           | What about the other days?                                   |
 | Objetivos            | How are my goals and habits going?                           |
-| Corpo: Hoje          | What do I log for this day?                                  |
-| Corpo: Plano         | What do I want to do each week, and did I do it?             |
-| Corpo: Peso          | How is my weight going?                                      |
-| Corpo: Comida        | What have I been eating?                                     |
-| Corpo: Treinos       | How much am I training?                                      |
-| Corpo: Saúde         | How have I been feeling?                                     |
+| Fitness: Hoje        | What do I log for this day?                                  |
+| Fitness: Plano       | What do I want to do each week, and did I do it?             |
+| Fitness: Peso        | How is my weight going?                                      |
+| Fitness: Comida      | What have I been eating?                                     |
+| Fitness: Treinos     | How much am I training?                                      |
+| Saúde: Hoje          | How did I sleep, and what hurts or did I take on this day?   |
+| Saúde: Bem-estar     | How have I been feeling?                                     |
+| Saúde: Consultas     | When is my next appointment, and when was the last?          |
+| Saúde: Vacinas       | Which vaccines do I have, and when is the next dose?         |
 | The person's menu    | Account, modules on and off, and export                      |
 
 ## Components

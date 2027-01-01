@@ -44,7 +44,7 @@ export function WeightPage({ today, weights }: WeightPageProps) {
           boxed
           title={t("weight.emptyTitle")}
           detail={t("weight.emptyDetail")}
-          action={<Button href="/body">{t("goToDay")}</Button>}
+          action={<Button href="/fitness">{t("goToDay")}</Button>}
         />
       </div>
     );

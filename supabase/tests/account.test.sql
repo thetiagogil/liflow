@@ -49,6 +49,8 @@ begin
   insert into public.medicines (owner_id, day, name, taken_at) values (who, '2026-12-01', 'Vitamin', '09:00');
   insert into public.plan_items (owner_id, title, days, starts_on) values (who, 'Walk', '{tue}', '2026-12-01') returning id into item;
   insert into public.plan_ticks (owner_id, item_id, day) values (who, item, '2026-12-01');
+  insert into public.appointments (owner_id, day, name) values (who, '2026-12-01', 'Dentist');
+  insert into public.vaccines (owner_id, day, name) values (who, '2026-12-01', 'Flu');
 end;
 $$;
 select pg_temp.fill('aaaaaaaa-0000-0000-0000-000000000000');

@@ -4,7 +4,7 @@ import { addDays, readDayName, today, weekStart } from "@/shared/utils/date";
 
 export default async function FoodRoute({
   searchParams,
-}: PageProps<"/body/food">) {
+}: PageProps<"/fitness/food">) {
   const now = today();
   const day = readDayName((await searchParams).day, now);
   const monday = weekStart(day);

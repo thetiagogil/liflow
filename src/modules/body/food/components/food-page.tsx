@@ -31,7 +31,7 @@ export function FoodPage({ today, day, meals }: FoodPageProps) {
         detail={showWeek(monday)}
         actions={
           <>
-            <WeekButtons page="/body/food" day={day} today={today} />
+            <WeekButtons page="/fitness/food" day={day} today={today} />
           </>
         }
       />
@@ -39,7 +39,7 @@ export function FoodPage({ today, day, meals }: FoodPageProps) {
         {days.map((one) => {
           const eaten = meals.get(one);
           return (
-            <Card key={one} title={showDay(one)} href={`/body?day=${one}`}>
+            <Card key={one} title={showDay(one)} href={`/fitness?day=${one}`}>
               {eaten ? (
                 <ul>
                   {mealNames.map(

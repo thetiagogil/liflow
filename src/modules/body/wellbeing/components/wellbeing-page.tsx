@@ -12,7 +12,7 @@ import { showMinutes } from "../../shared/minutes";
 import { averageRest, averageSleep, countPainDays } from "../domain/week";
 import { NightsChart } from "./nights-chart";
 
-type HealthPageProps = {
+type WellbeingPageProps = {
   /** Such as "2026-12-30". */
   today: string;
   /** Any day of the week on screen. */
@@ -25,26 +25,26 @@ type HealthPageProps = {
 };
 
 /** Saúde: how have I been feeling? Sleep, pain and medication of a week. */
-export function HealthPage({
+export function WellbeingPage({
   today,
   day,
   tracks,
   nights,
   pains,
   medicines,
-}: HealthPageProps) {
+}: WellbeingPageProps) {
   const t = useTranslations("body");
   const format = useFormatter();
   const monday = weekStart(day);
   const inWeek = (one: { day: string }) => one.day >= monday;
   const before = (one: { day: string }) => one.day < monday;
   const compare = (value: string | null) =>
-    value ? t("health.weekBefore", { value }) : undefined;
+    value ? t("wellbeing.weekBefore", { value }) : undefined;
 
   const showRest = (rest: number | null) =>
     rest === null
       ? null
-      : t("health.restOf", {
+      : t("wellbeing.restOf", {
           rest: format.number(rest, { maximumFractionDigits: 1 }),
         });
   const showSleep = (minutes: number | null) =>
@@ -59,11 +59,11 @@ export function HealthPage({
   return (
     <div>
       <PageHeader
-        title={t("health.title")}
+        title={t("wellbeing.title")}
         detail={showWeek(monday)}
         actions={
           <>
-            <WeekButtons page="/body/health" day={day} today={today} />
+            <WeekButtons page="/health/wellbeing" day={day} today={today} />
           </>
         }
       >
@@ -71,21 +71,21 @@ export function HealthPage({
           <Figures>
             {tracks.includes("sleep") && sleep && (
               <Figure
-                name={t("health.sleep")}
+                name={t("wellbeing.sleep")}
                 value={sleep}
                 detail={compare(showSleep(averageSleep(nights.filter(before))))}
               />
             )}
             {tracks.includes("sleep") && rest && (
               <Figure
-                name={t("health.rest")}
+                name={t("wellbeing.rest")}
                 value={rest}
                 detail={compare(showRest(averageRest(nights.filter(before))))}
               />
             )}
             {tracks.includes("pains") && (
               <Figure
-                name={t("health.painDays")}
+                name={t("wellbeing.painDays")}
                 value={String(countPainDays(pains.filter(inWeek)))}
                 detail={compare(String(countPainDays(pains.filter(before))))}
               />
@@ -95,7 +95,7 @@ export function HealthPage({
       </PageHeader>
       <div className="flex flex-col gap-8">
         {tracks.includes("sleep") && (
-          <Card title={t("health.nights")}>
+          <Card title={t("wellbeing.nights")}>
             <NightsChart monday={monday} nights={nights} />
           </Card>
         )}
@@ -110,7 +110,7 @@ export function HealthPage({
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-muted">{t("health.nothing")}</p>
+                  <p className="text-muted">{t("wellbeing.nothing")}</p>
                 )}
               </Card>
             ))}
