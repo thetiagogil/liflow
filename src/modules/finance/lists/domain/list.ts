@@ -1,3 +1,6 @@
+import type { IconName } from "@/shared/components/icon";
+import type { TileColour } from "@/shared/components/tile";
+
 export const listKinds = ["general", "gifts", "trip"] as const;
 
 export type ListKind = (typeof listKinds)[number];
@@ -35,6 +38,16 @@ export type List = {
   trip: Trip | null;
 };
 
+/** The picture of each kind. */
+export const listLooks: Record<
+  ListKind,
+  { icon: IconName; colour: TileColour }
+> = {
+  general: { icon: "checklist", colour: "steel" },
+  gifts: { icon: "bag", colour: "pink" },
+  trip: { icon: "ticket", colour: "orange" },
+};
+
 export type TripName = { id: string; name: string };
 
 /** The translator of "finance.lists". */
@@ -54,4 +67,11 @@ export function addUpList(items: ListItem[]) {
     realCents: items.reduce((sum, item) => sum + (item.realCents ?? 0), 0),
     left: items.filter(({ isDone }) => !isDone).length,
   };
+}
+
+/** A trip is done after its last day, and the others with all of it ticked. */
+export function isListDone({ items, trip }: List, today: string): boolean {
+  if (trip) return trip.lastDay < today;
+
+  return items.length > 0 && addUpList(items).left === 0;
 }
