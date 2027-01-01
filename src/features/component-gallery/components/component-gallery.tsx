@@ -220,7 +220,7 @@ export function ComponentGallery() {
       </Group>
 
       <Group title="Card, section, list row and module link">
-        <CardGrid layout="many">
+        <CardGrid>
           <Card title="A seguir" value="55,00 €">
             <ul>
               <ListRow title="Internet" detail="2 jan" value="30,00 €" />
@@ -256,7 +256,7 @@ export function ComponentGallery() {
               <ListRow title="Listas" detail="3 abertas" href="/components" />
             </ul>
           </Card>
-          <Card title="Casa" href="/components" opensWhole>
+          <Card title="Casa" href="/components">
             <ul>
               <ListRow title="20%" progress={0.2} />
               <ListRow
@@ -286,21 +286,6 @@ export function ComponentGallery() {
                 detail="livre este mês"
                 value="250,90 €"
               />
-            </ul>
-          </Card>
-          <Card
-            title="Carteira"
-            about={{
-              picture: <Tile icon="wallet" colour="orange" />,
-              detail: "Dinheiro",
-            }}
-            value="98,50 €"
-            href="/components"
-            opensWhole
-            isShortOnPhone
-          >
-            <ul>
-              <ListRow title="Café" value="-1,50 €" />
             </ul>
           </Card>
         </CardGrid>

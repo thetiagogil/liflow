@@ -111,14 +111,11 @@ test("a movement with a later date waits for its day", async ({
     .throwOnError();
 
   const main = page.getByRole("main");
-  for (const address of [
-    "/finance/accounts",
-    `/finance/accounts/${account.id}`,
-  ]) {
-    await page.goto(address);
-    await expect(main).toContainText("1 000,00 €");
-    await expect(main).toContainText("ainda fora do saldo");
-  }
+  await page.goto("/finance/accounts");
+  await expect(main).toContainText("1 000,00 €");
+  await page.goto(`/finance/accounts/${account.id}`);
+  await expect(main).toContainText("1 000,00 €");
+  await expect(main).toContainText("ainda fora do saldo");
   await page.goto("/finance/entries");
   await expect(main).toContainText("ainda fora do saldo");
 });

@@ -134,7 +134,8 @@ test("a goal can count something else, or only be done", async ({
   expect(await findProblems(page)).toEqual([]);
 
   await page.goto("/goals");
-  await expect(page.getByText("Concluído")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Concluídos" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Em curso" })).toBeVisible();
   expect(await findProblems(page)).toEqual([]);
   expect(await findBadBoxes(page, 44)).toEqual([]);
   await page.addStyleTag({ content: "html { font-size: 200% }" });

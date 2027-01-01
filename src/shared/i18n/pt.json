@@ -103,7 +103,8 @@
       "valuedOn": "Atualizado: {day}",
       "worth": "Valor atual",
       "putIn": "Total investido",
-      "gained": "Ganho desde o início"
+      "gained": "Ganho desde o início",
+      "open": "Ativas"
     },
     "home": {
       "expenses": "Despesas de hoje",
@@ -313,7 +314,6 @@
       "deleteTitle": "Apagar a lista?",
       "deleteDetail": "Os movimentos são mantidos. O resto da lista é apagado definitivamente.",
       "empty": "vazia",
-      "others": "{count, plural, one {e mais 1} other {e mais #}}",
       "left": "{count, plural, =0 {tudo feito} one {falta 1} other {faltam #}}",
       "emptyTitle": "Ainda sem listas",
       "emptyDetail": "Adiciona o que queres comprar ou fazer, os presentes deste ano ou uma viagem.",
@@ -363,7 +363,10 @@
       "firstDay": "Primeiro dia",
       "lastDay": "Último dia",
       "budget": "Orçamento (opcional)",
-      "one": "Lista"
+      "one": "Lista",
+      "open": "Em curso",
+      "done": "Concluídas",
+      "spent": "gasto {amount}"
     },
     "trips": {
       "own": "A tua parte",
@@ -887,7 +890,9 @@
         "tooMuch": "A quantidade é superior à que está registada neste objetivo."
       }
     },
-    "part": "{reached} de {target}"
+    "part": "{reached} de {target}",
+    "open": "Em curso",
+    "reached": "Concluídos"
   },
   "calendar": {
     "title": "Calendário",

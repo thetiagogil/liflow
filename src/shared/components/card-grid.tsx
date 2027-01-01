@@ -7,8 +7,6 @@ const layouts = {
   two: "@3xl:grid-cols-2 @3xl:[&>:last-child:nth-child(odd)]:col-span-2",
   /** What matters most on the left, and the rest in a narrow column. */
   side: "items-start @3xl:grid-cols-[1fr_20rem]",
-  /** As many in a line as fit. */
-  many: "grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))]",
 };
 
 type CardGridProps = { layout?: keyof typeof layouts; children: ReactNode };

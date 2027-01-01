@@ -21,13 +21,29 @@ type GoalsPageProps = {
 export function GoalsPage({ today, goals, modules }: GoalsPageProps) {
   const t = useTranslations("goals");
 
+  const isReached = (goal: Goal) =>
+    measureGoal(goal, today).state === "reached";
+  const groups = [
+    {
+      title: t("open"),
+      goals: goals.filter((goal) => !isReached(goal)),
+    },
+    { title: t("reached"), goals: goals.filter(isReached) },
+  ].filter((group) => group.goals.length > 0);
+
   return (
     <div>
       <PageHeader title={t("title")} actions={<AddGoal modules={modules} />} />
-      {goals.length > 0 ? (
-        <CardGrid layout="many">
-          {goals.map((goal) => (
-            <GoalCard key={goal.id} {...{ goal, today }} />
+      {groups.length > 0 ? (
+        <CardGrid layout="one">
+          {groups.map((group) => (
+            <Card key={group.title} title={group.title}>
+              <ul>
+                {group.goals.map((goal) => (
+                  <GoalRow key={goal.id} {...{ goal, today }} />
+                ))}
+              </ul>
+            </Card>
           ))}
         </CardGrid>
       ) : (
@@ -37,43 +53,36 @@ export function GoalsPage({ today, goals, modules }: GoalsPageProps) {
   );
 }
 
-/** How far a goal is. The whole card opens the goal, which has the rest. */
-function GoalCard({ goal, today }: { goal: Goal; today: string }) {
+/** How far a goal is. It opens the goal, which has the rest. */
+function GoalRow({ goal, today }: { goal: Goal; today: string }) {
   const t = useTranslations("goals");
   const { ratio, state, perMonth } = measureGoal(goal, today);
-  const until = t("until", {
-    day: showPeriod(goal.targetDay, goal.targetDay),
-  });
   const isCounted = goal.kind !== "done";
   const isLate = state === "late";
+  const when =
+    isLate && isCounted
+      ? t("states.late", { amount: showAmount(goal, perMonth) })
+      : t("until", { day: showPeriod(goal.targetDay, goal.targetDay) });
+  const part = t("part", {
+    reached: showCount(goal, goal.reached),
+    target: showAmount(goal, goal.target),
+  });
 
   return (
-    <Card
+    <ListRow
       title={goal.name}
+      detail={isCounted ? `${part}, ${lowerFirst(when)}` : when}
+      isWrong={isLate}
+      value={
+        isCounted
+          ? t("percent", { percent: Math.floor(ratio * 100) })
+          : undefined
+      }
+      progress={isCounted ? ratio : undefined}
       href={`/goals/${goal.id}`}
-      opensWhole
-      value={state === "reached" ? t("finished") : undefined}
-    >
-      <ul>
-        {isCounted ? (
-          <ListRow
-            title={t("part", {
-              reached: showCount(goal, goal.reached),
-              target: showAmount(goal, goal.target),
-            })}
-            detail={
-              isLate
-                ? t("states.late", { amount: showAmount(goal, perMonth) })
-                : until
-            }
-            isWrong={isLate}
-            value={t("percent", { percent: Math.floor(ratio * 100) })}
-            progress={ratio}
-          />
-        ) : (
-          <ListRow title={until} />
-        )}
-      </ul>
-    </Card>
+    />
   );
 }
+
+const lowerFirst = (text: string) =>
+  text.charAt(0).toLowerCase() + text.slice(1);
