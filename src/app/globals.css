@@ -30,7 +30,7 @@
   /* One colour per module, for its lines and titles. */
   --color-finance: #0a7438;
   --color-fitness: #087080;
-  --color-health: #7447d1;
+  --color-health: #c2255c;
   /* For small pictures and shares of a whole. See `Tile`. */
   --color-violet: #7447d1;
   --color-green: #1a8045;
@@ -109,8 +109,8 @@
   body:has([data-open-module="health"]) {
     --color-module: var(--color-health);
     --color-accent: var(--color-health);
-    --color-accent-strong: #5c33b3;
-    --color-canvas: #ebe3ff;
+    --color-accent-strong: #981a47;
+    --color-canvas: #ffe1ea;
   }
 
   :focus-visible {

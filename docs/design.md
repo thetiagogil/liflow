@@ -1,6 +1,6 @@
 # Design
 
-Simple, playful and clear: each page starts with a block of colour that holds its title or its one main number, and the rest is in cards with a thin border on a white page. Blue is the main colour. Inside a module, its own colour takes the place of the blue, also in buttons and windows. Finanças is green, Fitness is teal and Saúde is violet. Every page is designed for phone and computer.
+Simple, playful and clear: each page starts with a block of colour that holds its title or its one main number, and the rest is in cards with a thin border on a white page. Blue is the main colour. Inside a module, its own colour takes the place of the blue, also in buttons and windows. Finanças is green, Fitness is teal and Saúde is raspberry, which is not the red of what deletes or fails. Every page is designed for phone and computer.
 
 - **Curves:** buttons and fields are pills, pictures and days are circles, and blocks and windows have large round corners.
 - **Bold only for titles and big amounts:** buttons and amounts in a row are medium, and the rest is regular.
