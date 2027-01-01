@@ -469,3 +469,26 @@ test("the add window starts with the day that is open", async ({
   await add.click();
   await expect(day).toHaveValue(today());
 });
+
+test("another module in the add window shows its own form", async ({
+  page,
+  person,
+  home,
+}) => {
+  void home;
+  await person.database
+    .from("health_agreements")
+    .insert(agreement)
+    .throwOnError();
+
+  await page.goto("/fitness");
+  await page
+    .getByRole("button", { name: "Adicionar", exact: true })
+    .filter({ visible: true })
+    .click();
+  const window = page.getByRole("dialog");
+  await expect(window.getByLabel("Duração")).toBeVisible();
+  await window.getByText("Saúde", { exact: true }).click();
+  await expect(window.getByLabel("Dor", { exact: true })).toBeChecked();
+  await expect(window.getByLabel("Duração")).toHaveCount(0);
+});

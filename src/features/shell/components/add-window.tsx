@@ -79,7 +79,10 @@ function Contents({
           />
         </div>
       )}
-      <div ref={place}>{current?.content}</div>
+      {/* Two modules can share a form. The key starts it again for each one. */}
+      <div key={current?.name} ref={place}>
+        {current?.content}
+      </div>
     </>
   );
 }
