@@ -10,6 +10,12 @@ export const body: AppModule = {
   icon: "heart",
   pages: [
     { name: "body.today", icon: "calendar", href: "/body" },
+    {
+      name: "body.plan.title",
+      icon: "checklist",
+      href: "/body/plan",
+      inMore: true,
+    },
     { name: "body.weight.title", icon: "weight", href: "/body/weight" },
     { name: "body.food.title", icon: "food", href: "/body/food" },
     {

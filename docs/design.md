@@ -37,6 +37,7 @@ Each page answers one question. What doesn't answer it goes on another page.
 | Calendário           | What about the other days?                                   |
 | Objetivos            | How are my goals and habits going?                           |
 | Corpo: Hoje          | What do I log for this day?                                  |
+| Corpo: Plano         | What do I want to do each week, and did I do it?             |
 | Corpo: Peso          | How is my weight going?                                      |
 | Corpo: Comida        | What have I been eating?                                     |
 | Corpo: Treinos       | How much am I training?                                      |
@@ -56,13 +57,15 @@ Each page answers one question. What doesn't answer it goes on another page.
 | `TextField`     | One line of text, or more when it grows, with its label, hint, error and a small link. The label is above it, or beside it for a page filled in little by little. Can be read-only        |
 | `SelectField`   | One choice from a list                                                                                                                                                                    |
 | `ChoiceField`   | One choice of two to five, all in sight, as a line of words or as circles beside the label                                                                                                |
-| `CheckboxField` | Something on or off, or one of a list where several can be on. A few letters in a circle when they stand side by side. Grey when it can't be changed                                      |
+| `CheckboxField` | Something on or off, or one of a list where several can be on. A few letters in a circle when they stand side by side. Can have a detail below its label. Grey when it can't be changed   |
+| `WeekdaysField` | The days of a week as circles, where several can be on                                                                                                                                    |
 | `MoneyField`    | An amount in euros. Reads `18,60` and gives 1860 cents                                                                                                                                    |
 | `FormError`     | What went wrong with a whole form, above its button                                                                                                                                       |
 | `TextLink`      | A link in words that opens a page, or another site in a new tab                                                                                                                           |
 | `PageHeader`    | The coloured top of a page: its title or its main number, its buttons, a way back to the page it is inside of, and room for figures, a week or a line                                     |
 | `Card`          | A block of a page: a title and its content. The title can open a page, have a total, or be only for screen readers on a phone. Its buttons are at the end                                 |
 | `ListRow`       | One line of a list. It can open a page or a window. Can have a circle for to do or done, a box to tick, a picture, columns, a line that fills up, a detail in red, and a button           |
+| `TickRow`       | One line of a list that is ticked when it is done. It saves by itself, and says when it fails                                                                                             |
 | `Figure`        | A number and what it means, on a coloured top. What to compare it with is below it, or in a window that it opens                                                                          |
 | `CardGrid`      | Blocks side by side: two, as many as fit, or rows in two columns. Or one below the other                                                                                                  |
 | `Figures`       | Holds every `Figure` of a page, side by side while they fit                                                                                                                               |

@@ -17,6 +17,7 @@ declare
   category uuid;
   list uuid;
   goal uuid;
+  item uuid;
   entry uuid := gen_random_uuid();
 begin
   insert into public.accounts (owner_id, name, kind) values (who, 'Bank', 'bank') returning id into account;
@@ -46,6 +47,8 @@ begin
   insert into public.workouts (owner_id, day, name, minutes) values (who, '2026-12-01', 'Run', 30);
   insert into public.pains (owner_id, day, name, score) values (who, '2026-12-01', 'Back', 2);
   insert into public.medicines (owner_id, day, name, taken_at) values (who, '2026-12-01', 'Vitamin', '09:00');
+  insert into public.plan_items (owner_id, title, days, starts_on) values (who, 'Walk', '{tue}', '2026-12-01') returning id into item;
+  insert into public.plan_ticks (owner_id, item_id, day) values (who, item, '2026-12-01');
 end;
 $$;
 select pg_temp.fill('aaaaaaaa-0000-0000-0000-000000000000');

@@ -8,6 +8,7 @@ test("a page is hidden when nothing on it is logged", () => {
     "/body/workouts",
   ]);
   expect(findHiddenPages([])).toEqual([
+    "/body/plan",
     "/body/weight",
     "/body/food",
     "/body/workouts",

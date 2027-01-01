@@ -212,7 +212,7 @@ from (values
 
 -- The last days of Ana's body, up to yesterday. Rui has not agreed yet.
 insert into public.health_agreements (owner_id, text_version, tracks) values
-  ('00000000-0000-0000-0000-000000000001', 1, '{weight,sleep,food,workouts,pains,medicines}');
+  ('00000000-0000-0000-0000-000000000001', 2, '{weight,sleep,food,workouts,pains,medicines}');
 insert into public.weights (owner_id, day, grams)
 select '00000000-0000-0000-0000-000000000001', current_date - days_ago, grams
 from (values
@@ -245,3 +245,15 @@ insert into public.pains (owner_id, day, name, score, note) values
 insert into public.medicines (owner_id, day, name, taken_at) values
   ('00000000-0000-0000-0000-000000000001', current_date - 1, 'Vitamina D', '09:00'),
   ('00000000-0000-0000-0000-000000000001', current_date - 3, 'Vitamina D', '09:10');
+insert into public.plan_items (id, owner_id, title, days, minutes, starts_on)
+select ('00000000-0000-0000-0000-00000000050' || place)::uuid, '00000000-0000-0000-0000-000000000001',
+  title, days::text[], minutes, current_date - 14
+from (values
+  (1, 'Caminhada', '{mon,tue,wed,thu,fri,sat,sun}', 20),
+  (2, 'Ginásio', '{mon,thu}', 45),
+  (3, 'Beber 2 litros de água', '{mon,tue,wed,thu,fri,sat,sun}', null),
+  (4, 'Preparar o almoço de amanhã', '{mon,tue,wed,thu,sun}', null)
+) as items (place, title, days, minutes);
+insert into public.plan_ticks (owner_id, item_id, day)
+select '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000503', current_date - days_ago
+from generate_series(0, 4) as days_ago;

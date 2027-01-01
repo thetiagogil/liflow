@@ -59,7 +59,9 @@ export const weekdays = [
   "sun",
 ] as const;
 
-export function findWeekday(day: string) {
+export type Weekday = (typeof weekdays)[number];
+
+export function findWeekday(day: string): Weekday {
   // Sunday is 0, and it is the last day of the week here.
   return weekdays[(new Date(day).getUTCDay() + 6) % 7]!;
 }

@@ -33,6 +33,8 @@ Everything is on Supabase. There is no database on the phone.
 | `workouts`          | Something trained on a day, with its minutes                                                                                                                    |
 | `pains`             | Where it hurt on a day, from 0 to 10                                                                                                                            |
 | `medicines`         | Something taken on a day, with its hour. It is a record, never advice                                                                                           |
+| `plan_items`        | Something a person wants to do every week: the days, the minutes when it is a workout, and from when until when it counts                                       |
+| `plan_ticks`        | Something of the plan that was done on a day, with the workout it logged                                                                                        |
 | `assistant_keys`    | The key that lets an assistant use the health data of a person: its fingerprint, the day they agreed, which text they read, and what it may do besides reading  |
 
 Two views add up the entries, so no total is ever stored: `account_balances` (what each account has today) and `monthly_totals` (each month, by kind and category). Two functions search them: `find_entries` gives the rows that match, and `total_entries` their count and sums. The view `person_balances` has what each person owes. `trip_totals` and `trip_balances` have the same for each trip: what it cost, your share and in full, and who owes what in it. An entry is always saved with its split by the function `save_entry`. What is bought from a list is saved with its expense by `buy_list_item`, so it never counts twice. `confirm_repeat` saves the entry of a repeat and moves it to its next date, and `skip_repeat` only moves it. `coming_repeats` gives every date still to come.
@@ -54,9 +56,10 @@ Everything in the body module is health data, so it has its own agreement.
 1. Nothing is saved before the person agrees. The database refuses it: every body table points to `health_agreements`.
 2. The box is never ticked for them, and the rest of the app works without it.
 3. Taking it back, on the page Conta, deletes the agreement, and all the health data goes with it.
-4. When what they agree to changes, the text in `pt.json` changes together with `textVersion` in `src/modules/body/agreement/domain/agreement.ts`.
+4. When what they agree to changes, the text in `pt.json` changes together with `textVersion` in `src/modules/body/agreement/domain/agreement.ts`. Who agreed before is asked again on the page that needs it, and until then the database refuses only what is new.
 5. Each person chooses what they log. What they turn off is hidden, not deleted.
 6. Each thing has its own days of the week, or none. Início asks for it only on those, until it is logged. A day that passed is not asked again.
+7. A change to the weekly plan counts from today, and the days before stay as they were. A workout that is ticked is logged with it, completely or not at all. A day still to come can't be ticked.
 
 ## Assistant
 

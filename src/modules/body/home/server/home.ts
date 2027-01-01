@@ -1,12 +1,15 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { HomeItem, ModuleHome } from "@/shared/module";
 import { today, weekStart } from "@/shared/utils/date";
-import type { Track } from "../../agreement/domain/agreement";
+import { planTextVersion, type Track } from "../../agreement/domain/agreement";
 import { findDue } from "../../agreement/domain/ask-days";
 import { readAgreement } from "../../agreement/server/agreement";
 import { mealNames } from "../../day/domain/day";
 import { countSleep } from "../../day/domain/night";
 import { readDay } from "../../day/server/day";
+import { tickPlanItem } from "../../plan/actions/plan";
+import { findPlanOn } from "../../plan/domain/plan";
+import { readPlan } from "../../plan/server/plan";
 import { readWorkouts } from "../../records/server/records";
 import { showMinutes } from "../../shared/minutes";
 import { averageWeeks, showKilos } from "../../weight/domain/weight";
@@ -23,12 +26,16 @@ export async function loadHome(): Promise<ModuleHome> {
   const nothing = { toLog: [], logged: [], next: [] };
   if (!agreement) return { ...nothing, line: { empty: t("home.notYet") } };
 
-  const { tracks, askDays } = agreement;
-  const [logged, weights, workouts] = await Promise.all([
+  const { tracks, askDays, textVersion } = agreement;
+  const [logged, weights, workouts, plan] = await Promise.all([
     readDay(day),
     readWeights(day, 7),
     readWorkouts(weekStart(day), day),
+    textVersion < planTextVersion
+      ? { items: [], ticks: [] }
+      : readPlan(day, day),
   ]);
+  const planned = findPlanOn(plan, day);
 
   const eaten = mealNames.filter((name) => logged.meals[name]).length;
   const slept = logged.night && countSleep(logged.night);
@@ -74,7 +81,12 @@ export async function loadHome(): Promise<ModuleHome> {
     day,
     tracks,
     askDays,
-    logged: tracks.filter((track) => has[track]),
+    logged: tracks.filter(
+      (track) =>
+        has[track] ||
+        // Ticking it in the plan logs it.
+        (track === "workouts" && planned.some(({ minutes }) => minutes)),
+    ),
   });
   // One line for all: "Peso, sono e comida".
   const names = due.map((track, index) =>
@@ -87,6 +99,15 @@ export async function loadHome(): Promise<ModuleHome> {
 
   return {
     ...nothing,
+    plan: planned.map(({ id, title, minutes, isDone }) => ({
+      id,
+      title,
+      detail: minutes
+        ? t("plan.detail", { time: showMinutes(minutes) })
+        : undefined,
+      isDone,
+      tick: tickPlanItem.bind(null, id, day),
+    })),
     toLog:
       due.length === 0
         ? []

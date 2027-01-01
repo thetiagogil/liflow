@@ -23,6 +23,7 @@ import { DialogExample } from "./dialog-example";
 import { HomeExample } from "./home-example";
 import { PersonExample } from "./person-example";
 import { SelectExample } from "./select-example";
+import { TickExample } from "./tick-example";
 
 /* The words here are examples for developers, so they are not in pt.json. */
 
@@ -148,6 +149,7 @@ export function ComponentGallery() {
 
       <Group title="Choice and checkbox field">
         <ChoiceExample />
+        <TickExample />
       </Group>
 
       <Group title="Page header, figure, week days and line chart">
