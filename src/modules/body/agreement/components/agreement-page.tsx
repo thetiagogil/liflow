@@ -3,50 +3,69 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
-import { Card } from "@/shared/components/card";
-import { CardGrid } from "@/shared/components/card-grid";
 import { CheckboxField } from "@/shared/components/checkbox-field";
+import { Dialog } from "@/shared/components/dialog";
+import { EmptyMessage } from "@/shared/components/empty-message";
 import { FormError } from "@/shared/components/form-error";
 import { PageHeader } from "@/shared/components/page-header";
 import { useSave } from "@/shared/utils/use-save";
 import { agree } from "../actions/agreement";
-import { trackNames } from "../domain/agreement";
+import { trackNames, type BodyModule } from "../domain/agreement";
 import { firstAskDays } from "../domain/ask-days";
 import { TrackFields } from "./track-fields";
 
-/** What the body module shows until the person agrees to keep health data. */
-export function AgreementPage() {
+/**
+ * What one of the two modules shows until the person agrees to keep health
+ * data. The window that asks opens with the module, and can be closed.
+ */
+export function AgreementPage({ module }: { module: BodyModule }) {
+  const t = useTranslations("body");
+  const [open, setOpen] = useState(true);
+
+  return (
+    <div>
+      <PageHeader title={t(module)} />
+      <EmptyMessage
+        boxed
+        title={t("agreement.emptyTitle")}
+        detail={t("agreement.emptyDetail")}
+        action={
+          <Button onClick={() => setOpen(true)}>{t("agreement.begin")}</Button>
+        }
+      />
+      <Dialog title={t("agreement.title")} open={open} onOpenChange={setOpen}>
+        <AgreementForm />
+      </Dialog>
+    </div>
+  );
+}
+
+function AgreementForm() {
   const t = useTranslations("body");
   const [isAgreed, setIsAgreed] = useState(false);
-  // The page of the day takes the place of this one by itself.
+  // The page of the module takes the place of this one by itself.
   const { problem, isPending, submit } = useSave(agree, () => {});
 
   return (
-    <form onSubmit={submit}>
-      <PageHeader title={t("agreement.title")} />
-      <CardGrid>
-        <Card title={t("agreement.data")}>
-          <div className="flex flex-col gap-4">
-            <p>{t("agreement.what")}</p>
-            <p className="text-muted">{t("agreement.rights")}</p>
-            <CheckboxField
-              name="agree"
-              label={t("agreement.agree")}
-              checked={isAgreed}
-              onCheckedChange={setIsAgreed}
-            />
-            <FormError>
-              {problem ? t(`agreement.problems.${problem}`) : undefined}
-            </FormError>
-            <Button type="submit" size="large" wide disabled={isPending}>
-              {t("agreement.start")}
-            </Button>
-          </div>
-        </Card>
-        <Card title={t("tracks.title")}>
-          <TrackFields first={trackNames} askDays={firstAskDays} />
-        </Card>
-      </CardGrid>
+    <form onSubmit={submit} className="flex flex-col gap-5">
+      <p>{t("agreement.what")}</p>
+      <p className="text-muted">{t("agreement.rights")}</p>
+      <div className="flex flex-col gap-1">
+        <h3 className="font-medium">{t("tracks.title")}</h3>
+        <TrackFields first={trackNames} askDays={firstAskDays} />
+      </div>
+      <CheckboxField
+        name="agree"
+        label={t("agreement.agree")}
+        checked={isAgreed}
+        onCheckedChange={setIsAgreed}
+      />
+      <FormError>
+        {problem ? t(`agreement.problems.${problem}`) : undefined}
+      </FormError>
+      <Button type="submit" size="large" wide disabled={isPending}>
+        {t("agreement.start")}
+      </Button>
     </form>
   );
 }

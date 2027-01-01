@@ -14,16 +14,23 @@ test("nothing opens before the person agrees, and it can be taken back", async (
   const agreements = person.database.from("health_agreements");
 
   await page.goto("/fitness/weight");
+  const window = page.getByRole("dialog");
   await expect(
-    page.getByRole("heading", { name: "Antes de começar" }),
+    window.getByRole("heading", { name: "Antes de começar" }),
   ).toBeVisible();
+  // It can be closed, and the page of the module still opens it.
+  await window.getByRole("button", { name: "Fechar" }).click();
+  await expect(window).toHaveCount(0);
+  expect(await findProblems(page)).toEqual([]);
+  expect(await findBadBoxes(page, 44)).toEqual([]);
   const menu = page.getByRole("navigation", { name: "Fitness" });
   await expect(menu.getByRole("link")).toHaveText(["Hoje"]);
-  const yes = page.getByLabel(/^Concordo/);
+  await page.getByRole("button", { name: "Configurar" }).click();
+  const yes = window.getByLabel(/^Concordo/);
   await expect(yes).not.toBeChecked();
 
   await page.getByRole("button", { name: "Continuar" }).click();
-  await expect(page.getByRole("main").getByRole("alert")).toContainText(
+  await expect(window.getByRole("alert")).toContainText(
     "é necessário o teu consentimento",
   );
   expect((await agreements.select()).data).toEqual([]);
@@ -32,6 +39,7 @@ test("nothing opens before the person agrees, and it can be taken back", async (
   await yes.check();
   await page.getByRole("checkbox", { name: "Comida" }).uncheck();
   await page.getByRole("button", { name: "Continuar" }).click();
+  await expect(window).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Peso" })).toBeVisible();
   // On a phone, some of the others are in the window "Mais".
   await expect(menu.getByRole("link", { name: "Peso" })).toBeVisible();
@@ -48,7 +56,6 @@ test("nothing opens before the person agrees, and it can be taken back", async (
     .throwOnError();
   await page.goto("/account");
   await page.getByRole("button", { name: "Gerir" }).first().click();
-  const window = page.getByRole("dialog");
   await window.getByRole("checkbox", { name: "Comida" }).check();
   expect(await findProblems(page)).toEqual([]);
   await window.getByRole("button", { name: "Guardar" }).click();

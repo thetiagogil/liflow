@@ -12,5 +12,9 @@ export default async function FitnessLayout({
 }: LayoutProps<"/fitness">) {
   await requireModule("fitness");
 
-  return (await readAgreement()) ? children : <AgreementPage />;
+  return (await readAgreement()) ? (
+    children
+  ) : (
+    <AgreementPage module="fitness" />
+  );
 }

@@ -164,6 +164,13 @@ for (const address of pages) {
     await page.goto(address);
     expect(await findProblems(page)).toEqual([]);
 
+    // These two open with the window that asks for the consent.
+    if (address === "/fitness" || address === "/health") {
+      const window = page.getByRole("dialog");
+      await window.getByRole("button", { name: "Fechar" }).click();
+      await expect(window).toHaveCount(0);
+      expect(await findProblems(page)).toEqual([]);
+    }
     await page.getByRole("button", { name: "Conta de test-" }).click();
     await expect(page.getByRole("menuitem")).toHaveText([
       "Conta",

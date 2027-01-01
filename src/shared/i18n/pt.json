@@ -463,6 +463,9 @@
     },
     "agreement": {
       "title": "Antes de começar",
+      "emptyTitle": "Por configurar",
+      "emptyDetail": "Falta escolher o que queres registar e dar o teu consentimento.",
+      "begin": "Configurar",
       "data": "Os teus dados de saúde",
       "what": "O Fitness e a Saúde guardam o teu peso, sono, comida, treinos, dores, medicação, consultas e vacinas, e o teu plano semanal. São dados de saúde, por isso é necessário o teu consentimento.",
       "rights": "Servem apenas para mostrar o teu progresso, e nenhum outro utilizador os vê. Podes exportá-los ou retirar o consentimento na página Conta. O resto do Liflow funciona sem estes dados.",
