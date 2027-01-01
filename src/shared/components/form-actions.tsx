@@ -26,7 +26,7 @@ export function FormActions({ error, children }: FormActionsProps) {
       className={
         dialog
           ? // The fade shows that there is more below.
-            "sticky -bottom-(--window-end) z-1 -mb-(--window-end) flex flex-col gap-3 bg-surface pt-2 pb-(--window-end) before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-5 before:bg-linear-to-t before:from-surface"
+            "sticky -bottom-(--window-end) z-1 -mx-(--window-side) -mb-(--window-end) flex flex-col gap-3 bg-surface px-(--window-side) pt-2 pb-(--window-end) before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-5 before:bg-linear-to-t before:from-surface"
           : "flex flex-col gap-5"
       }
     >

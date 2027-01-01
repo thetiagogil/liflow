@@ -85,7 +85,7 @@ export function Dialog({
             ].join(" ")}
           >
             <BaseDialog.Title
-              className={`shrink-0 pt-7 pb-4 text-lg font-semibold md:pt-8 ${question ? "pr-(--window-side) pl-18 md:pl-20" : "pr-18 pl-(--window-side)"}`}
+              className={`shrink-0 pt-7 pb-2 text-lg font-semibold md:pt-8 ${question ? "pr-(--window-side) pl-18 md:pl-20" : "pr-18 pl-(--window-side)"}`}
             >
               {question?.title ?? title}
             </BaseDialog.Title>
@@ -95,14 +95,25 @@ export function Dialog({
               <div
                 // It keeps what was typed while the question is open.
                 hidden={Boolean(question)}
-                // What gets the cursor never ends up behind the buttons.
-                className="min-h-0 scroll-pb-28 overflow-y-auto px-(--window-side) pb-(--window-end)"
+                className={[
+                  // No bar: it would run beside the buttons. The soft edges say
+                  // that there is more, and nothing moves past the end.
+                  "min-h-0 [scrollbar-width:none] overflow-y-auto overscroll-none px-(--window-side) pt-4 pb-(--window-end)",
+                  // What gets the cursor never ends up behind the edges.
+                  "scroll-pt-12 scroll-pb-28",
+                ].join(" ")}
               >
+                {/* Over the empty space of the top, so it covers nothing until it scrolls. */}
+                <div
+                  data-window-edge
+                  aria-hidden="true"
+                  className="pointer-events-none sticky -top-4 z-1 -mx-(--window-side) -mt-4 h-4 bg-linear-to-b from-surface"
+                />
                 {children}
               </div>
             </DialogContext>
             {question && (
-              <div className="min-h-0 overflow-y-auto px-(--window-side) pb-(--window-end)">
+              <div className="min-h-0 overflow-y-auto px-(--window-side) pt-4 pb-(--window-end)">
                 <Question
                   detail={question.detail}
                   yes={question.label}

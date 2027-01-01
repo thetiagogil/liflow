@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { addDays, today } from "@/shared/utils/date";
 import { findBadBoxes, findProblems } from "./checks";
 import { expect, test } from "./person";
@@ -115,6 +115,50 @@ test("the add window has room for large text in every module", async ({
     await expect(save).toBeInViewport({ ratio: 1 });
     await page.addStyleTag({ content: "html { font-size: 100% }" });
   }
+});
+
+test("the soft edges of a window cover no field at the start or the end", async ({
+  page,
+  person,
+}) => {
+  await person.database
+    .from("accounts")
+    .insert({ name: "Conta à ordem", kind: "bank" })
+    .throwOnError();
+  await page.setViewportSize({
+    width: page.viewportSize()!.width,
+    height: 600,
+  });
+  await page.goto("/finance");
+  await page
+    .getByRole("button", { name: "Adicionar", exact: true })
+    .filter({ visible: true })
+    .click();
+  const window = page.getByRole("dialog");
+  const box = async (part: Locator) => (await part.boundingBox())!;
+
+  const title = await box(window.getByRole("heading", { name: "Adicionar" }));
+  const first = await box(
+    window.getByRole("group", { name: "Onde queres adicionar" }),
+  );
+  const edge = window.locator("[data-window-edge]");
+  const edgeAtStart = await box(edge);
+  expect(edgeAtStart.y).toBeCloseTo(title.y + title.height, 0);
+  expect(edgeAtStart.y + edgeAtStart.height).toBeLessThanOrEqual(first.y);
+
+  await window.getByLabel("Valor").hover();
+  await page.mouse.wheel(0, 2000);
+  const note = window.getByLabel("Nota");
+  await expect(note).toBeInViewport({ ratio: 1 });
+  await expect
+    .poll(async () => {
+      const last = await box(note);
+      const buttons = await box(window.locator("[data-form-actions]"));
+      return buttons.y - (last.y + last.height);
+    })
+    .toBeGreaterThanOrEqual(20);
+  // It stays under the title, so that no field shows above it.
+  expect((await box(edge)).y).toBeCloseTo(edgeAtStart.y, 0);
 });
 
 test("no value is cut, also in fields side by side", async ({
