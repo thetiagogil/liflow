@@ -12,9 +12,33 @@ test("nothing opens before the person agrees, and it can be taken back", async (
 }) => {
   void home;
   const agreements = person.database.from("health_agreements");
-
-  await page.goto("/fitness/weight");
   const window = page.getByRole("dialog");
+
+  // A link asks over the page where the person is, which stays.
+  const link = page.getByRole("main").getByRole("link", { name: "Saúde" });
+  await link.click();
+  await expect(
+    window.getByRole("heading", { name: "Antes de começar" }),
+  ).toBeVisible();
+  expect(await findProblems(page)).toEqual([]);
+  expect(await findBadBoxes(page, 44)).toEqual([]);
+  await window.getByRole("button", { name: "Fechar" }).click();
+  await expect(window).toHaveCount(0);
+  await expect(page).toHaveURL("/");
+  await expect(link).toBeFocused();
+
+  // The add window asks too, and has nothing to add before.
+  await page
+    .getByRole("button", { name: "Adicionar" })
+    .filter({ visible: true })
+    .click();
+  await window.getByRole("radio", { name: "Saúde" }).check();
+  await expect(window.getByLabel(/^Concordo/)).toBeVisible();
+  await window.getByRole("button", { name: "Fechar" }).click();
+  await expect(window).toHaveCount(0);
+
+  // An address opens the page of the module, with the same window.
+  await page.goto("/fitness/weight");
   await expect(
     window.getByRole("heading", { name: "Antes de começar" }),
   ).toBeVisible();
@@ -36,19 +60,19 @@ test("nothing opens before the person agrees, and it can be taken back", async (
   expect((await agreements.select()).data).toEqual([]);
   expect(await findProblems(page)).toEqual([]);
 
+  await page.goto("/");
+  await link.click();
   await yes.check();
-  await page.getByRole("checkbox", { name: "Comida" }).uncheck();
   await page.getByRole("button", { name: "Continuar" }).click();
+  await expect(page).toHaveURL("/health");
   await expect(window).toHaveCount(0);
+  await page.goto("/fitness/weight");
   await expect(page.getByRole("heading", { name: "Peso" })).toBeVisible();
   // On a phone, some of the others are in the window "Mais".
   await expect(menu.getByRole("link", { name: "Peso" })).toBeVisible();
-  await expect(menu.getByRole("link", { name: "Comida" })).toHaveCount(0);
+  await expect(menu.getByRole("link", { name: "Comida" })).toBeVisible();
   const { data } = await agreements.select().single().throwOnError();
-  expect(data).toMatchObject({
-    text_version: 3,
-    tracks: tracks.filter((track) => track !== "food"),
-  });
+  expect(data).toMatchObject(agreement);
 
   await person.database
     .from("weights")
@@ -56,10 +80,12 @@ test("nothing opens before the person agrees, and it can be taken back", async (
     .throwOnError();
   await page.goto("/account");
   await page.getByRole("button", { name: "Gerir" }).first().click();
-  await window.getByRole("checkbox", { name: "Comida" }).check();
+  await window.getByRole("checkbox", { name: "Comida" }).uncheck();
   expect(await findProblems(page)).toEqual([]);
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(window).toHaveCount(0);
+  const changed = await agreements.select("tracks").single().throwOnError();
+  expect(changed.data.tracks).not.toContain("food");
 
   await page.getByRole("button", { name: "Gerir" }).first().click();
   await window.getByRole("button", { name: "Retirar consentimento" }).click();

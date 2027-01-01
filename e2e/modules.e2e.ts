@@ -84,5 +84,8 @@ test("a module that is off is not an area, but stays on what had it", async ({
   // The health data is asked for in the module that is on.
   await page.goto("/account");
   await page.getByRole("link", { name: "Abrir a Saúde" }).click();
-  await expect(page).toHaveURL("/health");
+  await expect(
+    page.getByRole("dialog", { name: "Antes de começar" }),
+  ).toBeVisible();
+  await expect(page).toHaveURL("/account");
 });

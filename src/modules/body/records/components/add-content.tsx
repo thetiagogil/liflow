@@ -1,5 +1,6 @@
+import { AgreementForm } from "../../agreement/components/agreement-form";
 import { pickTracks, type BodyModule } from "../../agreement/domain/agreement";
-import { coversCare, readTracks } from "../../agreement/server/agreement";
+import { coversCare, readAgreement } from "../../agreement/server/agreement";
 import { careKinds } from "../../care/domain/care";
 import { recordKinds } from "../domain/record";
 import { AddWindowRecords } from "./add-window-records";
@@ -15,7 +16,11 @@ export function AddHealthContent() {
 }
 
 async function readContent(module: BodyModule) {
-  const tracks = pickTracks(await readTracks(), module);
+  const agreement = await readAgreement();
+  // Once the person agrees, what they can add takes its place.
+  if (!agreement) return <AgreementForm />;
+
+  const tracks = pickTracks(agreement.tracks, module);
   const hasCare = module === "health" && (await coversCare());
 
   return (

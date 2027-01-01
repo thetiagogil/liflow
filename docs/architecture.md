@@ -12,7 +12,7 @@ Liflow has a **common space** (Home, calendar, goals, menus, settings) and **mod
 
 The lint check enforces this. The rule is in `eslint-borders.mjs`.
 
-Each module tells the app its name, colour, icon, pages, what it gives to Início, such as a plan to tick, and to the calendar, its files to save, its card on the page Conta, the pages a person turned off, and what it puts in the add window in one file, `src/modules/<module>/module.ts`. The type is in `src/shared/module.ts`. A new module is a new folder and one line in the module list, `src/features/shell/domain/modules.ts`. The menus and Início need nothing else. A person can turn it off, so its name is also in the check of `profiles.modules`, and its layout in `src/app` calls `requireModule`. The pages of the common space in the main menu are in `src/features/shell/domain/common-pages.ts`. Its texts, colour and page addresses go where the table below says.
+Each module tells the app its name, colour, icon, pages, what it gives to Início, such as a plan to tick, and to the calendar, its files to save, its card on the page Conta, the pages a person turned off, what it asks in a window before it opens, and what it puts in the add window in one file, `src/modules/<module>/module.ts`. The type is in `src/shared/module.ts`. A new module is a new folder and one line in the module list, `src/features/shell/domain/modules.ts`. The menus and Início need nothing else. A person can turn it off, so its name is also in the check of `profiles.modules`, and its layout in `src/app` calls `requireModule`. The pages of the common space in the main menu are in `src/features/shell/domain/common-pages.ts`. Its texts, colour and page addresses go where the table below says.
 
 ## Where code goes
 

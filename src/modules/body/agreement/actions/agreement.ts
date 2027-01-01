@@ -11,19 +11,14 @@ const askOnForm = z.array(z.enum(askDayNames)).max(askDayNames.length);
 
 type AgreementProblem = "agree" | "tracks" | "unavailable";
 
-/** Keeps the yes of the person, and what they want to log. */
+/** Keeps the yes of the person, who starts with everything to log. */
 export async function agree(form: FormData): Promise<AgreementProblem | null> {
   if (form.get("agree") !== "on") return "agree";
-  const tracks = tracksForm.safeParse(form.getAll("tracks"));
-  if (!tracks.success) return "tracks";
-  const askOn = askOnForm.safeParse(form.getAll("askOn"));
-  if (!askOn.success) return "unavailable";
 
   const supabase = await createClient();
   const { error } = await supabase.from("health_agreements").insert({
     text_version: textVersion,
-    tracks: tracks.data,
-    ask_on: askOn.data,
+    tracks: [...trackNames],
   });
   if (error) return "unavailable";
 

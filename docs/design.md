@@ -8,6 +8,7 @@ Simple, playful and clear: each page starts with a block of colour that holds it
 - **Each part in its own card:** a title on the light colour of the page, and rows with a thin line between them. One card is one thing. Several things of the same kind, such as goals, lists or accounts, are rows of one card, one below the other, so that they are easy to compare. A row shows only what matters at first sight, and the rest is on the page it opens. Different things, such as on Início, have a card each, side by side when there is room. Only a long table, such as Movimentos, has its groups in one card, with a coloured row for each. A card is never inside another card.
 - **Close together:** cards are 20 px apart, and what is in a row stays near its title.
 - **One large number** at most on a page, and only when it answers the page.
+- **A module that has to ask first** does it in a short window over the page where the person is. Closing it changes nothing.
 - **The phone shows less:** what is not needed at first sight is in a window that its row opens.
 
 ## Pages

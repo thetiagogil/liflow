@@ -6,9 +6,12 @@ import { logOut } from "@/features/auth/actions/session";
 import { findCurrentPage, type MenuModule } from "../domain/current-page";
 import { AddWindow, type AddContent } from "./add-window";
 import { Menus } from "./menus";
+import { StartWindow, type Start } from "./start-window";
 
 type AppShellProps = {
   modules: MenuModule[];
+  /** What a module asks before it opens. */
+  starts: Start[];
   personName: string;
   /** What the add window has in it. */
   addContent: AddContent[];
@@ -18,6 +21,7 @@ type AppShellProps = {
 /** The frame around every page of the app: the menus and the page itself. */
 export function AppShell({
   modules,
+  starts,
   personName,
   addContent,
   children,
@@ -29,20 +33,22 @@ export function AppShell({
   const place = current?.page.href ?? address.split("/")[1];
 
   return (
-    <AddWindow contents={addContent} openModule={current?.module.name}>
-      <Menus
-        modules={modules}
-        address={address}
-        personName={personName}
-        onLogOut={logOut}
-      >
-        <main className="flex min-w-0 flex-1 flex-col bg-surface px-4 pt-6 pb-8 md:my-3 md:mr-3 md:rounded-xl md:p-3">
-          {/* Pages arrange themselves by the room they have here. */}
-          <div key={place} className="@container flex grow page-in flex-col">
-            {children}
-          </div>
-        </main>
-      </Menus>
-    </AddWindow>
+    <StartWindow starts={starts}>
+      <AddWindow contents={addContent} openModule={current?.module.name}>
+        <Menus
+          modules={modules}
+          address={address}
+          personName={personName}
+          onLogOut={logOut}
+        >
+          <main className="flex min-w-0 flex-1 flex-col bg-surface px-4 pt-6 pb-8 md:my-3 md:mr-3 md:rounded-xl md:p-3">
+            {/* Pages arrange themselves by the room they have here. */}
+            <div key={place} className="@container flex grow page-in flex-col">
+              {children}
+            </div>
+          </main>
+        </Menus>
+      </AddWindow>
+    </StartWindow>
   );
 }
