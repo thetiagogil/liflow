@@ -6,6 +6,7 @@ import { useState, type ComponentProps, type ReactNode } from "react";
 import { Dialog } from "@/shared/components/dialog";
 import { Icon } from "@/shared/components/icon";
 import { MenuLink, MenuList } from "@/shared/components/menu-link";
+import { Notices } from "@/shared/components/notices";
 import { PersonMenu } from "@/shared/components/person-menu";
 import { AddButton } from "./add-window";
 import { commonPages } from "../domain/common-pages";
@@ -160,38 +161,42 @@ export function Menus({
 
       {children}
 
-      <nav
-        aria-label={open ? t(open.name) : t("shell.mainMenu")}
-        className="sticky bottom-0 z-10 border-t border-line bg-surface px-[8px] pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
-      >
-        <div className="grid items-center overflow-hidden">
-          <MenuPane isOpen={!open} side="start">
-            <Bar
-              links={mainLinks(mainPages.filter(({ inMore }) => !inMore))}
-              // The modules are always there, so it is never empty.
-              more={{
-                name: t("shell.more"),
-                links: [
-                  ...mainLinks(mainPages.filter(({ inMore }) => inMore)),
-                  ...moduleLinks,
-                ],
-              }}
-            />
-          </MenuPane>
-          <MenuPane isOpen={Boolean(open)} side="end">
-            <Bar
-              links={pageLinks(inBar)}
-              more={{ name: t("shell.more"), links: pageLinks(inMore) }}
-            />
-          </MenuPane>
-        </div>
-        {/* In the middle, between the places. */}
-        <div className="absolute top-1/2 left-1/2 -translate-1/2">
-          <AddButton icon="plus" iconOnly size="round">
-            {t("shell.add")}
-          </AddButton>
-        </div>
-      </nav>
+      {/* A notice is always above the bar, which is taller with large text. */}
+      <div data-bar className="sticky bottom-0 z-10">
+        <Notices />
+        <nav
+          aria-label={open ? t(open.name) : t("shell.mainMenu")}
+          className="relative border-t border-line bg-surface px-[8px] pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
+        >
+          <div className="grid items-center overflow-hidden">
+            <MenuPane isOpen={!open} side="start">
+              <Bar
+                links={mainLinks(mainPages.filter(({ inMore }) => !inMore))}
+                // The modules are always there, so it is never empty.
+                more={{
+                  name: t("shell.more"),
+                  links: [
+                    ...mainLinks(mainPages.filter(({ inMore }) => inMore)),
+                    ...moduleLinks,
+                  ],
+                }}
+              />
+            </MenuPane>
+            <MenuPane isOpen={Boolean(open)} side="end">
+              <Bar
+                links={pageLinks(inBar)}
+                more={{ name: t("shell.more"), links: pageLinks(inMore) }}
+              />
+            </MenuPane>
+          </div>
+          {/* In the middle, between the places. */}
+          <div className="absolute top-1/2 left-1/2 -translate-1/2">
+            <AddButton icon="plus" iconOnly size="round">
+              {t("shell.add")}
+            </AddButton>
+          </div>
+        </nav>
+      </div>
     </div>
   );
 }

@@ -550,14 +550,10 @@
       "eaten": "Escrever",
       "weigh": "Pesar",
       "slept": "Dormiste {time}",
-      "status": {
-        "saving": "A guardar",
-        "saved": "Guardado",
-        "failed": "Não foi guardado"
-      },
       "emptyTitle": "Nada para registar aqui",
       "emptyDetail": "Escolhe na página Conta o que queres registar.",
-      "choose": "Abrir a Conta"
+      "choose": "Abrir a Conta",
+      "failed": "Não foi guardado"
     },
     "meals": {
       "breakfast": "Pequeno-almoço",
@@ -962,6 +958,13 @@
   },
   "tick": {
     "failed": "Não foi possível guardar. Tenta novamente."
+  },
+  "notice": {
+    "label": "Avisos",
+    "saved": "Guardado",
+    "undo": "Anular",
+    "notSaved": "Não foi possível guardar. Tenta novamente.",
+    "notUndone": "Não foi possível anular."
   },
   "modules": {
     "title": "Módulos",

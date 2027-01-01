@@ -1,8 +1,9 @@
 import { useOptimistic, useState, useTransition } from "react";
+import { hideNotice, showSaved } from "./notice";
 
 /**
  * Something ticked that saves by itself. It changes at once, and goes back when
- * it could not be saved.
+ * it could not be saved. A notice says that it was, and can undo it.
  */
 export function useTick(
   isDone: boolean,
@@ -17,6 +18,8 @@ export function useTick(
       setShown(next);
       // Without a connection, it never gets an answer.
       const isSaved = await onTick(next).catch(() => false);
+      if (isSaved) showSaved(() => onTick(!next));
+      else hideNotice();
       startTransition(() => setHasFailed(!isSaved));
     });
   }

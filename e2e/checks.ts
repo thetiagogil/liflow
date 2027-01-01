@@ -50,8 +50,8 @@ export async function findBadBoxes(page: Page, smallest: number) {
           // Of the two menus, the closed one is there but not seen.
           element.checkVisibility({ visibilityProperty: true }),
       );
-    const barName = "nav.sticky, [data-form-actions]";
-    const [bar] = visible("nav.sticky");
+    const barName = "[data-bar] nav, [data-form-actions], [aria-label=Avisos]";
+    const [bar] = visible("[data-bar] nav");
     if (bar) {
       const place = window.scrollY;
       window.scrollTo(0, root.scrollHeight);
@@ -72,7 +72,8 @@ export async function findBadBoxes(page: Page, smallest: number) {
         bad.push(`${name}: ${box.width} x ${box.height}`);
       }
 
-      // The page scrolls under the bar of a phone, and a form under its buttons.
+      // The page scrolls under the bar of a phone and a notice, and a form
+      // under its buttons.
       const isInBar = Boolean(element.closest(barName));
       targets.slice(index + 1).forEach((other, offset) => {
         const to = boxes[index + 1 + offset]!;

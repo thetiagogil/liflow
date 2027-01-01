@@ -13,9 +13,10 @@ import { SelectField } from "@/shared/components/select-field";
 import { TextField } from "@/shared/components/text-field";
 import { showDay } from "@/shared/utils/date";
 import { showCents } from "@/shared/utils/money";
+import { saveWithNotice } from "@/shared/utils/notice";
 import { useSave } from "@/shared/utils/use-save";
 import type { Account } from "../../accounts/domain/account";
-import { confirmRepeat, skipRepeat } from "../actions/repeats";
+import { confirmRepeat, skipRepeat, unskipRepeat } from "../actions/repeats";
 import type { Repeat } from "../domain/repeat";
 
 type DueRowProps = {
@@ -116,7 +117,12 @@ function ConfirmForm({
           disabled={isPending}
           onClick={() => {
             onSaved();
-            startSkipping(() => skipRepeat(repeat.id, repeat.nextDay));
+            startSkipping(() =>
+              saveWithNotice(
+                skipRepeat.bind(null, repeat.id, repeat.nextDay),
+                unskipRepeat.bind(null, repeat.id, repeat.nextDay),
+              ),
+            );
           }}
         >
           {t("skip")}

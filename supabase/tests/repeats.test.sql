@@ -2,7 +2,7 @@
 begin;
 
 create extension if not exists pgtap with schema extensions;
-select plan(20);
+select plan(25);
 
 insert into auth.users (id, email) values
   ('aaaaaaaa-0000-0000-0000-000000000000', 'first@example.com'),
@@ -85,6 +85,24 @@ select results_eq(
   'skipping once moves the date back to the 31st and saves nothing'
 );
 select throws_ok(
+  $$ select public.unskip_repeat('aaaaaaaa-0000-0000-0000-0000000000d1', '2027-01-31') $$,
+  'PT409', null, 'a date before the last one never comes back'
+);
+select throws_ok(
+  $$ select public.unskip_repeat('aaaaaaaa-0000-0000-0000-0000000000d1', '2027-03-01') $$,
+  'PT409', null, 'or a date that the repeat does not have'
+);
+select public.unskip_repeat('aaaaaaaa-0000-0000-0000-0000000000d1', '2027-02-28');
+select results_eq(
+  $$ select next_on from public.repeats $$, $$ values ('2027-02-28'::date) $$,
+  'the last one that was skipped does'
+);
+select public.skip_repeat('aaaaaaaa-0000-0000-0000-0000000000d1', '2027-02-28');
+select results_eq(
+  $$ select next_on from public.repeats $$, $$ values ('2027-03-31'::date) $$,
+  'and can be skipped again'
+);
+select throws_ok(
   $$ insert into public.repeats (kind, is_subscription, name, cents, account_id, every, starts_on, next_on)
      values ('income', true, 'Pay', 100, 'aaaaaaaa-0000-0000-0000-000000000001', 'month', '2027-01-01', '2027-01-01') $$,
   '23514', null, 'income is not a subscription'
@@ -99,6 +117,10 @@ select is_empty(
 select throws_ok(
   $$ select public.skip_repeat('aaaaaaaa-0000-0000-0000-0000000000d1', '2027-03-31') $$,
   'PT404', null, 'or skips one'
+);
+select throws_ok(
+  $$ select public.unskip_repeat('aaaaaaaa-0000-0000-0000-0000000000d1', '2027-02-28') $$,
+  'PT409', null, 'or moves one back'
 );
 select is_empty($$ delete from public.repeats returning 1 $$, 'or deletes one');
 select throws_ok(

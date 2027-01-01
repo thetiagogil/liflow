@@ -31,9 +31,6 @@ type DayPageProps = {
   page: "/fitness" | "/health";
 };
 
-/** One field that failed matters more than the others that were saved. */
-const worstFirst = ["failed", "saving", "saved"] as const;
-
 /** Hoje: what do I log for this day? The fields save by themselves. */
 export function DayPage({
   today,
@@ -45,9 +42,7 @@ export function DayPage({
 }: DayPageProps) {
   const t = useTranslations("body");
   const [statuses, setStatuses] = useState<Record<string, SaveStatus>>({});
-  const status = worstFirst.find((one) =>
-    Object.values(statuses).includes(one),
-  );
+  const hasFailed = Object.values(statuses).includes("failed");
   const part = {
     day,
     onStatus: (field: string, next: SaveStatus) =>
@@ -65,9 +60,9 @@ export function DayPage({
           <p
             role="status"
             // Its room is there from the start, so nothing moves.
-            className={`min-h-6 ${status === "failed" ? "font-medium text-surface" : ""}`}
+            className="min-h-6 font-medium text-surface"
           >
-            {status && t(`day.status.${status}`)}
+            {hasFailed && t("day.failed")}
           </p>
         }
         actions={<WeekButtons {...{ page, day, today }} />}

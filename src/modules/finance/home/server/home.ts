@@ -5,7 +5,7 @@ import { showCents } from "@/shared/utils/money";
 import { readAccounts } from "../../accounts/server/accounts";
 import { isCheckDue } from "../../balance-checks/domain/due";
 import { readFree } from "../../budgets/server/budgets";
-import { addQuietDay } from "../../entries/actions/entries";
+import { addQuietDay, deleteQuietDay } from "../../entries/actions/entries";
 import { describeEntry } from "../../entries/domain/entry";
 import { isQuietDay, readEntries } from "../../entries/server/entries";
 import { loadRepeats } from "../../repeats/server/home";
@@ -63,6 +63,7 @@ export async function loadHome(): Promise<ModuleHome> {
               skip: {
                 label: t("home.nothingSpent"),
                 run: addQuietDay.bind(null, day),
+                undo: deleteQuietDay.bind(null, day),
               },
             },
           ]),

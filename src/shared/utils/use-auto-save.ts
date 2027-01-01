@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { hideNotice, showSaved } from "./notice";
 
-export type SaveStatus = "saving" | "saved" | "failed";
+export type SaveStatus = "saved" | "failed";
 
 /** How long a person stops typing before it is saved. */
 const pause = 800;
@@ -16,7 +17,8 @@ const longestWait = 60_000;
  * with `saveNow`, for when the person leaves the field. It is also saved at once
  * when they leave the page, and the browser asks before it closes too early.
  * What fails is tried again while the page is open, and stays "failed" until it
- * is saved. `isRight` holds back what is still half written.
+ * is saved. `isRight` holds back what is still half written. A notice says that it
+ * was saved, and can undo all that was typed since the person came to the field.
  */
 export function useAutoSave<Value>(
   first: Value,
@@ -39,6 +41,8 @@ export function useAutoSave<Value>(
   const sent = useRef(firstText);
   const saved = useRef(firstText);
   const newest = useRef(firstText);
+  /** What was saved when the person started to type here. */
+  const before = useRef<string>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const wait = useRef(0);
   const isGone = useRef(false);
@@ -85,13 +89,13 @@ export function useAutoSave<Value>(
     };
   }, []);
 
-  async function send(next: Value) {
+  /** `old` is what the notice goes back to. Without it, there is no notice. */
+  async function send(next: Value, old = before.current) {
     const text = JSON.stringify(next);
     if (text === sent.current || !isRight(next)) return;
 
     clearTimeout(timer.current);
     sent.current = text;
-    if (wait.current === 0) onStatus("saving");
     // Without a connection, `save` never gets an answer.
     const isSaved = await save(next).catch(() => false);
     if (isSaved) saved.current = text;
@@ -106,18 +110,39 @@ export function useAutoSave<Value>(
       // Something newer has its own timer. After the page is gone, a late save
       // could win over what was written since.
       if (newest.current === text && !isGone.current) {
-        timer.current = setTimeout(() => send(next), wait.current);
+        timer.current = setTimeout(() => send(next, old), wait.current);
       }
     }
     onStatus(isSaved ? "saved" : "failed");
+    if (!isSaved) hideNotice();
+    else if (old !== null && old !== text) showSaved(() => undo(old));
+  }
+
+  /** Also works after the page is gone. */
+  async function undo(text: string) {
+    const old = JSON.parse(text) as Value;
+    setTyped({ value: old });
+    newest.current = text;
+    before.current = null;
+    clearTimeout(timer.current);
+    await send(old, null);
+
+    // While the page is open, what fails is tried again, and the page says so.
+    return saved.current === text || !isGone.current;
   }
 
   function change(next: Value) {
+    before.current ??= saved.current;
     setTyped({ value: next });
     newest.current = JSON.stringify(next);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => send(next), pause);
   }
 
-  return { value, change, saveNow: (next: Value = value) => send(next) };
+  function saveNow(next: Value = value) {
+    send(next);
+    before.current = null;
+  }
+
+  return { value, change, saveNow };
 }

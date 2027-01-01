@@ -112,13 +112,26 @@ export async function confirmRepeat(
 
 /** Moves a repeat to its next date, because it didn't happen this time. */
 export async function skipRepeat(id: string, dueDay: string) {
+  return moveRepeat("skip_repeat", id, dueDay);
+}
+
+/** Moves it back to the date that was skipped. */
+export async function unskipRepeat(id: string, dueDay: string) {
+  return moveRepeat("unskip_repeat", id, dueDay);
+}
+
+async function moveRepeat(
+  move: "skip_repeat" | "unskip_repeat",
+  id: string,
+  dueDay: string,
+): Promise<boolean> {
   const supabase = await createClient();
-  const { error } = await supabase.rpc("skip_repeat", {
+  const { error } = await supabase.rpc(move, {
     in_repeat: z.uuid().parse(id),
     due_on: z.iso.date().parse(dueDay),
   });
-  // It already moved, from another device or a second tap.
-  if (error && error.code !== "PT409") throw error;
+  // Also when it already moved, from another device, to show where it is now.
+  if (!error || error.code === "PT409") revalidatePath("/", "layout");
 
-  revalidatePath("/", "layout");
+  return !error;
 }
