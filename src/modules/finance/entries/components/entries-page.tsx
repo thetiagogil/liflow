@@ -1,9 +1,10 @@
 import { useTranslations } from "next-intl";
 import { Button } from "@/shared/components/button";
-import { Card } from "@/shared/components/card";
+import { Card, CardPart } from "@/shared/components/card";
 import { EmptyMessage } from "@/shared/components/empty-message";
+import { ColumnNames } from "@/shared/components/list-row";
 import { PageHeader } from "@/shared/components/page-header";
-import { showDay } from "@/shared/utils/date";
+import { showRecentDay } from "@/shared/utils/date";
 import { showCents, showChange } from "@/shared/utils/money";
 import type { Account } from "../../accounts/domain/account";
 import type { Category } from "../../categories/domain/category";
@@ -73,7 +74,7 @@ export function EntriesPage({
       </div>
       <div
         className={
-          open ? "@3xl:grid @3xl:grid-cols-[1fr_24rem] @3xl:gap-12" : ""
+          open ? "@3xl:grid @3xl:grid-cols-[1fr_24rem] @3xl:gap-5" : ""
         }
       >
         <div className={open ? "min-w-0 @max-3xl:hidden" : ""}>
@@ -109,35 +110,51 @@ export function EntriesPage({
               )}
             />
           )}
-          <div className="@container grid gap-6">
-            {groupByDay(entries, Boolean(moreHref)).map((group) => (
-              <Card
-                key={group.day}
-                title={describeDay(group.day, showDay(group.day), tEntries)}
-                value={showChange(group.totalCents)}
-              >
-                <ul>
-                  {group.entries.map((entry) => (
-                    <EntryRow
-                      key={entry.id}
-                      entry={entry}
-                      inColumns
-                      href={entryHref(entry.id, filters, show)}
-                      keepsPlace
-                      isOpen={entry.id === open?.entry.id}
-                    />
-                  ))}
-                </ul>
+          {entries.length > 0 && (
+            <div className="@container">
+              <Card title={t("entries.byDay")} quiet="always" hasParts>
+                <ColumnNames
+                  names={[
+                    t("entries.one"),
+                    t("entries.category"),
+                    t("entries.account"),
+                    t("entries.amount"),
+                  ]}
+                />
+                {groupByDay(entries, Boolean(moreHref)).map((group) => (
+                  <CardPart
+                    key={group.day}
+                    title={describeDay(
+                      group.day,
+                      showRecentDay(group.day),
+                      tEntries,
+                    )}
+                    value={showChange(group.totalCents)}
+                  >
+                    <ul>
+                      {group.entries.map((entry) => (
+                        <EntryRow
+                          key={entry.id}
+                          entry={entry}
+                          inColumns
+                          href={entryHref(entry.id, filters, show)}
+                          keepsPlace
+                          isOpen={entry.id === open?.entry.id}
+                        />
+                      ))}
+                    </ul>
+                  </CardPart>
+                ))}
               </Card>
-            ))}
-            {moreHref && (
-              <div className="text-center">
-                <Button look="soft" href={moreHref}>
-                  {t("entries.more")}
-                </Button>
-              </div>
-            )}
-          </div>
+              {moreHref && (
+                <div className="mt-5 text-center">
+                  <Button look="soft" href={moreHref}>
+                    {t("entries.more")}
+                  </Button>
+                </div>
+              )}
+            </div>
+          )}
         </div>
         {open && (
           <EntryPanel

@@ -36,7 +36,7 @@ export function AppShell({
         personName={personName}
         onLogOut={logOut}
       >
-        <main className="flex min-w-0 flex-1 flex-col bg-surface px-6 pt-6 pb-8 md:my-3 md:mr-3 md:rounded-xl md:px-12 md:pt-3 md:pb-10">
+        <main className="flex min-w-0 flex-1 flex-col bg-surface px-4 pt-6 pb-8 md:my-3 md:mr-3 md:rounded-xl md:p-3">
           {/* Pages arrange themselves by the room they have here. */}
           <div key={place} className="@container flex grow page-in flex-col">
             {children}

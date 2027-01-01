@@ -97,7 +97,7 @@ export function WeightPage({ today, weights }: WeightPageProps) {
         )}
       </PageHeader>
       <Card title={t("weight.weeks")}>
-        <ul className="grid gap-x-16 @3xl:grid-cols-2">
+        <ul className="grid gap-x-12 @3xl:grid-cols-2 @3xl:*:nth-2:border-t-0">
           {weeks.slice(0, weeksInList).map(({ monday, grams }, index) => {
             const older = weeks[index + 1];
             return (

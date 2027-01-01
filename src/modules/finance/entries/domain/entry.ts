@@ -44,9 +44,14 @@ export type Entry = {
 
 const comesIn: EntryKind[] = ["income", "gain", "payback_in"];
 
+/** Money that came in, which is shown in green. */
+export function isComingIn({ kind }: Entry) {
+  return comesIn.includes(kind);
+}
+
 /** Below zero when money went out. Of a split, only the own part. */
-function signedCents({ kind, ownCents }: Entry) {
-  return comesIn.includes(kind) ? ownCents : -ownCents;
+function signedCents(entry: Entry) {
+  return isComingIn(entry) ? entry.ownCents : -entry.ownCents;
 }
 
 /** Transfers, gains, losses and paybacks are never spent or received. */

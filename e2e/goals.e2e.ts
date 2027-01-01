@@ -26,7 +26,7 @@ test("money set aside for a goal is no longer free", async ({
 
   await page.reload();
   await page.getByRole("link", { name: "Objetivos" }).click();
-  await expect(page.getByText("Ainda sem objetivos nem hábitos")).toBeVisible();
+  await expect(page.getByText("Ainda sem objetivos")).toBeVisible();
   await page
     .locator("[data-page-top]")
     .getByRole("button", { name: "Adicionar" })
@@ -50,6 +50,7 @@ test("money set aside for a goal is no longer free", async ({
   await expect(window).toHaveCount(0);
   await expect(page.locator("dd").first()).toHaveText("250,00 €");
   await expect(page.getByText("25%")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Previsão" })).toBeVisible();
 
   await page.getByRole("button", { name: "Retirar" }).click();
   await window.getByLabel("Valor").fill("300");
@@ -77,7 +78,7 @@ test("money set aside for a goal is no longer free", async ({
   await page.getByRole("button", { name: "Apagar" }).click();
   await window.getByRole("button", { name: "Apagar" }).click();
   await expect(page).toHaveURL("/goals");
-  await expect(page.getByText("Ainda sem objetivos nem hábitos")).toBeVisible();
+  await expect(page.getByText("Ainda sem objetivos")).toBeVisible();
 });
 
 test("a goal can count something else, or only be done", async ({
@@ -117,6 +118,7 @@ test("a goal can count something else, or only be done", async ({
   await page.keyboard.press("Escape");
 
   await page.goto("/goals");
+  await expect(page.getByText("1,5 de 12 livros")).toBeVisible();
   await add.click();
   await window.getByText("Só concluir").click();
   await window.getByLabel("Nome").fill("Maratona");

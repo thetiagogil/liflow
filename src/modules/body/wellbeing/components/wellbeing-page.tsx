@@ -93,14 +93,14 @@ export function WellbeingPage({
           </Figures>
         )}
       </PageHeader>
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-5">
         {tracks.includes("sleep") && (
           <Card title={t("wellbeing.nights")}>
             <NightsChart monday={monday} nights={nights} />
           </Card>
         )}
         {lists.length > 0 && (
-          <div className="grid gap-x-16 gap-y-8 *:min-w-0 @3xl:auto-cols-fr @3xl:grid-flow-col">
+          <div className="grid gap-5 *:min-w-0 @3xl:auto-cols-fr @3xl:grid-flow-col">
             {lists.map(({ track, records }) => (
               <Card key={track} title={t(`tracks.${track}`)}>
                 {records.length > 0 ? (

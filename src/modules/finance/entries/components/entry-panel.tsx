@@ -43,7 +43,7 @@ export function EntryPanel({ entry, choices, listHref }: EntryPanelProps) {
   return (
     <div
       ref={panel}
-      className="@3xl:sticky @3xl:top-5 @3xl:max-h-[calc(100dvh-2.5rem)] @3xl:self-start @3xl:overflow-y-auto @3xl:rounded-lg @3xl:bg-card @3xl:p-6"
+      className="@3xl:sticky @3xl:top-5 @3xl:max-h-[calc(100dvh-2.5rem)] @3xl:self-start @3xl:overflow-y-auto @3xl:rounded-lg @3xl:border @3xl:border-line @3xl:bg-surface @3xl:p-5"
     >
       {/* Alone, it is a page. Beside the list, it is a part of one. */}
       <div className="@3xl:hidden">
@@ -60,10 +60,12 @@ export function EntryPanel({ entry, choices, listHref }: EntryPanelProps) {
           {t("all")}
         </Button>
       </div>
-      <EntryForm
-        {...{ entry, choices }}
-        onSaved={() => router.push(listHref)}
-      />
+      <div className="@max-3xl:rounded-lg @max-3xl:border @max-3xl:border-line @max-3xl:bg-surface @max-3xl:p-5">
+        <EntryForm
+          {...{ entry, choices }}
+          onSaved={() => router.push(listHref)}
+        />
+      </div>
     </div>
   );
 }

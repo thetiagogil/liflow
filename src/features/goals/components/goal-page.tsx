@@ -12,6 +12,7 @@ import { measureGoal, type Goal, type GoalMove } from "../domain/goal";
 import type { Areas } from "./area-field";
 import { FinishRow } from "./finish-row";
 import { GoalEditor } from "./goal-editor";
+import { GoalForecast } from "./goal-forecast";
 import { MoveButton } from "./move-button";
 
 type GoalPageProps = {
@@ -22,7 +23,7 @@ type GoalPageProps = {
   modules: Areas;
 };
 
-/** One goal: how far it is, and what was added to it. */
+/** One goal: how far it is, how it gets there, and what was added to it. */
 export function GoalPage({ today, goal, moves, modules }: GoalPageProps) {
   const t = useTranslations();
   const counted = goal.kind === "money" ? "money" : "number";
@@ -115,6 +116,11 @@ export function GoalPage({ today, goal, moves, modules }: GoalPageProps) {
             </>
           )}
         </Card>
+        {goal.kind !== "done" && state === "going" && (
+          <Card title={t("goals.forecast")}>
+            <GoalForecast {...{ goal, today }} />
+          </Card>
+        )}
         {goal.kind !== "done" && moves.length > 0 && (
           <Card title={t("goals.moves")}>
             <ul>

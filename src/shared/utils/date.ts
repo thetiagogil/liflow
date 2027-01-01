@@ -116,6 +116,13 @@ export function showDay(day: string, thisYear = today().slice(0, 4)): string {
   return day.startsWith(thisYear) ? text : `${text} de ${day.slice(0, 4)}`;
 }
 
+/** Like `showDay`, but the year is only there after half a year, or before it. */
+export function showRecentDay(day: string, now = today()): string {
+  const isClose = Math.abs(daysBetween(now, day)) < 183;
+
+  return showDay(day, isClose ? day.slice(0, 4) : now.slice(0, 4));
+}
+
 /** Two days become "19–22 de janeiro de 2027". */
 export function showPeriod(from: string, to: string): string {
   return period.formatRange(new Date(from), new Date(to));

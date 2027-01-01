@@ -155,14 +155,13 @@ test("a new module gets its lists and its line on Início", async () => {
         { module: finance, home: nothing },
         { module: garden, home: await garden.loadHome() },
       ]}
-      dates={[]}
     />,
   );
 
   expect(text).toContain("|Quarta, 30 de dezembro");
   expect(text).toContain("|Falta 1 registo|");
-  expect(text).toContain("|Por registar|Regar|Registar|");
-  expect(text).toContain("|Registado hoje|Podar|Roseira|");
+  expect(text).toContain("|Por registar|1|Regar|Registar|");
+  expect(text).toContain("|Registado hoje: Podar|");
   expect(text).toContain("|Finanças|Ainda sem contas.|");
   expect(text).toContain("|Jardim|todas regadas|7 plantas|");
   expect(text).toContain("|A seguir|1 de janeiro|sex|1|Semear|3 vasos|");
@@ -176,12 +175,11 @@ test("Início holds the place of the lists while there is nothing", () => {
       habits={[]}
       today="2026-12-30"
       blocks={[{ module: finance, home: nothing }]}
-      dates={[]}
     />,
   );
 
   expect(text).toContain("|Nada para registar|");
-  expect(text).toContain("|Por registar|O teu dia aparece aqui|");
+  expect(text).toContain("|O teu dia aparece aqui|");
   expect(text).not.toContain("Registado hoje");
   expect(text).not.toContain("A seguir");
 });

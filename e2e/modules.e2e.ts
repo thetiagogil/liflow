@@ -70,7 +70,7 @@ test("a module that is off is not an area, but stays on what had it", async ({
   const window = page.getByRole("dialog");
   const areas = window.getByLabel("Área").locator("option");
 
-  await page.goto("/goals");
+  await page.goto("/habits");
   await page
     .locator("[data-page-top]")
     .getByRole("button", { name: "Adicionar" })

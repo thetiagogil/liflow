@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { Card } from "@/shared/components/card";
+import { Block, Card } from "@/shared/components/card";
 import { EmptyMessage } from "@/shared/components/empty-message";
 import { ListRow } from "@/shared/components/list-row";
 import { MonthButtons } from "@/shared/components/month-buttons";
@@ -26,9 +26,11 @@ export function CalendarPage({ today, month, items }: CalendarPageProps) {
         title={`${showMonth(month)} ${month.slice(0, 4)}`}
         actions={<MonthButtons page="/calendar" {...{ month, today }} />}
       />
-      <div className="flex flex-col gap-6 @3xl:grow">
+      <div className="flex flex-col gap-5 @3xl:grow">
         <div className="grid @3xl:grow">
-          <MonthTable {...{ today, month, items }} />
+          <Block>
+            <MonthTable {...{ today, month, items }} />
+          </Block>
         </div>
         {items.length === 0 && (
           <EmptyMessage
@@ -38,7 +40,7 @@ export function CalendarPage({ today, month, items }: CalendarPageProps) {
           />
         )}
         {/* With room, the days of the table have it all. */}
-        <div className="flex min-w-0 flex-col gap-6 @3xl:hidden">
+        <div className="flex min-w-0 flex-col gap-5 @3xl:hidden">
           {groupByDay(items, month).map((group) => (
             <div
               key={group.day}

@@ -11,7 +11,7 @@ type GoalForecastProps = {
 /** A bar for now and for some months until the date of the goal. */
 export function GoalForecast({ today, goal }: GoalForecastProps) {
   return (
-    <ol className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(4.25rem,1fr))] gap-3">
+    <ol className="grid grid-cols-[repeat(auto-fit,minmax(4.25rem,1fr))] gap-3">
       {forecastGoal(goal, today).map(({ month, amount }, index) => (
         <li key={month} className="flex min-w-0 flex-col text-center text-xs">
           <span className="flex h-32 flex-col justify-end">

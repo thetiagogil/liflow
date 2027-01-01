@@ -22,7 +22,12 @@ export function showAmount({ kind, unit }: Counted, amount: number): string {
   return `${numbers.format(amount / 100)} ${unit}`;
 }
 
-/** The same with its sign, such as "+2 livros". */
+/** The same without its unit, for when it is said right after: "3 de 12 livros". */
+export function showCount({ kind }: Counted, amount: number): string {
+  return kind === "money" ? showCents(amount) : numbers.format(amount / 100);
+}
+
+/** An amount with its sign, such as "+2 livros". */
 export function showMove({ kind, unit }: Counted, amount: number): string {
   if (kind === "money") return showChange(amount);
 

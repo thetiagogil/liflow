@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { ModuleColour } from "../module";
 import { Icon } from "./icon";
 
 type ListRowProps = {
@@ -10,8 +9,8 @@ type ListRowProps = {
   isWrong?: boolean;
   /** What stands at the end, such as an amount. */
   value?: string;
-  /** This row is a module: its number is large and in its colour. */
-  module?: ModuleColour;
+  /** The value is something good, such as money that came in. */
+  isGood?: boolean;
   /** A line that fills up, from 0 to 1. */
   progress?: number;
   /** Makes the row open a page. */
@@ -34,13 +33,36 @@ type ListRowProps = {
   action?: ReactNode;
 };
 
+/** The same columns in every row, so that they are in line. */
+const tableLook =
+  "@2xl:grid @2xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1.3fr)_8rem]";
+
+/**
+ * The names of the columns, above rows that have a picture and columns. Only
+ * for the eyes: a screen reader hears each row as one sentence.
+ */
+export function ColumnNames({ names }: { names: string[] }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`hidden min-h-11 items-center gap-x-3 px-5 pl-19 text-sm font-medium text-muted ${tableLook}`}
+    >
+      {names.map((name) => (
+        <span key={name} className="first:-ml-14 last:text-right">
+          {name}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 /** One line of a list. Goes inside a `ul` or an `ol`. */
 export function ListRow({
   title,
   detail,
   isWrong = false,
   value,
-  module,
+  isGood = false,
   progress,
   href,
   onOpen,
@@ -63,7 +85,9 @@ export function ListRow({
         </span>
       )}
       {picture}
-      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
+      <span
+        className={`flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1 ${columns ? tableLook : ""}`}
+      >
         <span className="flex min-w-0 grow basis-28 flex-col">
           <span className="wrap-break-word">{title}</span>
           {detail && (
@@ -89,7 +113,7 @@ export function ListRow({
         {columns?.map((text, index) => (
           <span
             key={index}
-            className="hidden min-w-0 grow basis-28 text-sm text-muted @2xl:block"
+            className="hidden min-w-0 text-sm wrap-break-word text-muted @2xl:block"
           >
             {text}
           </span>
@@ -98,9 +122,7 @@ export function ListRow({
           <span
             className={[
               "ml-auto text-right font-medium whitespace-nowrap",
-              module ? "text-lg text-module @3xl:text-xl" : "",
-              // The same width in every row, so that the columns are in line.
-              columns ? "@2xl:min-w-32" : "",
+              isGood ? "text-green" : "text-ink",
             ].join(" ")}
           >
             {value}
@@ -114,8 +136,7 @@ export function ListRow({
 
   return (
     <li
-      data-module={module}
-      className={`flex items-center gap-x-3 ${action ? "flex-wrap" : ""}`}
+      className={`flex items-center gap-x-3 border-line not-first:border-t ${action ? "flex-wrap" : ""}`}
     >
       {before}
       {href ? (

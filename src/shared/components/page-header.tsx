@@ -15,6 +15,8 @@ type PageHeaderProps = {
    */
   answer?: { name: string; value: string; detail?: string };
   keepsTitle?: boolean;
+  /** How much of something is done, from 0 to 1, as a line with its words. */
+  progress?: { ratio: number; text: string };
   /** More on the colour, such as `Figures` or a week. */
   children?: ReactNode;
   /** A line that is beside the rest on a computer and below it on a phone. */
@@ -23,7 +25,7 @@ type PageHeaderProps = {
 
 /**
  * The coloured top of a page: its title or its main number, with its buttons.
- * On a phone it goes on from the menu above it, and the white page has round
+ * On a phone it goes on from the menu above it, and the page has round
  * corners below it. On a computer it is a block of its own.
  */
 export function PageHeader({
@@ -33,6 +35,7 @@ export function PageHeader({
   actions,
   answer,
   keepsTitle = !answer,
+  progress,
   children,
   chart,
 }: PageHeaderProps) {
@@ -41,7 +44,7 @@ export function PageHeader({
   return (
     <div
       data-page-top
-      className="relative -mx-6 -mt-6 bg-accent px-6 pt-2 pb-15 text-surface after:absolute after:inset-x-0 after:-bottom-px after:h-9 after:rounded-t-xl after:bg-surface md:-mx-9 md:-mt-0 md:mb-8 md:rounded-lg md:px-9 md:py-8 md:after:hidden"
+      className="relative -mx-4 -mt-6 mb-0.5 bg-accent px-6 pt-2 pb-15 text-surface after:absolute after:inset-x-0 after:-bottom-px after:h-9 after:rounded-t-xl after:bg-surface md:mx-0 md:mt-0 md:mb-5 md:rounded-lg md:px-[21px] md:py-5 md:after:hidden"
     >
       <div
         data-on-colour
@@ -93,6 +96,20 @@ export function PageHeader({
                 <dd className="mt-1 text-canvas">{answer.detail}</dd>
               )}
             </dl>
+          )}
+          {progress && (
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span
+                aria-hidden="true"
+                className="h-2.5 min-w-24 flex-1 overflow-hidden rounded-full bg-surface/25"
+              >
+                <span
+                  className="block h-full min-w-2.5 rounded-full bg-sun transition-[width] duration-300"
+                  style={{ width: `${progress.ratio * 100}%` }}
+                />
+              </span>
+              <span className="text-sm text-canvas">{progress.text}</span>
+            </div>
           )}
           {children && <div className="mt-5">{children}</div>}
         </div>

@@ -2,7 +2,12 @@ import { useTranslations } from "next-intl";
 import { ListRow } from "@/shared/components/list-row";
 import { Tile } from "@/shared/components/tile";
 import { findLook, type CategoryLook } from "../../categories/domain/look";
-import { describeEntry, type Entry, type EntryKind } from "../domain/entry";
+import {
+  describeEntry,
+  isComingIn,
+  type Entry,
+  type EntryKind,
+} from "../domain/entry";
 
 /** The pictures of what has no category. */
 const looks: Partial<Record<EntryKind, CategoryLook>> = {
@@ -45,6 +50,7 @@ export function EntryRow({
       detail={[day, detail].filter(Boolean).join(", ")}
       columns={inColumns ? columns : undefined}
       value={value}
+      isGood={isComingIn(entry)}
     />
   );
 }

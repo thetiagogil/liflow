@@ -53,7 +53,7 @@ export function PlanPage({
           </Figures>
         )}
       </PageHeader>
-      <div className="grid gap-8 *:min-w-0">
+      <div className="grid gap-5 *:min-w-0">
         {repeats.length === 0 && (
           <EmptyMessage
             boxed

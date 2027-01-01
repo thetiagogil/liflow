@@ -53,7 +53,7 @@ export function TripPage({ list, entries, debts, choices }: TripPageProps) {
           </Figures>
         )}
       </ListHeader>
-      <div className="grid items-start gap-x-16 gap-y-8 @3xl:auto-cols-fr @3xl:grid-flow-col">
+      <div className="grid items-start gap-5 @3xl:auto-cols-fr @3xl:grid-flow-col">
         <DebtsCard choices={choices} trip={{ id: list.id, debts }} />
         {entries.length > 0 ? (
           <Card title={t("entries")}>
