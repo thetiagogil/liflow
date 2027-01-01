@@ -13,7 +13,7 @@ import { SelectField } from "@/shared/components/select-field";
 import { TextField } from "@/shared/components/text-field";
 import { showDay, today } from "@/shared/utils/date";
 import { showCents } from "@/shared/utils/money";
-import { useSave } from "@/shared/utils/use-save";
+import { useSaveWithUndo } from "@/shared/utils/use-save";
 import type { EntryChoices } from "../../entries/domain/choices";
 import { deleteRepeat, saveRepeat } from "../actions/repeats";
 import { repeatSteps, repeatTypes, type Repeat } from "../domain/repeat";
@@ -61,9 +61,7 @@ export function RepeatRow({ repeat, choices }: RepeatRowProps) {
         onOpenChange={setOpen}
         removal={{
           label: t("delete"),
-          title: t("deleteTitle"),
-          detail: t("deleteDetail"),
-          onConfirm: () => deleteRepeat(repeat.id),
+          onDelete: deleteRepeat.bind(null, repeat.id),
         }}
       >
         <RepeatForm {...{ repeat, choices }} onSaved={() => setOpen(false)} />
@@ -94,7 +92,7 @@ function RepeatForm({
     repeat?.accountId ?? openAccounts[0]?.id ?? "",
   );
   const [category, setCategory] = useState(repeat?.categoryId ?? "");
-  const { problem, isPending, submit } = useSave(saveRepeat, onSaved);
+  const { problem, isPending, submit } = useSaveWithUndo(saveRepeat, onSaved);
 
   const kind = type === "income" ? "income" : "expense";
   const openCategories = categories.filter(

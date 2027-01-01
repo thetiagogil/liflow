@@ -56,36 +56,41 @@ test("the title and the main button stay in sight, also with large text", async 
 
 test("the question takes the place of the form, and what was typed stays", async ({
   page,
+  person,
 }) => {
-  await page.goto("/health/appointments");
-  await page.getByRole("button", { name: /^Médico de família/ }).click();
+  await person.database
+    .from("habits")
+    .insert({ name: "Ler", times: 7 })
+    .throwOnError();
+  await page.goto("/habits");
+  await page.getByRole("button", { name: "Editar: Ler" }).click();
   const window = page.getByRole("dialog");
-  const question = page.getByRole("dialog", { name: "Apagar esta consulta?" });
+  const question = page.getByRole("dialog", { name: "Apagar o hábito?" });
   const bin = window.getByRole("button", { name: "Apagar" });
-  await window.getByLabel("Consulta").fill("Dermatologista");
+  await window.getByLabel("Hábito").fill("Ler mais");
 
   await bin.click();
   await expect(question).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(1);
-  await expect(window.getByLabel("Consulta")).toBeHidden();
+  await expect(window.getByLabel("Hábito")).toBeHidden();
   expect(await findProblems(page)).toEqual([]);
   expect(await findBadBoxes(page, 44)).toEqual([]);
 
   // Three ways back, and none of them closes the window.
   await question.getByRole("button", { name: "Cancelar" }).click();
-  await expect(window.getByLabel("Consulta")).toHaveValue("Dermatologista");
+  await expect(window.getByLabel("Hábito")).toHaveValue("Ler mais");
   await expect(bin).toBeFocused();
   await bin.click();
   await question.getByRole("button", { name: "Voltar" }).click();
-  await expect(window.getByLabel("Consulta")).toBeVisible();
+  await expect(window.getByLabel("Hábito")).toBeVisible();
   await bin.click();
   await expect(question).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(window.getByLabel("Consulta")).toHaveValue("Dermatologista");
+  await expect(window.getByLabel("Hábito")).toHaveValue("Ler mais");
 
   await bin.click();
   await question.getByRole("button", { name: "Apagar" }).click();
-  await expect(page.getByText("Ainda sem consultas")).toBeVisible();
+  await expect(page.getByText("Ainda sem hábitos")).toBeVisible();
 });
 
 test("the add window has room for large text in every module", async ({

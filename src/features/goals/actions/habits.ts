@@ -15,6 +15,7 @@ const habitForm = z.object({
 /** Adds a habit, or changes the one with this id. */
 export async function saveHabit(
   form: FormData,
+  undoId: string,
 ): Promise<"name" | "unavailable" | null> {
   const values = habitForm.safeParse(Object.fromEntries(form));
   if (!values.success) {
@@ -23,7 +24,7 @@ export async function saveHabit(
   }
 
   const { id, ...habit } = values.data;
-  const supabase = await createClient();
+  const supabase = await createClient(undoId);
   const { error } = id
     ? await supabase.from("habits").update(habit).eq("id", id)
     : await supabase.from("habits").insert(habit);

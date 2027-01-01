@@ -10,7 +10,7 @@ import { SelectField } from "@/shared/components/select-field";
 import { TextField } from "@/shared/components/text-field";
 import { WeekdaysField } from "@/shared/components/weekdays-field";
 import { weekdays } from "@/shared/utils/date";
-import { useSave } from "@/shared/utils/use-save";
+import { useSaveWithUndo } from "@/shared/utils/use-save";
 import { savePlanItem } from "../actions/plan";
 import type { PlanItem } from "../domain/plan";
 
@@ -35,7 +35,7 @@ export function PlanItemForm({
   const isDaily = !item || item.days.length === weekdays.length;
   const [often, setOften] = useState(isDaily ? "everyDay" : "someDays");
   const [some, setSome] = useState(isDaily ? [] : item.days);
-  const { problem, isPending, submit } = useSave(savePlanItem, onSaved);
+  const { problem, isPending, submit } = useSaveWithUndo(savePlanItem, onSaved);
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">

@@ -38,22 +38,25 @@ const problems = ["name", "day", "future", "time", "next"] as const;
 type CareProblem = (typeof problems)[number] | "unavailable";
 
 /** Adds an appointment or a vaccine, or changes the one with this id. */
-export async function saveCare(form: FormData): Promise<CareProblem | null> {
+export async function saveCare(
+  form: FormData,
+  undoId: string,
+): Promise<CareProblem | null> {
   const values = careForm.safeParse(Object.fromEntries(form));
   if (!values.success) {
     const fields = values.error.issues.map(({ path }) => path[0]);
     return problems.find((name) => fields.includes(name)) ?? "unavailable";
   }
 
-  const { error } = await writeCare(values.data);
+  const { error } = await writeCare(values.data, undoId);
   if (error) return "unavailable";
 
   revalidatePath("/", "layout");
   return null;
 }
 
-async function writeCare(care: z.infer<typeof careForm>) {
-  const supabase = await createClient();
+async function writeCare(care: z.infer<typeof careForm>, undoId: string) {
+  const supabase = await createClient(undoId);
   const { id, day, name, note } = care;
 
   if (care.kind === "appointments") {
@@ -66,8 +69,8 @@ async function writeCare(care: z.infer<typeof careForm>) {
   return id ? table.update(row).eq("id", id) : table.insert(row);
 }
 
-export async function deleteCare(kind: CareKind, id: string) {
-  const supabase = await createClient();
+export async function deleteCare(kind: CareKind, id: string, undoId: string) {
+  const supabase = await createClient(undoId);
   const { error } = await supabase
     .from(z.enum(careKinds).parse(kind))
     .delete()

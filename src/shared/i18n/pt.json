@@ -129,8 +129,6 @@
       "more": "Ver mais dias",
       "edit": "Editar movimento",
       "delete": "Apagar",
-      "deleteTitle": "Apagar este movimento?",
-      "deleteDetail": "O saldo da conta será atualizado. Não é possível anular esta ação.",
       "amount": "Valor",
       "kind": "Tipo",
       "kinds": {
@@ -339,8 +337,6 @@
       "tickGift": "{name}, comprado",
       "wasPlanned": "previsto {amount}",
       "openEntry": "Ver o movimento",
-      "deleteItemTitle": "Apagar da lista?",
-      "deleteItemDetail": "Se tiver um movimento associado, o movimento é mantido.",
       "bought": "Comprado: {name}",
       "way": "Como registar",
       "ways": {
@@ -406,8 +402,6 @@
       "next": "{every}. Próximo: {day}",
       "save": "Guardar",
       "delete": "Apagar",
-      "deleteTitle": "Apagar do plano?",
-      "deleteDetail": "Os movimentos já confirmados são mantidos.",
       "due": "Por confirmar",
       "dueOn": "Previsto: {day}.",
       "wentOut": "Já saiu da conta?",
@@ -438,8 +432,6 @@
       "amount": "Limite mensal",
       "save": "Guardar",
       "delete": "Apagar",
-      "deleteTitle": "Apagar o limite?",
-      "deleteDetail": "Os movimentos não são alterados.",
       "left": "sobram {amount}",
       "over": "{amount} acima do limite",
       "problems": {
@@ -575,8 +567,6 @@
       "day": "Dia",
       "save": "Guardar",
       "delete": "Apagar",
-      "deleteTitle": "Apagar este registo?",
-      "deleteDetail": "O registo é retirado deste dia e dos totais da semana.",
       "workouts": {
         "one": "Treino",
         "add": "Adicionar treino",
@@ -666,8 +656,6 @@
       "when": "Frequência",
       "someDays": "Alguns dias",
       "remove": "Retirar do plano",
-      "removeTitle": "Retirar do plano?",
-      "removeDetail": "A atividade deixa de aparecer a partir de hoje. Os dias anteriores são mantidos.",
       "nothing": "Nada planeado para este dia.",
       "emptyTitle": "Ainda sem plano",
       "emptyDetail": "Adiciona o que queres fazer todas as semanas, por exemplo ginásio à segunda e à quinta.",
@@ -709,8 +697,6 @@
         "name": "Consulta",
         "example": "Dentista, médico de família, análises",
         "noteHint": "O que levar ou o que ficou decidido (opcional).",
-        "deleteTitle": "Apagar esta consulta?",
-        "deleteDetail": "A consulta também é retirada do Calendário.",
         "coming": "Marcadas",
         "past": "Anteriores",
         "noComing": "Nenhuma consulta marcada.",
@@ -725,8 +711,6 @@
         "name": "Vacina",
         "example": "Gripe, tétano, COVID-19",
         "noteHint": "Dose ou lote (opcional).",
-        "deleteTitle": "Apagar esta vacina?",
-        "deleteDetail": "A próxima dose também é retirada do Calendário.",
         "taken": "Tomadas",
         "next": "Próxima dose (opcional)",
         "coming": "Próximas doses",
@@ -969,7 +953,9 @@
     "saved": "Guardado",
     "undo": "Anular",
     "notSaved": "Não foi possível guardar. Tenta novamente.",
-    "notUndone": "Não foi possível anular."
+    "notUndone": "Não foi possível anular.",
+    "deleted": "Apagado",
+    "notDeleted": "Não foi possível apagar. Tenta novamente."
   },
   "modules": {
     "title": "Módulos",

@@ -14,7 +14,7 @@ import { TextField } from "@/shared/components/text-field";
 import { showDay } from "@/shared/utils/date";
 import { showCents } from "@/shared/utils/money";
 import { saveWithNotice } from "@/shared/utils/notice";
-import { useSave } from "@/shared/utils/use-save";
+import { useSaveWithUndo } from "@/shared/utils/use-save";
 import type { Account } from "../../accounts/domain/account";
 import { confirmRepeat, skipRepeat, unskipRepeat } from "../actions/repeats";
 import type { Repeat } from "../domain/repeat";
@@ -70,7 +70,10 @@ function ConfirmForm({
   const tEntries = useTranslations("finance.entries");
   const [account, setAccount] = useState(repeat.accountId);
   const [day, setDay] = useState(repeat.nextDay);
-  const { problem, isPending, submit } = useSave(confirmRepeat, onSaved);
+  const { problem, isPending, submit } = useSaveWithUndo(
+    confirmRepeat,
+    onSaved,
+  );
   const [, startSkipping] = useTransition();
 
   return (

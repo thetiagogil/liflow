@@ -132,7 +132,8 @@ export function useAutoSave<Value>(
   }
 
   function change(next: Value) {
-    before.current ??= saved.current;
+    // What is still on its way counts, also when it is an undo.
+    before.current ??= sent.current || saved.current;
     setTyped({ value: next });
     newest.current = JSON.stringify(next);
     clearTimeout(timer.current);

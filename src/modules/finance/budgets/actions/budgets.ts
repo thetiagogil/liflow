@@ -13,6 +13,7 @@ const budgetForm = z.object({
 /** Sets the monthly limit of a category, the first one or another. */
 export async function saveBudget(
   form: FormData,
+  undoId: string,
 ): Promise<"amount" | "unavailable" | null> {
   const values = budgetForm.safeParse(Object.fromEntries(form));
   if (!values.success) return "unavailable";
@@ -20,7 +21,7 @@ export async function saveBudget(
   const { category, amount } = values.data;
   if (amount <= 0) return "amount";
 
-  const supabase = await createClient();
+  const supabase = await createClient(undoId);
   const { error } = await supabase
     .from("budgets")
     .upsert(
@@ -33,8 +34,8 @@ export async function saveBudget(
   return null;
 }
 
-export async function deleteBudget(categoryId: string) {
-  const supabase = await createClient();
+export async function deleteBudget(categoryId: string, undoId: string) {
+  const supabase = await createClient(undoId);
   const { error } = await supabase
     .from("budgets")
     .delete()

@@ -7,7 +7,7 @@ import { Button } from "@/shared/components/button";
 import { FormActions } from "@/shared/components/form-actions";
 import { SelectField } from "@/shared/components/select-field";
 import { TextField } from "@/shared/components/text-field";
-import { useSave } from "@/shared/utils/use-save";
+import { useSaveWithUndo } from "@/shared/utils/use-save";
 import { saveHabit } from "../actions/habits";
 import type { Habit } from "../domain/habit";
 import { AreaField, type Areas } from "./area-field";
@@ -23,7 +23,7 @@ type HabitFormProps = {
 export function HabitForm({ modules, habit, onSaved }: HabitFormProps) {
   const t = useTranslations("goals.habits");
   const [times, setTimes] = useState(String(habit?.times ?? 7));
-  const { problem, isPending, submit } = useSave(saveHabit, onSaved);
+  const { problem, isPending, submit } = useSaveWithUndo(saveHabit, onSaved);
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">

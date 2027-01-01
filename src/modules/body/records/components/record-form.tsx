@@ -8,7 +8,7 @@ import { Button } from "@/shared/components/button";
 import { FormActions } from "@/shared/components/form-actions";
 import { SelectField } from "@/shared/components/select-field";
 import { TextField } from "@/shared/components/text-field";
-import { useSave } from "@/shared/utils/use-save";
+import { useSaveWithUndo } from "@/shared/utils/use-save";
 import { saveRecord } from "../actions/records";
 import type { BodyRecord, RecordKind } from "../domain/record";
 
@@ -36,7 +36,7 @@ export function RecordForm({
     record?.kind === "pains" ? String(record.score) : "",
   );
   const [now] = useState(() => new Date().toTimeString().slice(0, 5));
-  const { problem, isPending, submit } = useSave(saveRecord, onSaved);
+  const { problem, isPending, submit } = useSaveWithUndo(saveRecord, onSaved);
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">

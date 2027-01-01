@@ -2,17 +2,22 @@
 
 import { Toast } from "@base-ui/react/toast";
 import { useTranslations } from "next-intl";
-import { noticeManager, type NoticeData } from "../utils/notice";
+import { noticeManager, runUndo, type NoticeData } from "../utils/notice";
 import { Button } from "./button";
 
 /** Long enough to read it and reach the button. */
 const time = 8_000;
 
+type NoticesProps = {
+  /** Takes back a change that the database keeps. A server action. */
+  undoChange: (id: string) => Promise<boolean>;
+};
+
 /**
  * Where every notice shows: on top of what it is in, the bar of a phone, or at
  * the bottom of a computer. It goes away by itself. See `showSaved` in utils/notice.ts.
  */
-export function Notices() {
+export function Notices({ undoChange }: NoticesProps) {
   const t = useTranslations("notice");
 
   return (
@@ -21,20 +26,20 @@ export function Notices() {
         aria-label={t("label")}
         className="pointer-events-none absolute inset-x-4 bottom-full flex justify-center pb-3 md:fixed md:bottom-8 md:left-60 md:pb-0"
       >
-        <NoticeList />
+        <NoticeList undoChange={undoChange} />
       </Toast.Viewport>
     </Toast.Provider>
   );
 }
 
-function NoticeList() {
+function NoticeList({ undoChange }: NoticesProps) {
   const t = useTranslations("notice");
   const { toasts } = Toast.useToastManager<NoticeData>();
 
-  return toasts.map((toast) => (
+  return toasts.map(({ data, ...toast }) => (
     <Toast.Root
       key={toast.id}
-      toast={toast}
+      toast={{ ...toast, data }}
       // It is not a window: the page goes on below it.
       role="group"
       aria-modal={undefined}
@@ -47,10 +52,13 @@ function NoticeList() {
       ].join(" ")}
     >
       <Toast.Title render={<p />} className="min-w-0 py-2 pr-1">
-        {toast.data && t(toast.data.kind)}
+        {data && t(data.kind)}
       </Toast.Title>
-      {toast.data?.undo && (
-        <Button look="soft" onClick={toast.data.undo}>
+      {data?.undo && (
+        <Button
+          look="soft"
+          onClick={() => data.undo && runUndo(data.undo, undoChange)}
+        >
           {t("undo")}
         </Button>
       )}

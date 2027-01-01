@@ -2,23 +2,30 @@
 
 import { createContext, useContext } from "react";
 
-/** What the red button of a window does, after a question and a yes. */
+/** What the red button of a window does. */
 export type Removal = {
   /** The words on the button, such as "Apagar". */
   label: string;
-  /** The question, and what happens after a yes. */
-  title: string;
-  detail: string;
   /** Shows the words instead of a bin, when it does more than delete. */
   inWords?: boolean;
-  onConfirm: () => Promise<void>;
-};
+} & (
+  | {
+      /** Deletes one thing at once, with a notice that can undo it. */
+      onDelete: (undoId: string) => Promise<void>;
+    }
+  | {
+      /** For what can't be undone: the question, and what a yes does. */
+      title: string;
+      detail: string;
+      onConfirm: () => Promise<void>;
+    }
+);
 
 type OpenDialog = {
   close: () => void;
   removal?: Removal;
-  /** Shows the question of the red button, in the same window. */
-  ask: () => void;
+  /** The red button: it deletes, or shows its question in the same window. */
+  remove: () => void;
 };
 
 /** The window around this, if there is one. */

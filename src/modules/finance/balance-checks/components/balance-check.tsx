@@ -7,7 +7,7 @@ import { Dialog } from "@/shared/components/dialog";
 import { FormActions } from "@/shared/components/form-actions";
 import { MoneyField } from "@/shared/components/money-field";
 import { centsToText, showCents } from "@/shared/utils/money";
-import { useSave } from "@/shared/utils/use-save";
+import { useSaveWithUndo } from "@/shared/utils/use-save";
 import type { Account } from "../../accounts/domain/account";
 import { EntryForm } from "../../entries/components/entry-form";
 import type { EntryChoices } from "../../entries/domain/choices";
@@ -85,7 +85,10 @@ function CheckForm({
   onSaved: () => void;
 }) {
   const t = useTranslations("finance.balanceCheck");
-  const { problem, isPending, submit, send } = useSave(saveCheck, onSaved);
+  const { problem, isPending, submit, send } = useSaveWithUndo(
+    saveCheck,
+    onSaved,
+  );
   const difference = real === null ? null : real - account.balanceCents;
   const isMissing = difference !== null && difference !== 0;
 

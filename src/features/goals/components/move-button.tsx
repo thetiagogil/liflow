@@ -8,7 +8,7 @@ import { Dialog } from "@/shared/components/dialog";
 import { FormActions } from "@/shared/components/form-actions";
 import { TextField } from "@/shared/components/text-field";
 import { today } from "@/shared/utils/date";
-import { useSave } from "@/shared/utils/use-save";
+import { useSaveWithUndo } from "@/shared/utils/use-save";
 import { saveMove } from "../actions/goals";
 import type { Goal } from "../domain/goal";
 import { AmountField } from "./amount-field";
@@ -52,7 +52,7 @@ function MoveForm({
   const t = useTranslations("goals");
   const counted = goal.kind === "money" ? "money" : "number";
   const [day, setDay] = useState(today());
-  const { problem, isPending, submit } = useSave(saveMove, onSaved);
+  const { problem, isPending, submit } = useSaveWithUndo(saveMove, onSaved);
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">

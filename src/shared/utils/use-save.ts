@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition, type FormEvent } from "react";
+import { createUndoId, showSaved } from "./notice";
 
 /**
  * Sends a form, and keeps what went wrong. Nothing typed is lost, and
@@ -31,4 +32,21 @@ export function useSave<Problem extends string>(
   }
 
   return { problem, isPending, submit, send };
+}
+
+/**
+ * The same, with a notice that can undo it. `save` gives the id to
+ * `createClient`, which keeps what was there before.
+ */
+export function useSaveWithUndo<Problem extends string>(
+  save: (form: FormData, undoId: string) => Promise<Problem | null>,
+  onSaved: () => void,
+) {
+  return useSave(async (form) => {
+    const undoId = createUndoId();
+    const problem = await save(form, undoId);
+    if (!problem) showSaved(undoId);
+
+    return problem;
+  }, onSaved);
 }

@@ -18,6 +18,7 @@ const accountForm = z.object({
 /** Adds an account, or changes the one with this id. Its kind never changes. */
 export async function saveAccount(
   form: FormData,
+  undoId: string,
 ): Promise<AccountProblem | null> {
   const values = accountForm.safeParse(Object.fromEntries(form));
   if (!values.success) return "name";
@@ -26,7 +27,7 @@ export async function saveAccount(
   const cents = starting.trim() === "" ? 0 : parseCents(starting);
   if (cents === null) return "amount";
 
-  const supabase = await createClient();
+  const supabase = await createClient(undoId);
   const { error } = id
     ? await supabase
         .from("accounts")

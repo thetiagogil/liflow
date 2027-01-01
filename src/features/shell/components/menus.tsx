@@ -9,6 +9,7 @@ import { MenuLink, MenuList } from "@/shared/components/menu-link";
 import { Notices } from "@/shared/components/notices";
 import { PersonMenu } from "@/shared/components/person-menu";
 import { AddButton } from "./add-window";
+import { undoChange } from "../actions/undo";
 import { commonPages } from "../domain/common-pages";
 import {
   findCurrentPage,
@@ -163,7 +164,7 @@ export function Menus({
 
       {/* A notice is always above the bar, which is taller with large text. */}
       <div data-bar className="sticky bottom-0 z-10">
-        <Notices />
+        <Notices undoChange={undoChange} />
         <nav
           aria-label={open ? t(open.name) : t("shell.mainMenu")}
           className="relative border-t border-line bg-surface px-[8px] pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"

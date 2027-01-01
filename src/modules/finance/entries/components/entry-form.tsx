@@ -11,7 +11,7 @@ import { MoneyField } from "@/shared/components/money-field";
 import { SelectField } from "@/shared/components/select-field";
 import { TextField } from "@/shared/components/text-field";
 import { today } from "@/shared/utils/date";
-import { useSave } from "@/shared/utils/use-save";
+import { useSaveWithUndo } from "@/shared/utils/use-save";
 import { SplitFields } from "../../splits/components/split-fields";
 import { saveEntry } from "../actions/entries";
 import type { EntryChoices } from "../domain/choices";
@@ -68,7 +68,7 @@ export function EntryForm({
   const [trip, setTrip] = useState(entry?.tripId ?? start?.tripId ?? "");
   const [day, setDay] = useState(entry?.day ?? today());
   const [note, setNote] = useState(entry?.note ?? start?.note ?? "");
-  const { problem, isPending, submit } = useSave(saveEntry, onSaved);
+  const { problem, isPending, submit } = useSaveWithUndo(saveEntry, onSaved);
 
   const formRef = useRef<HTMLFormElement>(null);
   useEffect(() => {

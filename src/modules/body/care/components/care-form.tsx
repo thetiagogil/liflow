@@ -8,7 +8,7 @@ import { Button } from "@/shared/components/button";
 import { FormActions } from "@/shared/components/form-actions";
 import { TextField } from "@/shared/components/text-field";
 import { today } from "@/shared/utils/date";
-import { useSave } from "@/shared/utils/use-save";
+import { useSaveWithUndo } from "@/shared/utils/use-save";
 import { saveCare } from "../actions/care";
 import type { CareKind, CareRecord } from "../domain/care";
 
@@ -24,7 +24,7 @@ type CareFormProps = {
 /** The fields of an appointment or a vaccine. */
 export function CareForm({ kind, record, onSaved, children }: CareFormProps) {
   const t = useTranslations("body.care");
-  const { problem, isPending, submit } = useSave(saveCare, onSaved);
+  const { problem, isPending, submit } = useSaveWithUndo(saveCare, onSaved);
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">

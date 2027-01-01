@@ -83,9 +83,7 @@ export function ItemRow({ list, item, choices, expenses }: ItemRowProps) {
           openWindow === "edit"
             ? {
                 label: t("delete"),
-                title: t("deleteItemTitle"),
-                detail: t("deleteItemDetail"),
-                onConfirm: () => deleteItem(item.id),
+                onDelete: deleteItem.bind(null, item.id),
               }
             : undefined
         }

@@ -1310,6 +1310,7 @@ export type Database = {
         Args: { in_module: string; in_on: boolean };
         Returns: undefined;
       };
+      undo_change: { Args: { in_request: string }; Returns: undefined };
       unskip_repeat: {
         Args: { due_on: string; in_repeat: string };
         Returns: undefined;

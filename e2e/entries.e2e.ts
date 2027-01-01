@@ -64,8 +64,6 @@ test("adds, changes and deletes an expense, and every total follows", async ({
   await page.goto("/finance/entries");
   await page.getByRole("link", { name: /^Almoço/ }).click();
   await page.getByRole("button", { name: "Apagar" }).click();
-  await expect(window).toContainText("Não é possível anular");
-  await window.getByRole("button", { name: "Apagar" }).click();
   await expect(page).toHaveURL("/finance/entries");
   await expect(page.getByText("Ainda sem movimentos")).toBeVisible();
   await page.goto("/finance/accounts");

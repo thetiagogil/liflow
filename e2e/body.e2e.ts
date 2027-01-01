@@ -266,10 +266,7 @@ test("a workout is added, changed and deleted", async ({
 
   await page.getByRole("button", { name: /^Corrida/ }).click();
   await window.getByRole("button", { name: "Apagar" }).click();
-  await page
-    .getByRole("dialog", { name: "Apagar este registo?" })
-    .getByRole("button", { name: "Apagar" })
-    .click();
+  await expect(window).toHaveCount(0);
   await expect(page.getByText("Ainda sem treinos")).toBeVisible();
 });
 

@@ -38,9 +38,7 @@ export function CareRow({ record, day = record.day }: CareRowProps) {
         onOpenChange={setOpen}
         removal={{
           label: t("delete"),
-          title: t(`${kind}.deleteTitle`),
-          detail: t(`${kind}.deleteDetail`),
-          onConfirm: () => deleteCare(kind, id),
+          onDelete: deleteCare.bind(null, kind, id),
         }}
       >
         <CareForm {...{ kind, record }} onSaved={() => setOpen(false)} />

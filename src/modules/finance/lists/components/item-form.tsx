@@ -9,7 +9,7 @@ import { FormActions } from "@/shared/components/form-actions";
 import { MoneyField } from "@/shared/components/money-field";
 import { SelectField } from "@/shared/components/select-field";
 import { TextField } from "@/shared/components/text-field";
-import { useSave } from "@/shared/utils/use-save";
+import { useSaveWithUndo } from "@/shared/utils/use-save";
 import { NewPerson } from "../../people/components/new-person";
 import type { Person } from "../../people/domain/person";
 import { saveItem } from "../actions/lists";
@@ -45,7 +45,7 @@ export function ItemForm({ list, people, item, onSaved }: ItemFormProps) {
   const t = useTranslations("finance.lists");
   const [name, setName] = useState(item?.name ?? "");
   const [person, setPerson] = useState(item?.personId ?? "");
-  const { problem, isPending, submit } = useSave(saveItem, onSaved);
+  const { problem, isPending, submit } = useSaveWithUndo(saveItem, onSaved);
 
   const visible = people.filter(
     ({ id, isHidden }) => !isHidden || id === person,

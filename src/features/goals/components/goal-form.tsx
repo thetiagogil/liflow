@@ -7,7 +7,7 @@ import { Button } from "@/shared/components/button";
 import { ChoiceField } from "@/shared/components/choice-field";
 import { FormActions } from "@/shared/components/form-actions";
 import { TextField } from "@/shared/components/text-field";
-import { useSave } from "@/shared/utils/use-save";
+import { useSaveWithUndo } from "@/shared/utils/use-save";
 import { saveGoal } from "../actions/goals";
 import { goalKinds, type Goal } from "../domain/goal";
 import { AmountField } from "./amount-field";
@@ -26,7 +26,7 @@ export function GoalForm({ modules, goal, onSaved }: GoalFormProps) {
   const [name, setName] = useState(goal?.name ?? "");
   const [day, setDay] = useState(goal?.targetDay ?? "");
   const [kind, setKind] = useState<string>(goal?.kind ?? "money");
-  const { problem, isPending, submit } = useSave(saveGoal, onSaved);
+  const { problem, isPending, submit } = useSaveWithUndo(saveGoal, onSaved);
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">
