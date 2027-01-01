@@ -56,8 +56,11 @@ test("a month has the same numbers as Movimentos and compares with before", asyn
   await expect(page.getByRole("link", { name: "Mês seguinte" })).toHaveCount(0);
 
   await page.getByRole("link", { name: "Mês anterior" }).click();
+  // In January, the month before is of another year, and the page says which.
+  const year =
+    last.slice(0, 4) === now.slice(0, 4) ? "" : ` ${last.slice(0, 4)}`;
   await expect(page.getByRole("term").first()).toHaveText(
-    `Gasto em ${showMonth(last).toLowerCase()}`,
+    `Gasto em ${showMonth(last).toLowerCase()}${year}`,
   );
   await expect(page.locator("dd").first()).toHaveText("80,00 €");
   await expect(main).toContainText(`${showMonth(before)}: 10,00 €`);
