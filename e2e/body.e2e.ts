@@ -86,7 +86,9 @@ test("a day is saved while it is filled in", async ({ page, person, home }) => {
   await expect(page.getByText("Registo de Saúde")).toBeVisible();
 
   await page.goto("/fitness");
-  const saved = page.getByRole("status").getByText("Guardado", { exact: true });
+  const saved = page
+    .getByRole("region", { name: "Avisos" })
+    .getByText("Guardado");
   await page.getByLabel("Peso", { exact: true }).fill("7");
   await page.getByLabel("Almoço", { exact: true }).fill("Sopa");
   await expect(page.getByText("Introduz um peso em quilos")).toBeVisible();
@@ -386,7 +388,7 @@ test("what fails to save says so until it is saved", async ({
   await expect(status).toHaveText("Não foi guardado");
 
   // It is tried again by itself.
-  await expect(status).toHaveText("Guardado", { timeout: 10_000 });
+  await expect(status).toBeEmpty({ timeout: 10_000 });
   const { data } = await person.database.from("meals").select();
   expect(data).toHaveLength(2);
 
@@ -413,7 +415,9 @@ test("what fails to save says so until it is saved", async ({
   const closing = page.close({ runBeforeUnload: true });
   await (await question).dismiss();
   await closing;
-  await expect(status).toHaveText("Guardado");
+  await expect(
+    page.getByRole("region", { name: "Avisos" }).getByText("Guardado"),
+  ).toBeVisible();
 });
 
 test("a save that fails never wins over what was typed after it", async ({

@@ -1310,6 +1310,10 @@ export type Database = {
         Args: { in_module: string; in_on: boolean };
         Returns: undefined;
       };
+      unskip_repeat: {
+        Args: { due_on: string; in_repeat: string };
+        Returns: undefined;
+      };
       write_body_logs: {
         Args: { in_action: string; in_key: string; in_logs: Json };
         Returns: Json;

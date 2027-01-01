@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { Notices } from "@/shared/components/notices";
 import { TickRow } from "@/shared/components/tick-row";
 import { WeekdaysField } from "@/shared/components/weekdays-field";
 import type { Weekday } from "@/shared/utils/date";
 
-/** One that saves, one that always fails, and the days of a week. */
+/** One that saves with a notice, one that always fails, and the days of a week. */
 export function TickExample() {
   const [isDone, setIsDone] = useState(true);
   const [days, setDays] = useState<Weekday[]>(["mon", "thu"]);
@@ -34,6 +35,9 @@ export function TickExample() {
         chosen={days}
         onChosenChange={setDays}
       />
+      <div className="fixed inset-x-0 bottom-0">
+        <Notices />
+      </div>
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { CheckboxField } from "@/shared/components/checkbox-field";
 import { Dialog } from "@/shared/components/dialog";
 import { ListRow } from "@/shared/components/list-row";
 import { showCents } from "@/shared/utils/money";
+import { saveWithNotice } from "@/shared/utils/notice";
 import type { EntryChoices } from "../../entries/domain/choices";
 import { deleteItem, tickItem } from "../actions/lists";
 import type { List, ListItem } from "../domain/list";
@@ -31,7 +32,11 @@ export function ItemRow({ list, item, choices, expenses }: ItemRowProps) {
     if (next && list.kind === "gifts") return setOpenWindow("buy");
     startTransition(async () => {
       setIsDone(next);
-      await tickItem(item.id, next);
+      const { realCents, entryId } = item;
+      await saveWithNotice(
+        () => tickItem(item.id, next),
+        () => tickItem(item.id, !next, { realCents, entryId }),
+      );
     });
   }
 

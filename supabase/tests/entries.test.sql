@@ -2,7 +2,7 @@
 begin;
 
 create extension if not exists pgtap with schema extensions;
-select plan(30);
+select plan(32);
 
 insert into auth.users (id, email) values
   ('aaaaaaaa-0000-0000-0000-000000000000', 'first@example.com'),
@@ -109,6 +109,12 @@ select lives_ok(
   $$ insert into public.quiet_days (day) values ('2026-12-06') $$,
   'people say a day had no expenses'
 );
+select isnt_empty(
+  $$ with gone as (delete from public.quiet_days where day = '2026-12-06' returning day)
+     select * from gone $$,
+  'and take it back'
+);
+insert into public.quiet_days (day) values ('2026-12-06');
 
 -- The second person.
 set local request.jwt.claims = '{"sub": "bbbbbbbb-0000-0000-0000-000000000000"}';
@@ -145,6 +151,10 @@ select is_empty(
 select is_empty(
   $$ select 1 from public.quiet_days $$,
   'nobody reads the quiet days of another person'
+);
+select is_empty(
+  $$ delete from public.quiet_days returning 1 $$,
+  'or deletes them'
 );
 select throws_ok(
   $$ insert into public.entries (owner_id, kind, cents, happened_on, account_id)

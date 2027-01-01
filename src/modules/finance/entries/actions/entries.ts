@@ -110,13 +110,26 @@ export async function deleteEntry(id: string) {
 }
 
 /** Keeps that nothing was spent on this day, so the app stops asking. */
-export async function addQuietDay(day: string) {
+export async function addQuietDay(day: string): Promise<boolean> {
   const supabase = await createClient();
   const { error } = await supabase
     .from("quiet_days")
     .insert({ day: z.iso.date().parse(day) });
   // It was already there, from another device.
-  if (error && error.code !== "23505") throw error;
+  if (error && error.code !== "23505") return false;
 
   revalidatePath("/", "layout");
+  return true;
+}
+
+/** Takes that back, so the app asks again. */
+export async function deleteQuietDay(day: string): Promise<boolean> {
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("quiet_days")
+    .delete()
+    .eq("day", z.iso.date().parse(day));
+  if (!error) revalidatePath("/", "layout");
+
+  return !error;
 }

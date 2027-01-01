@@ -30,8 +30,15 @@ type HomeTask = {
   detail?: string;
   /** Opens a page, or the add window when there is no address. */
   action: { label: string; href?: string };
-  /** Says there is nothing to log. `run` is a server action. */
-  skip?: { label: string; run: () => Promise<void> };
+  /**
+   * Says there is nothing to log. Both are server actions, and give whether it
+   * was saved.
+   */
+  skip?: {
+    label: string;
+    run: () => Promise<boolean>;
+    undo: () => Promise<boolean>;
+  };
 };
 
 /** Something planned for today, which is ticked right there. */

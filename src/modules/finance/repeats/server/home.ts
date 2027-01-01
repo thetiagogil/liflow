@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import type { ModuleHome } from "@/shared/module";
 import { addDays, daysBetween } from "@/shared/utils/date";
 import { showCents } from "@/shared/utils/money";
-import { skipRepeat } from "../actions/repeats";
+import { skipRepeat, unskipRepeat } from "../actions/repeats";
 import { daysAhead } from "../domain/repeat";
 import { readComingRepeats, readRepeats } from "./repeats";
 
@@ -26,7 +26,11 @@ export async function loadRepeats(
           label: t("confirm"),
           href: `/finance/plan?confirm=${id}`,
         },
-        skip: { label: t("skip"), run: skipRepeat.bind(null, id, nextDay) },
+        skip: {
+          label: t("skip"),
+          run: skipRepeat.bind(null, id, nextDay),
+          undo: unskipRepeat.bind(null, id, nextDay),
+        },
       })),
     next: coming
       .filter(

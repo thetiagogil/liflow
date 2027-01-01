@@ -126,17 +126,38 @@ export async function deleteItem(id: string) {
   revalidatePath("/", "layout");
 }
 
-/** Ticks something, or takes the tick away with what it cost. */
-export async function tickItem(id: string, isDone: boolean) {
+/** What something in a list cost: an amount, or the expense that has it. */
+type ItemCost = { realCents: number | null; entryId: string | null };
+
+const itemCost = z.object({
+  realCents: z.int().min(0).nullable(),
+  entryId: z.uuid().nullable(),
+});
+
+/**
+ * Ticks something, or takes the tick away with what it cost. To undo that, the
+ * cost comes back with the tick.
+ */
+export async function tickItem(
+  id: string,
+  isDone: boolean,
+  cost: ItemCost = { realCents: null, entryId: null },
+): Promise<boolean> {
+  const { realCents, entryId } = itemCost.parse(cost);
   const supabase = await createClient();
   const { error } = await supabase
     .from("list_items")
-    .update({ is_done: isDone, real_cents: null, entry_id: null })
+    .update({
+      is_done: isDone,
+      // An expense already has the amount.
+      real_cents: isDone && !entryId ? realCents : null,
+      entry_id: isDone ? entryId : null,
+    })
     .eq("id", z.uuid().parse(id))
     .eq("is_done", !isDone);
-  if (error) throw error;
+  if (!error) revalidatePath("/", "layout");
 
-  revalidatePath("/", "layout");
+  return !error;
 }
 
 const boughtForm = z.object({

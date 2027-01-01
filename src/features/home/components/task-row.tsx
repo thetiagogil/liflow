@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { AddButton } from "@/features/shell/components/add-window";
 import { Button } from "@/shared/components/button";
 import { Dialog } from "@/shared/components/dialog";
@@ -8,6 +8,7 @@ import { FormActions } from "@/shared/components/form-actions";
 import { ListRow } from "@/shared/components/list-row";
 import { Tile } from "@/shared/components/tile";
 import type { AppModule, ModuleHome } from "@/shared/module";
+import { saveWithNotice } from "@/shared/utils/notice";
 
 type TaskRowProps = ModuleHome["toLog"][number] & {
   /** Where it comes from. */
@@ -20,6 +21,7 @@ type TaskRowProps = ModuleHome["toLog"][number] & {
  */
 export function TaskRow({ title, detail, action, skip, module }: TaskRowProps) {
   const [open, setOpen] = useState(false);
+  const [isPending, startTransition] = useTransition();
 
   return (
     <>
@@ -45,13 +47,20 @@ export function TaskRow({ title, detail, action, skip, module }: TaskRowProps) {
       {skip && (
         <Dialog title={title} open={open} onOpenChange={setOpen}>
           {detail && <p className="mb-5 text-muted">{detail}</p>}
-          <form action={skip.run} onSubmit={() => setOpen(false)}>
-            <FormActions>
-              <Button type="submit" look="soft" size="large" wide>
-                {skip.label}
-              </Button>
-            </FormActions>
-          </form>
+          <FormActions>
+            <Button
+              look="soft"
+              size="large"
+              wide
+              disabled={isPending}
+              onClick={() => {
+                setOpen(false);
+                startTransition(() => saveWithNotice(skip.run, skip.undo));
+              }}
+            >
+              {skip.label}
+            </Button>
+          </FormActions>
         </Dialog>
       )}
     </>
