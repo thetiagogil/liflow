@@ -124,23 +124,22 @@ function RepeatForm({
           setType(next);
         }}
       />
+      <TextField
+        label={t("name")}
+        name="name"
+        autoComplete="off"
+        maxLength={60}
+        required
+        value={name}
+        onValueChange={setName}
+      />
+      <MoneyField
+        label={tEntries("amount")}
+        name="amount"
+        required
+        defaultCents={repeat?.cents}
+      />
       <Fields>
-        <TextField
-          label={t("name")}
-          name="name"
-          autoComplete="off"
-          maxLength={60}
-          required
-          value={name}
-          onValueChange={setName}
-        />
-        <MoneyField
-          label={tEntries("amount")}
-          name="amount"
-          required
-          defaultCents={repeat?.cents}
-        />
-
         <SelectField
           label={t("every")}
           name="every"

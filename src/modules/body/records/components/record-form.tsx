@@ -42,15 +42,15 @@ export function RecordForm({
     <form onSubmit={submit} className="flex flex-col gap-5">
       <input type="hidden" name="kind" value={kind} />
       {record && <input type="hidden" name="id" value={record.id} />}
-      <Fields>
-        <TextField
-          label={t(`${kind}.name`)}
-          name="name"
-          placeholder={t(`${kind}.example`)}
-          maxLength={60}
-          required
-          defaultValue={record?.name}
-        />
+      <TextField
+        label={t(`${kind}.name`)}
+        name="name"
+        placeholder={t(`${kind}.example`)}
+        maxLength={60}
+        required
+        defaultValue={record?.name}
+      />
+      <Fields short>
         {kind === "workouts" && (
           <TextField
             label={t("minutes")}
@@ -88,12 +88,6 @@ export function RecordForm({
             defaultValue={record?.kind === "medicines" ? record.time : now}
           />
         )}
-        <NoteField
-          label={t("note")}
-          hint={t(`${kind}.noteHint`)}
-          maxLength={500}
-          defaultValue={record?.note}
-        />
         <TextField
           label={t("day")}
           name="day"
@@ -102,6 +96,12 @@ export function RecordForm({
           defaultValue={record?.day ?? day}
         />
       </Fields>
+      <NoteField
+        label={t("note")}
+        hint={t(`${kind}.noteHint`)}
+        maxLength={500}
+        defaultValue={record?.note}
+      />
       {children}
       <FormActions error={problem ? t(`problems.${problem}`) : undefined}>
         <Button type="submit" size="large" wide disabled={isPending}>

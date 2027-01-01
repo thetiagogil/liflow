@@ -1,6 +1,5 @@
 "use client";
 
-import { Fields } from "@/shared/components/fields";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
@@ -53,38 +52,36 @@ function AccountForm({
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">
       {account && <input type="hidden" name="id" value={account.id} />}
-      <Fields>
-        <TextField
-          label={t("name")}
-          name="name"
-          autoComplete="off"
-          maxLength={60}
-          required
-          value={name}
-          onValueChange={setName}
+      <TextField
+        label={t("name")}
+        name="name"
+        autoComplete="off"
+        maxLength={60}
+        required
+        value={name}
+        onValueChange={setName}
+      />
+      {account ? (
+        <input type="hidden" name="kind" value={kind} />
+      ) : (
+        <SelectField
+          label={t("kind")}
+          name="kind"
+          options={accountKinds.map((value) => ({
+            value,
+            label: t(`kinds.${value}`),
+          }))}
+          value={kind}
+          onValueChange={setKind}
         />
-        {account ? (
-          <input type="hidden" name="kind" value={kind} />
-        ) : (
-          <SelectField
-            label={t("kind")}
-            name="kind"
-            options={accountKinds.map((value) => ({
-              value,
-              label: t(`kinds.${value}`),
-            }))}
-            value={kind}
-            onValueChange={setKind}
-          />
-        )}
-        <MoneyField
-          label={t("starting")}
-          name="starting"
-          canBeNegative
-          hint={t("startingHint")}
-          defaultCents={account?.startingCents}
-        />
-      </Fields>
+      )}
+      <MoneyField
+        label={t("starting")}
+        name="starting"
+        canBeNegative
+        hint={t("startingHint")}
+        defaultCents={account?.startingCents}
+      />
       <FormActions error={problem ? t(`problems.${problem}`) : undefined}>
         <Button type="submit" size="large" wide disabled={isPending}>
           {t("save")}

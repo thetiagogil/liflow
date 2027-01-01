@@ -11,7 +11,6 @@ import {
 } from "react";
 import { Button } from "./button";
 import { DialogContext, type Removal } from "./dialog-context";
-import { FieldLayoutContext } from "./field-frame";
 import { Question } from "./question";
 
 type DialogProps = {
@@ -82,7 +81,7 @@ export function Dialog({
               "relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-xl bg-surface transition duration-200",
               "[--window-end:max(1.5rem,env(safe-area-inset-bottom))] [--window-side:1.5rem] md:[--window-end:2rem] md:[--window-side:2rem]",
               "data-ending-style:translate-y-full data-starting-style:translate-y-full",
-              "md:max-w-120 md:rounded-xl md:data-ending-style:translate-y-2 md:data-ending-style:opacity-0 md:data-starting-style:translate-y-2 md:data-starting-style:opacity-0",
+              "md:max-w-150 md:rounded-xl md:data-ending-style:translate-y-2 md:data-ending-style:opacity-0 md:data-starting-style:translate-y-2 md:data-starting-style:opacity-0",
             ].join(" ")}
           >
             <BaseDialog.Title
@@ -93,16 +92,14 @@ export function Dialog({
             <DialogContext
               value={{ close: () => onOpenChange(false), removal, ask }}
             >
-              <FieldLayoutContext value="row">
-                <div
-                  // It keeps what was typed while the question is open.
-                  hidden={Boolean(question)}
-                  // What gets the cursor never ends up behind the buttons.
-                  className="min-h-0 scroll-pb-28 overflow-y-auto px-(--window-side) pb-(--window-end)"
-                >
-                  {children}
-                </div>
-              </FieldLayoutContext>
+              <div
+                // It keeps what was typed while the question is open.
+                hidden={Boolean(question)}
+                // What gets the cursor never ends up behind the buttons.
+                className="min-h-0 scroll-pb-28 overflow-y-auto px-(--window-side) pb-(--window-end)"
+              >
+                {children}
+              </div>
             </DialogContext>
             {question && (
               <div className="min-h-0 overflow-y-auto px-(--window-side) pb-(--window-end)">

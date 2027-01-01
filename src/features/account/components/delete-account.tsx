@@ -38,7 +38,6 @@ function DeleteForm() {
       <TextField
         label={t("typeWord", { word: t("word") })}
         name="word"
-        layout="above"
         autoComplete="off"
         required
         value={word}

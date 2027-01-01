@@ -34,11 +34,12 @@ export function DialogExample() {
             setOpen(false);
           }}
         >
+          <TextField label="Descrição" defaultValue="Jantar" />
           <Fields>
             <MoneyField label="Valor" onCentsChange={setCents} />
-            <TextField label="Descrição" defaultValue="Jantar" />
-            <NoteField label="Nota" />
+            <TextField label="Data" type="date" />
           </Fields>
+          <NoteField label="Nota" />
           <p className="text-sm text-muted">Cents: {cents ?? "none"}</p>
           <FormActions>
             <Button type="submit" size="large" wide>

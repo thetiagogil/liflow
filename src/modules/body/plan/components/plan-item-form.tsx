@@ -52,15 +52,15 @@ export function PlanItemForm({
           onValueChange={setKind}
         />
       )}
+      <TextField
+        label={t("name")}
+        name="title"
+        placeholder={t("example")}
+        maxLength={60}
+        required
+        defaultValue={item?.title}
+      />
       <Fields>
-        <TextField
-          label={t("name")}
-          name="title"
-          placeholder={t("example")}
-          maxLength={60}
-          required
-          defaultValue={item?.title}
-        />
         {kind === "workout" && (
           <TextField
             label={t("minutes")}

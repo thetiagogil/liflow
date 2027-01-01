@@ -71,31 +71,31 @@ function ListForm({ list, onSaved }: { list?: List; onSaved: () => void }) {
           onValueChange={setKind}
         />
       )}
-      <Fields>
-        {kind === "gifts" ? (
-          <SelectField
-            label={t("year")}
-            name="year"
-            options={[...years].sort().map((one) => ({
-              value: String(one),
-              label: String(one),
-            }))}
-            value={year}
-            onValueChange={setYear}
-          />
-        ) : (
-          <TextField
-            label={t("name")}
-            name="name"
-            autoComplete="off"
-            maxLength={60}
-            required
-            value={name}
-            onValueChange={setName}
-          />
-        )}
-        {kind === "trip" ? (
-          <>
+      {kind === "gifts" ? (
+        <SelectField
+          label={t("year")}
+          name="year"
+          options={[...years].sort().map((one) => ({
+            value: String(one),
+            label: String(one),
+          }))}
+          value={year}
+          onValueChange={setYear}
+        />
+      ) : (
+        <TextField
+          label={t("name")}
+          name="name"
+          autoComplete="off"
+          maxLength={60}
+          required
+          value={name}
+          onValueChange={setName}
+        />
+      )}
+      {kind === "trip" ? (
+        <>
+          <Fields short>
             <TextField
               label={t("firstDay")}
               name="day"
@@ -112,23 +112,22 @@ function ListForm({ list, onSaved }: { list?: List; onSaved: () => void }) {
               value={lastDay}
               onValueChange={setLastDay}
             />
-
-            <MoneyField
-              label={t("budget")}
-              name="budget"
-              defaultCents={list?.trip?.budgetCents ?? undefined}
-            />
-          </>
-        ) : (
-          <TextField
-            label={t("day")}
-            name="day"
-            type="date"
-            value={day}
-            onValueChange={setDay}
+          </Fields>
+          <MoneyField
+            label={t("budget")}
+            name="budget"
+            defaultCents={list?.trip?.budgetCents ?? undefined}
           />
-        )}
-      </Fields>
+        </>
+      ) : (
+        <TextField
+          label={t("day")}
+          name="day"
+          type="date"
+          value={day}
+          onValueChange={setDay}
+        />
+      )}
       <FormActions error={problem ? t(`problems.${problem}`) : undefined}>
         <Button type="submit" size="large" wide disabled={isPending}>
           {t("save")}

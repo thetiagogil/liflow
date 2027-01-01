@@ -30,15 +30,15 @@ export function CareForm({ kind, record, onSaved, children }: CareFormProps) {
     <form onSubmit={submit} className="flex flex-col gap-5">
       <input type="hidden" name="kind" value={kind} />
       {record && <input type="hidden" name="id" value={record.id} />}
-      <Fields>
-        <TextField
-          label={t(`${kind}.name`)}
-          name="name"
-          placeholder={t(`${kind}.example`)}
-          maxLength={60}
-          required
-          defaultValue={record?.name}
-        />
+      <TextField
+        label={t(`${kind}.name`)}
+        name="name"
+        placeholder={t(`${kind}.example`)}
+        maxLength={60}
+        required
+        defaultValue={record?.name}
+      />
+      <Fields short={kind === "appointments"}>
         <TextField
           label={t("day")}
           name="day"
@@ -48,20 +48,12 @@ export function CareForm({ kind, record, onSaved, children }: CareFormProps) {
           defaultValue={record?.day ?? (kind === "vaccines" ? today() : "")}
         />
         {kind === "appointments" ? (
-          <>
-            <TextField
-              label={t("time")}
-              name="time"
-              type="time"
-              defaultValue={record?.kind === "appointments" ? record.time : ""}
-            />
-            <TextField
-              label={t("place")}
-              name="place"
-              maxLength={100}
-              defaultValue={record?.kind === "appointments" ? record.place : ""}
-            />
-          </>
+          <TextField
+            label={t("time")}
+            name="time"
+            type="time"
+            defaultValue={record?.kind === "appointments" ? record.time : ""}
+          />
         ) : (
           <TextField
             label={t("vaccines.next")}
@@ -72,13 +64,21 @@ export function CareForm({ kind, record, onSaved, children }: CareFormProps) {
             }
           />
         )}
-        <NoteField
-          label={t("note")}
-          hint={t(`${kind}.noteHint`)}
-          maxLength={500}
-          defaultValue={record?.note}
-        />
       </Fields>
+      {kind === "appointments" && (
+        <TextField
+          label={t("place")}
+          name="place"
+          maxLength={100}
+          defaultValue={record?.kind === "appointments" ? record.place : ""}
+        />
+      )}
+      <NoteField
+        label={t("note")}
+        hint={t(`${kind}.noteHint`)}
+        maxLength={500}
+        defaultValue={record?.note}
+      />
       {children}
       <FormActions error={problem ? t(`problems.${problem}`) : undefined}>
         <Button type="submit" size="large" wide disabled={isPending}>

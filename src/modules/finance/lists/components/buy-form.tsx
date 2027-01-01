@@ -64,7 +64,6 @@ export function BuyForm({ item, choices, expenses, onSaved }: BuyFormProps) {
             <SelectField
               label={t("whichEntry")}
               name="entry"
-              layout="above"
               options={expenses.map(({ id, name, day, cents }) => ({
                 value: id,
                 label: [

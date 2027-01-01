@@ -1,28 +1,13 @@
 "use client";
 
 import { Field } from "@base-ui/react/field";
-import {
-  createContext,
-  useContext,
-  type ComponentProps,
-  type ReactNode,
-} from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 /**
  * The label above the field, or beside it with a small coloured field at the
- * end, for a page that is filled in little by little. In a window it is a row:
- * beside, and grey while the field is empty.
+ * end, for a page that is filled in little by little.
  */
-type FieldLayout = "above" | "beside" | "row";
-
-/** How the fields are, when they don't say it. A window changes it. */
-export const FieldLayoutContext = createContext<FieldLayout>("above");
-
-export function useFieldLayout(own?: FieldLayout) {
-  const around = useContext(FieldLayoutContext);
-
-  return own ?? around;
-}
+type FieldLayout = "above" | "beside";
 
 export type FieldFrameProps = {
   label: string;
@@ -41,7 +26,7 @@ export type FieldFrameProps = {
 export function FieldFrame({
   label,
   hideLabel = false,
-  layout: ownLayout,
+  layout = "above",
   hint,
   error,
   name,
@@ -49,8 +34,7 @@ export function FieldFrame({
   link,
   children,
 }: FieldFrameProps & { children: ReactNode }) {
-  const layout = useFieldLayout(ownLayout);
-  const isBeside = layout !== "above";
+  const isBeside = layout === "beside";
 
   return (
     <Field.Root
@@ -68,11 +52,7 @@ export function FieldFrame({
       </Field.Label>
       <div
         data-on-white
-        className={`relative ${
-          isBeside // A date keeps its whole width, and goes below a long label.
-            ? "flex w-0 min-w-32 flex-1 justify-end has-[[type=date]]:min-w-fit"
-            : ""
-        }`}
+        className={`relative ${isBeside ? "flex w-0 min-w-32 flex-1 justify-end" : ""}`}
       >
         {children}
       </div>
@@ -94,21 +74,19 @@ export function FieldFrame({
   );
 }
 
-const beside =
-  "field-sizing-content max-w-full min-w-32 px-4 text-center text-base font-medium [&::-webkit-date-and-time-value]:text-center";
-
 const boxes = {
+  // A date has less space at its end, so that it fits beside an hour on a phone.
   above:
-    "w-full bg-soft px-5 text-base placeholder:text-muted in-data-on-colour:bg-surface in-data-on-colour:text-ink",
+    "w-full bg-soft px-5 [&[type=date]]:pr-3 text-base placeholder:text-muted in-data-on-colour:bg-surface in-data-on-colour:text-ink",
   // As wide as its words. The browser puts its clock in a time, and its
   // hours at the start: here it has no clock and they are in the middle.
-  beside: `${beside} bg-canvas text-accent placeholder:text-accent [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-datetime-edit]:flex [&::-webkit-datetime-edit]:justify-center`,
-  row: `${beside} text-ellipsis bg-soft text-muted placeholder:text-muted data-filled:bg-canvas data-filled:text-accent`,
+  beside:
+    "field-sizing-content max-w-full min-w-32 bg-canvas px-4 text-center text-base font-medium text-accent placeholder:text-accent [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-date-and-time-value]:text-center [&::-webkit-datetime-edit]:flex [&::-webkit-datetime-edit]:justify-center",
 };
 
 /** The box a person types or chooses in. The same for every field. */
 export function FieldBox({
-  layout: ownLayout,
+  layout = "above",
   room = "",
   ...control
 }: Omit<ComponentProps<typeof Field.Control>, "className"> & {
@@ -116,8 +94,6 @@ export function FieldBox({
   /** Leaves room inside, such as "pr-10" for a sign at the end. */
   room?: string;
 }) {
-  const layout = useFieldLayout(ownLayout);
-
   return (
     <Field.Control
       {...control}

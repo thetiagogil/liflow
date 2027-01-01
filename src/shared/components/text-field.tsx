@@ -1,13 +1,7 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import type { ComponentProps, ReactNode } from "react";
-import {
-  FieldBox,
-  FieldFrame,
-  useFieldLayout,
-  type FieldFrameProps,
-} from "./field-frame";
+import { FieldBox, FieldFrame, type FieldFrameProps } from "./field-frame";
 
 export type TextFieldProps = FieldFrameProps &
   Pick<
@@ -36,7 +30,7 @@ export type TextFieldProps = FieldFrameProps &
 export function TextField({
   label,
   hideLabel,
-  layout: ownLayout,
+  layout,
   hint,
   error,
   suffix,
@@ -47,22 +41,12 @@ export function TextField({
   disabled,
   ...control
 }: TextFieldProps) {
-  const layout = useFieldLayout(ownLayout);
-  const isBeside = layout !== "above";
-  const t = useTranslations("textField");
-  // In a row, an empty box is too small to say what it is for.
-  const hasWords = !control.type || control.type === "text";
-  const placeholder =
-    control.placeholder ??
-    (layout === "row" && hasWords ? t("write") : undefined);
-
   return (
     <FieldFrame
       {...{ label, hideLabel, layout, hint, error, link, name, disabled }}
     >
       <FieldBox
         {...control}
-        placeholder={placeholder}
         layout={layout}
         render={
           grows ? (
@@ -76,7 +60,7 @@ export function TextField({
           button
             ? "pr-12"
             : suffix
-              ? isBeside
+              ? layout === "beside"
                 ? "not-placeholder-shown:pr-10"
                 : "pr-10"
               : ""
@@ -84,7 +68,7 @@ export function TextField({
       />
       {suffix && (
         <span
-          className={`pointer-events-none absolute inset-y-0 right-4 flex items-center ${isBeside ? "font-medium text-accent peer-placeholder-shown:hidden" : "text-muted"}`}
+          className={`pointer-events-none absolute inset-y-0 right-4 flex items-center ${layout === "beside" ? "font-medium text-accent peer-placeholder-shown:hidden" : "text-muted"}`}
         >
           {suffix}
         </span>

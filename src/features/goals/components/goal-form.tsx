@@ -46,17 +46,16 @@ export function GoalForm({ modules, goal, onSaved }: GoalFormProps) {
           onValueChange={setKind}
         />
       )}
+      <TextField
+        label={t("goals.name")}
+        name="name"
+        autoComplete="off"
+        maxLength={60}
+        required
+        value={name}
+        onValueChange={setName}
+      />
       <Fields>
-        {" "}
-        <TextField
-          label={t("goals.name")}
-          name="name"
-          autoComplete="off"
-          maxLength={60}
-          required
-          value={name}
-          onValueChange={setName}
-        />
         {kind === "number" && (
           <TextField
             label={t("goals.unit")}

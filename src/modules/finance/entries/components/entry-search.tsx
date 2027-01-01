@@ -90,9 +90,7 @@ export function EntrySearch({
             setOpen(false);
           }}
         >
-          <Fields>
-            <FilterFields {...{ filters, accounts, categories }} />
-          </Fields>
+          <FilterFields {...{ filters, accounts, categories }} />
           <FormActions>
             <Button type="submit" size="large" wide>
               {t("showResults")}
@@ -112,57 +110,63 @@ function FilterFields({ filters, accounts, categories }: EntrySearchProps) {
 
   return (
     <>
-      <SelectField
-        label={t("kind")}
-        name="kind"
-        options={[
-          { value: "", label: t("allKinds") },
-          ...entryKinds.map((value) => ({ value, label: t(`kinds.${value}`) })),
-        ]}
-        value={kind}
-        onValueChange={(next) => {
-          setKind(next);
-          setCategory("");
-        }}
-      />
-      {["", "expense", "income"].includes(kind) && (
+      <Fields>
         <SelectField
-          label={t("category")}
-          name="category"
+          label={t("kind")}
+          name="kind"
           options={[
-            { value: "", label: t("allCategories") },
-            { value: noCategory, label: t("noCategory") },
-            ...categories
-              .filter((one) => kind === "" || one.kind === kind)
-              .map(({ id, name }) => ({ value: id, label: name })),
+            { value: "", label: t("allKinds") },
+            ...entryKinds.map((value) => ({
+              value,
+              label: t(`kinds.${value}`),
+            })),
           ]}
-          value={category}
-          onValueChange={setCategory}
+          value={kind}
+          onValueChange={(next) => {
+            setKind(next);
+            setCategory("");
+          }}
         />
-      )}
-      <SelectField
-        label={t("account")}
-        name="account"
-        options={[
-          { value: "", label: t("allAccounts") },
-          ...accounts.map(({ id, name }) => ({ value: id, label: name })),
-        ]}
-        value={account}
-        onValueChange={setAccount}
-      />
-
-      <TextField
-        label={t("fromDay")}
-        name="from"
-        type="date"
-        defaultValue={filters.from}
-      />
-      <TextField
-        label={t("toDay")}
-        name="to"
-        type="date"
-        defaultValue={filters.to}
-      />
+        {["", "expense", "income"].includes(kind) && (
+          <SelectField
+            label={t("category")}
+            name="category"
+            options={[
+              { value: "", label: t("allCategories") },
+              { value: noCategory, label: t("noCategory") },
+              ...categories
+                .filter((one) => kind === "" || one.kind === kind)
+                .map(({ id, name }) => ({ value: id, label: name })),
+            ]}
+            value={category}
+            onValueChange={setCategory}
+          />
+        )}
+        <SelectField
+          label={t("account")}
+          name="account"
+          options={[
+            { value: "", label: t("allAccounts") },
+            ...accounts.map(({ id, name }) => ({ value: id, label: name })),
+          ]}
+          value={account}
+          onValueChange={setAccount}
+        />
+      </Fields>
+      <Fields short>
+        <TextField
+          label={t("fromDay")}
+          name="from"
+          type="date"
+          defaultValue={filters.from}
+        />
+        <TextField
+          label={t("toDay")}
+          name="to"
+          type="date"
+          defaultValue={filters.to}
+        />
+      </Fields>
     </>
   );
 }

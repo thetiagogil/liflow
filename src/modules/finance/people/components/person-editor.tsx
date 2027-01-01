@@ -1,6 +1,5 @@
 "use client";
 
-import { Fields } from "@/shared/components/fields";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
@@ -64,25 +63,23 @@ function PersonForm({
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">
       {person && <input type="hidden" name="id" value={person.id} />}
-      <Fields>
-        <TextField
-          label={t("name")}
-          name="name"
-          autoComplete="off"
-          maxLength={40}
-          required
-          value={name}
-          onValueChange={setName}
+      <TextField
+        label={t("name")}
+        name="name"
+        autoComplete="off"
+        maxLength={40}
+        required
+        value={name}
+        onValueChange={setName}
+      />
+      {person && (
+        <CheckboxField
+          label={t("hide")}
+          name="isHidden"
+          checked={isHidden}
+          onCheckedChange={setIsHidden}
         />
-        {person && (
-          <CheckboxField
-            label={t("hide")}
-            name="isHidden"
-            checked={isHidden}
-            onCheckedChange={setIsHidden}
-          />
-        )}
-      </Fields>
+      )}
       <FormActions error={problem ? t(`problems.${problem}`) : undefined}>
         <Button type="submit" size="large" wide disabled={isPending}>
           {t("save")}

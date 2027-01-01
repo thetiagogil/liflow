@@ -122,7 +122,7 @@ export function SplitFields({
           </fieldset>
           {others.length > 0 && (
             <>
-              <Fields short>
+              <Fields>
                 <SelectField
                   label={t("payer")}
                   options={[

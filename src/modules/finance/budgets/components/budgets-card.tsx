@@ -1,6 +1,5 @@
 "use client";
 
-import { Fields } from "@/shared/components/fields";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
@@ -114,28 +113,26 @@ function BudgetForm({ categories, cents, onSaved }: BudgetFormProps) {
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">
-      <Fields>
-        {categories.length > 1 ? (
-          <SelectField
-            label={t("category")}
-            name="category"
-            options={categories.map(({ id, name }) => ({
-              value: id,
-              label: name,
-            }))}
-            value={category}
-            onValueChange={setCategory}
-          />
-        ) : (
-          <input type="hidden" name="category" value={category} />
-        )}
-        <MoneyField
-          label={t("amount")}
-          name="amount"
-          required
-          defaultCents={cents}
+      {categories.length > 1 ? (
+        <SelectField
+          label={t("category")}
+          name="category"
+          options={categories.map(({ id, name }) => ({
+            value: id,
+            label: name,
+          }))}
+          value={category}
+          onValueChange={setCategory}
         />
-      </Fields>
+      ) : (
+        <input type="hidden" name="category" value={category} />
+      )}
+      <MoneyField
+        label={t("amount")}
+        name="amount"
+        required
+        defaultCents={cents}
+      />
       <FormActions error={problem ? t(`problems.${problem}`) : undefined}>
         <Button type="submit" size="large" wide disabled={isPending}>
           {t("save")}

@@ -749,12 +749,6 @@
     "back": "Voltar",
     "cancel": "Cancelar"
   },
-  "textField": {
-    "write": "Escrever"
-  },
-  "noteField": {
-    "add": "Adicionar"
-  },
   "moneyField": {
     "invalid": "Introduz um valor, por exemplo 18,60."
   },

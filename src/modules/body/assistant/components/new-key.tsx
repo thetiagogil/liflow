@@ -58,7 +58,6 @@ function CopyField({ label, value, hint }: CopyFieldProps) {
     <TextField
       label={label}
       hideLabel
-      layout="above"
       value={value}
       hint={hint}
       readOnly

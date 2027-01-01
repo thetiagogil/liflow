@@ -55,34 +55,34 @@ export function ItemForm({ list, people, item, onSaved }: ItemFormProps) {
     <form onSubmit={submit} className="flex flex-col gap-5">
       <input type="hidden" name="list" value={list.id} />
       {item && <input type="hidden" name="id" value={item.id} />}
+      <TextField
+        label={t("itemName")}
+        name="name"
+        autoComplete="off"
+        maxLength={100}
+        required
+        value={name}
+        onValueChange={setName}
+      />
+      {list.kind === "gifts" && (
+        <div>
+          {visible.length > 0 && (
+            <SelectField
+              label={t("for")}
+              name="person"
+              required
+              options={[
+                { value: "", label: t("choosePerson") },
+                ...visible.map((one) => ({ value: one.id, label: one.name })),
+              ]}
+              value={person}
+              onValueChange={setPerson}
+            />
+          )}
+          <NewPerson isFirst={visible.length === 0} onAdded={setPerson} />
+        </div>
+      )}
       <Fields>
-        <TextField
-          label={t("itemName")}
-          name="name"
-          autoComplete="off"
-          maxLength={100}
-          required
-          value={name}
-          onValueChange={setName}
-        />
-        {list.kind === "gifts" && (
-          <div>
-            {visible.length > 0 && (
-              <SelectField
-                label={t("for")}
-                name="person"
-                required
-                options={[
-                  { value: "", label: t("choosePerson") },
-                  ...visible.map((one) => ({ value: one.id, label: one.name })),
-                ]}
-                value={person}
-                onValueChange={setPerson}
-              />
-            )}
-            <NewPerson isFirst={visible.length === 0} onAdded={setPerson} />
-          </div>
-        )}
         <MoneyField
           label={t("plannedCost")}
           name="planned"

@@ -130,15 +130,14 @@ export function EntryForm({
           }}
         />
       )}
+      <MoneyField
+        label={t("amount")}
+        name="amount"
+        required
+        defaultCents={entry?.cents ?? start?.cents}
+        onCentsChange={setCents}
+      />
       <Fields>
-        {" "}
-        <MoneyField
-          label={t("amount")}
-          name="amount"
-          required
-          defaultCents={entry?.cents ?? start?.cents}
-          onCentsChange={setCents}
-        />
         {(isExpense || kind === "income") && (
           <SelectField
             label={t("category")}
@@ -154,48 +153,36 @@ export function EntryForm({
             onValueChange={setCategory}
           />
         )}
-        <Fields short>
-          {!isPaidByOther && (
-            <SelectField
-              label={isTransfer ? t("from") : t("account")}
-              name="account"
-              options={
-                isGain
-                  ? accountOptions.filter(({ value }) => value === account)
-                  : accountOptions
-              }
-              value={account}
-              onValueChange={setAccount}
-            />
-          )}
-          {isTransfer && target && (
-            <SelectField
-              label={t("to")}
-              name="toAccount"
-              options={targets}
-              value={target.value}
-              onValueChange={setToAccount}
-            />
-          )}
-          <TextField
-            label={t("day")}
-            name="day"
-            type="date"
-            required
-            value={day}
-            onValueChange={setDay}
-          />
-        </Fields>
-        {isExpense && (
-          <SplitFields
-            cents={cents}
-            people={people}
-            saved={entry?.splits}
-            startWith={start?.splitWith}
-            payer={person}
-            onPayerChange={setPerson}
+        {!isPaidByOther && (
+          <SelectField
+            label={isTransfer ? t("from") : t("account")}
+            name="account"
+            options={
+              isGain
+                ? accountOptions.filter(({ value }) => value === account)
+                : accountOptions
+            }
+            value={account}
+            onValueChange={setAccount}
           />
         )}
+        {isTransfer && target && (
+          <SelectField
+            label={t("to")}
+            name="toAccount"
+            options={targets}
+            value={target.value}
+            onValueChange={setToAccount}
+          />
+        )}
+        <TextField
+          label={t("day")}
+          name="day"
+          type="date"
+          required
+          value={day}
+          onValueChange={setDay}
+        />
         {isExpense && trips.length > 0 && !listItemId && (
           <SelectField
             label={t("trip")}
@@ -208,17 +195,26 @@ export function EntryForm({
             onValueChange={setTrip}
           />
         )}
-        {!isWritten && !isGain && !listItemId && trip !== "" && (
-          <input type="hidden" name="trip" value={trip} />
-        )}
-        <NoteField
-          label={t("note")}
-
-          maxLength={200}
-          value={note}
-          onValueChange={setNote}
-        />
       </Fields>
+      {isExpense && (
+        <SplitFields
+          cents={cents}
+          people={people}
+          saved={entry?.splits}
+          startWith={start?.splitWith}
+          payer={person}
+          onPayerChange={setPerson}
+        />
+      )}
+      {!isWritten && !isGain && !listItemId && trip !== "" && (
+        <input type="hidden" name="trip" value={trip} />
+      )}
+      <NoteField
+        label={t("note")}
+        maxLength={200}
+        value={note}
+        onValueChange={setNote}
+      />
       <FormActions error={problem ? t(`problems.${problem}`) : undefined}>
         <Button type="submit" size="large" wide disabled={isPending}>
           {t("save")}

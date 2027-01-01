@@ -79,14 +79,13 @@ function ConfirmForm({
       <p className="text-muted">
         {t(repeat.type === "income" ? "cameIn" : "wentOut")}
       </p>
+      <MoneyField
+        label={tEntries("amount")}
+        name="amount"
+        required
+        defaultCents={repeat.cents}
+      />
       <Fields>
-        <MoneyField
-          label={tEntries("amount")}
-          name="amount"
-          required
-          defaultCents={repeat.cents}
-        />
-
         <SelectField
           label={tEntries("account")}
           name="account"

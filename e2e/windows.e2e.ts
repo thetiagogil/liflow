@@ -1,3 +1,4 @@
+import type { Page } from "@playwright/test";
 import { addDays, today } from "@/shared/utils/date";
 import { findBadBoxes, findProblems } from "./checks";
 import { expect, test } from "./person";
@@ -116,26 +117,70 @@ test("the add window has room for large text in every module", async ({
   }
 });
 
-test("a date is never cut, also beside a long label", async ({
+test("no value is cut, also in fields side by side", async ({
   page,
   person,
 }) => {
   await person.database
+    .from("accounts")
+    .insert({ name: "Cartão refeição", kind: "bank" })
+    .throwOnError();
+  await person.database
     .from("vaccines")
     .insert({ day: today(), name: "Gripe", next_on: addDays(today(), 365) })
     .throwOnError();
+  const window = page.getByRole("dialog");
+
+  await page.goto("/finance");
+  await page
+    .getByRole("button", { name: "Adicionar", exact: true })
+    .filter({ visible: true })
+    .click();
+  await expect(window.getByLabel("Conta")).toBeVisible();
+  expect(await findCutValues(page)).toEqual([]);
+
+  await page.goto("/health/appointments");
+  await page.getByRole("button", { name: /^Médico de família/ }).click();
+  await expect(window.getByLabel("Dia")).toBeVisible();
+  expect(await findCutValues(page)).toEqual([]);
+
   await page.goto("/health/vaccines");
   await page
     .getByRole("button", { name: /^Gripe/ })
     .first()
     .click();
-  const next = page.getByRole("dialog").getByLabel(/^Próxima dose/);
-
-  // As wide as it would be with all the room in the world.
-  const missing = await next.evaluate((element: HTMLElement) => {
-    const width = element.offsetWidth;
-    element.style.cssText = "position: fixed; max-width: none";
-    return element.offsetWidth - width;
-  });
-  expect(missing).toBeLessThanOrEqual(0);
+  await expect(window.getByLabel(/^Próxima dose/)).toBeVisible();
+  expect(await findCutValues(page)).toEqual([]);
 });
+
+/** What is written in the fields of a window without room for it. */
+function findCutValues(page: Page) {
+  return page.getByRole("dialog").evaluate((window) =>
+    [
+      ...window.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
+        "input:not([type=hidden], [type=checkbox], [type=radio]), select",
+      ),
+    ]
+      .map((field) => {
+        const style = getComputedStyle(field);
+        const pen = document.createElement("canvas").getContext("2d")!;
+        pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+        const isDate = field.type === "date";
+        const text =
+          field instanceof HTMLSelectElement
+            ? (field.selectedOptions[0]?.text ?? "")
+            : isDate
+              ? "00/00/0000"
+              : field.value;
+        // The browser adds a sign to a date, and some space around its parts.
+        const needed = pen.measureText(text).width + (isDate ? 28 : 0);
+        const room =
+          field.clientWidth -
+          parseFloat(style.paddingLeft) -
+          parseFloat(style.paddingRight);
+        return { text, isCut: needed > room };
+      })
+      .filter(({ isCut }) => isCut)
+      .map(({ text }) => text),
+  );
+}

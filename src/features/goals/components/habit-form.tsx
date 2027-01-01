@@ -28,16 +28,16 @@ export function HabitForm({ modules, habit, onSaved }: HabitFormProps) {
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">
       {habit && <input type="hidden" name="id" value={habit.id} />}
+      <TextField
+        label={t("name")}
+        name="name"
+        placeholder={t("example")}
+        autoComplete="off"
+        maxLength={60}
+        required
+        defaultValue={habit?.name}
+      />
       <Fields>
-        <TextField
-          label={t("name")}
-          name="name"
-          placeholder={t("example")}
-          autoComplete="off"
-          maxLength={60}
-          required
-          defaultValue={habit?.name}
-        />
         <SelectField
           label={t("often")}
           name="times"
