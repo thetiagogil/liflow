@@ -343,30 +343,36 @@ export type Database = {
         Row: {
           created_at: string;
           id: string;
+          kind: string;
           module: string | null;
           name: string;
           owner_id: string;
           target_cents: number;
           target_on: string;
+          unit: string;
         };
         ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
+          kind?: string;
           module?: string | null;
           name: string;
           owner_id?: string;
           target_cents: number;
           target_on: string;
+          unit?: string;
         };
         Update: {
           created_at?: string;
           id?: string;
+          kind?: string;
           module?: string | null;
           name?: string;
           owner_id?: string;
           target_cents?: number;
           target_on?: string;
+          unit?: string;
         };
         Relationships: [];
       };

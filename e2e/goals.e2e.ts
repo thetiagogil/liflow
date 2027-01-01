@@ -79,3 +79,62 @@ test("money set aside for a goal is no longer free", async ({
   await expect(page).toHaveURL("/goals");
   await expect(page.getByText("Ainda sem objetivos nem hábitos")).toBeVisible();
 });
+
+test("a goal can count something else, or only be done", async ({
+  page,
+  person,
+  home,
+}) => {
+  void home;
+  const window = page.getByRole("dialog");
+  const add = page
+    .locator("[data-page-top]")
+    .getByRole("button", { name: "Adicionar" });
+  await page.goto("/goals");
+  await add.click();
+  await window.getByText("Número", { exact: true }).click();
+  await window.getByLabel("Nome").fill("Ler mais");
+  await window.getByLabel("Unidade").fill("livros");
+  await window.getByLabel("Quantidade a atingir").fill("muitos");
+  await window.getByLabel("Data limite").fill("2099-12-31");
+  await window.getByRole("button", { name: "Guardar" }).click();
+  await expect(window.getByRole("alert")).toContainText("acima de zero");
+  expect(await findProblems(page)).toEqual([]);
+  await window.getByLabel("Quantidade a atingir").fill("12");
+  await window.getByRole("button", { name: "Guardar" }).click();
+  await expect(window).toHaveCount(0);
+
+  await page.getByRole("link", { name: /^Ler mais/ }).click();
+  await page.getByRole("button", { name: "Registar" }).click();
+  await window.getByLabel("Quantidade (livros)").fill("1,5");
+  await window.getByRole("button", { name: "Guardar" }).click();
+  await expect(window).toHaveCount(0);
+  await expect(page.locator("dd").first()).toHaveText("1,5 livros");
+  await expect(page.getByText("+1,5 livros")).toBeVisible();
+  expect(await findProblems(page)).toEqual([]);
+  await page.getByRole("button", { name: "Editar" }).click();
+  await expect(window.getByLabel("Quantidade a atingir")).toHaveValue("12");
+  await page.keyboard.press("Escape");
+
+  await page.goto("/goals");
+  await add.click();
+  await window.getByText("Só concluir").click();
+  await window.getByLabel("Nome").fill("Maratona");
+  await window.getByLabel("Data limite").fill("2099-12-31");
+  await window.getByRole("button", { name: "Guardar" }).click();
+  await expect(window).toHaveCount(0);
+  await page.getByRole("link", { name: /^Maratona/ }).click();
+  await page.getByRole("checkbox", { name: "Concluído" }).check();
+  await expect(async () => {
+    const { data } = await person.database.from("goal_moves").select("cents");
+    expect(data!.map(({ cents }) => cents).toSorted()).toEqual([100, 150]);
+  }).toPass();
+  expect(await findProblems(page)).toEqual([]);
+
+  await page.goto("/goals");
+  await expect(page.getByText("Concluído")).toBeVisible();
+  expect(await findProblems(page)).toEqual([]);
+  expect(await findBadBoxes(page, 44)).toEqual([]);
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  expect(await findBadBoxes(page, 44)).toEqual([]);
+});

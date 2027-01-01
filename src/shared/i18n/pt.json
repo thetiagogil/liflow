@@ -810,27 +810,20 @@
     },
     "forecast": "Com {amount} por mês",
     "progress": "Progresso",
-    "saved": "Poupado",
     "perMonth": "Necessário por mês",
     "percent": "{percent}%",
-    "ways": {
-      "aside": "Poupar",
-      "back": "Retirar"
-    },
     "amount": "Valor",
     "noAccount": "Regista apenas a poupança. O saldo das contas não muda.",
     "moveDay": "Data",
     "moves": "Histórico",
-    "setAside": "Poupado",
-    "tookBack": "Retirado",
     "emptyTitle": "Ainda sem objetivos nem hábitos",
-    "emptyDetail": "Adiciona o primeiro, por exemplo a entrada para uma casa ou ler três vezes por semana.",
+    "emptyDetail": "Adiciona o primeiro, por exemplo a entrada para uma casa, ler 12 livros ou meditar três vezes por semana.",
     "problems": {
       "name": "Introduz um nome, até 60 caracteres.",
       "amount": "Introduz um valor acima de zero, por exemplo 50.",
       "day": "Escolhe uma data.",
-      "tooMuch": "O valor é superior ao que tens poupado neste objetivo.",
-      "unavailable": "Não foi possível guardar. Tenta novamente mais tarde."
+      "unavailable": "Não foi possível guardar. Tenta novamente mais tarde.",
+      "unit": "Introduz uma unidade, até 20 caracteres, por exemplo livros."
     },
     "habits": {
       "edit": "Editar",
@@ -855,6 +848,37 @@
     "kinds": {
       "goal": "Objetivo",
       "habit": "Hábito"
+    },
+    "counted": "O que conta",
+    "goalKinds": {
+      "money": "Dinheiro",
+      "number": "Número",
+      "done": "Só concluir"
+    },
+    "unit": "Unidade",
+    "unitExample": "livros, km, aulas",
+    "targetNumber": "Quantidade a atingir",
+    "numberExample": "12",
+    "amountOf": "Quantidade ({unit})",
+    "finished": "Concluído",
+    "deleteOther": "O histórico deste objetivo também é apagado.",
+    "counts": {
+      "money": {
+        "reached": "Poupado",
+        "aside": "Poupar",
+        "back": "Retirar",
+        "added": "Poupado",
+        "removed": "Retirado",
+        "tooMuch": "O valor é superior ao que tens poupado neste objetivo."
+      },
+      "number": {
+        "reached": "Feito",
+        "aside": "Registar",
+        "back": "Retirar",
+        "added": "Registado",
+        "removed": "Retirado",
+        "tooMuch": "A quantidade é superior à que está registada neste objetivo."
+      }
     }
   },
   "calendar": {

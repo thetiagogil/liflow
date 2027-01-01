@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { createClient } from "@/platform/supabase/server";
 import type { DatedItem, ModuleColour } from "@/shared/module";
-import { showCents } from "@/shared/utils/money";
+import { showAmount } from "../domain/amount";
 import type { Goal, GoalMove } from "../domain/goal";
 
 /** Every goal, the one with the nearest date first. */
@@ -10,7 +10,7 @@ export async function readGoals(): Promise<Goal[]> {
   const [goals, totals] = await Promise.all([
     supabase
       .from("goals")
-      .select("id, name, module, target_cents, target_on")
+      .select("id, name, module, kind, unit, target_cents, target_on")
       .order("target_on")
       .order("name"),
     supabase.from("goal_totals").select("goal_id, cents"),
@@ -24,9 +24,11 @@ export async function readGoals(): Promise<Goal[]> {
     id: row.id,
     name: row.name,
     module: row.module as ModuleColour | null,
-    targetCents: row.target_cents,
+    kind: row.kind as Goal["kind"],
+    unit: row.unit,
+    target: row.target_cents,
     targetDay: row.target_on,
-    savedCents: saved.get(row.id) ?? 0,
+    reached: saved.get(row.id) ?? 0,
   }));
 }
 
@@ -44,7 +46,7 @@ export async function readGoalMoves(goalId: string): Promise<GoalMove[]> {
 
   return data.map((row) => ({
     id: row.id,
-    cents: row.cents,
+    amount: row.cents,
     day: row.moved_on,
   }));
 }
@@ -58,11 +60,11 @@ export async function readGoalDates(
 
   return goals
     .filter(({ targetDay }) => targetDay >= firstDay && targetDay <= lastDay)
-    .map(({ id, name, targetCents, targetDay }) => ({
-      title: name,
+    .map((goal) => ({
+      title: goal.name,
       detail: t("target"),
-      value: showCents(targetCents),
-      day: targetDay,
-      href: `/goals/${id}`,
+      value: goal.kind === "done" ? undefined : showAmount(goal, goal.target),
+      day: goal.targetDay,
+      href: `/goals/${goal.id}`,
     }));
 }

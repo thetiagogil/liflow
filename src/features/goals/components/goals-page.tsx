@@ -4,7 +4,8 @@ import { CardGrid } from "@/shared/components/card-grid";
 import { EmptyMessage } from "@/shared/components/empty-message";
 import { ListRow } from "@/shared/components/list-row";
 import { PageHeader } from "@/shared/components/page-header";
-import { showCents } from "@/shared/utils/money";
+import { showPeriod } from "@/shared/utils/date";
+import { showAmount } from "../domain/amount";
 import { measureGoal, type Goal } from "../domain/goal";
 import type { Habit } from "../domain/habit";
 import { GoalForecast } from "./goal-forecast";
@@ -55,16 +56,31 @@ export function GoalsPage({ today, goals, habits, modules }: GoalsPageProps) {
 /** How far a goal is, and how it gets there. The whole card opens it. */
 function GoalCard({ goal, today }: { goal: Goal; today: string }) {
   const t = useTranslations("goals");
-  const { ratio, state, perMonthCents } = measureGoal(goal, today);
+  const { ratio, state, perMonth } = measureGoal(goal, today);
+  const card = {
+    title: goal.name,
+    href: `/goals/${goal.id}`,
+    opensWhole: true,
+  };
+
+  if (goal.kind === "done") {
+    return (
+      <Card {...card} value={state === "reached" ? t("finished") : undefined}>
+        <p className={state === "late" ? "text-danger" : "text-muted"}>
+          {t("until", { day: showPeriod(goal.targetDay, goal.targetDay) })}
+        </p>
+      </Card>
+    );
+  }
 
   return (
-    <Card title={goal.name} href={`/goals/${goal.id}`} opensWhole>
+    <Card {...card}>
       <p className="flex flex-wrap items-baseline gap-x-2">
         <span className="text-xl font-semibold">
-          {showCents(goal.savedCents)}
+          {showAmount(goal, goal.reached)}
         </span>
         <span className="text-muted">
-          {t("of", { amount: showCents(goal.targetCents) })}
+          {t("of", { amount: showAmount(goal, goal.target) })}
         </span>
       </p>
       <ul>
@@ -73,7 +89,7 @@ function GoalCard({ goal, today }: { goal: Goal; today: string }) {
           detail={
             state === "going"
               ? undefined
-              : t(`states.${state}`, { amount: showCents(perMonthCents) })
+              : t(`states.${state}`, { amount: showAmount(goal, perMonth) })
           }
           progress={ratio}
         />
@@ -81,7 +97,7 @@ function GoalCard({ goal, today }: { goal: Goal; today: string }) {
       {state === "going" && (
         <>
           <p className="mt-3 text-sm text-muted">
-            {t("forecast", { amount: showCents(perMonthCents) })}
+            {t("forecast", { amount: showAmount(goal, perMonth) })}
           </p>
           <GoalForecast {...{ goal, today }} />
         </>
