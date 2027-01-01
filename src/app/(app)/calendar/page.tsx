@@ -1,6 +1,6 @@
 import { CalendarPage } from "@/features/calendar/components/calendar-page";
 import { readDates } from "@/features/calendar/server/dates";
-import { modules } from "@/features/shell/domain/modules";
+import { readModules } from "@/features/shell/server/modules";
 import { monthEnd, readMonthName, today } from "@/shared/utils/date";
 
 export default async function CalendarRoute({
@@ -13,7 +13,7 @@ export default async function CalendarRoute({
     <CalendarPage
       today={day}
       month={month}
-      items={await readDates(modules, month, monthEnd(month))}
+      items={await readDates(await readModules(), month, monthEnd(month))}
     />
   );
 }

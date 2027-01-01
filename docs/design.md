@@ -45,7 +45,8 @@ Each page answers one question. What doesn't answer it goes on another page.
 | Saúde: Bem-estar     | How have I been feeling?                                     |
 | Saúde: Consultas     | When is my next appointment, and when was the last?          |
 | Saúde: Vacinas       | Which vaccines do I have, and when is the next dose?         |
-| The person's menu    | Account, modules on and off, and export                      |
+| Módulos              | Which parts of the app do I use?                             |
+| The person's menu    | Account, modules, and the way out                            |
 
 ## Components
 
@@ -68,7 +69,7 @@ Each page answers one question. What doesn't answer it goes on another page.
 | `PageHeader`    | The coloured top of a page: its title or its main number, its buttons, a way back to the page it is inside of, and room for figures, a week or a line                                                                                                            |
 | `Card`          | A block of a page: a title and its content. The title can open a page, have a total, or be only for screen readers on a phone. Its buttons are at the end                                                                                                        |
 | `ListRow`       | One line of a list. It can open a page or a window. Can have a circle for to do or done, a box to tick, a picture, columns, a line that fills up, a detail in red, and a button                                                                                  |
-| `TickRow`       | One line of a list that is ticked when it is done. It saves by itself, and says when it fails                                                                                                                                                                    |
+| `TickRow`       | One line of a list that is ticked when it is done. It saves by itself, and says when it fails. Grey when it can't be changed                                                                                                                                     |
 | `Figure`        | A number and what it means, on a coloured top. What to compare it with is below it, or in a window that it opens                                                                                                                                                 |
 | `CardGrid`      | Blocks side by side: two, as many as fit, or rows in two columns. Or one below the other                                                                                                                                                                         |
 | `Figures`       | Holds every `Figure` of a page, side by side while they fit                                                                                                                                                                                                      |

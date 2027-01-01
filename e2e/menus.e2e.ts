@@ -8,6 +8,7 @@ const pages = [
   "/calendar",
   "/goals",
   "/account",
+  "/modules",
   "/finance",
   "/finance/entries",
   "/finance/entries/categories",
@@ -150,6 +151,7 @@ test("the menus work with the keyboard alone", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(page.getByRole("menuitem", { name: "Conta" })).toBeFocused();
   await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
   await expect(
     page.getByRole("menuitem", { name: "Terminar sessão" }),
   ).toBeFocused();
@@ -165,6 +167,7 @@ for (const address of pages) {
     await page.getByRole("button", { name: "Conta de test-" }).click();
     await expect(page.getByRole("menuitem")).toHaveText([
       "Conta",
+      "Módulos",
       "Terminar sessão",
     ]);
     // An open menu floats outside the parts of the page, which is right.

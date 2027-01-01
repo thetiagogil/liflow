@@ -9,12 +9,20 @@ type TickRowProps = {
   title: string;
   detail?: string;
   isDone: boolean;
+  /** Can't be changed now. */
+  disabled?: boolean;
   /** Saves it, and gives whether it worked. */
   onTick: (isDone: boolean) => Promise<boolean>;
 };
 
 /** One line of a list that is ticked when it is done. It saves by itself. */
-export function TickRow({ title, detail, isDone, onTick }: TickRowProps) {
+export function TickRow({
+  title,
+  detail,
+  isDone,
+  disabled,
+  onTick,
+}: TickRowProps) {
   const t = useTranslations("tick");
   const { shown, hasFailed, tick } = useTick(isDone, onTick);
 
@@ -26,6 +34,7 @@ export function TickRow({ title, detail, isDone, onTick }: TickRowProps) {
         label={title}
         detail={detail}
         checked={shown}
+        disabled={disabled}
         onCheckedChange={tick}
       />
       <FormError>{hasFailed ? t("failed") : undefined}</FormError>

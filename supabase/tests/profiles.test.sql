@@ -2,7 +2,7 @@
 begin;
 
 create extension if not exists pgtap with schema extensions;
-select plan(13);
+select plan(17);
 
 insert into auth.users (id, email) values
   ('aaaaaaaa-0000-0000-0000-000000000000', 'first@example.com'),
@@ -11,7 +11,7 @@ insert into auth.users (id, email) values
 select results_eq(
   $$ select name, language, modules from public.profiles
      where id = 'aaaaaaaa-0000-0000-0000-000000000000' $$,
-  $$ values (''::text, 'pt-PT'::text, '{finance}'::text[]) $$,
+  $$ values (''::text, 'pt-PT'::text, '{finance,fitness,health}'::text[]) $$,
   'a new account gets a profile'
 );
 
@@ -32,6 +32,19 @@ select throws_ok(
   $$ update public.profiles set modules = '{unknown}' $$,
   '23514', null,
   'a module that does not exist is refused'
+);
+select public.turn_module('fitness', false);
+select public.turn_module('health', false);
+select results_eq(
+  $$ select modules from public.profiles $$, $$ values ('{finance}'::text[]) $$, 'a module is turned off'
+);
+select throws_ok(
+  $$ select public.turn_module('finance', false) $$, '23514', null, 'but never the last one'
+);
+select public.turn_module('health', true);
+select public.turn_module('health', true);
+select results_eq(
+  $$ select modules from public.profiles $$, $$ values ('{finance,health}'::text[]) $$, 'and it is on only once'
 );
 
 -- The second person.
@@ -61,6 +74,11 @@ select throws_ok(
   $$ insert into public.profiles (id) values (gen_random_uuid()) $$,
   '42501', null,
   'nobody adds a profile'
+);
+
+select results_eq(
+  $$ select modules from public.profiles $$, $$ values ('{finance,fitness,health}'::text[]) $$,
+  'and what the first one turned off is on for the second'
 );
 
 -- Someone who is not logged in.

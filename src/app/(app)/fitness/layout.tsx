@@ -1,4 +1,5 @@
 import type { Viewport } from "next";
+import { requireModule } from "@/features/shell/server/modules";
 import { AgreementPage } from "@/modules/body/agreement/components/agreement-page";
 import { readAgreement } from "@/modules/body/agreement/server/agreement";
 
@@ -9,5 +10,7 @@ export const viewport: Viewport = { themeColor: "#087080" };
 export default async function FitnessLayout({
   children,
 }: LayoutProps<"/fitness">) {
+  await requireModule("fitness");
+
   return (await readAgreement()) ? children : <AgreementPage />;
 }

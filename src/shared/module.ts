@@ -82,6 +82,6 @@ export type AppModule = {
   files?: { name: TextName; detail: TextName; href: string }[];
   /** What it puts in the add window, which opens from every page. */
   AddContent?: () => Promise<ReactNode>;
-  /** A card of its own on the page Conta. */
-  AccountCard?: () => Promise<ReactNode>;
+  /** A card of its own on the page Conta, also when the module is off. */
+  AccountCard?: (props: { on: ModuleColour[] }) => Promise<ReactNode>;
 };
