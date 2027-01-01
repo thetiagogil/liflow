@@ -54,6 +54,7 @@ export function NewPerson({ onAdded, isFirst }: NewPersonProps) {
       <div className="min-w-0 flex-1">
         <TextField
           label={t("name")}
+          layout="above"
           autoComplete="off"
           maxLength={40}
           value={name}

@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
 import { ChoiceField } from "@/shared/components/choice-field";
-import { FormError } from "@/shared/components/form-error";
+import { FormActions } from "@/shared/components/form-actions";
 import { MoneyField } from "@/shared/components/money-field";
 import { SelectField } from "@/shared/components/select-field";
 import { showDay } from "@/shared/utils/date";
@@ -64,6 +64,7 @@ export function BuyForm({ item, choices, expenses, onSaved }: BuyFormProps) {
             <SelectField
               label={t("whichEntry")}
               name="entry"
+              layout="above"
               options={expenses.map(({ id, name, day, cents }) => ({
                 value: id,
                 label: [
@@ -83,12 +84,11 @@ export function BuyForm({ item, choices, expenses, onSaved }: BuyFormProps) {
               name="real"
             />
           )}
-          <FormError>
-            {problem ? t(`problems.${problem}`) : undefined}
-          </FormError>
-          <Button type="submit" size="large" wide disabled={isPending}>
-            {t("save")}
-          </Button>
+          <FormActions error={problem ? t(`problems.${problem}`) : undefined}>
+            <Button type="submit" size="large" wide disabled={isPending}>
+              {t("save")}
+            </Button>
+          </FormActions>
         </form>
       )}
     </div>

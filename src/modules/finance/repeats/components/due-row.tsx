@@ -1,11 +1,12 @@
 "use client";
 
+import { Fields } from "@/shared/components/fields";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { Button } from "@/shared/components/button";
 import { Dialog } from "@/shared/components/dialog";
-import { FormError } from "@/shared/components/form-error";
+import { FormActions } from "@/shared/components/form-actions";
 import { ListRow } from "@/shared/components/list-row";
 import { MoneyField } from "@/shared/components/money-field";
 import { SelectField } from "@/shared/components/select-field";
@@ -54,15 +55,6 @@ export function DueRow({ repeat, accounts, startsOpen }: DueRowProps) {
         onOpenChange={(next) => (next ? setOpen(true) : close())}
       >
         <ConfirmForm {...{ repeat, accounts }} onSaved={close} />
-        <form
-          action={skipRepeat.bind(null, repeat.id, repeat.nextDay)}
-          onSubmit={close}
-          className="mt-3"
-        >
-          <Button type="submit" look="plain" size="large" wide>
-            {t("skip")}
-          </Button>
-        </form>
       </Dialog>
     </>
   );
@@ -78,6 +70,7 @@ function ConfirmForm({
   const [account, setAccount] = useState(repeat.accountId);
   const [day, setDay] = useState(repeat.nextDay);
   const { problem, isPending, submit } = useSave(confirmRepeat, onSaved);
+  const [, startSkipping] = useTransition();
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">
@@ -86,13 +79,14 @@ function ConfirmForm({
       <p className="text-muted">
         {t(repeat.type === "income" ? "cameIn" : "wentOut")}
       </p>
-      <MoneyField
-        label={tEntries("amount")}
-        name="amount"
-        required
-        defaultCents={repeat.cents}
-      />
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-5">
+      <Fields>
+        <MoneyField
+          label={tEntries("amount")}
+          name="amount"
+          required
+          defaultCents={repeat.cents}
+        />
+
         <SelectField
           label={tEntries("account")}
           name="account"
@@ -112,11 +106,23 @@ function ConfirmForm({
           value={day}
           onValueChange={setDay}
         />
-      </div>
-      <FormError>{problem ? t(`problems.${problem}`) : undefined}</FormError>
-      <Button type="submit" size="large" wide disabled={isPending}>
-        {t("confirm")}
-      </Button>
+      </Fields>
+      <FormActions error={problem ? t(`problems.${problem}`) : undefined}>
+        <Button type="submit" size="large" wide disabled={isPending}>
+          {t("confirm")}
+        </Button>
+        <Button
+          look="plain"
+          wide
+          disabled={isPending}
+          onClick={() => {
+            onSaved();
+            startSkipping(() => skipRepeat(repeat.id, repeat.nextDay));
+          }}
+        >
+          {t("skip")}
+        </Button>
+      </FormActions>
     </form>
   );
 }

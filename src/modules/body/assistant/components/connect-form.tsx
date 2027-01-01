@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
 import { CheckboxField } from "@/shared/components/checkbox-field";
-import { FormError } from "@/shared/components/form-error";
+import { FormActions } from "@/shared/components/form-actions";
 import { useSave } from "@/shared/utils/use-save";
 import { connect } from "../actions/connection";
 import { AbilityFields } from "./ability-fields";
@@ -39,10 +39,11 @@ export function ConnectForm({ onConnected }: ConnectFormProps) {
         checked={isAgreed}
         onCheckedChange={setIsAgreed}
       />
-      <FormError>{problem ? t(`problems.${problem}`) : undefined}</FormError>
-      <Button type="submit" size="large" wide disabled={isPending}>
-        {t("continue")}
-      </Button>
+      <FormActions error={problem ? t(`problems.${problem}`) : undefined}>
+        <Button type="submit" size="large" wide disabled={isPending}>
+          {t("continue")}
+        </Button>
+      </FormActions>
     </form>
   );
 }

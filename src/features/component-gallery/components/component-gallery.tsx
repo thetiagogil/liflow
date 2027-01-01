@@ -102,6 +102,7 @@ export function ComponentGallery() {
           <Button>Guardar</Button>
           <Button look="soft">Editar</Button>
           <Button look="danger">Apagar conta</Button>
+          <Button look="dangerMain">Apagar</Button>
           <Button look="plain">Cancelar</Button>
           <Button look="soft" href="/components">
             Abrir página

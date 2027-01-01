@@ -1,18 +1,18 @@
 "use client";
 
+import { Fields } from "@/shared/components/fields";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
-import { ConfirmButton } from "@/shared/components/confirm-button";
 import { Dialog } from "@/shared/components/dialog";
-import { FormError } from "@/shared/components/form-error";
+import { FormActions } from "@/shared/components/form-actions";
 import { MoneyField } from "@/shared/components/money-field";
 import { SelectField } from "@/shared/components/select-field";
 import { TextField } from "@/shared/components/text-field";
 import { useSave } from "@/shared/utils/use-save";
 import { NewPerson } from "../../people/components/new-person";
 import type { Person } from "../../people/domain/person";
-import { deleteItem, saveItem } from "../actions/lists";
+import { saveItem } from "../actions/lists";
 import type { List, ListItem } from "../domain/list";
 
 type AddItemProps = { list: List; people: Person[] };
@@ -52,10 +52,10 @@ export function ItemForm({ list, people, item, onSaved }: ItemFormProps) {
   );
 
   return (
-    <div className="flex flex-col gap-5">
-      <form onSubmit={submit} className="flex flex-col gap-5">
-        <input type="hidden" name="list" value={list.id} />
-        {item && <input type="hidden" name="id" value={item.id} />}
+    <form onSubmit={submit} className="flex flex-col gap-5">
+      <input type="hidden" name="list" value={list.id} />
+      {item && <input type="hidden" name="id" value={item.id} />}
+      <Fields>
         <TextField
           label={t("itemName")}
           name="name"
@@ -95,27 +95,17 @@ export function ItemForm({ list, people, item, onSaved }: ItemFormProps) {
             defaultCents={item.realCents ?? undefined}
           />
         )}
-        <FormError>{problem ? t(`problems.${problem}`) : undefined}</FormError>
+      </Fields>
+      {item?.entryId && (
+        <Button look="soft" wide href={`/finance/entries/${item.entryId}`}>
+          {t("openEntry")}
+        </Button>
+      )}
+      <FormActions error={problem ? t(`problems.${problem}`) : undefined}>
         <Button type="submit" size="large" wide disabled={isPending}>
           {t("save")}
         </Button>
-      </form>
-      {item && (
-        <div className="flex flex-wrap gap-3">
-          {item.entryId && (
-            <Button look="soft" href={`/finance/entries/${item.entryId}`}>
-              {t("openEntry")}
-            </Button>
-          )}
-          <ConfirmButton
-            title={t("deleteItemTitle")}
-            detail={t("deleteItemDetail")}
-            onConfirm={() => deleteItem(item.id)}
-          >
-            {t("delete")}
-          </ConfirmButton>
-        </div>
-      )}
-    </div>
+      </FormActions>
+    </form>
   );
 }

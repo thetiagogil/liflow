@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
-import { useCloseDialog } from "@/shared/components/dialog";
+import { useCloseDialog } from "@/shared/components/dialog-context";
 import { OneLine } from "../../one-line/components/one-line";
 import type { PastEntry } from "../../one-line/domain/read-line";
 import type { EntryChoices } from "../domain/choices";

@@ -1,10 +1,11 @@
 "use client";
 
+import { Fields } from "@/shared/components/fields";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
 import { Dialog } from "@/shared/components/dialog";
-import { FormError } from "@/shared/components/form-error";
+import { FormActions } from "@/shared/components/form-actions";
 import { MoneyField } from "@/shared/components/money-field";
 import { SelectField } from "@/shared/components/select-field";
 import { TextField } from "@/shared/components/text-field";
@@ -52,40 +53,43 @@ function AccountForm({
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">
       {account && <input type="hidden" name="id" value={account.id} />}
-      <TextField
-        label={t("name")}
-        name="name"
-        autoComplete="off"
-        maxLength={60}
-        required
-        value={name}
-        onValueChange={setName}
-      />
-      {account ? (
-        <input type="hidden" name="kind" value={kind} />
-      ) : (
-        <SelectField
-          label={t("kind")}
-          name="kind"
-          options={accountKinds.map((value) => ({
-            value,
-            label: t(`kinds.${value}`),
-          }))}
-          value={kind}
-          onValueChange={setKind}
+      <Fields>
+        <TextField
+          label={t("name")}
+          name="name"
+          autoComplete="off"
+          maxLength={60}
+          required
+          value={name}
+          onValueChange={setName}
         />
-      )}
-      <MoneyField
-        label={t("starting")}
-        name="starting"
-        canBeNegative
-        hint={t("startingHint")}
-        defaultCents={account?.startingCents}
-      />
-      <FormError>{problem ? t(`problems.${problem}`) : undefined}</FormError>
-      <Button type="submit" size="large" wide disabled={isPending}>
-        {t("save")}
-      </Button>
+        {account ? (
+          <input type="hidden" name="kind" value={kind} />
+        ) : (
+          <SelectField
+            label={t("kind")}
+            name="kind"
+            options={accountKinds.map((value) => ({
+              value,
+              label: t(`kinds.${value}`),
+            }))}
+            value={kind}
+            onValueChange={setKind}
+          />
+        )}
+        <MoneyField
+          label={t("starting")}
+          name="starting"
+          canBeNegative
+          hint={t("startingHint")}
+          defaultCents={account?.startingCents}
+        />
+      </Fields>
+      <FormActions error={problem ? t(`problems.${problem}`) : undefined}>
+        <Button type="submit" size="large" wide disabled={isPending}>
+          {t("save")}
+        </Button>
+      </FormActions>
     </form>
   );
 }

@@ -3,19 +3,16 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { useTranslations } from "next-intl";
 import {
-  createContext,
-  useContext,
+  useEffect,
+  useRef,
+  useState,
   type ReactNode,
   type RefObject,
 } from "react";
 import { Button } from "./button";
-
-const CloseDialog = createContext(() => {});
-
-/** Closes the window this is in. For content that comes from elsewhere. */
-export function useCloseDialog() {
-  return useContext(CloseDialog);
-}
+import { DialogContext, type Removal } from "./dialog-context";
+import { FieldLayoutContext } from "./field-frame";
+import { Question } from "./question";
 
 type DialogProps = {
   title: string;
@@ -23,21 +20,52 @@ type DialogProps = {
   onOpenChange: (open: boolean) => void;
   /** The part the cursor starts in, when it is not the first one. */
   startsIn?: RefObject<HTMLElement | null>;
+  /** What its red button does. The button is in the `FormActions` inside. */
+  removal?: Removal;
   children: ReactNode;
 };
 
-/** A window over the page: from the bottom on a phone, centred on a computer. */
+/**
+ * A window over the page: from the bottom on a phone, centred on a computer.
+ * Its title and the buttons of its form stay in sight while the rest scrolls.
+ */
 export function Dialog({
   title,
   open,
   onOpenChange,
   startsIn,
+  removal,
   children,
 }: DialogProps) {
   const t = useTranslations("dialog");
+  const [isAsking, setIsAsking] = useState(false);
+  // Where the cursor was before the question, to go back to it.
+  const asker = useRef<Element>(null);
+  const question = open && isAsking ? removal : undefined;
+
+  // The next time, it starts on the form again.
+  if (!open && isAsking) setIsAsking(false);
+
+  useEffect(() => {
+    if (isAsking || !(asker.current instanceof HTMLElement)) return;
+    asker.current.focus();
+    asker.current = null;
+  }, [isAsking]);
+
+  function ask() {
+    asker.current = document.activeElement;
+    setIsAsking(true);
+  }
 
   return (
-    <BaseDialog.Root open={open} onOpenChange={onOpenChange}>
+    <BaseDialog.Root
+      open={open}
+      onOpenChange={(next) => {
+        // From the question, the first step out is back to the form.
+        if (!next && question) setIsAsking(false);
+        else onOpenChange(next);
+      }}
+    >
       <BaseDialog.Portal>
         <BaseDialog.Backdrop className="fixed inset-0 bg-ink/25 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0" />
         <BaseDialog.Viewport className="fixed inset-0 flex items-end justify-center md:items-center md:p-4">
@@ -51,27 +79,64 @@ export function Dialog({
               true
             }
             className={[
-              "relative max-h-[90dvh] w-full overflow-y-auto rounded-t-xl bg-surface px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] transition duration-200",
+              "relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-xl bg-surface transition duration-200",
+              "[--window-end:max(1.5rem,env(safe-area-inset-bottom))] [--window-side:1.5rem] md:[--window-end:2rem] md:[--window-side:2rem]",
               "data-ending-style:translate-y-full data-starting-style:translate-y-full",
-              "md:max-w-md md:rounded-xl md:px-8 md:pt-8 md:data-ending-style:translate-y-2 md:data-ending-style:opacity-0 md:data-starting-style:translate-y-2 md:data-starting-style:opacity-0",
+              "md:max-w-120 md:rounded-xl md:data-ending-style:translate-y-2 md:data-ending-style:opacity-0 md:data-starting-style:translate-y-2 md:data-starting-style:opacity-0",
             ].join(" ")}
           >
-            <BaseDialog.Title className="mb-5 pr-12 text-lg font-semibold">
-              {title}
+            <BaseDialog.Title
+              className={`shrink-0 pt-7 pb-4 text-lg font-semibold md:pt-8 ${question ? "pr-(--window-side) pl-18 md:pl-20" : "pr-18 pl-(--window-side)"}`}
+            >
+              {question?.title ?? title}
             </BaseDialog.Title>
-            <CloseDialog value={() => onOpenChange(false)}>
-              {children}
-            </CloseDialog>
+            <DialogContext
+              value={{ close: () => onOpenChange(false), removal, ask }}
+            >
+              <FieldLayoutContext value="row">
+                <div
+                  // It keeps what was typed while the question is open.
+                  hidden={Boolean(question)}
+                  // What gets the cursor never ends up behind the buttons.
+                  className="min-h-0 scroll-pb-28 overflow-y-auto px-(--window-side) pb-(--window-end)"
+                >
+                  {children}
+                </div>
+              </FieldLayoutContext>
+            </DialogContext>
+            {question && (
+              <div className="min-h-0 overflow-y-auto px-(--window-side) pb-(--window-end)">
+                <Question
+                  detail={question.detail}
+                  yes={question.label}
+                  onConfirm={question.onConfirm}
+                  onCancel={() => setIsAsking(false)}
+                />
+              </div>
+            )}
             {/* Last, so that opening the window puts the cursor on its content. */}
-            <div className="absolute top-4 right-4 md:top-6 md:right-6">
-              <Button
-                look="plain"
-                icon="close"
-                iconOnly
-                onClick={() => onOpenChange(false)}
-              >
-                {t("close")}
-              </Button>
+            <div
+              className={`absolute top-4 md:top-5 ${question ? "left-4 md:left-5" : "right-4 md:right-5"}`}
+            >
+              {question ? (
+                <Button
+                  look="soft"
+                  icon="back"
+                  iconOnly
+                  onClick={() => setIsAsking(false)}
+                >
+                  {t("back")}
+                </Button>
+              ) : (
+                <Button
+                  look="soft"
+                  icon="close"
+                  iconOnly
+                  onClick={() => onOpenChange(false)}
+                >
+                  {t("close")}
+                </Button>
+              )}
             </div>
           </BaseDialog.Popup>
         </BaseDialog.Viewport>

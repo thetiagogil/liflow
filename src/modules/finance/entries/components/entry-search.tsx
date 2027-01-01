@@ -1,10 +1,12 @@
 "use client";
 
+import { Fields } from "@/shared/components/fields";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
 import { Dialog } from "@/shared/components/dialog";
+import { FormActions } from "@/shared/components/form-actions";
 import { SelectField } from "@/shared/components/select-field";
 import { TextField } from "@/shared/components/text-field";
 import type { Account } from "../../accounts/domain/account";
@@ -88,10 +90,14 @@ export function EntrySearch({
             setOpen(false);
           }}
         >
-          <FilterFields {...{ filters, accounts, categories }} />
-          <Button type="submit" size="large" wide>
-            {t("showResults")}
-          </Button>
+          <Fields>
+            <FilterFields {...{ filters, accounts, categories }} />
+          </Fields>
+          <FormActions>
+            <Button type="submit" size="large" wide>
+              {t("showResults")}
+            </Button>
+          </FormActions>
         </form>
       </Dialog>
     </div>
@@ -144,20 +150,19 @@ function FilterFields({ filters, accounts, categories }: EntrySearchProps) {
         value={account}
         onValueChange={setAccount}
       />
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-5">
-        <TextField
-          label={t("fromDay")}
-          name="from"
-          type="date"
-          defaultValue={filters.from}
-        />
-        <TextField
-          label={t("toDay")}
-          name="to"
-          type="date"
-          defaultValue={filters.to}
-        />
-      </div>
+
+      <TextField
+        label={t("fromDay")}
+        name="from"
+        type="date"
+        defaultValue={filters.from}
+      />
+      <TextField
+        label={t("toDay")}
+        name="to"
+        type="date"
+        defaultValue={filters.to}
+      />
     </>
   );
 }

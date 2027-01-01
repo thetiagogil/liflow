@@ -1,11 +1,12 @@
 "use client";
 
+import { Fields } from "@/shared/components/fields";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
 import { CheckboxField } from "@/shared/components/checkbox-field";
 import { Dialog } from "@/shared/components/dialog";
-import { FormError } from "@/shared/components/form-error";
+import { FormActions } from "@/shared/components/form-actions";
 import { ListRow } from "@/shared/components/list-row";
 import { TextField } from "@/shared/components/text-field";
 import { useSave } from "@/shared/utils/use-save";
@@ -63,27 +64,30 @@ function PersonForm({
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">
       {person && <input type="hidden" name="id" value={person.id} />}
-      <TextField
-        label={t("name")}
-        name="name"
-        autoComplete="off"
-        maxLength={40}
-        required
-        value={name}
-        onValueChange={setName}
-      />
-      {person && (
-        <CheckboxField
-          label={t("hide")}
-          name="isHidden"
-          checked={isHidden}
-          onCheckedChange={setIsHidden}
+      <Fields>
+        <TextField
+          label={t("name")}
+          name="name"
+          autoComplete="off"
+          maxLength={40}
+          required
+          value={name}
+          onValueChange={setName}
         />
-      )}
-      <FormError>{problem ? t(`problems.${problem}`) : undefined}</FormError>
-      <Button type="submit" size="large" wide disabled={isPending}>
-        {t("save")}
-      </Button>
+        {person && (
+          <CheckboxField
+            label={t("hide")}
+            name="isHidden"
+            checked={isHidden}
+            onCheckedChange={setIsHidden}
+          />
+        )}
+      </Fields>
+      <FormActions error={problem ? t(`problems.${problem}`) : undefined}>
+        <Button type="submit" size="large" wide disabled={isPending}>
+          {t("save")}
+        </Button>
+      </FormActions>
     </form>
   );
 }

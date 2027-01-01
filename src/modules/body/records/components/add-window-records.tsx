@@ -5,7 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
 import { ChoiceField } from "@/shared/components/choice-field";
-import { useCloseDialog } from "@/shared/components/dialog";
+import { useCloseDialog } from "@/shared/components/dialog-context";
 import { readDayName, today } from "@/shared/utils/date";
 import { CareForm } from "../../care/components/care-form";
 import { careKinds, type CareKind } from "../../care/domain/care";
@@ -32,6 +32,11 @@ export function AddWindowRecords({ page, kinds }: AddWindowRecordsProps) {
   const openDay = useSearchParams().get("day");
   // On the page of an earlier day, that is the day to add to.
   const day = usePathname() === page ? readDayName(openDay, today()) : today();
+  const goToDay = (
+    <Button look="soft" wide href={page} onClick={close}>
+      {t("goToDay")}
+    </Button>
+  );
 
   return (
     <div className="flex flex-col gap-5">
@@ -51,13 +56,14 @@ export function AddWindowRecords({ page, kinds }: AddWindowRecordsProps) {
       )}
       {chosen &&
         (isCare(chosen) ? (
-          <CareForm key={chosen} kind={chosen} onSaved={close} />
+          <CareForm key={chosen} kind={chosen} onSaved={close}>
+            {goToDay}
+          </CareForm>
         ) : (
-          <RecordForm key={chosen} kind={chosen} day={day} onSaved={close} />
+          <RecordForm key={chosen} kind={chosen} day={day} onSaved={close}>
+            {goToDay}
+          </RecordForm>
         ))}
-      <Button look="soft" wide href={page} onClick={close}>
-        {t("goToDay")}
-      </Button>
     </div>
   );
 }

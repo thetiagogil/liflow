@@ -6,7 +6,7 @@ import { Button } from "@/shared/components/button";
 import { CheckboxField } from "@/shared/components/checkbox-field";
 import { Dialog } from "@/shared/components/dialog";
 import { EmptyMessage } from "@/shared/components/empty-message";
-import { FormError } from "@/shared/components/form-error";
+import { FormActions } from "@/shared/components/form-actions";
 import { PageHeader } from "@/shared/components/page-header";
 import { useSave } from "@/shared/utils/use-save";
 import { agree } from "../actions/agreement";
@@ -60,12 +60,13 @@ function AgreementForm() {
         checked={isAgreed}
         onCheckedChange={setIsAgreed}
       />
-      <FormError>
-        {problem ? t(`agreement.problems.${problem}`) : undefined}
-      </FormError>
-      <Button type="submit" size="large" wide disabled={isPending}>
-        {t("agreement.start")}
-      </Button>
+      <FormActions
+        error={problem ? t(`agreement.problems.${problem}`) : undefined}
+      >
+        <Button type="submit" size="large" wide disabled={isPending}>
+          {t("agreement.start")}
+        </Button>
+      </FormActions>
     </form>
   );
 }

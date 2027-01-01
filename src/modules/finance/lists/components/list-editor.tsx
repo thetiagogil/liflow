@@ -1,11 +1,12 @@
 "use client";
 
+import { Fields } from "@/shared/components/fields";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
 import { ChoiceField } from "@/shared/components/choice-field";
 import { Dialog } from "@/shared/components/dialog";
-import { FormError } from "@/shared/components/form-error";
+import { FormActions } from "@/shared/components/form-actions";
 import { MoneyField } from "@/shared/components/money-field";
 import { SelectField } from "@/shared/components/select-field";
 import { TextField } from "@/shared/components/text-field";
@@ -70,31 +71,31 @@ function ListForm({ list, onSaved }: { list?: List; onSaved: () => void }) {
           onValueChange={setKind}
         />
       )}
-      {kind === "gifts" ? (
-        <SelectField
-          label={t("year")}
-          name="year"
-          options={[...years].sort().map((one) => ({
-            value: String(one),
-            label: String(one),
-          }))}
-          value={year}
-          onValueChange={setYear}
-        />
-      ) : (
-        <TextField
-          label={t("name")}
-          name="name"
-          autoComplete="off"
-          maxLength={60}
-          required
-          value={name}
-          onValueChange={setName}
-        />
-      )}
-      {kind === "trip" ? (
-        <>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-5">
+      <Fields>
+        {kind === "gifts" ? (
+          <SelectField
+            label={t("year")}
+            name="year"
+            options={[...years].sort().map((one) => ({
+              value: String(one),
+              label: String(one),
+            }))}
+            value={year}
+            onValueChange={setYear}
+          />
+        ) : (
+          <TextField
+            label={t("name")}
+            name="name"
+            autoComplete="off"
+            maxLength={60}
+            required
+            value={name}
+            onValueChange={setName}
+          />
+        )}
+        {kind === "trip" ? (
+          <>
             <TextField
               label={t("firstDay")}
               name="day"
@@ -111,26 +112,28 @@ function ListForm({ list, onSaved }: { list?: List; onSaved: () => void }) {
               value={lastDay}
               onValueChange={setLastDay}
             />
-          </div>
-          <MoneyField
-            label={t("budget")}
-            name="budget"
-            defaultCents={list?.trip?.budgetCents ?? undefined}
+
+            <MoneyField
+              label={t("budget")}
+              name="budget"
+              defaultCents={list?.trip?.budgetCents ?? undefined}
+            />
+          </>
+        ) : (
+          <TextField
+            label={t("day")}
+            name="day"
+            type="date"
+            value={day}
+            onValueChange={setDay}
           />
-        </>
-      ) : (
-        <TextField
-          label={t("day")}
-          name="day"
-          type="date"
-          value={day}
-          onValueChange={setDay}
-        />
-      )}
-      <FormError>{problem ? t(`problems.${problem}`) : undefined}</FormError>
-      <Button type="submit" size="large" wide disabled={isPending}>
-        {t("save")}
-      </Button>
+        )}
+      </Fields>
+      <FormActions error={problem ? t(`problems.${problem}`) : undefined}>
+        <Button type="submit" size="large" wide disabled={isPending}>
+          {t("save")}
+        </Button>
+      </FormActions>
     </form>
   );
 }

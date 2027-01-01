@@ -38,6 +38,7 @@ export function OneLine({ choices, past, onRead }: OneLineProps) {
     >
       <TextField
         label={t("label")}
+        layout="above"
         placeholder={t("example")}
         autoComplete="off"
         maxLength={200}

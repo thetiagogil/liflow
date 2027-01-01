@@ -165,12 +165,12 @@ test("adding works with the keyboard, large text and a screen reader", async ({
   const window = page.getByRole("dialog");
   await expect(window.getByLabel("Registo rápido")).toBeFocused();
   await page.keyboard.press("Tab");
+  await page.keyboard.press("ArrowRight");
+  await expect(window.getByLabel("Receita")).toBeChecked();
+  await page.keyboard.press("Tab");
   await expect(window.getByLabel("Valor")).toBeFocused();
   expect(await findProblems(page)).toEqual([]);
   await page.keyboard.type("5");
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("ArrowRight");
-  await expect(window.getByLabel("Receita")).toBeChecked();
   await page.keyboard.press("Enter");
   await expect(window).toHaveCount(0);
   await expect(page.getByRole("link", { name: /\+5,00 €/ })).toBeVisible();

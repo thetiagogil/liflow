@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { Button } from "./button";
 import { Dialog } from "./dialog";
+import { Question } from "./question";
 
 type ConfirmButtonProps = {
   children: string;
@@ -20,7 +21,6 @@ export function ConfirmButton({
   onConfirm,
 }: ConfirmButtonProps) {
   const [open, setOpen] = useState(false);
-  const [isPending, startTransition] = useTransition();
 
   return (
     <>
@@ -28,16 +28,11 @@ export function ConfirmButton({
         {children}
       </Button>
       <Dialog title={title} open={open} onOpenChange={setOpen}>
-        <p className="mb-6 text-muted">{detail}</p>
-        <Button
-          look="danger"
-          size="large"
-          wide
-          disabled={isPending}
-          onClick={() => startTransition(onConfirm)}
-        >
-          {children}
-        </Button>
+        <Question
+          {...{ detail, onConfirm }}
+          yes={children}
+          onCancel={() => setOpen(false)}
+        />
       </Dialog>
     </>
   );

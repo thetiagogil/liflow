@@ -6,7 +6,7 @@ import { Button } from "@/shared/components/button";
 import { CheckboxField } from "@/shared/components/checkbox-field";
 import { ChoiceField } from "@/shared/components/choice-field";
 import { Dialog } from "@/shared/components/dialog";
-import { FormError } from "@/shared/components/form-error";
+import { FormActions } from "@/shared/components/form-actions";
 import { ListRow } from "@/shared/components/list-row";
 import { Tile } from "@/shared/components/tile";
 import { TextField } from "@/shared/components/text-field";
@@ -99,10 +99,11 @@ function CategoryForm({
           onValueChange={setKind}
         />
       )}
-      <FormError>{problem ? t(`problems.${problem}`) : undefined}</FormError>
-      <Button type="submit" size="large" wide disabled={isPending}>
-        {t("save")}
-      </Button>
+      <FormActions error={problem ? t(`problems.${problem}`) : undefined}>
+        <Button type="submit" size="large" wide disabled={isPending}>
+          {t("save")}
+        </Button>
+      </FormActions>
     </form>
   );
 }
