@@ -12,5 +12,5 @@ export default async function HealthLayout({
 }: LayoutProps<"/health">) {
   await requireModule("health");
 
-  return (await readAgreement()) ? children : <AgreementPage />;
+  return (await readAgreement()) ? children : <AgreementPage module="health" />;
 }
