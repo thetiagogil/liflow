@@ -1,5 +1,6 @@
 import type { AppModule } from "@/shared/module";
 import { readHiddenPages } from "./agreement/server/agreement";
+import { readStart } from "./agreement/server/start";
 import { loadCareDates } from "./care/server/dates";
 import { BodyAccountCards } from "./home/components/account-cards";
 import { loadFitness, loadHealth } from "./home/server/home";
@@ -35,6 +36,7 @@ export const fitness: AppModule = {
     },
   ],
   readHiddenPages,
+  readStart: () => readStart("fitness"),
   loadHome: loadFitness,
   AddContent: AddFitnessContent,
   // One card for the health data of the two.
@@ -60,6 +62,7 @@ export const health: AppModule = {
     },
   ],
   readHiddenPages,
+  readStart: () => readStart("health"),
   loadHome: loadHealth,
   loadDates: loadCareDates,
   AddContent: AddHealthContent,

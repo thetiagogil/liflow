@@ -73,6 +73,9 @@ export type DatedItem = HomeItem & {
   href: string;
 };
 
+/** What a module asks in a window before it opens. Already translated. */
+export type ModuleStart = { title: string; content: ReactNode };
+
 /** What a module tells the app about itself. See docs/architecture.md. */
 export type AppModule = {
   name: TextName;
@@ -82,6 +85,8 @@ export type AppModule = {
   pages: [ModulePage, ...ModulePage[]];
   /** The addresses of pages this person turned off. Never the first one. */
   readHiddenPages?: () => Promise<string[]>;
+  /** What it has to ask before its pages open, or null when it can open. */
+  readStart?: () => Promise<ModuleStart | null>;
   loadHome: () => Promise<ModuleHome>;
   /** What it has between two days, for the calendar. */
   loadDates?: (firstDay: string, lastDay: string) => Promise<DatedItem[]>;
