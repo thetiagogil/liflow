@@ -38,10 +38,12 @@
       "title": "O teu dia aparece aqui",
       "detail": "O que falta registar, o que já registaste hoje e o que vem a seguir."
     },
-    "plan": "Plano de hoje",
+    "plan": "Plano",
     "planDone": "{done} de {all}",
+    "progress": "{done} de {all} feitos",
     "habits": "Hábitos",
-    "habitDone": "{done} de {times} esta semana"
+    "habitDone": "{done} de {times} esta semana",
+    "loggedLine": "Registado hoje: {items}"
   },
   "finance": {
     "name": "Finanças",
@@ -118,6 +120,8 @@
     "entries": {
       "title": "Movimentos",
       "all": "Todos os movimentos",
+      "one": "Movimento",
+      "byDay": "Por dia",
       "future": "{day}, ainda fora do saldo",
       "emptyTitle": "Ainda sem movimentos",
       "emptyDetail": "Regista a primeira despesa ou receita no botão Adicionar.",
@@ -473,7 +477,10 @@
       "start": "Continuar",
       "agreedOn": "Consentimento dado: {day}.",
       "notYet": "Ainda não deste o teu consentimento, por isso não existem dados guardados.",
-      "open": { "fitness": "Abrir o Fitness", "health": "Abrir a Saúde" },
+      "open": {
+        "fitness": "Abrir o Fitness",
+        "health": "Abrir a Saúde"
+      },
       "takeBack": "Retirar consentimento",
       "takeBackTitle": "Retirar o consentimento?",
       "takeBackDetail": "Todos os registos do Fitness e da Saúde são apagados definitivamente. Se quiseres uma cópia, exporta-a primeiro.",
@@ -635,11 +642,11 @@
       "nothing": "Ainda sem registos esta semana.",
       "log": "Registar",
       "meals": "{count, plural, one {# refeição} other {# refeições}}",
-      "weight": "peso médio desta semana",
+      "weight": "peso médio",
       "workouts": "{count, plural, one {treino esta semana} other {treinos esta semana}}",
       "fitnessToLog": "Registo de Fitness",
       "healthToLog": "Registo de Saúde",
-      "sleep": "sono médio desta semana"
+      "sleep": "sono médio"
     },
     "plan": {
       "title": "Plano",
@@ -806,14 +813,13 @@
     "delete": "Apagar",
     "deleteTitle": "Apagar o objetivo?",
     "deleteDetail": "O valor poupado para este objetivo também é apagado. As contas não são alteradas.",
-    "of": "de {amount}",
     "until": "Até {day}",
     "states": {
       "going": "{amount} por mês",
       "reached": "atingido",
       "late": "prazo ultrapassado, faltam {amount}"
     },
-    "forecast": "Com {amount} por mês",
+    "forecast": "Previsão",
     "progress": "Progresso",
     "perMonth": "Necessário por mês",
     "percent": "{percent}%",
@@ -821,8 +827,8 @@
     "noAccount": "Regista apenas a poupança. O saldo das contas não muda.",
     "moveDay": "Data",
     "moves": "Histórico",
-    "emptyTitle": "Ainda sem objetivos nem hábitos",
-    "emptyDetail": "Adiciona o primeiro, por exemplo a entrada para uma casa, ler 12 livros ou meditar três vezes por semana.",
+    "emptyTitle": "Ainda sem objetivos",
+    "emptyDetail": "Adiciona o primeiro, por exemplo a entrada para uma casa ou ler 12 livros.",
     "problems": {
       "name": "Introduz um nome, até 60 caracteres.",
       "amount": "Introduz um valor acima de zero, por exemplo 50.",
@@ -831,6 +837,7 @@
       "unit": "Introduz uma unidade, até 20 caracteres, por exemplo livros."
     },
     "habits": {
+      "title": "Hábitos",
       "edit": "Editar",
       "editTitle": "Editar hábito",
       "name": "Hábito",
@@ -846,14 +853,13 @@
       "problems": {
         "name": "Introduz um nome, até 60 caracteres.",
         "unavailable": "Não foi possível guardar. Tenta novamente mais tarde."
-      }
+      },
+      "add": "Adicionar",
+      "addTitle": "Adicionar hábito",
+      "emptyTitle": "Ainda sem hábitos",
+      "emptyDetail": "Adiciona o primeiro, por exemplo meditar três vezes por semana."
     },
-    "addTitle": "Adicionar objetivo ou hábito",
-    "kind": "Tipo",
-    "kinds": {
-      "goal": "Objetivo",
-      "habit": "Hábito"
-    },
+    "addTitle": "Adicionar objetivo",
     "counted": "O que conta",
     "goalKinds": {
       "money": "Dinheiro",
@@ -884,7 +890,8 @@
         "removed": "Retirado",
         "tooMuch": "A quantidade é superior à que está registada neste objetivo."
       }
-    }
+    },
+    "part": "{reached} de {target}"
   },
   "calendar": {
     "title": "Calendário",

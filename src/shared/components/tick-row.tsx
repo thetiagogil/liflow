@@ -28,7 +28,7 @@ export function TickRow({
 
   return (
     // As tall as the other rows, and all of it can be pressed.
-    <li className="grid min-h-15 items-center">
+    <li className="grid min-h-15 items-center border-line not-first:border-t">
       <CheckboxField
         name="done"
         label={title}

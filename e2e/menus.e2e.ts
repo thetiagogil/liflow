@@ -7,6 +7,7 @@ const pages = [
   "/",
   "/calendar",
   "/goals",
+  "/habits",
   "/account",
   "/modules",
   "/finance",
@@ -34,8 +35,8 @@ test("Início shows the day, and says when there is nothing yet", async ({
   await expect(
     page.getByText(/^\p{Lu}\p{Ll}+, \d+ de \p{Ll}+$/u),
   ).toBeVisible();
-  for (const name of ["Registado hoje", "A seguir"]) {
-    await expect(page.getByRole("heading", { name })).toHaveCount(0);
+  for (const text of [/^Registado hoje/, "A seguir"]) {
+    await expect(page.getByText(text, { exact: true })).toHaveCount(0);
   }
 });
 
@@ -75,7 +76,15 @@ test("finance opens from Início with its own menu and colour", async ({
   await expect(mainMenu.getByRole("link")).toHaveText(
     isPhone
       ? ["Início", "Calendário", "Objetivos"]
-      : ["Início", "Calendário", "Objetivos", "Finanças", "Fitness", "Saúde"],
+      : [
+          "Início",
+          "Calendário",
+          "Objetivos",
+          "Hábitos",
+          "Finanças",
+          "Fitness",
+          "Saúde",
+        ],
   );
 
   // The page stays where it is when the menu changes.
@@ -92,8 +101,9 @@ test("the bar of a phone keeps the other pages one tap away", async ({ page }, {
 }) => {
   test.skip(project.name !== "phone");
   const window = page.getByRole("dialog");
-  await page.getByRole("button", { name: "Módulos" }).click();
+  await page.getByRole("button", { name: "Mais" }).click();
   await expect(window.getByRole("link")).toHaveText([
+    "Hábitos",
     "Finanças",
     "Fitness",
     "Saúde",

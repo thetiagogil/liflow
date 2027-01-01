@@ -147,8 +147,8 @@ test("a day is saved while it is filled in", async ({ page, person, home }) => {
     .throwOnError();
   await page.reload();
   await expect(toLog).toHaveCount(0);
-  await expect(page.getByText("peso médio desta semana")).toBeVisible();
-  await expect(page.getByText("sono médio desta semana")).toBeVisible();
+  await expect(page.getByText("peso médio")).toBeVisible();
+  await expect(page.getByText("sono médio")).toBeVisible();
 });
 
 test("Início asks only on the days the person chose", async ({

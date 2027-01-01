@@ -159,7 +159,7 @@ export function SummaryPage({
         </Figures>
       </PageHeader>
       {/* On a computer, the month is on the left and today on the right. */}
-      <div className="grid gap-x-16 gap-y-8 *:min-w-0 @3xl:grid-cols-[1.35fr_1fr]">
+      <div className="grid items-start gap-5 *:min-w-0 @3xl:grid-cols-[1.35fr_1fr]">
         {spent.length > 0 && (
           <Card title={t("summary.byCategory")}>
             <ul>
@@ -193,7 +193,7 @@ export function SummaryPage({
             </ul>
           </Card>
         )}
-        <div className="flex flex-col gap-8 empty:hidden @3xl:only:col-span-2">
+        <div className="flex flex-col gap-5 empty:hidden @3xl:only:col-span-2">
           {isNow && open.length > 0 && (
             <Card
               title={t("accounts.title")}

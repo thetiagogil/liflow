@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Card } from "@/shared/components/card";
+import { CardGrid } from "@/shared/components/card-grid";
 import { EmptyMessage } from "@/shared/components/empty-message";
 import { Figure, Figures } from "@/shared/components/figure";
 import { ListRow } from "@/shared/components/list-row";
@@ -64,8 +65,8 @@ export function WorkoutsPage({ today, workouts }: WorkoutsPageProps) {
           />
         </Figures>
       </PageHeader>
-      <div className="grid gap-x-16 gap-y-8 *:min-w-0 @3xl:grid-cols-[1.35fr_1fr]">
-        <div className="flex flex-col gap-6">
+      <CardGrid layout="side">
+        <div className="flex flex-col gap-5">
           {weeks.map((week) => (
             <Card
               key={week.monday}
@@ -96,7 +97,7 @@ export function WorkoutsPage({ today, workouts }: WorkoutsPageProps) {
             ))}
           </ul>
         </Card>
-      </div>
+      </CardGrid>
     </div>
   );
 }

@@ -40,7 +40,7 @@ export function NightsChart({ monday, nights }: NightsChartProps) {
             </span>
             <span aria-hidden="true" className="flex h-24 w-full items-end">
               <span
-                className="bg-body mx-auto w-full max-w-12 rounded-md"
+                className="mx-auto w-full max-w-12 rounded-md bg-accent"
                 style={{ height: `${((slept ?? 0) / longest) * 100}%` }}
               />
             </span>

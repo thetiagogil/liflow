@@ -21,9 +21,7 @@ export function MonthTable({ today, month, items }: MonthTableProps) {
   const t = useTranslations("calendar");
 
   return (
-    <table // A bit wider than the page, so its first and last circle are level with it.
-      className="-mx-2 h-full w-[calc(100%+1rem)] table-fixed border-separate border-spacing-0 text-center @3xl:mx-0 @3xl:w-full @3xl:overflow-hidden @3xl:rounded-lg @3xl:border @3xl:border-line @3xl:text-left"
-    >
+    <table className="h-full w-full table-fixed border-separate border-spacing-0 text-center @3xl:text-left">
       <caption className="sr-only">{showMonth(month)}</caption>
       <thead>
         <tr>
@@ -32,7 +30,7 @@ export function MonthTable({ today, month, items }: MonthTableProps) {
               key={day}
               abbr={t(`weekdays.${day}.long`)}
               scope="col"
-              className="py-2 text-sm font-medium text-muted @3xl:bg-canvas @3xl:px-3 @3xl:text-ink"
+              className="bg-canvas py-2 text-sm font-medium text-accent @3xl:px-3"
             >
               {t(`weekdays.${day}.short`)}
             </th>

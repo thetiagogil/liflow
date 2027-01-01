@@ -46,7 +46,7 @@ test("something is planned, ticked on Início and logged", async ({
   ).toBeVisible();
   const gym = page.getByRole("checkbox", { name: /^Ginásio/ });
   await gym.check();
-  await expect(page.getByText("1 de 2")).toBeVisible();
+  await expect(page.getByText("1 de 2", { exact: true })).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Falta 1 para hoje" }),
   ).toBeVisible();
@@ -61,7 +61,7 @@ test("something is planned, ticked on Início and logged", async ({
   await page.reload();
   await expect(gym).toBeChecked();
   await gym.uncheck();
-  await expect(page.getByText("1 de 2")).toBeVisible();
+  await expect(page.getByText("1 de 2", { exact: true })).toBeVisible();
   expect((await database.from("workouts").select()).data).toEqual([]);
 
   // Without a connection it says so, and the tick goes back.

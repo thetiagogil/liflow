@@ -44,20 +44,22 @@ export function Menus({
   if (open && open.name !== lastName) setLastName(open.name);
   const shown = open ?? modules.find(({ name }) => name === lastName);
 
-  const commonLinks = [
-    { name: "shell.home" as const, icon: "home" as const, href: "/" },
+  const mainPages: MenuModule["pages"] = [
+    { name: "shell.home", icon: "home", href: "/" },
     ...commonPages,
-  ].map(({ name, icon, href }) => ({
-    href,
-    icon,
-    children: t(name),
-    current:
-      address === href
-        ? ("page" as const)
-        : href !== "/" && address.startsWith(`${href}/`)
-          ? ("true" as const)
-          : undefined,
-  }));
+  ];
+  const mainLinks = (pages: MenuModule["pages"][number][]) =>
+    pages.map(({ name, icon, href }) => ({
+      href,
+      icon,
+      children: t(name),
+      current:
+        address === href
+          ? ("page" as const)
+          : href !== "/" && address.startsWith(`${href}/`)
+            ? ("true" as const)
+            : undefined,
+    }));
   const moduleLinks = modules.map((module) => ({
     href: module.pages[0].href,
     icon: module.icon,
@@ -100,7 +102,7 @@ export function Menus({
               </p>
               <nav aria-label={t("shell.mainMenu")} className="mt-2">
                 <MenuList layout="row">
-                  <Links layout="row" links={commonLinks} />
+                  <Links layout="row" links={mainLinks(mainPages)} />
                   <li className="px-4 pt-4 pb-1 text-sm text-muted">
                     {t("shell.modules")}
                   </li>
@@ -165,10 +167,14 @@ export function Menus({
         <div className="grid items-center overflow-hidden">
           <MenuPane isOpen={!open} side="start">
             <Bar
-              links={commonLinks}
+              links={mainLinks(mainPages.filter(({ inMore }) => !inMore))}
+              // The modules are always there, so it is never empty.
               more={{
-                name: t("shell.modules"),
-                links: moduleLinks,
+                name: t("shell.more"),
+                links: [
+                  ...mainLinks(mainPages.filter(({ inMore }) => inMore)),
+                  ...moduleLinks,
+                ],
               }}
             />
           </MenuPane>

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Button } from "@/shared/components/button";
-import { Card } from "@/shared/components/card";
+import { Card, CardPart } from "@/shared/components/card";
 import { CardGrid } from "@/shared/components/card-grid";
 import { EmptyMessage } from "@/shared/components/empty-message";
 import { Figure, Figures } from "@/shared/components/figure";
@@ -11,6 +11,7 @@ import { FormError } from "@/shared/components/form-error";
 import { LineChart } from "@/shared/components/line-chart";
 import { ListRow } from "@/shared/components/list-row";
 import { MenuLink, MenuList } from "@/shared/components/menu-link";
+import { ModuleLink } from "@/shared/components/module-link";
 import { PageHeader } from "@/shared/components/page-header";
 import { PageMessage } from "@/shared/components/page-message";
 import { MoneyField } from "@/shared/components/money-field";
@@ -30,7 +31,6 @@ import { TickExample } from "./tick-example";
 const colours = [
   ["surface", "bg-surface"],
   ["canvas", "bg-canvas"],
-  ["card", "bg-card"],
   ["soft", "bg-soft"],
   ["line", "bg-line"],
   ["edge", "bg-edge"],
@@ -71,7 +71,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 
 export function ComponentGallery() {
   return (
-    <main className="@container mx-auto flex max-w-6xl flex-col gap-12 px-5 py-8 md:px-10">
+    <main className="@container mx-auto flex max-w-6xl flex-col gap-12 bg-surface px-5 py-8 md:px-10">
       <h1 className="text-xl font-medium">Components</h1>
 
       <Group title="Colours">
@@ -219,7 +219,7 @@ export function ComponentGallery() {
         </div>
       </Group>
 
-      <Group title="Card and list row">
+      <Group title="Card, section, list row and module link">
         <CardGrid layout="many">
           <Card title="A seguir" value="55,00 €">
             <ul>
@@ -265,13 +265,42 @@ export function ComponentGallery() {
                 isWrong
                 value="34,90 €"
               />
-              <ListRow
-                module="finance"
-                picture={<Tile icon="wallet" colour="module" />}
-                title="Finanças"
+              <ListRow title="Ordenado" value="+250,90 €" isGood />
+            </ul>
+          </Card>
+          <Card title="Movimentos" hasParts>
+            <CardPart title="Quarta, 30 de dezembro" value="-32,95 €">
+              <ul>
+                <ListRow title="Almoço" value="-9,80 €" />
+                <ListRow title="Supermercado" value="-23,15 €" />
+              </ul>
+            </CardPart>
+          </Card>
+          <Card title="Módulos">
+            <ul>
+              <ModuleLink
+                name="Finanças"
+                colour="finance"
+                icon="wallet"
+                href="/components"
                 detail="livre este mês"
                 value="250,90 €"
               />
+            </ul>
+          </Card>
+          <Card
+            title="Carteira"
+            about={{
+              picture: <Tile icon="wallet" colour="orange" />,
+              detail: "Dinheiro",
+            }}
+            value="98,50 €"
+            href="/components"
+            opensWhole
+            isShortOnPhone
+          >
+            <ul>
+              <ListRow title="Café" value="-1,50 €" />
             </ul>
           </Card>
         </CardGrid>

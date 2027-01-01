@@ -41,13 +41,15 @@ test("adds, changes and deletes an expense, and every total follows", async ({
   await expect(window).toHaveCount(0);
 
   await expect(page.getByText("Despesas de hoje")).toHaveCount(0);
-  const logged = page.getByRole("listitem").filter({ hasText: "Almoço" });
-  await expect(logged).toContainText("-18,60 €");
-  await expect(logged).toContainText("Restaurantes, Banco");
+  await expect(page.getByText("Registado hoje")).toBeVisible();
+  await expect(page.getByText("Almoço -18,60 €")).toBeVisible();
   await expect(page.getByText("18,60 €", { exact: true })).toBeVisible();
 
   await page.goto("/finance/entries");
-  await page.getByRole("link", { name: /^Almoço/ }).click();
+  const entry = page.getByRole("link", { name: /^Almoço/ });
+  await expect(entry).toContainText("Restaurantes");
+  await expect(entry).toContainText("Banco");
+  await entry.click();
   await expect(page.getByLabel("Valor")).toHaveValue("18,60");
   await page.getByLabel("Valor").fill("20");
   await page.getByRole("button", { name: "Guardar" }).click();

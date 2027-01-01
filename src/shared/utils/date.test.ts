@@ -10,6 +10,7 @@ import {
   showDay,
   showMonth,
   showPeriod,
+  showRecentDay,
   showWeek,
   today,
   weekStart,
@@ -91,4 +92,12 @@ test.each([
   [undefined, "2026-12-30"],
 ])("the address day %s opens %s", (text, day) => {
   expect(readDayName(text, "2026-12-30")).toBe(day);
+});
+
+test.each([
+  ["2026-12-30", "Quarta, 30 de dezembro"],
+  ["2027-03-02", "Terça, 2 de março"],
+  ["2026-03-02", "Segunda, 2 de março de 2026"],
+])("the year of %s is only there when it is not close", (day, text) => {
+  expect(showRecentDay(day, "2027-01-01")).toBe(text);
 });

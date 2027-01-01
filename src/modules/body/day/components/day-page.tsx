@@ -83,9 +83,9 @@ export function DayPage({
         />
       )}
       {/* One column for each group that this person logs. */}
-      <div className="flex flex-col gap-x-10 gap-y-8 *:min-w-0 @3xl:flex-row @3xl:*:flex-1 @3xl:*:first:flex-[1.25] @3xl:*:nth-2:flex-[1.1]">
+      <div className="flex flex-col gap-5 *:min-w-0 @3xl:flex-row @3xl:*:flex-1 @3xl:*:first:flex-[1.25] @3xl:*:nth-2:flex-[1.25]">
         {(has("weight") || has("sleep")) && (
-          <Card title={t("day.night")} quiet>
+          <Card title={t("day.night")} quiet="phone">
             {has("weight") && (
               <WeightField
                 {...part}
@@ -98,7 +98,7 @@ export function DayPage({
         )}
         {has("food") && <MealsCard {...part} meals={logged.meals} />}
         {kinds.length > 0 && (
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-5">
             {kinds.map((kind) => (
               <Card key={kind} title={t(`tracks.${kind}`)}>
                 {logged[kind].length > 0 && (

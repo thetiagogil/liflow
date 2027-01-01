@@ -5,6 +5,7 @@ import { EmptyMessage } from "@/shared/components/empty-message";
 import { ListRow } from "@/shared/components/list-row";
 import { PageHeader } from "@/shared/components/page-header";
 import { ShareBar } from "@/shared/components/share-bar";
+import { Tile } from "@/shared/components/tile";
 import { showShortDay } from "@/shared/utils/date";
 import { showCents } from "@/shared/utils/money";
 import {
@@ -40,7 +41,7 @@ export function AccountsPage({ accounts, lastEntries }: AccountsPageProps) {
         }
         actions={<AccountEditor />}
       />
-      <div className="grid gap-8 *:min-w-0">
+      <div className="grid gap-5 *:min-w-0">
         {open.length > 0 ? (
           <>
             {parts.length > 1 && (
@@ -51,7 +52,7 @@ export function AccountsPage({ accounts, lastEntries }: AccountsPageProps) {
                 }))}
               />
             )}
-            <CardGrid layout="rows">
+            <CardGrid>
               {open.map((account) => (
                 <AccountBlock
                   key={account.id}
@@ -93,28 +94,31 @@ function AccountBlock({
   const tEntries = useTranslations("finance.entries");
 
   return (
-    <div>
-      <AccountList accounts={[account]} />
-      <div className="hidden pl-14 @3xl:block">
-        {entries.length > 0 ? (
-          <ul>
-            {entries.map((entry) => (
-              <ListRow
-                key={entry.id}
-                title={describeEntry(entry, tEntries).title}
-                detail={describeDay(
-                  entry.day,
-                  showShortDay(entry.day),
-                  tEntries,
-                )}
-                value={describeEntry(entry, tEntries).value}
-              />
-            ))}
-          </ul>
-        ) : (
-          <p className="text-sm text-muted">{t("noEntries")}</p>
-        )}
-      </div>
-    </div>
+    <Card
+      title={account.name}
+      about={{
+        picture: <Tile {...accountLooks[account.kind]} />,
+        detail: t(`kinds.${account.kind}`),
+      }}
+      value={showCents(account.balanceCents)}
+      href={`/finance/accounts/${account.id}`}
+      opensWhole
+      isShortOnPhone
+    >
+      {entries.length > 0 ? (
+        <ul>
+          {entries.map((entry) => (
+            <ListRow
+              key={entry.id}
+              title={describeEntry(entry, tEntries).title}
+              detail={describeDay(entry.day, showShortDay(entry.day), tEntries)}
+              value={describeEntry(entry, tEntries).value}
+            />
+          ))}
+        </ul>
+      ) : (
+        <p className="text-sm text-muted">{t("noEntries")}</p>
+      )}
+    </Card>
   );
 }
