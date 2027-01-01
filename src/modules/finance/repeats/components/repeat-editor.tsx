@@ -1,12 +1,12 @@
 "use client";
 
+import { Fields } from "@/shared/components/fields";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
 import { ChoiceField } from "@/shared/components/choice-field";
-import { ConfirmButton } from "@/shared/components/confirm-button";
 import { Dialog } from "@/shared/components/dialog";
-import { FormError } from "@/shared/components/form-error";
+import { FormActions } from "@/shared/components/form-actions";
 import { ListRow } from "@/shared/components/list-row";
 import { MoneyField } from "@/shared/components/money-field";
 import { SelectField } from "@/shared/components/select-field";
@@ -55,19 +55,18 @@ export function RepeatRow({ repeat, choices }: RepeatRowProps) {
         value={showCents(repeat.cents)}
         onOpen={() => setOpen(true)}
       />
-      <Dialog title={t("editTitle")} open={open} onOpenChange={setOpen}>
-        <div className="flex flex-col gap-5">
-          <RepeatForm {...{ repeat, choices }} onSaved={() => setOpen(false)} />
-          <div>
-            <ConfirmButton
-              title={t("deleteTitle")}
-              detail={t("deleteDetail")}
-              onConfirm={() => deleteRepeat(repeat.id)}
-            >
-              {t("delete")}
-            </ConfirmButton>
-          </div>
-        </div>
+      <Dialog
+        title={t("editTitle")}
+        open={open}
+        onOpenChange={setOpen}
+        removal={{
+          label: t("delete"),
+          title: t("deleteTitle"),
+          detail: t("deleteDetail"),
+          onConfirm: () => deleteRepeat(repeat.id),
+        }}
+      >
+        <RepeatForm {...{ repeat, choices }} onSaved={() => setOpen(false)} />
       </Dialog>
     </>
   );
@@ -140,7 +139,7 @@ function RepeatForm({
         required
         defaultCents={repeat?.cents}
       />
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-5">
+      <Fields>
         <SelectField
           label={t("every")}
           name="every"
@@ -182,11 +181,12 @@ function RepeatForm({
           value={category}
           onValueChange={setCategory}
         />
-      </div>
-      <FormError>{problem ? t(`problems.${problem}`) : undefined}</FormError>
-      <Button type="submit" size="large" wide disabled={isPending}>
-        {t("save")}
-      </Button>
+      </Fields>
+      <FormActions error={problem ? t(`problems.${problem}`) : undefined}>
+        <Button type="submit" size="large" wide disabled={isPending}>
+          {t("save")}
+        </Button>
+      </FormActions>
     </form>
   );
 }

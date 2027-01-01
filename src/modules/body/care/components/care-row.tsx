@@ -2,7 +2,6 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { ConfirmButton } from "@/shared/components/confirm-button";
 import { Dialog } from "@/shared/components/dialog";
 import { ListRow } from "@/shared/components/list-row";
 import { showDay } from "@/shared/utils/date";
@@ -33,19 +32,18 @@ export function CareRow({ record, day = record.day }: CareRowProps) {
         value={(isVisit && record.time) || undefined}
         onOpen={() => setOpen(true)}
       />
-      <Dialog title={t(`${kind}.edit`)} open={open} onOpenChange={setOpen}>
-        <div className="flex flex-col gap-5">
-          <CareForm {...{ kind, record }} onSaved={() => setOpen(false)} />
-          <div>
-            <ConfirmButton
-              title={t(`${kind}.deleteTitle`)}
-              detail={t(`${kind}.deleteDetail`)}
-              onConfirm={() => deleteCare(kind, id)}
-            >
-              {t("delete")}
-            </ConfirmButton>
-          </div>
-        </div>
+      <Dialog
+        title={t(`${kind}.edit`)}
+        open={open}
+        onOpenChange={setOpen}
+        removal={{
+          label: t("delete"),
+          title: t(`${kind}.deleteTitle`),
+          detail: t(`${kind}.deleteDetail`),
+          onConfirm: () => deleteCare(kind, id),
+        }}
+      >
+        <CareForm {...{ kind, record }} onSaved={() => setOpen(false)} />
       </Dialog>
     </>
   );

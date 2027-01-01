@@ -9,6 +9,8 @@ const looks = {
   soft: "bg-canvas text-accent hover:bg-accent hover:text-surface on-colour:bg-surface/12 on-colour:text-surface on-colour:hover:bg-accent-strong",
   /** For what deletes for good. */
   danger: "bg-danger/10 text-danger hover:bg-danger hover:text-surface",
+  /** The last yes before that. */
+  dangerMain: "bg-danger text-surface hover:bg-danger/85",
   plain:
     "text-accent hover:bg-canvas on-colour:text-surface on-colour:hover:bg-surface/12",
 };

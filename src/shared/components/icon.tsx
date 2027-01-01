@@ -4,6 +4,7 @@ const paths = {
   bank: "M4 10l8-5 8 5zM6 10v8M12 10v8M18 10v8M4 19h16",
   calendar:
     "M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 11h16M8 3v4M16 3v4",
+  bin: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5",
   cart: "M3 5h3l2 10h10l2-7H7M9 19h.01M17 19h.01",
   check: "M5 13l4 4L19 7",
   checklist: "M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 17h7",

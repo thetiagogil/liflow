@@ -3,8 +3,9 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
-import { Dialog, useCloseDialog } from "@/shared/components/dialog";
-import { FormError } from "@/shared/components/form-error";
+import { Dialog } from "@/shared/components/dialog";
+import { useCloseDialog } from "@/shared/components/dialog-context";
+import { FormActions } from "@/shared/components/form-actions";
 import { MoneyField } from "@/shared/components/money-field";
 import { showCents } from "@/shared/utils/money";
 import { useSave } from "@/shared/utils/use-save";
@@ -50,12 +51,11 @@ function ValueForm({ account }: { account: Account }) {
         {change > 0 && t("gain", { amount })}
         {change < 0 && t("loss", { amount })}
       </p>
-      <FormError>
-        {problem ? tCheck(`problems.${problem}`) : undefined}
-      </FormError>
-      <Button type="submit" size="large" wide disabled={isPending}>
-        {t("save")}
-      </Button>
+      <FormActions error={problem ? tCheck(`problems.${problem}`) : undefined}>
+        <Button type="submit" size="large" wide disabled={isPending}>
+          {t("save")}
+        </Button>
+      </FormActions>
     </form>
   );
 }

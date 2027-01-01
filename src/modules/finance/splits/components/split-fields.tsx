@@ -1,5 +1,6 @@
 "use client";
 
+import { Fields } from "@/shared/components/fields";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { CheckboxField } from "@/shared/components/checkbox-field";
@@ -121,7 +122,7 @@ export function SplitFields({
           </fieldset>
           {others.length > 0 && (
             <>
-              <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-5">
+              <Fields>
                 <SelectField
                   label={t("payer")}
                   options={[
@@ -143,9 +144,9 @@ export function SplitFields({
                   value={method}
                   onValueChange={changeMethod}
                 />
-              </div>
+              </Fields>
               {method !== "equal" && (
-                <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-5">
+                <Fields short>
                   {others.map(({ id, name }) => (
                     <TextField
                       key={id}
@@ -170,7 +171,7 @@ export function SplitFields({
                       onValueChange={setOwnText}
                     />
                   )}
-                </div>
+                </Fields>
               )}
               <div role="status">
                 {cents !== null && (

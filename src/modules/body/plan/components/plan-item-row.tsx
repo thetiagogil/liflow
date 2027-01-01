@@ -2,7 +2,6 @@
 
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
-import { ConfirmButton } from "@/shared/components/confirm-button";
 import { Dialog } from "@/shared/components/dialog";
 import { ListRow } from "@/shared/components/list-row";
 import { weekdays } from "@/shared/utils/date";
@@ -27,22 +26,21 @@ export function PlanItemRow({ item, logsWorkouts }: PlanItemRowProps) {
         value={item.minutes ? showMinutes(item.minutes) : undefined}
         onOpen={() => setOpen(true)}
       />
-      <Dialog title={t("edit")} open={open} onOpenChange={setOpen}>
-        <div className="flex flex-col gap-5">
-          <PlanItemForm
-            {...{ item, logsWorkouts }}
-            onSaved={() => setOpen(false)}
-          />
-          <div>
-            <ConfirmButton
-              title={t("removeTitle")}
-              detail={t("removeDetail")}
-              onConfirm={() => endPlanItem(item.id)}
-            >
-              {t("remove")}
-            </ConfirmButton>
-          </div>
-        </div>
+      <Dialog
+        title={t("edit")}
+        open={open}
+        onOpenChange={setOpen}
+        removal={{
+          label: t("remove"),
+          title: t("removeTitle"),
+          detail: t("removeDetail"),
+          onConfirm: () => endPlanItem(item.id),
+        }}
+      >
+        <PlanItemForm
+          {...{ item, logsWorkouts }}
+          onSaved={() => setOpen(false)}
+        />
       </Dialog>
     </>
   );

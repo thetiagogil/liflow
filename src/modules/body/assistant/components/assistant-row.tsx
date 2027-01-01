@@ -3,9 +3,8 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
-import { ConfirmButton } from "@/shared/components/confirm-button";
 import { Dialog } from "@/shared/components/dialog";
-import { FormError } from "@/shared/components/form-error";
+import { FormActions } from "@/shared/components/form-actions";
 import { ListRow } from "@/shared/components/list-row";
 import { Tile } from "@/shared/components/tile";
 import { useSave } from "@/shared/utils/use-save";
@@ -53,6 +52,20 @@ export function AssistantRow({ may }: { may: Ability[] | null }) {
         title={t(key ? "stepsTitle" : may ? "name" : "connectTitle")}
         open={open}
         onOpenChange={change}
+        removal={
+          may && !key
+            ? {
+                label: t("disconnect"),
+                title: t("disconnectTitle"),
+                detail: t("disconnectDetail"),
+                inWords: true,
+                onConfirm: async () => {
+                  await disconnect();
+                  change(false);
+                },
+              }
+            : undefined
+        }
       >
         {key ? (
           <NewKey value={key} onDone={() => change(false)} />
@@ -73,28 +86,15 @@ function ManageForm({ may, onDone }: ManageFormProps) {
   const { problem, isPending, submit } = useSave(saveAbilities, onDone);
 
   return (
-    <div className="flex flex-col gap-5">
-      <form onSubmit={submit} className="flex flex-col gap-5">
-        <AbilityFields first={may} />
-        <FormError>
-          {problem ? t(`assistant.problems.${problem}`) : undefined}
-        </FormError>
+    <form onSubmit={submit} className="flex flex-col gap-5">
+      <AbilityFields first={may} />
+      <FormActions
+        error={problem ? t(`assistant.problems.${problem}`) : undefined}
+      >
         <Button type="submit" size="large" wide disabled={isPending}>
           {t("save")}
         </Button>
-      </form>
-      <div className="flex justify-center">
-        <ConfirmButton
-          title={t("assistant.disconnectTitle")}
-          detail={t("assistant.disconnectDetail")}
-          onConfirm={async () => {
-            await disconnect();
-            onDone();
-          }}
-        >
-          {t("assistant.disconnect")}
-        </ConfirmButton>
-      </div>
-    </div>
+      </FormActions>
+    </form>
   );
 }

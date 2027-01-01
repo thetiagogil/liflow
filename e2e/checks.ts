@@ -42,13 +42,16 @@ export async function findBadBoxes(page: Page, smallest: number) {
     const root = document.documentElement;
     if (root.scrollWidth > root.clientWidth) bad.push("page wider than screen");
 
+    // What is behind an open window doesn't count.
+    const shown = [...document.querySelectorAll("[role=dialog]")].at(-1);
     const visible = (selector: string) =>
-      [...document.querySelectorAll<HTMLElement>(selector)].filter((element) =>
-        // Of the two menus, the closed one is there but not seen.
-        element.checkVisibility({ visibilityProperty: true }),
+      [...(shown ?? document).querySelectorAll<HTMLElement>(selector)].filter(
+        (element) =>
+          // Of the two menus, the closed one is there but not seen.
+          element.checkVisibility({ visibilityProperty: true }),
       );
-    const barName = "nav.sticky";
-    const [bar] = visible(barName);
+    const barName = "nav.sticky, [data-form-actions]";
+    const [bar] = visible("nav.sticky");
     if (bar) {
       const place = window.scrollY;
       window.scrollTo(0, root.scrollHeight);
@@ -69,7 +72,7 @@ export async function findBadBoxes(page: Page, smallest: number) {
         bad.push(`${name}: ${box.width} x ${box.height}`);
       }
 
-      // The page scrolls under the bar of a phone.
+      // The page scrolls under the bar of a phone, and a form under its buttons.
       const isInBar = Boolean(element.closest(barName));
       targets.slice(index + 1).forEach((other, offset) => {
         const to = boxes[index + 1 + offset]!;
@@ -84,7 +87,7 @@ export async function findBadBoxes(page: Page, smallest: number) {
     });
 
     const words = document.createTreeWalker(
-      document.body,
+      shown ?? document.body,
       NodeFilter.SHOW_TEXT,
     );
     while (words.nextNode()) {

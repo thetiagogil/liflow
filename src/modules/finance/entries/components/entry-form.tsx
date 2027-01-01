@@ -1,10 +1,12 @@
 "use client";
 
+import { NoteField } from "@/shared/components/note-field";
+import { Fields } from "@/shared/components/fields";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/shared/components/button";
 import { ChoiceField } from "@/shared/components/choice-field";
-import { FormError } from "@/shared/components/form-error";
+import { FormActions } from "@/shared/components/form-actions";
 import { MoneyField } from "@/shared/components/money-field";
 import { SelectField } from "@/shared/components/select-field";
 import { TextField } from "@/shared/components/text-field";
@@ -104,13 +106,6 @@ export function EntryForm({
     <form ref={formRef} onSubmit={submit} className="flex flex-col gap-5">
       {entry && <input type="hidden" name="id" value={entry.id} />}
       {listItemId && <input type="hidden" name="listItem" value={listItemId} />}
-      <MoneyField
-        label={t("amount")}
-        name="amount"
-        required
-        defaultCents={entry?.cents ?? start?.cents}
-        onCentsChange={setCents}
-      />
       {person !== "" && (isExpense || !isWritten) && (
         <input type="hidden" name="person" value={person} />
       )}
@@ -135,22 +130,29 @@ export function EntryForm({
           }}
         />
       )}
-      {(isExpense || kind === "income") && (
-        <SelectField
-          label={t("category")}
-          name="category"
-          options={[
-            { value: "", label: t("noCategory") },
-            ...openCategories.map(({ id, name }) => ({
-              value: id,
-              label: name,
-            })),
-          ]}
-          value={category}
-          onValueChange={setCategory}
-        />
-      )}
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-5">
+      <MoneyField
+        label={t("amount")}
+        name="amount"
+        required
+        defaultCents={entry?.cents ?? start?.cents}
+        onCentsChange={setCents}
+      />
+      <Fields>
+        {(isExpense || kind === "income") && (
+          <SelectField
+            label={t("category")}
+            name="category"
+            options={[
+              { value: "", label: t("noCategory") },
+              ...openCategories.map(({ id, name }) => ({
+                value: id,
+                label: name,
+              })),
+            ]}
+            value={category}
+            onValueChange={setCategory}
+          />
+        )}
         {!isPaidByOther && (
           <SelectField
             label={isTransfer ? t("from") : t("account")}
@@ -181,7 +183,19 @@ export function EntryForm({
           value={day}
           onValueChange={setDay}
         />
-      </div>
+        {isExpense && trips.length > 0 && !listItemId && (
+          <SelectField
+            label={t("trip")}
+            name="trip"
+            options={[
+              { value: "", label: t("noTrip") },
+              ...trips.map(({ id, name }) => ({ value: id, label: name })),
+            ]}
+            value={trip}
+            onValueChange={setTrip}
+          />
+        )}
+      </Fields>
       {isExpense && (
         <SplitFields
           cents={cents}
@@ -192,33 +206,20 @@ export function EntryForm({
           onPayerChange={setPerson}
         />
       )}
-      {isExpense && trips.length > 0 && !listItemId && (
-        <SelectField
-          label={t("trip")}
-          name="trip"
-          options={[
-            { value: "", label: t("noTrip") },
-            ...trips.map(({ id, name }) => ({ value: id, label: name })),
-          ]}
-          value={trip}
-          onValueChange={setTrip}
-        />
-      )}
       {!isWritten && !isGain && !listItemId && trip !== "" && (
         <input type="hidden" name="trip" value={trip} />
       )}
-      <TextField
+      <NoteField
         label={t("note")}
-        name="note"
-        autoComplete="off"
         maxLength={200}
         value={note}
         onValueChange={setNote}
       />
-      <FormError>{problem ? t(`problems.${problem}`) : undefined}</FormError>
-      <Button type="submit" size="large" wide disabled={isPending}>
-        {t("save")}
-      </Button>
+      <FormActions error={problem ? t(`problems.${problem}`) : undefined}>
+        <Button type="submit" size="large" wide disabled={isPending}>
+          {t("save")}
+        </Button>
+      </FormActions>
     </form>
   );
 }

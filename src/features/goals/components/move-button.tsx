@@ -1,10 +1,11 @@
 "use client";
 
+import { Fields } from "@/shared/components/fields";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
 import { Dialog } from "@/shared/components/dialog";
-import { FormError } from "@/shared/components/form-error";
+import { FormActions } from "@/shared/components/form-actions";
 import { TextField } from "@/shared/components/text-field";
 import { today } from "@/shared/utils/date";
 import { useSave } from "@/shared/utils/use-save";
@@ -57,34 +58,39 @@ function MoveForm({
     <form onSubmit={submit} className="flex flex-col gap-5">
       <input type="hidden" name="goal" value={goal.id} />
       <input type="hidden" name="way" value={way} />
-      <AmountField
-        kind={goal.kind}
-        label={
-          goal.kind === "money"
-            ? t("amount")
-            : t("amountOf", { unit: goal.unit })
+      <Fields>
+        <AmountField
+          kind={goal.kind}
+          label={
+            goal.kind === "money"
+              ? t("amount")
+              : t("amountOf", { unit: goal.unit })
+          }
+          name="amount"
+          hint={goal.kind === "money" ? t("noAccount") : undefined}
+        />
+        <TextField
+          label={t("moveDay")}
+          name="day"
+          type="date"
+          required
+          value={day}
+          onValueChange={setDay}
+        />
+      </Fields>
+      <FormActions
+        error={
+          problem === "tooMuch"
+            ? t(`counts.${counted}.tooMuch`)
+            : problem
+              ? t(`problems.${problem}`)
+              : undefined
         }
-        name="amount"
-        hint={goal.kind === "money" ? t("noAccount") : undefined}
-      />
-      <TextField
-        label={t("moveDay")}
-        name="day"
-        type="date"
-        required
-        value={day}
-        onValueChange={setDay}
-      />
-      <FormError>
-        {problem === "tooMuch"
-          ? t(`counts.${counted}.tooMuch`)
-          : problem
-            ? t(`problems.${problem}`)
-            : undefined}
-      </FormError>
-      <Button type="submit" size="large" wide disabled={isPending}>
-        {t("save")}
-      </Button>
+      >
+        <Button type="submit" size="large" wide disabled={isPending}>
+          {t("save")}
+        </Button>
+      </FormActions>
     </form>
   );
 }

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button } from "@/shared/components/button";
 import { ChoiceField } from "@/shared/components/choice-field";
 import { Dialog } from "@/shared/components/dialog";
+import { FormActions } from "@/shared/components/form-actions";
 import type { AppModule } from "@/shared/module";
 
 type ExportButtonProps = {
@@ -50,9 +51,11 @@ export function ExportButton({ files }: ExportButtonProps) {
             }
           />
           <p className="text-muted">{t(chosen.detail)}</p>
-          <Button size="large" wide href={chosen.href} download>
-            {t("account.exportStart")}
-          </Button>
+          <FormActions>
+            <Button size="large" wide href={chosen.href} download>
+              {t("account.exportStart")}
+            </Button>
+          </FormActions>
         </div>
       </Dialog>
     </>

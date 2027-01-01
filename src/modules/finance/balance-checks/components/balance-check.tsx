@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
 import { Dialog } from "@/shared/components/dialog";
-import { FormError } from "@/shared/components/form-error";
+import { FormActions } from "@/shared/components/form-actions";
 import { MoneyField } from "@/shared/components/money-field";
 import { centsToText, showCents } from "@/shared/utils/money";
 import { useSave } from "@/shared/utils/use-save";
@@ -123,8 +123,7 @@ function CheckForm({
           </>
         )}
       </div>
-      <FormError>{problem ? t(`problems.${problem}`) : undefined}</FormError>
-      <div className="flex flex-col gap-3">
+      <FormActions error={problem ? t(`problems.${problem}`) : undefined}>
         <Button type="submit" size="large" wide disabled={isPending}>
           {isMissing ? t("addMissing") : t("confirm")}
         </Button>
@@ -145,7 +144,7 @@ function CheckForm({
             {t("saveUntracked")}
           </Button>
         )}
-      </div>
+      </FormActions>
     </form>
   );
 }

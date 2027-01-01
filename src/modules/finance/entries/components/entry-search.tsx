@@ -1,10 +1,12 @@
 "use client";
 
+import { Fields } from "@/shared/components/fields";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
 import { Dialog } from "@/shared/components/dialog";
+import { FormActions } from "@/shared/components/form-actions";
 import { SelectField } from "@/shared/components/select-field";
 import { TextField } from "@/shared/components/text-field";
 import type { Account } from "../../accounts/domain/account";
@@ -89,9 +91,11 @@ export function EntrySearch({
           }}
         >
           <FilterFields {...{ filters, accounts, categories }} />
-          <Button type="submit" size="large" wide>
-            {t("showResults")}
-          </Button>
+          <FormActions>
+            <Button type="submit" size="large" wide>
+              {t("showResults")}
+            </Button>
+          </FormActions>
         </form>
       </Dialog>
     </div>
@@ -106,45 +110,50 @@ function FilterFields({ filters, accounts, categories }: EntrySearchProps) {
 
   return (
     <>
-      <SelectField
-        label={t("kind")}
-        name="kind"
-        options={[
-          { value: "", label: t("allKinds") },
-          ...entryKinds.map((value) => ({ value, label: t(`kinds.${value}`) })),
-        ]}
-        value={kind}
-        onValueChange={(next) => {
-          setKind(next);
-          setCategory("");
-        }}
-      />
-      {["", "expense", "income"].includes(kind) && (
+      <Fields>
         <SelectField
-          label={t("category")}
-          name="category"
+          label={t("kind")}
+          name="kind"
           options={[
-            { value: "", label: t("allCategories") },
-            { value: noCategory, label: t("noCategory") },
-            ...categories
-              .filter((one) => kind === "" || one.kind === kind)
-              .map(({ id, name }) => ({ value: id, label: name })),
+            { value: "", label: t("allKinds") },
+            ...entryKinds.map((value) => ({
+              value,
+              label: t(`kinds.${value}`),
+            })),
           ]}
-          value={category}
-          onValueChange={setCategory}
+          value={kind}
+          onValueChange={(next) => {
+            setKind(next);
+            setCategory("");
+          }}
         />
-      )}
-      <SelectField
-        label={t("account")}
-        name="account"
-        options={[
-          { value: "", label: t("allAccounts") },
-          ...accounts.map(({ id, name }) => ({ value: id, label: name })),
-        ]}
-        value={account}
-        onValueChange={setAccount}
-      />
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-5">
+        {["", "expense", "income"].includes(kind) && (
+          <SelectField
+            label={t("category")}
+            name="category"
+            options={[
+              { value: "", label: t("allCategories") },
+              { value: noCategory, label: t("noCategory") },
+              ...categories
+                .filter((one) => kind === "" || one.kind === kind)
+                .map(({ id, name }) => ({ value: id, label: name })),
+            ]}
+            value={category}
+            onValueChange={setCategory}
+          />
+        )}
+        <SelectField
+          label={t("account")}
+          name="account"
+          options={[
+            { value: "", label: t("allAccounts") },
+            ...accounts.map(({ id, name }) => ({ value: id, label: name })),
+          ]}
+          value={account}
+          onValueChange={setAccount}
+        />
+      </Fields>
+      <Fields short>
         <TextField
           label={t("fromDay")}
           name="from"
@@ -157,7 +166,7 @@ function FilterFields({ filters, accounts, categories }: EntrySearchProps) {
           type="date"
           defaultValue={filters.to}
         />
-      </div>
+      </Fields>
     </>
   );
 }

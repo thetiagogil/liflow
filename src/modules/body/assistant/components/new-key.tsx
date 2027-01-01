@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
+import { FormActions } from "@/shared/components/form-actions";
 import { TextField } from "@/shared/components/text-field";
 import { TextLink } from "@/shared/components/text-link";
 
@@ -33,9 +34,11 @@ export function NewKey({ value, onDone }: NewKeyProps) {
           <CopyField label={t("key")} value={value} hint={t("once")} />
         </li>
       </ol>
-      <Button size="large" wide onClick={onDone}>
-        {t("finish")}
-      </Button>
+      <FormActions>
+        <Button size="large" wide onClick={onDone}>
+          {t("finish")}
+        </Button>
+      </FormActions>
     </div>
   );
 }

@@ -3,9 +3,8 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
-import { ConfirmButton } from "@/shared/components/confirm-button";
 import { Dialog } from "@/shared/components/dialog";
-import { FormError } from "@/shared/components/form-error";
+import { FormActions } from "@/shared/components/form-actions";
 import { useSave } from "@/shared/utils/use-save";
 import { saveTracks, takeBack } from "../actions/agreement";
 import type { Track } from "../domain/agreement";
@@ -24,21 +23,23 @@ export function ManageButton({ tracks, askDays }: ManageButtonProps) {
       <Button look="soft" onClick={() => setOpen(true)}>
         {t("tracks.change")}
       </Button>
-      <Dialog title={t("agreement.data")} open={open} onOpenChange={setOpen}>
+      <Dialog
+        title={t("agreement.data")}
+        open={open}
+        onOpenChange={setOpen}
+        removal={{
+          label: t("agreement.takeBack"),
+          title: t("agreement.takeBackTitle"),
+          detail: t("agreement.takeBackDetail"),
+          inWords: true,
+          onConfirm: takeBack,
+        }}
+      >
         <TracksForm
           tracks={tracks}
           askDays={askDays}
           onSaved={() => setOpen(false)}
         />
-        <div className="mt-5 flex justify-center">
-          <ConfirmButton
-            title={t("agreement.takeBackTitle")}
-            detail={t("agreement.takeBackDetail")}
-            onConfirm={takeBack}
-          >
-            {t("agreement.takeBack")}
-          </ConfirmButton>
-        </div>
       </Dialog>
     </>
   );
@@ -59,12 +60,13 @@ function TracksForm({
         <p className="text-muted">{t("tracks.detail")}</p>
       </div>
       <TrackFields first={tracks} askDays={askDays} />
-      <FormError>
-        {problem ? t(`agreement.problems.${problem}`) : undefined}
-      </FormError>
-      <Button type="submit" size="large" wide disabled={isPending}>
-        {t("save")}
-      </Button>
+      <FormActions
+        error={problem ? t(`agreement.problems.${problem}`) : undefined}
+      >
+        <Button type="submit" size="large" wide disabled={isPending}>
+          {t("save")}
+        </Button>
+      </FormActions>
     </form>
   );
 }

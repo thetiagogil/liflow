@@ -745,7 +745,9 @@
     "retry": "Tentar novamente"
   },
   "dialog": {
-    "close": "Fechar"
+    "close": "Fechar",
+    "back": "Voltar",
+    "cancel": "Cancelar"
   },
   "moneyField": {
     "invalid": "Introduz um valor, por exemplo 18,60."

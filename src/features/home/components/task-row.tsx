@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AddButton } from "@/features/shell/components/add-window";
 import { Button } from "@/shared/components/button";
 import { Dialog } from "@/shared/components/dialog";
+import { FormActions } from "@/shared/components/form-actions";
 import { ListRow } from "@/shared/components/list-row";
 import type { ModuleHome } from "@/shared/module";
 
@@ -39,9 +40,11 @@ export function TaskRow({
         <Dialog title={title} open={open} onOpenChange={setOpen}>
           {detail && <p className="mb-5 text-muted">{detail}</p>}
           <form action={skip.run} onSubmit={() => setOpen(false)}>
-            <Button type="submit" look="soft" size="large" wide>
-              {skip.label}
-            </Button>
+            <FormActions>
+              <Button type="submit" look="soft" size="large" wide>
+                {skip.label}
+              </Button>
+            </FormActions>
           </form>
         </Dialog>
       )}

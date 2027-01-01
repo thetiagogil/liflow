@@ -7,7 +7,7 @@ import { Dialog } from "@/shared/components/dialog";
 import { ListRow } from "@/shared/components/list-row";
 import { showCents } from "@/shared/utils/money";
 import type { EntryChoices } from "../../entries/domain/choices";
-import { tickItem } from "../actions/lists";
+import { deleteItem, tickItem } from "../actions/lists";
 import type { List, ListItem } from "../domain/list";
 import type { FreeExpense } from "../server/lists";
 import { BuyForm } from "./buy-form";
@@ -74,6 +74,16 @@ export function ItemRow({ list, item, choices, expenses }: ItemRowProps) {
         }
         open={openWindow !== null}
         onOpenChange={(open) => !open && setOpenWindow(null)}
+        removal={
+          openWindow === "edit"
+            ? {
+                label: t("delete"),
+                title: t("deleteItemTitle"),
+                detail: t("deleteItemDetail"),
+                onConfirm: () => deleteItem(item.id),
+              }
+            : undefined
+        }
       >
         {openWindow === "buy" ? (
           <BuyForm

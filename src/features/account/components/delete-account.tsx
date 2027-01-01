@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
 import { Dialog } from "@/shared/components/dialog";
-import { FormError } from "@/shared/components/form-error";
+import { FormActions } from "@/shared/components/form-actions";
 import { TextField } from "@/shared/components/text-field";
 import { useSave } from "@/shared/utils/use-save";
 import { deleteAccount } from "../actions/account";
@@ -43,18 +43,21 @@ function DeleteForm() {
         value={word}
         onValueChange={setWord}
       />
-      <FormError>
-        {problem ? t(`problems.${problem}`, { word: t("word") }) : undefined}
-      </FormError>
-      <Button
-        type="submit"
-        look="danger"
-        size="large"
-        wide
-        disabled={isPending}
+      <FormActions
+        error={
+          problem ? t(`problems.${problem}`, { word: t("word") }) : undefined
+        }
       >
-        {t("deleteForever")}
-      </Button>
+        <Button
+          type="submit"
+          look="dangerMain"
+          size="large"
+          wide
+          disabled={isPending}
+        >
+          {t("deleteForever")}
+        </Button>
+      </FormActions>
     </form>
   );
 }

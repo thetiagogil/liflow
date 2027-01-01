@@ -75,8 +75,9 @@ export function FieldFrame({
 }
 
 const boxes = {
+  // A date has less space at its end, so that it fits beside an hour on a phone.
   above:
-    "w-full bg-soft px-5 text-base placeholder:text-muted in-data-on-colour:bg-surface in-data-on-colour:text-ink",
+    "w-full bg-soft px-5 [&[type=date]]:pr-3 text-base placeholder:text-muted in-data-on-colour:bg-surface in-data-on-colour:text-ink",
   // As wide as its words. The browser puts its clock in a time, and its
   // hours at the start: here it has no clock and they are in the middle.
   beside:

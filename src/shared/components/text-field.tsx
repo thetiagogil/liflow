@@ -11,6 +11,7 @@ export type TextFieldProps = FieldFrameProps &
     | "inputMode"
     | "maxLength"
     | "onBlur"
+    | "onKeyDown"
     | "onValueChange"
     | "placeholder"
     | "readOnly"
@@ -49,7 +50,10 @@ export function TextField({
         layout={layout}
         render={
           grows ? (
-            <textarea rows={1} className="block resize-none py-2.5" />
+            <textarea
+              rows={1}
+              className="block field-sizing-content resize-none py-2.5"
+            />
           ) : undefined
         }
         room={

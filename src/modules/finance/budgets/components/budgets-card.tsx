@@ -4,9 +4,8 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
 import { Card } from "@/shared/components/card";
-import { ConfirmButton } from "@/shared/components/confirm-button";
 import { Dialog } from "@/shared/components/dialog";
-import { FormError } from "@/shared/components/form-error";
+import { FormActions } from "@/shared/components/form-actions";
 import { ListRow } from "@/shared/components/list-row";
 import { MoneyField } from "@/shared/components/money-field";
 import { SelectField } from "@/shared/components/select-field";
@@ -79,23 +78,22 @@ function BudgetRow({
         value={showCents(budget.cents)}
         onOpen={() => setOpen(true)}
       />
-      <Dialog title={category.name} open={open} onOpenChange={setOpen}>
-        <div className="flex flex-col gap-5">
-          <BudgetForm
-            categories={[category]}
-            cents={budget.cents}
-            onSaved={() => setOpen(false)}
-          />
-          <div>
-            <ConfirmButton
-              title={t("deleteTitle")}
-              detail={t("deleteDetail")}
-              onConfirm={() => deleteBudget(category.id)}
-            >
-              {t("delete")}
-            </ConfirmButton>
-          </div>
-        </div>
+      <Dialog
+        title={category.name}
+        open={open}
+        onOpenChange={setOpen}
+        removal={{
+          label: t("delete"),
+          title: t("deleteTitle"),
+          detail: t("deleteDetail"),
+          onConfirm: () => deleteBudget(category.id),
+        }}
+      >
+        <BudgetForm
+          categories={[category]}
+          cents={budget.cents}
+          onSaved={() => setOpen(false)}
+        />
       </Dialog>
     </>
   );
@@ -135,10 +133,11 @@ function BudgetForm({ categories, cents, onSaved }: BudgetFormProps) {
         required
         defaultCents={cents}
       />
-      <FormError>{problem ? t(`problems.${problem}`) : undefined}</FormError>
-      <Button type="submit" size="large" wide disabled={isPending}>
-        {t("save")}
-      </Button>
+      <FormActions error={problem ? t(`problems.${problem}`) : undefined}>
+        <Button type="submit" size="large" wide disabled={isPending}>
+          {t("save")}
+        </Button>
+      </FormActions>
     </form>
   );
 }

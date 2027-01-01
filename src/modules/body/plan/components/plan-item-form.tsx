@@ -1,10 +1,11 @@
 "use client";
 
+import { Fields } from "@/shared/components/fields";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
 import { ChoiceField } from "@/shared/components/choice-field";
-import { FormError } from "@/shared/components/form-error";
+import { FormActions } from "@/shared/components/form-actions";
 import { SelectField } from "@/shared/components/select-field";
 import { TextField } from "@/shared/components/text-field";
 import { WeekdaysField } from "@/shared/components/weekdays-field";
@@ -59,25 +60,27 @@ export function PlanItemForm({
         required
         defaultValue={item?.title}
       />
-      {kind === "workout" && (
-        <TextField
-          label={t("minutes")}
-          name="minutes"
-          suffix="min"
-          inputMode="numeric"
-          required
-          defaultValue={item?.minutes ? String(item.minutes) : undefined}
+      <Fields>
+        {kind === "workout" && (
+          <TextField
+            label={t("minutes")}
+            name="minutes"
+            suffix="min"
+            inputMode="numeric"
+            required
+            defaultValue={item?.minutes ? String(item.minutes) : undefined}
+          />
+        )}
+        <SelectField
+          label={t("when")}
+          options={(["everyDay", "someDays"] as const).map((value) => ({
+            value,
+            label: t(value),
+          }))}
+          value={often}
+          onValueChange={setOften}
         />
-      )}
-      <SelectField
-        label={t("when")}
-        options={(["everyDay", "someDays"] as const).map((value) => ({
-          value,
-          label: t(value),
-        }))}
-        value={often}
-        onValueChange={setOften}
-      />
+      </Fields>
       {often === "someDays" ? (
         <WeekdaysField
           label={t("when")}
@@ -90,10 +93,11 @@ export function PlanItemForm({
           <input key={weekday} type="hidden" name="days" value={weekday} />
         ))
       )}
-      <FormError>{problem ? t(`problems.${problem}`) : undefined}</FormError>
-      <Button type="submit" size="large" wide disabled={isPending}>
-        {t("save")}
-      </Button>
+      <FormActions error={problem ? t(`problems.${problem}`) : undefined}>
+        <Button type="submit" size="large" wide disabled={isPending}>
+          {t("save")}
+        </Button>
+      </FormActions>
     </form>
   );
 }

@@ -1,9 +1,10 @@
 "use client";
 
+import { Fields } from "@/shared/components/fields";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/shared/components/button";
-import { FormError } from "@/shared/components/form-error";
+import { FormActions } from "@/shared/components/form-actions";
 import { SelectField } from "@/shared/components/select-field";
 import { TextField } from "@/shared/components/text-field";
 import { useSave } from "@/shared/utils/use-save";
@@ -36,21 +37,24 @@ export function HabitForm({ modules, habit, onSaved }: HabitFormProps) {
         required
         defaultValue={habit?.name}
       />
-      <SelectField
-        label={t("often")}
-        name="times"
-        options={[7, 6, 5, 4, 3, 2, 1].map((count) => ({
-          value: String(count),
-          label: t("times", { count }),
-        }))}
-        value={times}
-        onValueChange={setTimes}
-      />
-      <AreaField modules={modules} first={habit?.module} />
-      <FormError>{problem ? t(`problems.${problem}`) : undefined}</FormError>
-      <Button type="submit" size="large" wide disabled={isPending}>
-        {t("save")}
-      </Button>
+      <Fields>
+        <SelectField
+          label={t("often")}
+          name="times"
+          options={[7, 6, 5, 4, 3, 2, 1].map((count) => ({
+            value: String(count),
+            label: t("times", { count }),
+          }))}
+          value={times}
+          onValueChange={setTimes}
+        />
+        <AreaField modules={modules} first={habit?.module} />
+      </Fields>
+      <FormActions error={problem ? t(`problems.${problem}`) : undefined}>
+        <Button type="submit" size="large" wide disabled={isPending}>
+          {t("save")}
+        </Button>
+      </FormActions>
     </form>
   );
 }

@@ -2,7 +2,6 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { ConfirmButton } from "@/shared/components/confirm-button";
 import { Dialog } from "@/shared/components/dialog";
 import type { IconName } from "@/shared/components/icon";
 import { ListRow } from "@/shared/components/list-row";
@@ -46,22 +45,18 @@ export function RecordRow({ record, showsDay = false }: RecordRowProps) {
         }
         onOpen={() => setOpen(true)}
       />
-      <Dialog title={t(`${kind}.edit`)} open={open} onOpenChange={setOpen}>
-        <div className="flex flex-col gap-5">
-          <RecordForm
-            {...{ kind, day, record }}
-            onSaved={() => setOpen(false)}
-          />
-          <div>
-            <ConfirmButton
-              title={t("deleteTitle")}
-              detail={t("deleteDetail")}
-              onConfirm={() => deleteRecord(kind, record.id)}
-            >
-              {t("delete")}
-            </ConfirmButton>
-          </div>
-        </div>
+      <Dialog
+        title={t(`${kind}.edit`)}
+        open={open}
+        onOpenChange={setOpen}
+        removal={{
+          label: t("delete"),
+          title: t("deleteTitle"),
+          detail: t("deleteDetail"),
+          onConfirm: () => deleteRecord(kind, record.id),
+        }}
+      >
+        <RecordForm {...{ kind, day, record }} onSaved={() => setOpen(false)} />
       </Dialog>
     </>
   );
