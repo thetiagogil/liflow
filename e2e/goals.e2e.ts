@@ -26,8 +26,11 @@ test("money set aside for a goal is no longer free", async ({
 
   await page.reload();
   await page.getByRole("link", { name: "Objetivos" }).click();
-  await expect(page.getByText("Ainda sem objetivos")).toBeVisible();
-  await page.getByRole("button", { name: "Novo objetivo" }).click();
+  await expect(page.getByText("Ainda sem objetivos nem hábitos")).toBeVisible();
+  await page
+    .locator("[data-page-top]")
+    .getByRole("button", { name: "Adicionar" })
+    .click();
   const window = page.getByRole("dialog");
   await window.getByLabel("Nome").fill("Casa");
   await window.getByLabel("Valor a atingir", { exact: true }).fill("1000");
@@ -74,5 +77,5 @@ test("money set aside for a goal is no longer free", async ({
   await page.getByRole("button", { name: "Apagar" }).click();
   await window.getByRole("button", { name: "Apagar" }).click();
   await expect(page).toHaveURL("/goals");
-  await expect(page.getByText("Ainda sem objetivos")).toBeVisible();
+  await expect(page.getByText("Ainda sem objetivos nem hábitos")).toBeVisible();
 });

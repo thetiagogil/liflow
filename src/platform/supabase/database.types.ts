@@ -370,6 +370,61 @@ export type Database = {
         };
         Relationships: [];
       };
+      habit_ticks: {
+        Row: {
+          day: string;
+          habit_id: string;
+          owner_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          day: string;
+          habit_id: string;
+          owner_id?: string;
+        };
+        Update: {
+          day?: string;
+          habit_id?: string;
+          owner_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "habit_ticks_owner_id_habit_id_fkey";
+            columns: ["owner_id", "habit_id"];
+            isOneToOne: false;
+            referencedRelation: "habits";
+            referencedColumns: ["owner_id", "id"];
+          },
+        ];
+      };
+      habits: {
+        Row: {
+          created_at: string;
+          id: string;
+          module: string | null;
+          name: string;
+          owner_id: string;
+          times: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          module?: string | null;
+          name: string;
+          owner_id?: string;
+          times: number;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          module?: string | null;
+          name?: string;
+          owner_id?: string;
+          times?: number;
+        };
+        Relationships: [];
+      };
       health_agreements: {
         Row: {
           agreed_at: string;
@@ -1031,6 +1086,15 @@ export type Database = {
         Row: {
           cents: number;
           goal_id: string;
+        };
+        ComputedFields: never;
+        Relationships: [];
+      };
+      habit_weeks: {
+        Row: {
+          done: number;
+          habit_id: string;
+          monday: string | null;
         };
         ComputedFields: never;
         Relationships: [];

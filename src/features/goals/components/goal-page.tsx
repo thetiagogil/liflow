@@ -9,7 +9,8 @@ import { showDay, showPeriod } from "@/shared/utils/date";
 import { showCents, showChange } from "@/shared/utils/money";
 import { deleteGoal } from "../actions/goals";
 import { measureGoal, type Goal, type GoalMove } from "../domain/goal";
-import { GoalEditor, type GoalModules } from "./goal-editor";
+import type { Areas } from "./area-field";
+import { GoalEditor } from "./goal-editor";
 import { MoveButton } from "./move-button";
 
 type GoalPageProps = {
@@ -17,7 +18,7 @@ type GoalPageProps = {
   today: string;
   goal: Goal;
   moves: GoalMove[];
-  modules: GoalModules;
+  modules: Areas;
 };
 
 /** One goal: how far it is, and the money set aside for it. */

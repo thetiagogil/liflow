@@ -6,31 +6,44 @@ import { ListRow } from "@/shared/components/list-row";
 import { PageHeader } from "@/shared/components/page-header";
 import { showCents } from "@/shared/utils/money";
 import { measureGoal, type Goal } from "../domain/goal";
+import type { Habit } from "../domain/habit";
 import { GoalForecast } from "./goal-forecast";
-import { GoalEditor, type GoalModules } from "./goal-editor";
+import { AddGoal } from "./add-goal";
+import type { Areas } from "./area-field";
+import { HabitCard } from "./habit-card";
 
 type GoalsPageProps = {
   /** Such as "2026-12-30". */
   today: string;
   goals: Goal[];
-  modules: GoalModules;
+  habits: Habit[];
+  modules: Areas;
 };
 
-/** Objetivos: how are my goals going? */
-export function GoalsPage({ today, goals, modules }: GoalsPageProps) {
+/** Objetivos: how are my goals and habits going? */
+export function GoalsPage({ today, goals, habits, modules }: GoalsPageProps) {
   const t = useTranslations("goals");
+  const goalCards = goals.map((goal) => (
+    <GoalCard key={goal.id} {...{ goal, today }} />
+  ));
+  const habitCards = habits.map((habit) => (
+    <HabitCard key={habit.id} {...{ habit, today, modules }} />
+  ));
 
   return (
     <div>
-      <PageHeader
-        title={t("title")}
-        actions={<GoalEditor modules={modules} />}
-      />
-      {goals.length > 0 ? (
+      <PageHeader title={t("title")} actions={<AddGoal modules={modules} />} />
+      {goals.length + habits.length > 0 ? (
         <CardGrid>
-          {goals.map((goal) => (
-            <GoalCard key={goal.id} {...{ goal, today }} />
-          ))}
+          {/* With both, each has a side of its own. */}
+          {goals.length > 0 && habits.length > 0 ? (
+            <>
+              <div className="flex flex-col gap-8">{goalCards}</div>
+              <div className="flex flex-col gap-8">{habitCards}</div>
+            </>
+          ) : (
+            [...goalCards, ...habitCards]
+          )}
         </CardGrid>
       ) : (
         <EmptyMessage boxed title={t("emptyTitle")} detail={t("emptyDetail")} />

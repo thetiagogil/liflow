@@ -39,7 +39,9 @@
       "detail": "O que falta registar, o que já registaste hoje e o que vem a seguir."
     },
     "plan": "Plano de hoje",
-    "planDone": "{done} de {all}"
+    "planDone": "{done} de {all}",
+    "habits": "Hábitos",
+    "habitDone": "{done} de {times} esta semana"
   },
   "finance": {
     "name": "Finanças",
@@ -787,7 +789,7 @@
   "goals": {
     "title": "Objetivos",
     "all": "Os teus objetivos",
-    "add": "Novo objetivo",
+    "add": "Adicionar",
     "edit": "Editar",
     "editTitle": "Editar objetivo",
     "name": "Nome",
@@ -821,14 +823,38 @@
     "moves": "Histórico",
     "setAside": "Poupado",
     "tookBack": "Retirado",
-    "emptyTitle": "Ainda sem objetivos",
-    "emptyDetail": "Adiciona o primeiro, por exemplo a entrada para uma casa.",
+    "emptyTitle": "Ainda sem objetivos nem hábitos",
+    "emptyDetail": "Adiciona o primeiro, por exemplo a entrada para uma casa ou ler três vezes por semana.",
     "problems": {
       "name": "Introduz um nome, até 60 caracteres.",
       "amount": "Introduz um valor acima de zero, por exemplo 50.",
       "day": "Escolhe uma data.",
       "tooMuch": "O valor é superior ao que tens poupado neste objetivo.",
       "unavailable": "Não foi possível guardar. Tenta novamente mais tarde."
+    },
+    "habits": {
+      "edit": "Editar",
+      "editTitle": "Editar hábito",
+      "name": "Hábito",
+      "example": "Ler, meditar, estudar inglês",
+      "often": "Frequência",
+      "times": "{count, plural, =7 {Todos os dias} one {1 vez por semana} other {# vezes por semana}}",
+      "done": "{done} de {times}",
+      "streak": "{count, plural, one {1 semana cumprida} other {# semanas seguidas}}",
+      "save": "Guardar",
+      "delete": "Apagar",
+      "deleteTitle": "Apagar o hábito?",
+      "deleteDetail": "Os dias registados também são apagados.",
+      "problems": {
+        "name": "Introduz um nome, até 60 caracteres.",
+        "unavailable": "Não foi possível guardar. Tenta novamente mais tarde."
+      }
+    },
+    "addTitle": "Adicionar objetivo ou hábito",
+    "kind": "Tipo",
+    "kinds": {
+      "goal": "Objetivo",
+      "habit": "Hábito"
     }
   },
   "calendar": {

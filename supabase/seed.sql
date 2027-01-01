@@ -268,3 +268,11 @@ insert into public.vaccines (owner_id, day, name, next_on, note)
 select '00000000-0000-0000-0000-000000000001', current_date - days_ago, name, current_date + next_in, note
 from (values (75, 'Gripe', 290, ''), (1200, 'Tétano', 2450, 'Reforço'), (440, 'Gripe', -75, ''))
   as vaccines (days_ago, name, next_in, note);
+insert into public.habits (id, owner_id, name, module, times) values
+  ('00000000-0000-4000-8005-000000000001', '00000000-0000-0000-0000-000000000001', 'Ler antes de dormir', null, 3),
+  ('00000000-0000-4000-8005-000000000002', '00000000-0000-0000-0000-000000000001', 'Alongamentos', 'fitness', 7);
+insert into public.habit_ticks (owner_id, habit_id, day)
+select '00000000-0000-0000-0000-000000000001', id::uuid, current_date - days_ago
+from (values
+  ('00000000-0000-4000-8005-000000000001', 2), ('00000000-0000-4000-8005-000000000002', 1)
+) as habits (id, first_day), generate_series(first_day, 27, first_day) as days_ago;

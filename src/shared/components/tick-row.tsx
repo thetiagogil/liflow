@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useOptimistic, useState, useTransition } from "react";
+import { useTick } from "../utils/use-tick";
 import { CheckboxField } from "./checkbox-field";
 import { FormError } from "./form-error";
 
@@ -16,18 +16,7 @@ type TickRowProps = {
 /** One line of a list that is ticked when it is done. It saves by itself. */
 export function TickRow({ title, detail, isDone, onTick }: TickRowProps) {
   const t = useTranslations("tick");
-  const [shown, setShown] = useOptimistic(isDone);
-  const [hasFailed, setHasFailed] = useState(false);
-  const [, startTransition] = useTransition();
-
-  function tick(next: boolean) {
-    startTransition(async () => {
-      setShown(next);
-      // Without a connection, it never gets an answer.
-      const isSaved = await onTick(next).catch(() => false);
-      startTransition(() => setHasFailed(!isSaved));
-    });
-  }
+  const { shown, hasFailed, tick } = useTick(isDone, onTick);
 
   return (
     // As tall as the other rows, and all of it can be pressed.

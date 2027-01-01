@@ -17,6 +17,7 @@ declare
   category uuid;
   list uuid;
   goal uuid;
+  habit uuid;
   item uuid;
   entry uuid := gen_random_uuid();
 begin
@@ -38,6 +39,8 @@ begin
   insert into public.budgets (owner_id, category_id, cents) values (who, category, 100);
   insert into public.goals (owner_id, name, target_cents, target_on) values (who, 'House', 100, '2030-01-01') returning id into goal;
   insert into public.goal_moves (owner_id, goal_id, cents, moved_on) values (who, goal, 10, '2026-12-01');
+  insert into public.habits (owner_id, name, times) values (who, 'Read', 3) returning id into habit;
+  insert into public.habit_ticks (owner_id, habit_id, day) values (who, habit, '2026-12-01');
   insert into public.health_agreements (owner_id, text_version, tracks) values (who, 1, '{weight}');
   insert into public.assistant_keys (owner_id, key_hash, text_version)
     values (who, encode(sha256(who::text::bytea), 'hex'), 1);

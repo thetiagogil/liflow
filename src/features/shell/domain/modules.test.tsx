@@ -149,6 +149,7 @@ test("a new module gets its place in the menus", () => {
 test("a new module gets its lists and its line on Início", async () => {
   const { html, text } = render(
     <HomeView
+      habits={[]}
       today="2026-12-30"
       blocks={[
         { module: finance, home: nothing },
@@ -172,6 +173,7 @@ test("a new module gets its lists and its line on Início", async () => {
 test("Início holds the place of the lists while there is nothing", () => {
   const { text } = render(
     <HomeView
+      habits={[]}
       today="2026-12-30"
       blocks={[{ module: finance, home: nothing }]}
       dates={[]}
