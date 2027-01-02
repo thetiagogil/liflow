@@ -821,6 +821,7 @@
     },
     "habits": {
       "title": "Hábitos",
+      "week": "Esta semana",
       "edit": "Editar",
       "editTitle": "Editar hábito",
       "name": "Hábito",

@@ -11,6 +11,7 @@ export function CategoriesPage({ categories }: { categories: Category[] }) {
   return (
     <div>
       <PageHeader
+        narrow
         back={{ label: t("entries.all"), href: "/finance/entries" }}
         title={t("categories.title")}
         actions={<AddCategory />}

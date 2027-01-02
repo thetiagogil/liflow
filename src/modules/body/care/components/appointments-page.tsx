@@ -30,6 +30,7 @@ export function AppointmentsPage({
   return (
     <div>
       <PageHeader
+        narrow
         title={t("appointments.title")}
         actions={<AddCare kind="appointments" />}
       />

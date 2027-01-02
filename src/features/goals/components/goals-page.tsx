@@ -33,7 +33,11 @@ export function GoalsPage({ today, goals, modules }: GoalsPageProps) {
 
   return (
     <div>
-      <PageHeader title={t("title")} actions={<AddGoal modules={modules} />} />
+      <PageHeader
+        narrow
+        title={t("title")}
+        actions={<AddGoal modules={modules} />}
+      />
       {groups.length > 0 ? (
         <CardGrid layout="one">
           {groups.map((group) => (

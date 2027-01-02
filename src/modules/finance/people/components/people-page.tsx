@@ -12,6 +12,7 @@ export function PeoplePage({ people }: { people: Person[] }) {
   return (
     <div>
       <PageHeader
+        narrow
         back={{ label: t("summary.title"), href: "/finance" }}
         title={t("people.title")}
         actions={<AddPerson />}

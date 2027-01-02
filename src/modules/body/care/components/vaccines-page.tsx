@@ -19,7 +19,11 @@ export function VaccinesPage({ vaccines }: VaccinesPageProps) {
 
   return (
     <div>
-      <PageHeader title={t("title")} actions={<AddCare kind="vaccines" />} />
+      <PageHeader
+        narrow
+        title={t("title")}
+        actions={<AddCare kind="vaccines" />}
+      />
       {vaccines.length === 0 ? (
         <EmptyMessage boxed title={t("emptyTitle")} detail={t("emptyDetail")} />
       ) : (

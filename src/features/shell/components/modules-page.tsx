@@ -17,7 +17,7 @@ export function ModulesPage({ modules, on }: ModulesPageProps) {
 
   return (
     <div>
-      <PageHeader title={t("modules.title")} />
+      <PageHeader narrow title={t("modules.title")} />
       <Card title={t("modules.choose")}>
         <p className="text-muted">{t("modules.detail")}</p>
         <ul className="mt-3">
