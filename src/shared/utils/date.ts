@@ -149,6 +149,6 @@ export function showMonth(day: string): string {
   return capital(monthName.format(new Date(day)));
 }
 
-function capital(text: string): string {
+export function capital(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }

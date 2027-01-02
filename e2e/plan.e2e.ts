@@ -15,30 +15,33 @@ test("something is planned, ticked on Início and logged", async ({
   await database.from("health_agreements").insert(agreement).throwOnError();
   await page.goto("/fitness/plan");
   await expect(page.getByText("Ainda sem plano")).toBeVisible();
+  await page.getByRole("link", { name: "Editar plano" }).click();
+  await expect(page).toHaveURL("/fitness/plan/edit");
 
+  // By its name alone, it is for every day.
   const window = page.getByRole("dialog");
-  const top = page.locator("[data-page-top]");
-  await top.getByRole("button", { name: "Adicionar" }).click();
-  await window.getByLabel("Atividade").last().fill("Ginásio");
+  const name = page.getByLabel("Nova atividade");
+  await name.fill("Ginásio");
+  await name.press("Enter");
+  const change = page.getByRole("button", { name: "Editar: Ginásio" });
+  await expect(change).toBeVisible();
+  await expect(name).toHaveValue("");
+  await expect(page.getByRole("checkbox", { checked: true })).toHaveCount(7);
+  await change.click();
+  await window.getByText("Treino", { exact: true }).click();
   await window.getByLabel("Duração").fill("45");
-  await window
-    .getByLabel("Frequência", { exact: true })
-    .selectOption("Alguns dias");
   await window.getByRole("button", { name: "Guardar" }).click();
-  await expect(window.getByRole("alert")).toContainText("pelo menos um dia");
+  await expect(window).toHaveCount(0);
+  await expect(page.getByText("Treino, 45 min")).toBeVisible();
+  await name.fill("Beber água");
+  await page
+    .getByRole("main")
+    .getByRole("button", { name: "Adicionar" })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Editar: Beber água" }),
+  ).toBeVisible();
   expect(await findProblems(page)).toEqual([]);
-  await window
-    .getByLabel("Frequência", { exact: true })
-    .selectOption("Todos os dias");
-  await window.getByRole("button", { name: "Guardar" }).click();
-  await expect(window).toHaveCount(0);
-
-  await top.getByRole("button", { name: "Adicionar" }).click();
-  await window.getByText("Outra atividade").click();
-  await expect(window.getByLabel("Duração")).toHaveCount(0);
-  await window.getByLabel("Atividade").last().fill("Beber água");
-  await window.getByRole("button", { name: "Guardar" }).click();
-  await expect(window).toHaveCount(0);
 
   await page.goto("/");
   await expect(
@@ -99,23 +102,76 @@ test("changing the plan keeps the days before as they were", async ({
     .insert({ item_id: walk!.id, day: before })
     .throwOnError();
 
-  await page.goto("/fitness/plan");
+  await page.goto("/fitness/plan/edit");
   const window = page.getByRole("dialog");
-  await page.getByRole("button", { name: /^Caminhada/ }).click();
+  await page.getByRole("button", { name: "Editar: Caminhada" }).click();
   await window.getByLabel("Atividade").last().fill("Corrida");
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(window).toHaveCount(0);
+  await page.goto("/fitness/plan");
   await expect(page.getByRole("checkbox", { name: "Corrida" })).toBeVisible();
 
   await page.goto(`/fitness/plan?day=${before}`);
   await expect(page.getByRole("checkbox", { name: "Caminhada" })).toBeChecked();
   await expect(page.getByRole("checkbox", { name: "Corrida" })).toHaveCount(0);
 
-  await page.getByRole("button", { name: /^Corrida/ }).click();
+  await page.goto("/fitness/plan/edit");
+  const run = page.getByRole("button", { name: "Editar: Corrida" });
+  await run.click();
   await window.getByRole("button", { name: "Retirar do plano" }).click();
   await expect(window).toHaveCount(0);
-  await expect(page.getByRole("button", { name: /^Corrida/ })).toHaveCount(0);
+  await expect(run).toHaveCount(0);
+  await page.goto(`/fitness/plan?day=${before}`);
   await expect(page.getByRole("checkbox", { name: "Caminhada" })).toBeChecked();
+});
+
+test("the days of the plan change with a tap, and the last one stays", async ({
+  page,
+  person,
+  home,
+}) => {
+  void home;
+  const { database } = person;
+  await database.from("health_agreements").insert(agreement).throwOnError();
+  await database
+    .from("plan_items")
+    .insert({
+      title: "Ginásio",
+      days: ["mon", "wed", "fri"],
+      minutes: 60,
+      starts_on: addDays(today(), -14),
+    })
+    .throwOnError();
+  const readDays = async () =>
+    (await database.from("plan_items").select("days").is("ends_on", null)).data;
+  await page.goto("/fitness/plan/edit");
+  const day = (name: string) =>
+    page.getByRole("checkbox", { name: `Ginásio, ${name}` });
+
+  // Faster than it saves, and the first one makes a new version.
+  await day("terça").check();
+  await day("segunda").uncheck();
+  await day("sexta").uncheck();
+  await expect.poll(readDays).toEqual([{ days: ["wed", "tue"] }]);
+  await page
+    .getByRole("region", { name: "Avisos" })
+    .getByRole("button", { name: "Anular" })
+    .click();
+  await expect(day("sexta")).toBeChecked();
+  await expect.poll(readDays).toEqual([{ days: ["wed", "fri", "tue"] }]);
+
+  await day("sexta").uncheck();
+  await day("terça").uncheck();
+  await day("quarta").click();
+  await expect(day("quarta")).toBeChecked();
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(
+    "pelo menos um dia",
+  );
+  await expect.poll(readDays).toEqual([{ days: ["wed"] }]);
+  const { data } = await database.from("plan_items").select("days, minutes");
+  // The days before stay as they were.
+  expect(data).toHaveLength(2);
+  expect(data).toContainEqual({ days: ["mon", "wed", "fri"], minutes: 60 });
 });
 
 test("who agreed to the text without the plan is asked again", async ({
@@ -166,6 +222,8 @@ test("the plan has room for a finger and for large text", async ({
   for (const address of [
     "/",
     "/fitness/plan",
+    "/fitness/plan/edit",
+    "/fitness/food",
     `/fitness/plan?day=${addDays(today(), -7)}`,
   ]) {
     await page.goto(address);

@@ -20,16 +20,7 @@ export default async function PlanRoute({
   const now = today();
   const day = readDayName((await searchParams).day, now);
   const monday = weekStart(day);
-  const [plan, current] = await Promise.all([
-    readPlan(monday, addDays(monday, 6)),
-    readPlan(now, now),
-  ]);
+  const plan = await readPlan(monday, addDays(monday, 6));
 
-  return (
-    <PlanPage
-      today={now}
-      {...{ day, plan, current }}
-      logsWorkouts={agreement.tracks.includes("workouts")}
-    />
-  );
+  return <PlanPage today={now} {...{ day, plan }} />;
 }

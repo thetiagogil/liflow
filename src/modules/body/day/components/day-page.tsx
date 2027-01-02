@@ -6,7 +6,7 @@ import { Button } from "@/shared/components/button";
 import { Card } from "@/shared/components/card";
 import { EmptyMessage } from "@/shared/components/empty-message";
 import { PageHeader } from "@/shared/components/page-header";
-import { WeekButtons } from "@/shared/components/week-buttons";
+import { TodayButton } from "@/shared/components/week-bar";
 import { WeekDays } from "@/shared/components/week-days";
 import { showShortDay } from "@/shared/utils/date";
 import type { SaveStatus } from "@/shared/utils/use-auto-save";
@@ -65,7 +65,7 @@ export function DayPage({
             {hasFailed && t("day.failed")}
           </p>
         }
-        actions={<WeekButtons {...{ page, day, today }} />}
+        actions={<TodayButton {...{ page, day, today }} />}
       >
         <WeekDays {...{ page, day, today, done }} />
       </PageHeader>

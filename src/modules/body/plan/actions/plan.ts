@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/platform/supabase/server";
-import { weekdays } from "@/shared/utils/date";
+import { weekdays, type Weekday } from "@/shared/utils/date";
 
 const itemForm = z.object({
   id: z.uuid().nullable(),
@@ -52,6 +52,42 @@ export async function savePlanItem(
 
   revalidatePath("/", "layout");
   return null;
+}
+
+/** Changes only the days of something, from today on. */
+export async function savePlanDays(
+  id: string,
+  days: Weekday[],
+): Promise<boolean> {
+  const values = itemForm
+    .pick({ id: true, days: true })
+    .safeParse({ id, days });
+  if (!values.success) return false;
+
+  const supabase = await createClient();
+  const table = () => supabase.from("plan_items").select("*");
+  const { data: known } = await table().eq("id", id).maybeSingle();
+  if (!known) return false;
+
+  // The tap before this one may have put a new one in its place.
+  const { data: item } = known.ends_on
+    ? await table()
+        .eq("created_at", known.created_at)
+        .eq("title", known.title)
+        .is("ends_on", null)
+        .maybeSingle()
+    : { data: known };
+  if (!item) return false;
+
+  const { error } = await supabase.rpc("save_plan_item", {
+    in_id: item.id,
+    in_title: item.title,
+    in_days: values.data.days,
+    in_minutes: item.minutes as number,
+  });
+  if (!error) revalidatePath("/", "layout");
+
+  return !error;
 }
 
 /** Takes something out of the plan from today on. */

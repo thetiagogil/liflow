@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { findPlanOn, findRange, type PlanItem } from "./plan";
+import { findPlanOn, type PlanItem } from "./plan";
 
 const gym: PlanItem = {
   id: "gym",
@@ -8,6 +8,7 @@ const gym: PlanItem = {
   minutes: 45,
   startsOn: "2027-01-04",
   endsOn: null,
+  addedAt: "2026-12-01T10:00:00Z",
 };
 
 test("a day has what is planned for it, done or not", () => {
@@ -35,14 +36,4 @@ test("something counts only from its first day to its last one", () => {
   expect(findPlanOn(plan, "2026-12-31")).toHaveLength(0);
   expect(findPlanOn(plan, "2027-01-07")).toHaveLength(1);
   expect(findPlanOn(plan, "2027-01-11")).toHaveLength(0);
-});
-
-test("days that follow each other are a range, also over a Sunday", () => {
-  expect(findRange(["mon", "tue", "wed", "thu", "fri"])).toEqual([
-    "mon",
-    "fri",
-  ]);
-  expect(findRange(["mon", "tue", "sun"])).toEqual(["sun", "tue"]);
-  expect(findRange(["mon", "wed", "fri"])).toBeNull();
-  expect(findRange(["sat", "sun"])).toBeNull();
 });
