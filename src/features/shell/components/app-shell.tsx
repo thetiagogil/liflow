@@ -41,8 +41,9 @@ export function AppShell({
           personName={personName}
           onLogOut={logOut}
         >
-          <main className="flex min-w-0 flex-1 flex-col bg-surface px-4 pt-6 pb-8 md:my-3 md:mr-3 md:rounded-xl md:p-3">
-            {/* Pages arrange themselves by the room they have here. */}
+          <main className="flex min-w-0 flex-1 flex-col bg-surface px-4 pt-6 pb-8 md:my-3 md:mr-3 md:rounded-xl md:p-3 md:has-[[data-narrow]]:mx-auto md:has-[[data-narrow]]:max-w-220 md:has-[[data-narrow]]:self-start">
+            {/* Pages arrange themselves by the room they have here. A page with
+                little on it makes the sheet narrow: see `PageHeader`. */}
             <div key={place} className="@container flex grow page-in flex-col">
               {children}
             </div>

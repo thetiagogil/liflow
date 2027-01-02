@@ -21,6 +21,11 @@ type PageHeaderProps = {
   children?: ReactNode;
   /** A line that is beside the rest on a computer and below it on a phone. */
   chart?: ReactNode;
+  /**
+   * The page has little on it. On a computer it is then a narrow sheet in the
+   * middle, which ends where its content ends.
+   */
+  narrow?: boolean;
 };
 
 /**
@@ -38,12 +43,14 @@ export function PageHeader({
   progress,
   children,
   chart,
+  narrow = false,
 }: PageHeaderProps) {
   const heading = "text-xl font-semibold wrap-anywhere";
 
   return (
     <div
       data-page-top
+      data-narrow={narrow || undefined}
       className="relative -mx-4 -mt-6 mb-0.5 bg-accent px-6 pt-2 pb-15 text-surface after:absolute after:inset-x-0 after:-bottom-px after:h-9 after:rounded-t-xl after:bg-surface md:mx-0 md:mt-0 md:mb-5 md:rounded-lg md:px-[21px] md:py-5 md:after:hidden"
     >
       <div

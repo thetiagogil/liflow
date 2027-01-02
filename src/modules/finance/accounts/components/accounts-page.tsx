@@ -18,6 +18,7 @@ export function AccountsPage({ accounts }: { accounts: Account[] }) {
   return (
     <div>
       <PageHeader
+        narrow
         title={t("title")}
         answer={
           open.length > 0

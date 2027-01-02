@@ -33,7 +33,7 @@ export function ListsPage({ today, lists }: ListsPageProps) {
 
   return (
     <div>
-      <PageHeader title={t("title")} actions={<ListEditor />} />
+      <PageHeader narrow title={t("title")} actions={<ListEditor />} />
       {groups.length > 0 ? (
         <CardGrid layout="one">
           {groups.map((group) => (

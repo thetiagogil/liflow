@@ -33,6 +33,11 @@ type ListRowProps = {
   action?: ReactNode;
   /** What goes below the line, as wide as it, such as the days of a week. */
   below?: ReactNode;
+  /**
+   * A few small things in a line, such as the days of a week to tick. Beside
+   * the title when the list is wide, and below the line when it is not.
+   */
+  marks?: ReactNode;
 };
 
 /** The same columns in every row, so that they are in line. */
@@ -76,6 +81,7 @@ export function ListRow({
   before,
   action,
   below,
+  marks,
 }: ListRowProps) {
   // With little room, or large text, the end goes to a line of its own.
   const content = (
@@ -139,7 +145,7 @@ export function ListRow({
 
   return (
     <li
-      className={`flex items-center gap-x-3 border-line not-first:border-t ${action || below ? "flex-wrap" : ""}`}
+      className={`flex items-center gap-x-3 border-line not-first:border-t ${action || below || marks ? "flex-wrap" : ""}`}
     >
       {before}
       {href ? (
@@ -161,6 +167,11 @@ export function ListRow({
         </button>
       ) : (
         <div className={layout}>{content}</div>
+      )}
+      {marks && (
+        <div className="order-last flex basis-full flex-wrap justify-between gap-y-2 pb-4 @2xl:order-0 @2xl:basis-auto @2xl:gap-x-2 @2xl:pb-0">
+          {marks}
+        </div>
       )}
       {action && (
         <div className="ml-auto max-w-full shrink-0 py-2">{action}</div>

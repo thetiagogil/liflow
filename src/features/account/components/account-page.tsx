@@ -21,7 +21,7 @@ export function AccountPage({ email, files, children }: AccountPageProps) {
 
   return (
     <div>
-      <PageHeader title={t("account.title")} detail={email} />
+      <PageHeader narrow title={t("account.title")} detail={email} />
       <CardGrid layout="one">
         <Card
           title={t("account.export")}
