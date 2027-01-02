@@ -9,6 +9,8 @@ type ChoiceFieldProps = {
   onValueChange: (value: string) => void;
   /** Shows these words first, and each choice as a circle at the end. */
   beside?: string;
+  /** The chosen one can be tapped again, to go back to none. */
+  canClear?: boolean;
 };
 
 /** One choice of two to five, all in sight. */
@@ -19,6 +21,7 @@ export function ChoiceField({
   value,
   onValueChange,
   beside,
+  canClear = false,
 }: ChoiceFieldProps) {
   return (
     <fieldset
@@ -51,6 +54,10 @@ export function ChoiceField({
             value={option.value}
             checked={option.value === value}
             onChange={() => onValueChange(option.value)}
+            // A new choice comes here too, before it is the value.
+            onClick={() => {
+              if (canClear && option.value === value) onValueChange("");
+            }}
             className="absolute inset-0 cursor-pointer opacity-0"
           />
           {option.label}
