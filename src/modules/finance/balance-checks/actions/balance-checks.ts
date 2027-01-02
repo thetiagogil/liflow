@@ -17,6 +17,7 @@ const checkForm = z.object({
 /** Keeps that the account is right, with what is missing as one entry. */
 export async function saveCheck(
   form: FormData,
+  undoId: string,
 ): Promise<"amount" | "changed" | "unavailable" | null> {
   const values = checkForm.safeParse(Object.fromEntries(form));
   if (!values.success) return "unavailable";
@@ -25,7 +26,7 @@ export async function saveCheck(
   if (real === null) return "amount";
 
   const t = await getTranslations("finance.balanceCheck");
-  const supabase = await createClient();
+  const supabase = await createClient(undoId);
   const { error } = await supabase.rpc("check_balance", {
     in_account: account,
     on_day: today(),

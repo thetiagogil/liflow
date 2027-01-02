@@ -40,6 +40,7 @@ type RecordProblem = (typeof problems)[number] | "unavailable";
 /** Adds a workout, a pain or a medicine, or changes the one with this id. */
 export async function saveRecord(
   form: FormData,
+  undoId: string,
 ): Promise<RecordProblem | null> {
   const values = recordForm.safeParse(Object.fromEntries(form));
   if (!values.success) {
@@ -47,15 +48,15 @@ export async function saveRecord(
     return problems.find((name) => fields.includes(name)) ?? "unavailable";
   }
 
-  const { error } = await writeRecord(values.data);
+  const { error } = await writeRecord(values.data, undoId);
   if (error) return "unavailable";
 
   revalidatePath("/", "layout");
   return null;
 }
 
-async function writeRecord(record: z.infer<typeof recordForm>) {
-  const supabase = await createClient();
+async function writeRecord(record: z.infer<typeof recordForm>, undoId: string) {
+  const supabase = await createClient(undoId);
   const { id, day, name, note } = record;
 
   if (record.kind === "workouts") {
@@ -73,8 +74,12 @@ async function writeRecord(record: z.infer<typeof recordForm>) {
   return id ? table.update(row).eq("id", id) : table.insert(row);
 }
 
-export async function deleteRecord(kind: RecordKind, id: string) {
-  const supabase = await createClient();
+export async function deleteRecord(
+  kind: RecordKind,
+  id: string,
+  undoId: string,
+) {
+  const supabase = await createClient(undoId);
   const { error } = await supabase
     .from(z.enum(recordKinds).parse(kind))
     .delete()

@@ -63,6 +63,14 @@ test("the night goes back to what it was, also from another page", async ({
 
   await page.goto("/health");
   await page.getByRole("radio", { name: "5" }).check();
+  await expect(undo(page)).toBeVisible();
+  // On a slow connection, the next change comes before the answer.
+  await page.route("**/*", async (route) => {
+    if (route.request().method() !== "POST") return route.fallback();
+    const response = await route.fetch();
+    await new Promise((resolve) => setTimeout(resolve, 1_000));
+    await route.fulfill({ response });
+  });
   await undo(page).click();
   await expect(page.getByRole("radio", { name: "3" })).toBeChecked();
   await expect.poll(readNight).toEqual([{ woke_at: "07:00:00", rested: 3 }]);
@@ -191,4 +199,113 @@ test("a day without expenses and a payment that was skipped come back", async ({
   expect(await findBadBoxes(page, 44)).toEqual([]);
   await page.addStyleTag({ content: "html { font-size: 200% }" });
   expect(await findBadBoxes(page, 44)).toEqual([]);
+});
+
+test("an expense comes back with who shares it, and a new one goes away", async ({
+  page,
+  person,
+}) => {
+  const { database } = person;
+  const { data: account } = await database
+    .from("accounts")
+    .insert({ name: "Banco", kind: "bank", starting_cents: 10000 })
+    .select("id")
+    .single()
+    .throwOnError();
+  const { data: friend } = await database
+    .from("people")
+    .insert({ name: "Rita" })
+    .select("id")
+    .single()
+    .throwOnError();
+  await database
+    .rpc("save_entry", {
+      in_kind: "expense",
+      in_cents: 3000,
+      in_day: today(),
+      in_note: "Jantar",
+      in_account: account.id,
+      split_by: "parts",
+      own_parts: 1,
+      shares: [{ person: friend.id, value: 1 }],
+    })
+    .throwOnError();
+  const readAll = async () => ({
+    entries: (await database.from("entries").select()).data,
+    splits: (await database.from("splits").select()).data,
+  });
+  const before = await readAll();
+
+  await page.goto("/finance/entries");
+  const entry = page.getByRole("link", { name: /^Jantar/ });
+  await entry.click();
+  await page.getByRole("button", { name: "Apagar" }).click();
+  await expect(page).toHaveURL("/finance/entries");
+  await expect(notice(page)).toContainText("Apagado");
+  await expect(entry).toHaveCount(0);
+  expect(await readAll()).toEqual({ entries: [], splits: [] });
+  await undo(page).click();
+  await expect(entry).toBeVisible();
+  expect(await readAll()).toEqual(before);
+
+  // A change, and then something new.
+  await entry.click();
+  await page.getByLabel("Valor").fill("20");
+  await page.getByRole("button", { name: "Guardar" }).click();
+  await expect(page.getByRole("link", { name: /-10,00 €/ })).toBeVisible();
+  await undo(page).click();
+  await expect(page.getByRole("link", { name: /-15,00 €/ })).toBeVisible();
+  expect(await readAll()).toEqual(before);
+
+  const window = page.getByRole("dialog");
+  await page
+    .getByRole("button", { name: "Adicionar" })
+    .filter({ visible: true })
+    .first()
+    .click();
+  await window.getByLabel("Valor").fill("5");
+  await window.getByRole("button", { name: "Guardar" }).click();
+  await expect(window).toHaveCount(0);
+  await expect(notice(page)).toContainText("Guardado");
+  await undo(page).click();
+  await expect.poll(readAll).toEqual(before);
+});
+
+test("what changed since then is not written over", async ({
+  page,
+  person,
+}) => {
+  const { database } = person;
+  await database
+    .from("health_agreements")
+    .insert({ text_version: 3, tracks: ["pains"] })
+    .throwOnError();
+  await database
+    .from("pains")
+    .insert({ day: today(), name: "Costas", note: "", score: 3 })
+    .throwOnError();
+  await page.goto("/health");
+  const window = page.getByRole("dialog");
+  const pain = page.getByRole("button", { name: /^Costas/ });
+  await pain.click();
+  await window.getByRole("button", { name: "Apagar" }).click();
+  await expect(window).toHaveCount(0);
+  await expect(pain).toHaveCount(0);
+  await undo(page).click();
+  await expect(pain).toBeVisible();
+
+  await pain.click();
+  await window.getByLabel(/^Intensidade/).selectOption("7");
+  await window.getByRole("button", { name: "Guardar" }).click();
+  await expect(pain).toContainText("7 de 10");
+  // From another device.
+  await database
+    .from("pains")
+    .update({ score: 9 })
+    .eq("name", "Costas")
+    .throwOnError();
+  await undo(page).click();
+  await expect(notice(page)).toContainText("Não foi possível anular");
+  const { data } = await database.from("pains").select("score");
+  expect(data).toEqual([{ score: 9 }]);
 });

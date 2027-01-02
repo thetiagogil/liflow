@@ -5,10 +5,12 @@ import { useTranslations } from "next-intl";
 import {
   useEffect,
   useRef,
+  startTransition,
   useState,
   type ReactNode,
   type RefObject,
 } from "react";
+import { deleteWithNotice } from "../utils/notice";
 import { Button } from "./button";
 import { DialogContext, type Removal } from "./dialog-context";
 import { Question } from "./question";
@@ -40,7 +42,8 @@ export function Dialog({
   const [isAsking, setIsAsking] = useState(false);
   // Where the cursor was before the question, to go back to it.
   const asker = useRef<Element>(null);
-  const question = open && isAsking ? removal : undefined;
+  const question =
+    open && isAsking && removal && "title" in removal ? removal : undefined;
 
   // The next time, it starts on the form again.
   if (!open && isAsking) setIsAsking(false);
@@ -51,7 +54,11 @@ export function Dialog({
     asker.current = null;
   }, [isAsking]);
 
-  function ask() {
+  function remove() {
+    if (removal && "onDelete" in removal) {
+      onOpenChange(false);
+      return startTransition(() => deleteWithNotice(removal.onDelete));
+    }
     asker.current = document.activeElement;
     setIsAsking(true);
   }
@@ -90,7 +97,7 @@ export function Dialog({
               {question?.title ?? title}
             </BaseDialog.Title>
             <DialogContext
-              value={{ close: () => onOpenChange(false), removal, ask }}
+              value={{ close: () => onOpenChange(false), removal, remove }}
             >
               <div
                 // It keeps what was typed while the question is open.

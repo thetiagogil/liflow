@@ -33,7 +33,10 @@ const listForm = z.object({
 type ListProblem = "amount" | "days" | "name" | "sameYear" | "unavailable";
 
 /** Adds a list, or changes the one with this id. */
-export async function saveList(form: FormData): Promise<ListProblem | null> {
+export async function saveList(
+  form: FormData,
+  undoId: string,
+): Promise<ListProblem | null> {
   const values = listForm.safeParse(Object.fromEntries(form));
   if (!values.success) {
     const isBudget = values.error.issues.some(
@@ -54,7 +57,7 @@ export async function saveList(form: FormData): Promise<ListProblem | null> {
     // A budget of zero is no budget.
     budget_cents: budget || null,
   };
-  const supabase = await createClient();
+  const supabase = await createClient(undoId);
   const { error } = id
     ? await supabase.from("lists").update(list).eq("id", id)
     : await supabase.from("lists").insert({ kind, ...list });
@@ -89,7 +92,10 @@ const itemForm = z.object({
 type ItemProblem = "itemName" | "amount" | "unavailable";
 
 /** Adds something to a list, or changes the one with this id. */
-export async function saveItem(form: FormData): Promise<ItemProblem | null> {
+export async function saveItem(
+  form: FormData,
+  undoId: string,
+): Promise<ItemProblem | null> {
   const values = itemForm.safeParse(Object.fromEntries(form));
   if (!values.success) {
     const fields = values.error.issues.map(({ path }) => path[0]);
@@ -101,7 +107,7 @@ export async function saveItem(form: FormData): Promise<ItemProblem | null> {
 
   const { id, list, name, person, planned, real } = values.data;
   const item = { name, person_id: person, planned_cents: planned };
-  const supabase = await createClient();
+  const supabase = await createClient(undoId);
   const { error } = id
     ? await supabase
         .from("list_items")
@@ -115,8 +121,8 @@ export async function saveItem(form: FormData): Promise<ItemProblem | null> {
   return null;
 }
 
-export async function deleteItem(id: string) {
-  const supabase = await createClient();
+export async function deleteItem(id: string, undoId: string) {
+  const supabase = await createClient(undoId);
   const { error } = await supabase
     .from("list_items")
     .delete()
@@ -172,12 +178,13 @@ const boughtForm = z.object({
  */
 export async function buyItem(
   form: FormData,
+  undoId: string,
 ): Promise<"amount" | "alreadyBought" | "unavailable" | null> {
   const values = boughtForm.safeParse(Object.fromEntries(form));
   if (!values.success) return "amount";
 
   const { id, real, entry } = values.data;
-  const supabase = await createClient();
+  const supabase = await createClient(undoId);
   const { data, error } = await supabase
     .from("list_items")
     .update({ is_done: true, real_cents: entry ? null : real, entry_id: entry })

@@ -15,12 +15,13 @@ const categoryForm = z.object({
 /** Adds a category, or changes the one with this id. Its kind never changes. */
 export async function saveCategory(
   form: FormData,
+  undoId: string,
 ): Promise<"name" | "sameName" | "unavailable" | null> {
   const values = categoryForm.safeParse(Object.fromEntries(form));
   if (!values.success) return "name";
 
   const { id, kind, name, isHidden } = values.data;
-  const supabase = await createClient();
+  const supabase = await createClient(undoId);
   const { error } = id
     ? await supabase
         .from("categories")

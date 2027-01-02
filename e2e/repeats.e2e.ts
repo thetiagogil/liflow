@@ -102,9 +102,6 @@ test("skipping saves nothing, and the next days show on Início", async ({
   await page.getByRole("button", { name: /^Renda/ }).click();
   const window = page.getByRole("dialog");
   await window.getByRole("button", { name: "Apagar" }).click();
-  await page
-    .getByRole("dialog", { name: "Apagar do plano?" })
-    .getByRole("button", { name: "Apagar" })
-    .click();
+  await expect(window).toHaveCount(0);
   await expect(page.getByRole("button", { name: /^Renda/ })).toHaveCount(0);
 });

@@ -55,10 +55,7 @@ test("an appointment shows on Início and in the calendar", async ({
 
   await row.click();
   await window.getByRole("button", { name: "Apagar" }).click();
-  await page
-    .getByRole("dialog", { name: "Apagar esta consulta?" })
-    .getByRole("button", { name: "Apagar" })
-    .click();
+  await expect(window).toHaveCount(0);
   await expect(page.getByText("Ainda sem consultas")).toBeVisible();
 });
 

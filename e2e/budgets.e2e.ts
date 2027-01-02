@@ -101,10 +101,7 @@ test("limits and what is left to spend follow the month", async ({
   ).toContainText("80,00 €");
   await page.getByRole("button", { name: /^Restaurantes/ }).click();
   await window.getByRole("button", { name: "Apagar" }).click();
-  await page
-    .getByRole("dialog", { name: "Apagar o limite?" })
-    .getByRole("button", { name: "Apagar" })
-    .click();
+  await expect(window).toHaveCount(0);
   await expect(page.getByRole("button", { name: /^Restaurantes/ })).toHaveCount(
     0,
   );

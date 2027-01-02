@@ -8,7 +8,7 @@ import { useCloseDialog } from "@/shared/components/dialog-context";
 import { FormActions } from "@/shared/components/form-actions";
 import { MoneyField } from "@/shared/components/money-field";
 import { showCents } from "@/shared/utils/money";
-import { useSave } from "@/shared/utils/use-save";
+import { useSaveWithUndo } from "@/shared/utils/use-save";
 import type { Account } from "../../accounts/domain/account";
 import { saveCheck } from "../actions/balance-checks";
 
@@ -31,7 +31,10 @@ function ValueForm({ account }: { account: Account }) {
   const t = useTranslations("finance.valueUpdate");
   const tCheck = useTranslations("finance.balanceCheck");
   const [worth, setWorth] = useState<number | null>(null);
-  const { problem, isPending, submit } = useSave(saveCheck, useCloseDialog());
+  const { problem, isPending, submit } = useSaveWithUndo(
+    saveCheck,
+    useCloseDialog(),
+  );
 
   const change = worth === null ? 0 : worth - account.balanceCents;
   const amount = showCents(Math.abs(change));

@@ -51,9 +51,7 @@ export function RecordRow({ record, showsDay = false }: RecordRowProps) {
         onOpenChange={setOpen}
         removal={{
           label: t("delete"),
-          title: t("deleteTitle"),
-          detail: t("deleteDetail"),
-          onConfirm: () => deleteRecord(kind, record.id),
+          onDelete: deleteRecord.bind(null, kind, record.id),
         }}
       >
         <RecordForm {...{ kind, day, record }} onSaved={() => setOpen(false)} />

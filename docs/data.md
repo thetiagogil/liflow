@@ -66,6 +66,15 @@ Everything in the modules Fitness and Saúde is health data, so the two share on
 7. A change to the weekly plan counts from today, and the days before stay as they were. A workout that is ticked is logged with it, completely or not at all. A day still to come can't be ticked.
 8. Only the last dose of each vaccine says when the next one is due.
 
+## Undo
+
+What is saved in a window or deleted can be taken back for a short time. The request names itself with the `undoId` of `createClient`, and the database keeps each row that it changes as it was, in the schema `undo`. `undo_change` puts all of them back or none, and never writes over something newer.
+
+1. Only the last change of each person is kept, until the next one or until it is undone. After an hour it can't be undone. Nobody can read it.
+2. Taking back the agreement to health data deletes it too, and so does deleting the account.
+3. What has no undo asks first: the account, the agreement, an assistant, a goal, a habit and a whole list.
+4. A new table gets the trigger `keep_change` in its own file. A database test fails without it.
+
 ## Assistant
 
 An assistant outside the app, such as a chat, can use the body logs. It connects to `/mcp` with the key of one person, over the Model Context Protocol. The code is in `src/modules/body/assistant`.

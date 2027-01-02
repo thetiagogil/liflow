@@ -11,7 +11,7 @@ import { MoneyField } from "@/shared/components/money-field";
 import { SelectField } from "@/shared/components/select-field";
 import { TextField } from "@/shared/components/text-field";
 import { today } from "@/shared/utils/date";
-import { useSave } from "@/shared/utils/use-save";
+import { useSaveWithUndo } from "@/shared/utils/use-save";
 import { saveList } from "../actions/lists";
 import { listKinds, type List } from "../domain/list";
 
@@ -48,7 +48,7 @@ function ListForm({ list, onSaved }: { list?: List; onSaved: () => void }) {
   const [year, setYear] = useState(String(list?.year ?? thisYear));
   const [day, setDay] = useState(list?.day ?? "");
   const [lastDay, setLastDay] = useState(list?.trip?.lastDay ?? "");
-  const { problem, isPending, submit } = useSave(saveList, onSaved);
+  const { problem, isPending, submit } = useSaveWithUndo(saveList, onSaved);
 
   const years = new Set([thisYear, thisYear + 1, list?.year ?? thisYear]);
 

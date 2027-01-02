@@ -32,9 +32,7 @@ export function PlanItemRow({ item, logsWorkouts }: PlanItemRowProps) {
         onOpenChange={setOpen}
         removal={{
           label: t("remove"),
-          title: t("removeTitle"),
-          detail: t("removeDetail"),
-          onConfirm: () => endPlanItem(item.id),
+          onDelete: endPlanItem.bind(null, item.id),
         }}
       >
         <PlanItemForm

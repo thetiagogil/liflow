@@ -113,10 +113,7 @@ test("changing the plan keeps the days before as they were", async ({
 
   await page.getByRole("button", { name: /^Corrida/ }).click();
   await window.getByRole("button", { name: "Retirar do plano" }).click();
-  await page
-    .getByRole("dialog", { name: "Retirar do plano?" })
-    .getByRole("button", { name: "Retirar do plano" })
-    .click();
+  await expect(window).toHaveCount(0);
   await expect(page.getByRole("button", { name: /^Corrida/ })).toHaveCount(0);
   await expect(page.getByRole("checkbox", { name: "Caminhada" })).toBeChecked();
 });

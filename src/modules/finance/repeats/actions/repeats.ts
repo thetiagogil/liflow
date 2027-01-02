@@ -27,6 +27,7 @@ type RepeatProblem = "amount" | "day" | "name" | "unavailable";
 /** Adds something that repeats, or changes the one with this id. */
 export async function saveRepeat(
   form: FormData,
+  undoId: string,
 ): Promise<RepeatProblem | null> {
   const values = repeatForm.safeParse(Object.fromEntries(form));
   if (!values.success) {
@@ -50,7 +51,7 @@ export async function saveRepeat(
   };
   const isSameDay =
     nextDay === values.data.oldNextDay && every === values.data.oldEvery;
-  const supabase = await createClient();
+  const supabase = await createClient(undoId);
   const { error } = id
     ? await supabase
         .from("repeats")
@@ -63,8 +64,8 @@ export async function saveRepeat(
   return null;
 }
 
-export async function deleteRepeat(id: string) {
-  const supabase = await createClient();
+export async function deleteRepeat(id: string, undoId: string) {
+  const supabase = await createClient(undoId);
   const { error } = await supabase
     .from("repeats")
     .delete()
@@ -85,6 +86,7 @@ const confirmForm = z.object({
 /** Saves the movement of a repeat and moves it to its next date. */
 export async function confirmRepeat(
   form: FormData,
+  undoId: string,
 ): Promise<"alreadyDone" | "amount" | "day" | "unavailable" | null> {
   const values = confirmForm.safeParse(Object.fromEntries(form));
   if (!values.success) {
@@ -95,7 +97,7 @@ export async function confirmRepeat(
   const { id, dueDay, amount: cents, account, day } = values.data;
   if (cents <= 0) return "amount";
 
-  const supabase = await createClient();
+  const supabase = await createClient(undoId);
   const { error } = await supabase.rpc("confirm_repeat", {
     in_repeat: id,
     due_on: dueDay,

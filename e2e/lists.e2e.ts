@@ -123,10 +123,7 @@ test("a list for the house is ticked, changed and deleted", async ({
 
   await page.getByRole("button", { name: /^Tapete/ }).click();
   await window.getByRole("button", { name: "Apagar" }).click();
-  await page
-    .getByRole("dialog", { name: "Apagar da lista?" })
-    .getByRole("button", { name: "Apagar" })
-    .click();
+  await expect(window).toHaveCount(0);
   await expect(page.getByText("A lista está vazia")).toBeVisible();
 
   await page.getByRole("button", { name: "Apagar" }).click();

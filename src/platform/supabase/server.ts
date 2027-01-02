@@ -1,17 +1,22 @@
 import { createServerClient } from "@supabase/ssr";
 import { createClient as createPlainClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
+import { z } from "zod";
 import type { Database } from "./database.types";
 import { cookieOptions, readSupabaseEnv } from "./env";
 
-/** The database, as the person who made this request. Never shared by two. */
-export async function createClient() {
+/**
+ * The database, as the person who made this request. Never shared by two. What
+ * it changes can be taken back when it has an `undoId`: see `undoChange`.
+ */
+export async function createClient(undoId?: string) {
   // First, so that Next.js never makes the page while it builds the app.
   const store = await cookies();
   const { url, key } = readSupabaseEnv();
 
   return createServerClient<Database>(url, key, {
     cookieOptions,
+    global: undoId ? { headers: { "x-undo": z.uuid().parse(undoId) } } : {},
     cookies: {
       getAll: () => store.getAll(),
       setAll(changes) {

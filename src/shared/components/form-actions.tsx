@@ -38,7 +38,7 @@ export function FormActions({ error, children }: FormActionsProps) {
             size="large"
             icon="bin"
             iconOnly
-            onClick={dialog?.ask}
+            onClick={dialog?.remove}
           >
             {removal.label}
           </Button>
@@ -46,7 +46,7 @@ export function FormActions({ error, children }: FormActionsProps) {
         <div className="flex min-w-0 flex-1 flex-col gap-3">
           {children}
           {removal?.inWords && (
-            <Button look="danger" wide onClick={dialog?.ask}>
+            <Button look="danger" wide onClick={dialog?.remove}>
               {removal.label}
             </Button>
           )}

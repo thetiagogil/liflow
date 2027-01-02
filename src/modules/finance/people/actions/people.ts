@@ -17,11 +17,12 @@ type PersonProblem = "name" | "sameName" | "unavailable";
 /** Adds a person and gives their id, to choose them at once. */
 export async function addPerson(
   typed: string,
+  undoId?: string,
 ): Promise<{ id: string } | PersonProblem> {
   const name = personName.safeParse(typed);
   if (!name.success) return "name";
 
-  const supabase = await createClient();
+  const supabase = await createClient(undoId);
   const { data, error } = await supabase
     .from("people")
     .insert({ name: name.data })
@@ -36,17 +37,18 @@ export async function addPerson(
 /** Adds a person, or changes the one with this id. */
 export async function savePerson(
   form: FormData,
+  undoId: string,
 ): Promise<PersonProblem | null> {
   const values = personForm.safeParse(Object.fromEntries(form));
   if (!values.success) return "name";
 
   const { id, name, isHidden } = values.data;
   if (!id) {
-    const result = await addPerson(name);
+    const result = await addPerson(name, undoId);
     return typeof result === "string" ? result : null;
   }
 
-  const supabase = await createClient();
+  const supabase = await createClient(undoId);
   const { error } = await supabase
     .from("people")
     .update({ name, is_hidden: isHidden === "on" })

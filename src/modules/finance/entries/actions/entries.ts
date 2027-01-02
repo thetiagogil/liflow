@@ -54,7 +54,10 @@ type EntryProblem =
   | "unavailable";
 
 /** Adds an entry, with its split and what it buys, or changes this one. */
-export async function saveEntry(form: FormData): Promise<EntryProblem | null> {
+export async function saveEntry(
+  form: FormData,
+  undoId: string,
+): Promise<EntryProblem | null> {
   const values = entryForm.safeParse(Object.fromEntries(form));
   if (!values.success) {
     const fields = values.error.issues.map(({ path }) => path[0]);
@@ -66,7 +69,7 @@ export async function saveEntry(form: FormData): Promise<EntryProblem | null> {
   if (amount <= 0) return "amount";
   if (account && account === toAccount) return "sameAccount";
 
-  const supabase = await createClient();
+  const supabase = await createClient(undoId);
   const entry = {
     in_kind: kind,
     in_cents: amount,
@@ -97,8 +100,8 @@ export async function saveEntry(form: FormData): Promise<EntryProblem | null> {
 }
 
 /** Deletes an entry and goes back to the list. */
-export async function deleteEntry(id: string) {
-  const supabase = await createClient();
+export async function deleteEntry(id: string, undoId: string) {
+  const supabase = await createClient(undoId);
   const { error } = await supabase
     .from("entries")
     .delete()

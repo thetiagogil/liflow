@@ -28,6 +28,7 @@ const goalForm = z.object({
 /** Adds a goal, or changes the one with this id. */
 export async function saveGoal(
   form: FormData,
+  undoId: string,
 ): Promise<"amount" | "day" | "name" | "unit" | "unavailable" | null> {
   const values = goalForm.safeParse(Object.fromEntries(form));
   if (!values.success) {
@@ -42,7 +43,7 @@ export async function saveGoal(
   if (kind === "number" && !unit) return "unit";
 
   const goal = { name, module, unit, target_cents: target, target_on: day };
-  const supabase = await createClient();
+  const supabase = await createClient(undoId);
   const { error } = id
     ? await supabase.from("goals").update(goal).eq("id", id)
     : await supabase.from("goals").insert({ ...goal, kind });
@@ -75,6 +76,7 @@ const moveForm = z.object({
 /** Adds to a goal, such as money set aside, or takes it back. */
 export async function saveMove(
   form: FormData,
+  undoId: string,
 ): Promise<"amount" | "day" | "tooMuch" | "unavailable" | null> {
   const values = moveForm.safeParse(Object.fromEntries(form));
   if (!values.success) {
@@ -85,7 +87,7 @@ export async function saveMove(
   const { goal, way, amount: cents, day } = values.data;
   if (cents <= 0) return "amount";
 
-  const supabase = await createClient();
+  const supabase = await createClient(undoId);
   const { error } = await supabase.from("goal_moves").insert({
     goal_id: goal,
     cents: way === "back" ? -cents : cents,

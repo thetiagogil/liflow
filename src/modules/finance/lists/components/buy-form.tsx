@@ -9,7 +9,7 @@ import { MoneyField } from "@/shared/components/money-field";
 import { SelectField } from "@/shared/components/select-field";
 import { showDay } from "@/shared/utils/date";
 import { showCents } from "@/shared/utils/money";
-import { useSave } from "@/shared/utils/use-save";
+import { useSaveWithUndo } from "@/shared/utils/use-save";
 import { EntryForm } from "../../entries/components/entry-form";
 import type { EntryChoices } from "../../entries/domain/choices";
 import { buyItem } from "../actions/lists";
@@ -33,7 +33,7 @@ export function BuyForm({ item, choices, expenses, onSaved }: BuyFormProps) {
   ] as ("new" | "old" | "none")[];
   const [way, setWay] = useState(ways[0] ?? "none");
   const [expense, setExpense] = useState(expenses[0]?.id ?? "");
-  const { problem, isPending, submit } = useSave(buyItem, onSaved);
+  const { problem, isPending, submit } = useSaveWithUndo(buyItem, onSaved);
 
   return (
     <div className="flex flex-col gap-5">

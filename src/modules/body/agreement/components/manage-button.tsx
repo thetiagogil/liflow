@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Button } from "@/shared/components/button";
 import { Dialog } from "@/shared/components/dialog";
 import { FormActions } from "@/shared/components/form-actions";
-import { useSave } from "@/shared/utils/use-save";
+import { useSaveWithUndo } from "@/shared/utils/use-save";
 import { saveTracks, takeBack } from "../actions/agreement";
 import type { Track } from "../domain/agreement";
 import type { AskDays } from "../domain/ask-days";
@@ -51,7 +51,7 @@ function TracksForm({
   onSaved,
 }: ManageButtonProps & { onSaved: () => void }) {
   const t = useTranslations("body");
-  const { problem, isPending, submit } = useSave(saveTracks, onSaved);
+  const { problem, isPending, submit } = useSaveWithUndo(saveTracks, onSaved);
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">

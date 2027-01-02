@@ -26,6 +26,7 @@ type PlanProblem = (typeof problems)[number] | "unavailable";
 /** Adds something to the plan, or changes it from today on. */
 export async function savePlanItem(
   form: FormData,
+  undoId: string,
 ): Promise<PlanProblem | null> {
   const values = itemForm.safeParse({
     id: form.get("id"),
@@ -39,7 +40,7 @@ export async function savePlanItem(
   }
 
   const { id, title, minutes, days } = values.data;
-  const supabase = await createClient();
+  const supabase = await createClient(undoId);
   const { error } = await supabase.rpc("save_plan_item", {
     // The generated types don't know that these two can be empty.
     in_id: id as string,
@@ -54,8 +55,8 @@ export async function savePlanItem(
 }
 
 /** Takes something out of the plan from today on. */
-export async function endPlanItem(id: string) {
-  const supabase = await createClient();
+export async function endPlanItem(id: string, undoId: string) {
+  const supabase = await createClient(undoId);
   const { error } = await supabase.rpc("end_plan_item", {
     in_id: z.uuid().parse(id),
   });

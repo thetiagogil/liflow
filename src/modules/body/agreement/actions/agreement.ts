@@ -43,13 +43,14 @@ export async function renew(form: FormData): Promise<AgreementProblem | null> {
 /** Changes what the person logs, and on which days. What they logged before stays. */
 export async function saveTracks(
   form: FormData,
+  undoId: string,
 ): Promise<AgreementProblem | null> {
   const tracks = tracksForm.safeParse(form.getAll("tracks"));
   if (!tracks.success) return "tracks";
   const askOn = askOnForm.safeParse(form.getAll("askOn"));
   if (!askOn.success) return "unavailable";
 
-  const supabase = await createClient();
+  const supabase = await createClient(undoId);
   const { data: session } = await supabase.auth.getClaims();
   if (!session) return "unavailable";
   const { error } = await supabase

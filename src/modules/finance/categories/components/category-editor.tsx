@@ -10,7 +10,7 @@ import { FormActions } from "@/shared/components/form-actions";
 import { ListRow } from "@/shared/components/list-row";
 import { Tile } from "@/shared/components/tile";
 import { TextField } from "@/shared/components/text-field";
-import { useSave } from "@/shared/utils/use-save";
+import { useSaveWithUndo } from "@/shared/utils/use-save";
 import { saveCategory } from "../actions/categories";
 import { findLook } from "../domain/look";
 import { categoryKinds, type Category } from "../domain/category";
@@ -63,7 +63,7 @@ function CategoryForm({
   const [name, setName] = useState(category?.name ?? "");
   const [kind, setKind] = useState<string>(category?.kind ?? "expense");
   const [isHidden, setIsHidden] = useState(category?.isHidden ?? false);
-  const { problem, isPending, submit } = useSave(saveCategory, onSaved);
+  const { problem, isPending, submit } = useSaveWithUndo(saveCategory, onSaved);
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">

@@ -8,7 +8,7 @@ import { FormActions } from "@/shared/components/form-actions";
 import { MoneyField } from "@/shared/components/money-field";
 import { SelectField } from "@/shared/components/select-field";
 import { TextField } from "@/shared/components/text-field";
-import { useSave } from "@/shared/utils/use-save";
+import { useSaveWithUndo } from "@/shared/utils/use-save";
 import { saveAccount } from "../actions/accounts";
 import { accountKinds, type Account } from "../domain/account";
 
@@ -47,7 +47,7 @@ function AccountForm({
   const t = useTranslations("finance.accounts");
   const [name, setName] = useState(account?.name ?? "");
   const [kind, setKind] = useState<string>(account?.kind ?? "bank");
-  const { problem, isPending, submit } = useSave(saveAccount, onSaved);
+  const { problem, isPending, submit } = useSaveWithUndo(saveAccount, onSaved);
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">

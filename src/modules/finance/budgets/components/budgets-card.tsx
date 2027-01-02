@@ -11,7 +11,7 @@ import { MoneyField } from "@/shared/components/money-field";
 import { SelectField } from "@/shared/components/select-field";
 import { Tile } from "@/shared/components/tile";
 import { showCents } from "@/shared/utils/money";
-import { useSave } from "@/shared/utils/use-save";
+import { useSaveWithUndo } from "@/shared/utils/use-save";
 import type { Category } from "../../categories/domain/category";
 import { findLook } from "../../categories/domain/look";
 import { deleteBudget, saveBudget } from "../actions/budgets";
@@ -84,9 +84,7 @@ function BudgetRow({
         onOpenChange={setOpen}
         removal={{
           label: t("delete"),
-          title: t("deleteTitle"),
-          detail: t("deleteDetail"),
-          onConfirm: () => deleteBudget(category.id),
+          onDelete: deleteBudget.bind(null, category.id),
         }}
       >
         <BudgetForm
@@ -109,7 +107,7 @@ type BudgetFormProps = {
 function BudgetForm({ categories, cents, onSaved }: BudgetFormProps) {
   const t = useTranslations("finance.budgets");
   const [category, setCategory] = useState(categories[0]?.id ?? "");
-  const { problem, isPending, submit } = useSave(saveBudget, onSaved);
+  const { problem, isPending, submit } = useSaveWithUndo(saveBudget, onSaved);
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">

@@ -8,7 +8,7 @@ import { Dialog } from "@/shared/components/dialog";
 import { FormActions } from "@/shared/components/form-actions";
 import { ListRow } from "@/shared/components/list-row";
 import { TextField } from "@/shared/components/text-field";
-import { useSave } from "@/shared/utils/use-save";
+import { useSaveWithUndo } from "@/shared/utils/use-save";
 import { savePerson } from "../actions/people";
 import type { Person } from "../domain/person";
 
@@ -58,7 +58,7 @@ function PersonForm({
   const t = useTranslations("finance.people");
   const [name, setName] = useState(person?.name ?? "");
   const [isHidden, setIsHidden] = useState(person?.isHidden ?? false);
-  const { problem, isPending, submit } = useSave(savePerson, onSaved);
+  const { problem, isPending, submit } = useSaveWithUndo(savePerson, onSaved);
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">

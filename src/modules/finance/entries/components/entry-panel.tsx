@@ -2,10 +2,10 @@
 
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useTransition } from "react";
 import { Button } from "@/shared/components/button";
-import { ConfirmButton } from "@/shared/components/confirm-button";
 import { PageHeader } from "@/shared/components/page-header";
+import { deleteWithNotice } from "@/shared/utils/notice";
 import { deleteEntry } from "../actions/entries";
 import type { EntryChoices } from "../domain/choices";
 import type { Entry } from "../domain/entry";
@@ -22,6 +22,7 @@ type EntryPanelProps = {
 export function EntryPanel({ entry, choices, listHref }: EntryPanelProps) {
   const t = useTranslations("finance.entries");
   const router = useRouter();
+  const [isPending, startTransition] = useTransition();
   const panel = useRef<HTMLDivElement>(null);
 
   // The list doesn't move when an entry opens. Alone, it starts at the top.
@@ -31,13 +32,17 @@ export function EntryPanel({ entry, choices, listHref }: EntryPanelProps) {
   }, []);
 
   const deleteButton = (
-    <ConfirmButton
-      title={t("deleteTitle")}
-      detail={t("deleteDetail")}
-      onConfirm={() => deleteEntry(entry.id)}
+    <Button
+      look="soft"
+      disabled={isPending}
+      onClick={() =>
+        startTransition(() =>
+          deleteWithNotice(deleteEntry.bind(null, entry.id)),
+        )
+      }
     >
       {t("delete")}
-    </ConfirmButton>
+    </Button>
   );
 
   return (
