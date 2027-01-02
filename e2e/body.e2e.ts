@@ -108,8 +108,12 @@ test("a day is saved while it is filled in", async ({ page, person, home }) => {
     .insert(agreement)
     .throwOnError();
   await page.goto("/");
-  await expect(page.getByText("Registo de Fitness")).toBeVisible();
-  await expect(page.getByText("Registo de Saúde")).toBeVisible();
+  // One row for each module, named by what it asks for.
+  await expect(
+    page
+      .getByRole("listitem")
+      .filter({ has: page.getByRole("link", { name: "Registar" }) }),
+  ).toHaveCount(2);
 
   await page.goto("/fitness");
   const saved = page
@@ -166,7 +170,7 @@ test("a day is saved while it is filled in", async ({ page, person, home }) => {
   await page.goto("/");
   const toLog = page
     .getByRole("listitem")
-    .filter({ hasText: /Registo de (Fitness|Saúde)/ });
+    .filter({ has: page.getByRole("link", { name: "Registar" }) });
   await expect(toLog).toHaveCount(1);
   await expect(toLog).toContainText("Comida");
   await person.database
@@ -191,7 +195,7 @@ test("Início asks only on the days the person chose", async ({
   const other = weekdays.find((one) => one !== weekday)!;
   const toLog = page
     .getByRole("listitem")
-    .filter({ hasText: /Registo de (Fitness|Saúde)/ });
+    .filter({ has: page.getByRole("link", { name: "Registar" }) });
 
   await page.goto("/account");
   await page.getByRole("button", { name: "Gerir" }).first().click();

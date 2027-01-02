@@ -105,4 +105,4 @@ To see them all in every state, run `npm run dev` and open http://localhost:3000
 
 ## Texts
 
-European Portuguese, short and plain, speaking to one person as "tu". Neutral and professional: buttons name the action ("Adicionar", "Guardar"), instructions use "Introduz" and "Adiciona", and errors say what failed and what to do. The app never speaks as a person ("Percebi", "Não conseguimos").
+European Portuguese, short and plain, speaking to one person as "tu". Neutral and professional: buttons name the action ("Adicionar", "Guardar"), instructions use "Introduz" and "Adiciona", and errors say what failed and what to do. The app never speaks as a person ("Percebi", "Não conseguimos"). A date in a row of a list is short ("qua, 30 dez"), and a date in a title is in full.

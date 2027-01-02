@@ -7,6 +7,7 @@ import {
   monthStart,
   readDayName,
   readMonthName,
+  showBriefDay,
   showDay,
   showMonth,
   showPeriod,
@@ -26,6 +27,12 @@ test("shows a day and a month in words", () => {
   expect(showDay("2026-12-26", "2027")).toBe("Sábado, 26 de dezembro de 2026");
   expect(showMonth("2026-12-01")).toBe("Dezembro");
   expect(monthStart("2026-12-30")).toBe("2026-12-01");
+});
+
+test("shows a day in few letters, for a row", () => {
+  expect(showBriefDay("2026-12-30", "2026")).toBe("qua, 30 dez");
+  expect(showBriefDay("2026-12-26", "2027")).toBe("sáb, 26 dez 2026");
+  expect(showBriefDay("2027-03-01", "2027")).toBe("seg, 1 mar");
 });
 
 test("counts days, also when the clock changes", () => {

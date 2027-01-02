@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Dialog } from "@/shared/components/dialog";
 import { ListRow } from "@/shared/components/list-row";
-import { showDay } from "@/shared/utils/date";
+import { showBriefDay } from "@/shared/utils/date";
 import { deleteCare } from "../actions/care";
 import type { CareRecord } from "../domain/care";
 import { CareForm } from "./care-form";
@@ -26,7 +26,7 @@ export function CareRow({ record, day = record.day }: CareRowProps) {
     <>
       <ListRow
         title={name}
-        detail={[showDay(day), isVisit && record.place, note]
+        detail={[showBriefDay(day), isVisit && record.place, note]
           .filter(Boolean)
           .join(". ")}
         value={(isVisit && record.time) || undefined}

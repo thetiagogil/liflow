@@ -167,7 +167,7 @@ type Asked = {
   logged: Track[];
 };
 
-/** One line for all that is still to log in a module: "Peso e comida". */
+/** One line for all that is still to log in a module, named by it: "Peso e comida". */
 async function ask(
   module: BodyModule,
   asked: Asked,
@@ -185,8 +185,7 @@ async function ask(
 
   return [
     {
-      title: t(`home.${module}ToLog`),
-      detail: format.list(names),
+      title: format.list(names),
       action: { label: t("home.log"), href: `/${module}` },
     },
   ];

@@ -79,21 +79,19 @@ export function HomeView({ today, blocks, habits }: HomeViewProps) {
       />
       <CardGrid layout="side">
         <div className="flex flex-col gap-5">
-          {plan.length > 0 && (
+          {plan.length + openHabits.length > 0 && (
             <Card
-              title={t("home.plan")}
-              value={t("home.planDone", { done, all: plan.length })}
+              title={t("home.toDo")}
+              value={
+                toDo > 0
+                  ? t("home.planDone", { done: allDone, all: toDo })
+                  : undefined
+              }
             >
               <ul>
                 {plan.map(({ id, tick, ...item }) => (
                   <TickRow key={id} {...item} onTick={tick} />
                 ))}
-              </ul>
-            </Card>
-          )}
-          {openHabits.length > 0 && (
-            <Card title={t("home.habits")} href="/habits">
-              <ul>
                 {openHabits.map(({ id, name, days, times, isDone }) => (
                   <TickRow
                     key={id}

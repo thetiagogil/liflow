@@ -11,7 +11,7 @@ import { ListRow } from "@/shared/components/list-row";
 import { MoneyField } from "@/shared/components/money-field";
 import { SelectField } from "@/shared/components/select-field";
 import { TextField } from "@/shared/components/text-field";
-import { showDay } from "@/shared/utils/date";
+import { showBriefDay } from "@/shared/utils/date";
 import { showCents } from "@/shared/utils/money";
 import { saveWithNotice } from "@/shared/utils/notice";
 import { useSaveWithUndo } from "@/shared/utils/use-save";
@@ -42,7 +42,7 @@ export function DueRow({ repeat, accounts, startsOpen }: DueRowProps) {
     <>
       <ListRow
         title={repeat.name}
-        detail={t("dueOn", { day: showDay(repeat.nextDay) })}
+        detail={t("dueOn", { day: showBriefDay(repeat.nextDay) })}
         value={showCents(repeat.cents)}
         action={
           <Button look="soft" onClick={() => setOpen(true)}>

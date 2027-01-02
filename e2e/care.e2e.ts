@@ -51,7 +51,7 @@ test("an appointment shows on Início and in the calendar", async ({
   await window.getByRole("button", { name: "Guardar" }).click();
   await expect(window).toHaveCount(0);
   await expect(page.getByText("Nenhuma consulta marcada.")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Última vez" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Anteriores" })).toBeVisible();
 
   await row.click();
   await window.getByRole("button", { name: "Apagar" }).click();

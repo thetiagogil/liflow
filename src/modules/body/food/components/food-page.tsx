@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Card } from "@/shared/components/card";
 import { CardGrid } from "@/shared/components/card-grid";
+import { EmptyMessage } from "@/shared/components/empty-message";
 import { ListRow } from "@/shared/components/list-row";
 import { PageHeader } from "@/shared/components/page-header";
 import { TodayButton, WeekBar } from "@/shared/components/week-bar";
@@ -21,7 +22,7 @@ export function FoodPage({ today, day, meals }: FoodPageProps) {
   const t = useTranslations("body");
   const monday = weekStart(day);
   const days = Array.from({ length: 7 }, (_, index) => addDays(monday, index))
-    .filter((one) => one <= today)
+    .filter((one) => one <= today && meals.has(one))
     .reverse();
 
   return (
@@ -32,12 +33,19 @@ export function FoodPage({ today, day, meals }: FoodPageProps) {
       >
         <WeekBar page="/fitness/food" {...{ day, today }} />
       </PageHeader>
+      {days.length === 0 && (
+        <EmptyMessage
+          boxed
+          title={t("food.emptyTitle")}
+          detail={t("food.emptyDetail")}
+        />
+      )}
       <CardGrid>
         {days.map((one) => {
           const eaten = meals.get(one);
           return (
             <Card key={one} title={showDay(one)} href={`/fitness?day=${one}`}>
-              {eaten ? (
+              {eaten && (
                 <ul>
                   {mealNames.map(
                     (name) =>
@@ -50,8 +58,6 @@ export function FoodPage({ today, day, meals }: FoodPageProps) {
                       ),
                   )}
                 </ul>
-              ) : (
-                <p className="text-muted">{t("food.nothing")}</p>
               )}
             </Card>
           );

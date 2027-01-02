@@ -3,7 +3,6 @@ import { Button } from "@/shared/components/button";
 import { Card } from "@/shared/components/card";
 import { EmptyMessage } from "@/shared/components/empty-message";
 import { Figure, Figures } from "@/shared/components/figure";
-import { ListRow } from "@/shared/components/list-row";
 import { MonthButtons } from "@/shared/components/month-buttons";
 import { PageHeader } from "@/shared/components/page-header";
 import { Tile } from "@/shared/components/tile";
@@ -59,12 +58,13 @@ export function SummaryPage({
   const t = useTranslations("finance");
   const { accounts, people } = choices;
   const open = accounts.filter(({ isArchived }) => !isArchived);
-  const investments = open.filter(({ kind }) => kind === "investment");
+  const hasInvestments = open.some(({ kind }) => kind === "investment");
+  // A category with nothing spent and no limit has nothing to say.
   const spent = compareWithLimits(
     month.categories,
     budgets,
     choices.categories,
-  );
+  ).filter(({ cents, limitCents }) => cents > 0 || limitCents !== null);
   const isNow = start === monthStart(today);
   const compare = (before: Before | null) =>
     before
@@ -156,6 +156,12 @@ export function SummaryPage({
             value={showCents(month.receivedCents)}
             more={compare(month.receivedBefore)}
           />
+          {hasInvestments && (
+            <Figure
+              name={t("summary.gained")}
+              value={showChange(gainedCents)}
+            />
+          )}
         </Figures>
       </PageHeader>
       {/* On a computer, the month is on the left and today on the right. */}
@@ -204,22 +210,6 @@ export function SummaryPage({
             </Card>
           )}
           {isNow && <DebtsCard choices={choices} />}
-          {investments.length > 0 && (
-            <Card title={t("summary.investments")}>
-              <ul>
-                {isNow && (
-                  <ListRow
-                    title={t("accounts.worth")}
-                    value={showCents(sumBalances(investments))}
-                  />
-                )}
-                <ListRow
-                  title={t("summary.gained")}
-                  value={showChange(gainedCents)}
-                />
-              </ul>
-            </Card>
-          )}
         </div>
       </div>
     </div>

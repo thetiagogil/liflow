@@ -35,14 +35,9 @@ test("the value of an investment is apart from spent and received", async ({
   expect(await findBadBoxes(page, 44)).toEqual([]);
 
   await page.goto("/finance");
-  await expect(page.locator("dd")).toHaveText(["0,00 €", "0,00 €"]);
-  const investments = page
-    .locator("section")
-    .filter({ has: page.getByRole("heading", { name: "Investimentos" }) });
-  await expect(investments.getByRole("listitem")).toHaveText([
-    /512,50\s€$/,
-    /\+12,50\s€$/,
-  ]);
+  // The gain is a figure of its own, beside what was spent and received.
+  await expect(page.locator("dd")).toHaveText(["0,00 €", "0,00 €", "+12,50 €"]);
+  await expect(page.getByRole("main")).toContainText(/512,50\s€/);
 
   // It can be corrected, but it stays a gain of its investment.
   await page.goto("/finance/entries");

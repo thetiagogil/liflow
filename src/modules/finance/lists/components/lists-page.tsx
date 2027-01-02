@@ -5,7 +5,7 @@ import { EmptyMessage } from "@/shared/components/empty-message";
 import { ListRow } from "@/shared/components/list-row";
 import { PageHeader } from "@/shared/components/page-header";
 import { Tile } from "@/shared/components/tile";
-import { showDay, showPeriod } from "@/shared/utils/date";
+import { showBriefDay, showPeriod } from "@/shared/utils/date";
 import { showCents } from "@/shared/utils/money";
 import {
   addUpList,
@@ -80,7 +80,7 @@ function describe(
   const amount = showCents(cents);
 
   return {
-    detail: day ? `${showDay(day)}, ${count}` : count,
+    detail: day ? `${showBriefDay(day)}, ${count}` : count,
     // Without an amount, there is nothing to say about it.
     value:
       cents > 0 ? t(left > 0 ? "wasPlanned" : "spent", { amount }) : undefined,
