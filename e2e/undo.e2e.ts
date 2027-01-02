@@ -75,6 +75,18 @@ test("the night goes back to what it was, also from another page", async ({
   await expect(page.getByRole("radio", { name: "3" })).toBeChecked();
   await expect.poll(readNight).toEqual([{ woke_at: "07:00:00", rested: 3 }]);
 
+  // The chosen one, tapped again, is cleared. That can be undone too.
+  await page.getByRole("radio", { name: "3" }).click();
+  await expect(page.getByRole("radio", { checked: true })).toHaveCount(0);
+  await expect.poll(readNight).toEqual([{ woke_at: "07:00:00", rested: null }]);
+  await undo(page).click();
+  await expect(page.getByRole("radio", { name: "3" })).toBeChecked();
+  await expect.poll(readNight).toEqual([{ woke_at: "07:00:00", rested: 3 }]);
+  await page.getByRole("radio", { name: "3" }).press("ArrowRight");
+  await expect(page.getByRole("radio", { name: "4" })).toBeChecked();
+  await undo(page).click();
+  await expect.poll(readNight).toEqual([{ woke_at: "07:00:00", rested: 3 }]);
+
   // Leaving the page doesn't take the chance away.
   await page.getByLabel("Acordaste").fill("08:15");
   await page.getByRole("link", { name: "Semana anterior" }).click();

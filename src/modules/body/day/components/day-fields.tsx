@@ -125,6 +125,7 @@ export function NightFields({
         name="rested"
         options={restedChoices}
         value={value.rested}
+        canClear
         onValueChange={(rested) => {
           const next = { ...value, rested };
           change(next);
