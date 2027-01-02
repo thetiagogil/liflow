@@ -116,6 +116,22 @@ export function showDay(day: string, thisYear = today().slice(0, 4)): string {
   return day.startsWith(thisYear) ? text : `${text} de ${day.slice(0, 4)}`;
 }
 
+/**
+ * "2026-12-30" becomes "qua, 30 dez", for a row of a list. With the year if
+ * it's another.
+ */
+export function showBriefDay(
+  day: string,
+  thisYear = today().slice(0, 4),
+): string {
+  const parts = longDay.formatToParts(new Date(day));
+  const read = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((part) => part.type === type)?.value ?? "";
+  const text = `${read("weekday").slice(0, 3)}, ${read("day")} ${read("month").slice(0, 3)}`;
+
+  return day.startsWith(thisYear) ? text : `${text} ${day.slice(0, 4)}`;
+}
+
 /** Like `showDay`, but the year is only there after half a year, or before it. */
 export function showRecentDay(day: string, now = today()): string {
   const isClose = Math.abs(daysBetween(now, day)) < 183;

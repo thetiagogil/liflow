@@ -38,10 +38,9 @@
       "title": "O teu dia aparece aqui",
       "detail": "O que falta registar, o que já registaste hoje e o que vem a seguir."
     },
-    "plan": "Plano",
+    "toDo": "Para fazer",
     "planDone": "{done} de {all}",
     "progress": "{done} de {all} feitos",
-    "habits": "Hábitos",
     "habitDone": "{done} de {times} esta semana",
     "loggedLine": "Registado hoje: {items}"
   },
@@ -53,7 +52,6 @@
       "spentIn": "Gasto em {month}",
       "received": "Recebido",
       "byCategory": "Gasto por categoria",
-      "investments": "Investimentos",
       "gained": "Ganho no mês",
       "free": "Livre em {month}",
       "expected": "Conta com {amount} por receber",
@@ -386,6 +384,8 @@
         "bill": "Conta fixa",
         "income": "Receita"
       },
+      "repeats": "O que se repete",
+      "perMonth": "{amount} por mês",
       "groups": {
         "subscription": "Subscrições",
         "bill": "Contas fixas",
@@ -615,7 +615,8 @@
     },
     "food": {
       "title": "Comida",
-      "nothing": "Nada registado."
+      "emptyTitle": "Nada registado nesta semana",
+      "emptyDetail": "Regista as refeições na página Hoje."
     },
     "workouts": {
       "title": "Treinos",
@@ -633,8 +634,6 @@
       "meals": "{count, plural, one {# refeição} other {# refeições}}",
       "weight": "peso médio",
       "workouts": "{count, plural, one {treino esta semana} other {treinos esta semana}}",
-      "fitnessToLog": "Registo de Fitness",
-      "healthToLog": "Registo de Saúde",
       "sleep": "sono médio"
     },
     "plan": {
@@ -688,7 +687,6 @@
       "save": "Guardar",
       "delete": "Apagar",
       "nextDose": "Próxima dose: {name}",
-      "last": "Última vez",
       "appointments": {
         "title": "Consultas",
         "one": "Consulta",

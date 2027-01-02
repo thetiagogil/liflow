@@ -5,7 +5,7 @@ import { ConfirmButton } from "@/shared/components/confirm-button";
 import { Figure, Figures } from "@/shared/components/figure";
 import { ListRow } from "@/shared/components/list-row";
 import { PageHeader } from "@/shared/components/page-header";
-import { showDay, showPeriod } from "@/shared/utils/date";
+import { showBriefDay, showPeriod } from "@/shared/utils/date";
 import { deleteGoal } from "../actions/goals";
 import { showAmount, showMove } from "../domain/amount";
 import { measureGoal, type Goal, type GoalMove } from "../domain/goal";
@@ -130,7 +130,7 @@ export function GoalPage({ today, goal, moves, modules }: GoalPageProps) {
                   title={t(
                     `goals.counts.${counted}.${amount > 0 ? "added" : "removed"}`,
                   )}
-                  detail={showDay(day)}
+                  detail={showBriefDay(day)}
                   value={showMove(goal, amount)}
                 />
               ))}

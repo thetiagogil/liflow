@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Button } from "@/shared/components/button";
-import { Card } from "@/shared/components/card";
+import { Card, CardPart } from "@/shared/components/card";
 import { CardGrid } from "@/shared/components/card-grid";
 import { EmptyMessage } from "@/shared/components/empty-message";
 import { Figure, Figures } from "@/shared/components/figure";
@@ -82,20 +82,30 @@ export function PlanPage({
           </Card>
         )}
         <CardGrid>
-          {repeatTypes.map((type) => {
-            const some = repeats.filter((repeat) => repeat.type === type);
-            if (some.length === 0) return null;
+          {repeats.length > 0 && (
+            <Card title={t("repeats")} quiet="always" hasParts>
+              {repeatTypes.map((type) => {
+                const some = repeats.filter((repeat) => repeat.type === type);
+                if (some.length === 0) return null;
 
-            return (
-              <Card key={type} title={t(`groups.${type}`)}>
-                <ul>
-                  {some.map((repeat) => (
-                    <RepeatRow key={repeat.id} {...{ repeat, choices }} />
-                  ))}
-                </ul>
-              </Card>
-            );
-          })}
+                return (
+                  <CardPart
+                    key={type}
+                    title={t(`groups.${type}`)}
+                    value={t("perMonth", {
+                      amount: showCents(addUpRepeats(some).monthCents),
+                    })}
+                  >
+                    <ul>
+                      {some.map((repeat) => (
+                        <RepeatRow key={repeat.id} {...{ repeat, choices }} />
+                      ))}
+                    </ul>
+                  </CardPart>
+                );
+              })}
+            </Card>
+          )}
           <BudgetsCard budgets={budgets} categories={choices.categories} />
         </CardGrid>
       </div>

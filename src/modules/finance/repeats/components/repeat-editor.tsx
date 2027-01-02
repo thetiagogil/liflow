@@ -11,7 +11,7 @@ import { ListRow } from "@/shared/components/list-row";
 import { MoneyField } from "@/shared/components/money-field";
 import { SelectField } from "@/shared/components/select-field";
 import { TextField } from "@/shared/components/text-field";
-import { showDay, today } from "@/shared/utils/date";
+import { showBriefDay, today } from "@/shared/utils/date";
 import { showCents } from "@/shared/utils/money";
 import { useSaveWithUndo } from "@/shared/utils/use-save";
 import type { EntryChoices } from "../../entries/domain/choices";
@@ -50,7 +50,7 @@ export function RepeatRow({ repeat, choices }: RepeatRowProps) {
         title={repeat.name}
         detail={t("next", {
           every: t(`steps.${repeat.every}`),
-          day: showDay(repeat.nextDay),
+          day: showBriefDay(repeat.nextDay),
         })}
         value={showCents(repeat.cents)}
         onOpen={() => setOpen(true)}

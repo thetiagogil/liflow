@@ -6,7 +6,7 @@ import { Dialog } from "@/shared/components/dialog";
 import type { IconName } from "@/shared/components/icon";
 import { ListRow } from "@/shared/components/list-row";
 import { Tile, type TileColour } from "@/shared/components/tile";
-import { showDay } from "@/shared/utils/date";
+import { showBriefDay } from "@/shared/utils/date";
 import { showMinutes } from "../../shared/minutes";
 import { deleteRecord } from "../actions/records";
 import type { BodyRecord, RecordKind } from "../domain/record";
@@ -35,7 +35,9 @@ export function RecordRow({ record, showsDay = false }: RecordRowProps) {
       <ListRow
         picture={<Tile {...looks[kind]} />}
         title={name}
-        detail={[showsDay && showDay(day), note].filter(Boolean).join(". ")}
+        detail={[showsDay && showBriefDay(day), note]
+          .filter(Boolean)
+          .join(". ")}
         value={
           record.kind === "workouts"
             ? showMinutes(record.minutes)
