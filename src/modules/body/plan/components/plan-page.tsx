@@ -1,17 +1,23 @@
 import { useTranslations } from "next-intl";
+import { Button } from "@/shared/components/button";
 import { Card } from "@/shared/components/card";
 import { CardGrid } from "@/shared/components/card-grid";
 import { EmptyMessage } from "@/shared/components/empty-message";
+import { ListRow } from "@/shared/components/list-row";
 import { PageHeader } from "@/shared/components/page-header";
 import { TickRow } from "@/shared/components/tick-row";
-import { WeekButtons } from "@/shared/components/week-buttons";
+import { TodayButton } from "@/shared/components/week-bar";
 import { WeekDays } from "@/shared/components/week-days";
-import { showDay } from "@/shared/utils/date";
+import {
+  addDays,
+  capital,
+  findWeekday,
+  weekdays,
+  weekStart,
+} from "@/shared/utils/date";
 import { showMinutes } from "../../shared/minutes";
 import { tickPlanItem } from "../actions/plan";
 import { findPlanOn, type Plan } from "../domain/plan";
-import { AddPlanItem } from "./add-plan-item";
-import { PlanItemRow } from "./plan-item-row";
 
 type PlanPageProps = {
   /** Such as "2026-12-30". */
@@ -20,23 +26,23 @@ type PlanPageProps = {
   day: string;
   /** The week of that day. */
   plan: Plan;
-  /** The plan as it is now. */
-  current: Plan;
-  logsWorkouts: boolean;
 };
 
 /** Plano: what do I want to do each week, and did I do it? */
-export function PlanPage({
-  today,
-  day,
-  plan,
-  current,
-  logsWorkouts,
-}: PlanPageProps) {
+export function PlanPage({ today, day, plan }: PlanPageProps) {
   const t = useTranslations("body.plan");
+  const weekday = useTranslations("calendar.weekdays");
   const planned = findPlanOn(plan, day);
-  const items = current.items.filter(({ endsOn }) => !endsOn);
-  const isEmpty = items.length === 0 && plan.items.length === 0;
+  const showName = (one: string) =>
+    capital(weekday(`${findWeekday(one)}.long`));
+  // A week before the plan only has empty days.
+  const isEmpty =
+    plan.items.length === 0 && weekStart(day) === weekStart(today);
+  const rest = weekdays
+    .map((_, index) => addDays(weekStart(day), index))
+    .filter((one) => one > day)
+    .map((one) => ({ day: one, items: findPlanOn(plan, one) }))
+    .filter(({ items }) => items.length > 0);
 
   return (
     <div>
@@ -44,8 +50,8 @@ export function PlanPage({
         title={t("title")}
         actions={
           <>
-            <WeekButtons page="/fitness/plan" {...{ day, today }} />
-            <AddPlanItem logsWorkouts={logsWorkouts} />
+            <TodayButton page="/fitness/plan" {...{ day, today }} />
+            <Button href="/fitness/plan/edit">{t("edit")}</Button>
           </>
         }
       >
@@ -60,7 +66,8 @@ export function PlanPage({
       ) : (
         <CardGrid>
           <Card
-            title={showDay(day)}
+            // The week above has the date.
+            title={day === today ? t("today") : showName(day)}
             value={
               planned.length > 0
                 ? t("done", {
@@ -91,11 +98,23 @@ export function PlanPage({
               <p className="text-muted">{t("nothing")}</p>
             )}
           </Card>
-          {items.length > 0 && (
-            <Card title={t("everyWeek")}>
+          {rest.length > 0 && (
+            <Card title={t("restOfWeek")}>
               <ul>
-                {items.map((item) => (
-                  <PlanItemRow key={item.id} {...{ item, logsWorkouts }} />
+                {rest.map(({ day: one, items }) => (
+                  <ListRow
+                    key={one}
+                    title={showName(one)}
+                    detail={items.map(({ title }) => title).join(", ")}
+                    // A day still to come doesn't open.
+                    href={
+                      one > today
+                        ? undefined
+                        : one === today
+                          ? "/fitness/plan"
+                          : `/fitness/plan?day=${one}`
+                    }
+                  />
                 ))}
               </ul>
             </Card>

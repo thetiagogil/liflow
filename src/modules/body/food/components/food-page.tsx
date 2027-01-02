@@ -3,8 +3,8 @@ import { Card } from "@/shared/components/card";
 import { CardGrid } from "@/shared/components/card-grid";
 import { ListRow } from "@/shared/components/list-row";
 import { PageHeader } from "@/shared/components/page-header";
-import { WeekButtons } from "@/shared/components/week-buttons";
-import { addDays, showDay, showWeek, weekStart } from "@/shared/utils/date";
+import { TodayButton, WeekBar } from "@/shared/components/week-bar";
+import { addDays, showDay, weekStart } from "@/shared/utils/date";
 import { mealNames, type Meals } from "../../day/domain/day";
 
 type FoodPageProps = {
@@ -28,13 +28,10 @@ export function FoodPage({ today, day, meals }: FoodPageProps) {
     <div>
       <PageHeader
         title={t("food.title")}
-        detail={showWeek(monday)}
-        actions={
-          <>
-            <WeekButtons page="/fitness/food" day={day} today={today} />
-          </>
-        }
-      />
+        actions={<TodayButton page="/fitness/food" {...{ day, today }} />}
+      >
+        <WeekBar page="/fitness/food" {...{ day, today }} />
+      </PageHeader>
       <CardGrid>
         {days.map((one) => {
           const eaten = meals.get(one);

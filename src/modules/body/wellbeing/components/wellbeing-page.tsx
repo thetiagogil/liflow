@@ -2,8 +2,8 @@ import { useFormatter, useTranslations } from "next-intl";
 import { Card } from "@/shared/components/card";
 import { Figure, Figures } from "@/shared/components/figure";
 import { PageHeader } from "@/shared/components/page-header";
-import { WeekButtons } from "@/shared/components/week-buttons";
-import { showWeek, weekStart } from "@/shared/utils/date";
+import { TodayButton, WeekBar } from "@/shared/components/week-bar";
+import { weekStart } from "@/shared/utils/date";
 import type { Track } from "../../agreement/domain/agreement";
 import type { Night } from "../../day/domain/night";
 import { RecordRow } from "../../records/components/record-row";
@@ -60,38 +60,38 @@ export function WellbeingPage({
     <div>
       <PageHeader
         title={t("wellbeing.title")}
-        detail={showWeek(monday)}
-        actions={
-          <>
-            <WeekButtons page="/health/wellbeing" day={day} today={today} />
-          </>
-        }
+        actions={<TodayButton page="/health/wellbeing" {...{ day, today }} />}
       >
-        {(sleep || rest || tracks.includes("pains")) && (
-          <Figures>
-            {tracks.includes("sleep") && sleep && (
-              <Figure
-                name={t("wellbeing.sleep")}
-                value={sleep}
-                detail={compare(showSleep(averageSleep(nights.filter(before))))}
-              />
-            )}
-            {tracks.includes("sleep") && rest && (
-              <Figure
-                name={t("wellbeing.rest")}
-                value={rest}
-                detail={compare(showRest(averageRest(nights.filter(before))))}
-              />
-            )}
-            {tracks.includes("pains") && (
-              <Figure
-                name={t("wellbeing.painDays")}
-                value={String(countPainDays(pains.filter(inWeek)))}
-                detail={compare(String(countPainDays(pains.filter(before))))}
-              />
-            )}
-          </Figures>
-        )}
+        <div className="flex flex-col gap-5">
+          <WeekBar page="/health/wellbeing" {...{ day, today }} />
+          {(sleep || rest || tracks.includes("pains")) && (
+            <Figures>
+              {tracks.includes("sleep") && sleep && (
+                <Figure
+                  name={t("wellbeing.sleep")}
+                  value={sleep}
+                  detail={compare(
+                    showSleep(averageSleep(nights.filter(before))),
+                  )}
+                />
+              )}
+              {tracks.includes("sleep") && rest && (
+                <Figure
+                  name={t("wellbeing.rest")}
+                  value={rest}
+                  detail={compare(showRest(averageRest(nights.filter(before))))}
+                />
+              )}
+              {tracks.includes("pains") && (
+                <Figure
+                  name={t("wellbeing.painDays")}
+                  value={String(countPainDays(pains.filter(inWeek)))}
+                  detail={compare(String(countPainDays(pains.filter(before))))}
+                />
+              )}
+            </Figures>
+          )}
+        </div>
       </PageHeader>
       <div className="flex flex-col gap-5">
         {tracks.includes("sleep") && (

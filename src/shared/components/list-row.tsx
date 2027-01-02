@@ -31,6 +31,8 @@ type ListRowProps = {
   before?: ReactNode;
   /** A button at the end. It works beside a row that opens something. */
   action?: ReactNode;
+  /** What goes below the line, as wide as it, such as the days of a week. */
+  below?: ReactNode;
 };
 
 /** The same columns in every row, so that they are in line. */
@@ -73,6 +75,7 @@ export function ListRow({
   columns,
   before,
   action,
+  below,
 }: ListRowProps) {
   // With little room, or large text, the end goes to a line of its own.
   const content = (
@@ -136,7 +139,7 @@ export function ListRow({
 
   return (
     <li
-      className={`flex items-center gap-x-3 border-line not-first:border-t ${action ? "flex-wrap" : ""}`}
+      className={`flex items-center gap-x-3 border-line not-first:border-t ${action || below ? "flex-wrap" : ""}`}
     >
       {before}
       {href ? (
@@ -162,6 +165,7 @@ export function ListRow({
       {action && (
         <div className="ml-auto max-w-full shrink-0 py-2">{action}</div>
       )}
+      {below && <div className="basis-full pb-4">{below}</div>}
     </li>
   );
 }

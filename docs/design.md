@@ -27,29 +27,30 @@ Simple, playful and clear: each page starts with a block of colour that holds it
 
 Each page answers one question. What doesn't answer it goes on another page.
 
-| Page                 | Its question                                                 |
-| -------------------- | ------------------------------------------------------------ |
-| Início               | What about today? Never charts, budgets, history or settings |
-| Finanças: Resumo     | How is my month going?                                       |
-| Finanças: Movimentos | What did I spend?                                            |
-| Finanças: Listas     | What do I want to buy?                                       |
-| Finanças: Contas     | Where is my money?                                           |
-| Conta                | What is mine here, and how do I take it with me?             |
-| Finanças: Plano      | What repeats, and what are my limits?                        |
-| Calendário           | What about the other days?                                   |
-| Objetivos            | How far is each goal?                                        |
-| Hábitos              | What did I do this week?                                     |
-| Fitness: Hoje        | What do I log for this day?                                  |
-| Fitness: Plano       | What do I want to do each week, and did I do it?             |
-| Fitness: Peso        | How is my weight going?                                      |
-| Fitness: Comida      | What have I been eating?                                     |
-| Fitness: Treinos     | How much am I training?                                      |
-| Saúde: Hoje          | How did I sleep, and what hurts or did I take on this day?   |
-| Saúde: Bem-estar     | How have I been feeling?                                     |
-| Saúde: Consultas     | When is my next appointment, and when was the last?          |
-| Saúde: Vacinas       | Which vaccines do I have, and when is the next dose?         |
-| Módulos              | Which parts of the app do I use?                             |
-| The person's menu    | Account, modules, and the way out                            |
+| Page                  | Its question                                                 |
+| --------------------- | ------------------------------------------------------------ |
+| Início                | What about today? Never charts, budgets, history or settings |
+| Finanças: Resumo      | How is my month going?                                       |
+| Finanças: Movimentos  | What did I spend?                                            |
+| Finanças: Listas      | What do I want to buy?                                       |
+| Finanças: Contas      | Where is my money?                                           |
+| Conta                 | What is mine here, and how do I take it with me?             |
+| Finanças: Plano       | What repeats, and what are my limits?                        |
+| Calendário            | What about the other days?                                   |
+| Objetivos             | How far is each goal?                                        |
+| Hábitos               | What did I do this week?                                     |
+| Fitness: Hoje         | What do I log for this day?                                  |
+| Fitness: Plano        | What do I do today, and in the rest of the week?             |
+| Fitness: Editar plano | What do I want to do each week, and on which days?           |
+| Fitness: Peso         | How is my weight going?                                      |
+| Fitness: Comida       | What have I been eating?                                     |
+| Fitness: Treinos      | How much am I training?                                      |
+| Saúde: Hoje           | How did I sleep, and what hurts or did I take on this day?   |
+| Saúde: Bem-estar      | How have I been feeling?                                     |
+| Saúde: Consultas      | When is my next appointment, and when was the last?          |
+| Saúde: Vacinas        | Which vaccines do I have, and when is the next dose?         |
+| Módulos               | Which parts of the app do I use?                             |
+| The person's menu     | Account, modules, and the way out                            |
 
 ## Components
 
@@ -79,7 +80,7 @@ Each page answers one question. What doesn't answer it goes on another page.
 | `Block`         | The white of a card without a title, such as for a table                                                                                                                                                                                                                                                     |
 | `ColumnNames`   | The names of the columns, above every `ListRow` with columns                                                                                                                                                                                                                                                 |
 | `ModuleLink`    | A row for a module: its picture and name in its own colour, and its number. Opens it                                                                                                                                                                                                                         |
-| `ListRow`       | One line of a list. It can open a page or a window. Can have a circle for to do or done, a box to tick, a picture, columns, a line that fills up, a detail in red, a value in green, and a button                                                                                                            |
+| `ListRow`       | One line of a list. It can open a page or a window. Can have a circle for to do or done, a box to tick, a picture, columns, a line that fills up, a detail in red, a value in green, a button, and something below it, such as days                                                                          |
 | `TickRow`       | One line of a list that is ticked when it is done. It saves by itself, and says when it fails. Grey when it can't be changed                                                                                                                                                                                 |
 | `Figure`        | A number and what it means, on a coloured top. What to compare it with is below it, or in a window that it opens                                                                                                                                                                                             |
 | `CardGrid`      | Blocks side by side: two, or a wide and a narrow column. Or one below the other                                                                                                                                                                                                                              |
@@ -88,8 +89,9 @@ Each page answers one question. What doesn't answer it goes on another page.
 | `ShareBar`      | How big each part of a whole is, in colours                                                                                                                                                                                                                                                                  |
 | `LineChart`     | A soft line of numbers over days, on a coloured top. A finger, the mouse or the keyboard reads each day                                                                                                                                                                                                      |
 | `MonthButtons`  | Go to the month before, the one after, or this one                                                                                                                                                                                                                                                           |
-| `WeekButtons`   | Go to the week before, the one after, or back to today                                                                                                                                                                                                                                                       |
-| `WeekDays`      | The seven days of a week as circles, with a lighter one for days that have something                                                                                                                                                                                                                         |
+| `WeekBar`       | The name of a week between its arrows, on a coloured top                                                                                                                                                                                                                                                     |
+| `TodayButton`   | Goes back to today, beside the title, when another week is open                                                                                                                                                                                                                                              |
+| `WeekDays`      | A `WeekBar` and its seven days as circles, with a lighter one for days that have something                                                                                                                                                                                                                   |
 | `Dialog`        | A window over the page: from the bottom on a phone, centred on a computer. Its title and its buttons stay in sight while the rest scrolls. With something to delete, it has a red button: one thing goes at once and can be undone, and for what takes a lot with it, a question takes the place of the form |
 | `Notices`       | Says that something was saved or deleted, with a button to undo it. One at a time, at the bottom. A form uses `useSaveWithUndo`, a delete uses `deleteWithNotice`, and what saves by itself uses `showSaved` or `saveWithNotice`                                                                             |
 | `EmptyMessage`  | What a page or list shows while it has nothing in it, with or without a card around it                                                                                                                                                                                                                       |

@@ -1,4 +1,4 @@
-import { findWeekday, weekdays, type Weekday } from "@/shared/utils/date";
+import { findWeekday, type Weekday } from "@/shared/utils/date";
 
 /** Something to do every week. */
 export type PlanItem = {
@@ -7,6 +7,8 @@ export type PlanItem = {
   days: Weekday[];
   /** Only a workout has them. */
   minutes: number | null;
+  /** When it was first added, which stays the same when it changes. */
+  addedAt: string;
   startsOn: string;
   /** The last day it counts for, when it was changed or taken out. */
   endsOn: string | null;
@@ -31,19 +33,4 @@ export function findPlanOn({ items, ticks }: Plan, day: string) {
       ...item,
       isDone: ticks.some((tick) => tick.itemId === item.id && tick.day === day),
     }));
-}
-
-/**
- * The first and the last of three or more days that follow each other, also
- * from Sunday to Monday, or null when they don't.
- */
-export function findRange(days: Weekday[]): [Weekday, Weekday] | null {
-  if (days.length < 3) return null;
-  const after = (day: Weekday, count: number) =>
-    weekdays[(weekdays.indexOf(day) + count) % weekdays.length]!;
-  const first = days.find((day) =>
-    days.every((_, index) => days.includes(after(day, index))),
-  );
-
-  return first ? [first, after(first, days.length - 1)] : null;
 }

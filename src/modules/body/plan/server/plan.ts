@@ -8,7 +8,7 @@ export async function readPlan(from: string, to: string): Promise<Plan> {
   const [items, ticks] = await Promise.all([
     supabase
       .from("plan_items")
-      .select("id, title, days, minutes, starts_on, ends_on")
+      .select("id, title, days, minutes, starts_on, ends_on, created_at")
       .lte("starts_on", to)
       .or(`ends_on.is.null,ends_on.gte.${from}`)
       .order("created_at")
@@ -28,6 +28,7 @@ export async function readPlan(from: string, to: string): Promise<Plan> {
       title: row.title,
       days: weekdays.filter((day) => row.days.includes(day)),
       minutes: row.minutes,
+      addedAt: row.created_at,
       startsOn: row.starts_on,
       endsOn: row.ends_on,
     })),

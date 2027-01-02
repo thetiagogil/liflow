@@ -640,12 +640,9 @@
     "plan": {
       "title": "Plano",
       "add": "Adicionar",
-      "addTitle": "Adicionar ao plano",
       "edit": "Editar plano",
       "done": "{done} de {all}",
       "everyWeek": "Todas as semanas",
-      "everyDay": "Todos os dias",
-      "daysRange": "{first} a {last}",
       "detail": "Treino, {time}",
       "kind": "Tipo",
       "workout": "Treino",
@@ -653,8 +650,6 @@
       "name": "Atividade",
       "example": "Ginásio, caminhada, beber água",
       "minutes": "Duração",
-      "when": "Frequência",
-      "someDays": "Alguns dias",
       "remove": "Retirar do plano",
       "nothing": "Nada planeado para este dia.",
       "emptyTitle": "Ainda sem plano",
@@ -665,7 +660,12 @@
         "days": "Escolhe pelo menos um dia.",
         "unavailable": "Não foi possível guardar. Tenta novamente mais tarde."
       },
-      "save": "Guardar"
+      "save": "Guardar",
+      "change": "Editar",
+      "editItem": "Editar atividade",
+      "new": "Nova atividade",
+      "today": "Hoje",
+      "restOfWeek": "Resto da semana"
     },
     "fitness": "Fitness",
     "wellbeing": {
@@ -923,7 +923,8 @@
     "before": "Semana anterior",
     "after": "Semana seguinte",
     "now": "Hoje",
-    "done": "com registos"
+    "done": "com registos",
+    "current": "Esta semana"
   },
   "account": {
     "title": "Conta",
